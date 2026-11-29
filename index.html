@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261128025629";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261129174828";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -719,7 +719,7 @@ function instOpen(tier,all){const k='ibox'+tier;ROOT.stor=ROOT.stor||{};const ha
   ui.boxRes=`打開 ${BASE[k].n} ×${n}：${res.join('、')}（道具已放進倉庫）`;log('drop','🎁 '+ui.boxRes);dirty=true}
 function instBanner(){const h=instBannerIn();ui.instBanH=h;return h?`<div id="instBan">${h}</div>`:''}
 /* 副本狀態列即時同步：每秒更新上方狀態框；副本開始／結束／暫停狀態改變時整頁重畫 */
-function instLive(){const I=ROOT.inst,sig=I?[I.k,I.id||'',I.dv,I.st,I.fl].join('|'):'';
+function instLive(){if(FF)return;const I=ROOT.inst,sig=I?[I.k,I.id||'',I.dv,I.st,I.fl].join('|'):'';
   if(sig!==ui.instSig){const first=ui.instSig===undefined;ui.instSig=sig;if(!first&&tab==='inst'){renderTab();return}}
   const el=document.getElementById('instBan');if(!el)return;const h=instBannerIn();if(h!==ui.instBanH){ui.instBanH=h;el.innerHTML=h}}
 setInterval(()=>{try{instLive()}catch(e){}},1000);
@@ -903,7 +903,8 @@ for(const k in REEQ){const it=BASE[k];if(!it||it.t!=='eq')continue;const r=REEQ[
 for(const g in REREF)if(REFINE[g])REREF[g].forEach(([lv,b,rb])=>{const row=REFINE[g][lv-1];if(row){row[1]=b;row[2]=rb}});
 GD.exp.base=REEXP.base;TEXP.tbase=REEXP.tbase;GD.exp.novice=REEXP.novice;TEXP.hnovice=REEXP.hnovice;GD.exp.first=REEXP.first;TEXP.hfirst=REEXP.hfirst;GD.exp.second=REEXP.second;TEXP.trans=REEXP.trans;GD.exp.ext=REEXP.ext;
 /* 新版等級差經驗：怪物等級 − 自己等級 */
-const penRate=(tab,diff)=>{if(tab[diff]!=null)return tab[diff];const ks=Object.keys(tab).map(Number).sort((a,b)=>a-b);if(diff>0){let v=100;for(const k of ks)if(k>0&&k<=diff)v=tab[k];return v}let v=100;for(const k of ks.slice().reverse())if(k<0&&k>=diff)v=tab[k];return ks.filter(k=>k<0&&k>=diff).length?tab[Math.min(...ks.filter(k=>k<0&&k>=diff))]:tab[ks[0]]};
+const _PRM=new WeakMap();const penRate=(tab,diff)=>{let m=_PRM.get(tab);if(!m)_PRM.set(tab,m=new Map());let v=m.get(diff);if(v===undefined){v=penRate0(tab,diff);m.set(diff,v)}return v};
+const penRate0=(tab,diff)=>{if(tab[diff]!=null)return tab[diff];const ks=Object.keys(tab).map(Number).sort((a,b)=>a-b);if(diff>0){let v=100;for(const k of ks)if(k>0&&k<=diff)v=tab[k];return v}let v=100;for(const k of ks.slice().reverse())if(k<0&&k>=diff)v=tab[k];return ks.filter(k=>k<0&&k>=diff).length?tab[Math.min(...ks.filter(k=>k<0&&k>=diff))]:tab[ks[0]]};
 const madoOn=()=>SLC('NC_MADOLICENCE')>0&&!S.madoOff;
 const SGN=['太陽','月亮','星星'];
 const doy=()=>{const n=new Date(),s0=new Date(n.getFullYear(),0,0);return Math.floor((n-s0)/864e5)};
@@ -2236,7 +2237,9 @@ function PE(){const e={};
 const _dc=new WeakMap();
 function _actB(){let a='';const c=S.clock;for(const k in S.buffs){const b=S.buffs[k];if(b&&b.until>c)a+=k+':'+b.lv+(b.ps?'/'+JSON.stringify(b.ps):'')+','}a+='|';if(S.sts)for(const k in S.sts)if(S.sts[k]>c)a+=k+',';return a}
 function _nxE(){let n=Infinity;const c=S.clock;for(const k in S.buffs){const u=S.buffs[k]&&S.buffs[k].until;if(u>c&&u<n)n=u}if(S.sts)for(const k in S.sts){const u=S.sts[k];if(u>c&&u<n)n=u}return n}
-function D(){const eb=EB();const sig=EBV+'|'+_actB()+'|'+(S.spheres||0)+'|'+(S.ammo&&S.ammo.id)+(S.ammo&&S.ammo.n>0)+'|'+(S.pet&&S.pet.int>=910)+'|'+(S.trans||0)+S.lv;const c=_dc.get(S);if(c&&c.sig===sig&&c.eb===eb&&S.clock<c.nx&&S.clock>=c.ck)return c.d;const d=D1();_dc.set(S,{sig,d,eb,nx:_nxE(),ck:S.clock});return d}
+let _bN=0;function _bsum(){let n=0,s=0,p=0;const c=S.clock;for(const k in S.buffs){const b=S.buffs[k];if(b&&b.until>c){n++;s+=b.until+b.lv*7919+(k.charCodeAt(0)*131+k.charCodeAt(k.length-1)*17+k.length)*1e7;if(b.ps)p=1}}if(S.sts)for(const k in S.sts){const u=S.sts[k];if(u>c){n+=1000;s+=u*3+(k.charCodeAt(0)+k.length*7)*1e9}}_bN=n;return p?NaN:s}
+function D(){const eb=EB();{const c=_dc.get(S);if(c&&c.eb===eb&&c.ev===EBV&&S.clock<c.nx&&S.clock>=c.ck&&c.sp===(S.spheres||0)&&c.am===S.ammo&&c.ai===(S.ammo&&S.ammo.id)&&c.an===(S.ammo&&S.ammo.n>0)&&c.pt===S.pet&&c.pi===(S.pet&&S.pet.int>=910)&&c.tr===(S.trans||0)&&c.lv===S.lv){const h=_bsum();if(h===c.bh&&_bN===c.bn)return c.d}}
+  const sig=EBV+'|'+_actB()+'|'+(S.spheres||0)+'|'+(S.ammo&&S.ammo.id)+(S.ammo&&S.ammo.n>0)+'|'+(S.pet&&S.pet.int>=910)+'|'+(S.trans||0)+S.lv;const c=_dc.get(S);if(c&&c.sig===sig&&c.eb===eb&&S.clock<c.nx&&S.clock>=c.ck){c.ev=EBV;c.bh=_bsum();c.bn=_bN;c.am=S.ammo;c.ai=S.ammo&&S.ammo.id;c.pt=S.pet;return c.d}const d=D1();_dc.set(S,{sig,d,eb,nx:_nxE(),ck:S.clock,ev:EBV,sp:S.spheres||0,am:S.ammo,ai:S.ammo&&S.ammo.id,an:S.ammo&&S.ammo.n>0,pt:S.pet,pi:S.pet&&S.pet.int>=910,tr:S.trans||0,lv:S.lv,bh:_bsum(),bn:_bN});return d}
 function D1(){const d=D0();
   if(hasS('curse'))d.atk=Math.floor(d.atk*.75);
   if(hasS('blind')){d.hit=Math.floor(d.hit*.75);d.flee=Math.floor(d.flee*.75)}
@@ -2375,7 +2378,7 @@ const RUNNERS=()=>[...new Set([ROOT.cur,...ROOT.parties.flatMap(p=>p.members)])]
 const pnameOf=q=>q.name||((ROOT.chars[q.members[0]]||{name:'新'}).name+'的隊伍');
 const PV=()=>ROOT.parties[ui.pv]||NOP;
 const P=()=>partyOf(CUR), inParty=i=>P().members.includes(i), partyOn=()=>P().members.length>=2;
-function saveRT(){RT[CUR]={mode,target,noTarget,timer,sitting,stateTxt}}
+function saveRT(){const r=RT[CUR];if(r){r.mode=mode;r.target=target;r.noTarget=noTarget;r.timer=timer;r.sitting=sitting;r.stateTxt=stateTxt}else RT[CUR]={mode,target,noTarget,timer,sitting,stateTxt}}
 function loadRT(i){const r=RT[i]||{mode:'search',target:null,noTarget:0,timer:null,sitting:false,stateTxt:'尋找怪物'};
   mode=r.mode;target=r.target;noTarget=r.noTarget;timer=r.timer;sitting=r.sitting;stateTxt=r.stateTxt;CUR=i;S=ROOT.chars[i]}
 function withChar(i,fn){if(i===CUR)return fn();const prev=CUR;saveRT();loadRT(i);try{return fn()}finally{saveRT();loadRT(prev)}}
@@ -5623,7 +5626,7 @@ function arenaEv(c,h){if(!AR.on||S!==ROOT.chars[ROOT.cur])return;const s=String(
   else if(/升級|等級提升|Base Lv/.test(s)&&c==='lvl')arFx('txt',{who:'me',v:'LEVEL UP!',col:'#ffd84a',size:15});
   else if(c==='skill'&&/治癒|恢復|回復|祝福|加速|喝/.test(s)&&(AR.me.cast=/喝/.test(s)?0:1,AR.me.castCol=/治癒|恢復|回復/.test(s)?'#7dff9a':'#b8f0ff',1))arFx('skill',{who:'me',col:/治癒|恢復|回復/.test(s)?'#7dff9a':'#b8f0ff'});
   else if(/瞬移|回城|蒼蠅翅膀|蝴蝶翅膀/.test(s))arFx('tele',{who:'me'})}
-function arenaFrame(now){AR.raf=0;const cv=$('arena');if(!AR.on||!cv||tab!=='main'||document.hidden)return;AR.raf=requestAnimationFrame(arenaFrame);
+function arenaFrame(now){AR.raf=0;const cv=$('arena');if(!AR.on||!cv||tab!=='main'||document.hidden||FF)return;AR.raf=requestAnimationFrame(arenaFrame);
   if(now-AR.last<33)return;const dt=Math.min(100,now-AR.last)/1000;AR.last=now;const g=cv.getContext('2d');try{arenaDraw(g,now,dt)}catch(e){if(!AR.errAt||now-AR.errAt>5000){AR.errAt=now;console.warn('arena',e)}}}
 function arenaDraw(g,now,dt){const cv=g.canvas;if(g.reset)g.reset();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,cv.width,cv.height);if(!Number.isFinite(AR.me.x)||!Number.isFinite(AR.me.y)){AR.me.x=AR.W/2;AR.me.y=AR.H/2+20;AR.me.tx=AR.me.x;AR.me.ty=AR.me.y}if(AR.mon&&!(Number.isFinite(AR.mon.x)&&Number.isFinite(AR.mon.y)))AR.mon=null;arGround();g.fillStyle=AR.gBase||'#5a7a4a';g.fillRect(0,0,cv.width,cv.height);g.drawImage(AR.ground,0,0);
   const me=AR.me,t=target&&!t_dead(target)?target:null;
@@ -6022,7 +6025,7 @@ function drawSprite(id){
 
 /* 狀態更新 */
 function setBar(id,v,max,txt){const f=$(id+'f');if(!f)return;f.style.width=clamp(v/max*100,0,100)+'%';$(id+'t').textContent=txt}
-function refresh(){
+function refresh(){if(FF)return;
   const d=D(),j=J();
   $('title').textContent=`RO放置仙境 – [${S.name}] ${j.n} Lv.${S.lv} / Job ${S.jlv}`;
   setBar('hp',S.hp,d.maxHp,`${Math.floor(S.hp)} / ${d.maxHp}`);setBar('sp',S.sp,d.maxSp,`${Math.floor(S.sp)} / ${d.maxSp}`);
@@ -6093,7 +6096,7 @@ function offlineRun(gap){
   $('ovlB').innerHTML=`<div class="note">你離開了 ${dur(gap)}${gap>OFF_CAP?`（最多計算 ${OFF_CAP/3600000} 小時）`:''}，正在快轉掛機…</div><div class="prog"><i id="ovlP"></i></div>`;
   let guard=0;
   const slice=()=>{const t0=Date.now();
-    while(Date.now()-t0<120){let bi=-1,ba=Infinity;for(let k=0;k<FF.q.length;k++){const e=FF.q[k];if(e.dead){FF.q.splice(k,1);k--;continue}if(e.at<ba){ba=e.at;bi=k}}
+    while(Date.now()-t0<250){let bi=-1,ba=Infinity;for(let k=0;k<FF.q.length;k++){const e=FF.q[k];if(e.dead){FF.q.splice(k,1);k--;continue}if(e.at<ba){ba=e.at;bi=k}}
       if(bi<0||ba>g||++guard>3e6){finish();return}
       const ev=FF.q.splice(bi,1)[0];FF.now=ev.at;const idx=ROOT.chars.indexOf(ev.ch);if(idx<0)continue;
       try{withChar(idx,()=>{timer=null;tick(ev.ms);ev.fn()})}catch(err){console.error(err)}}
