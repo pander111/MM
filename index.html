@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261130012609";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261130013209";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -5683,11 +5683,36 @@ function arArmPose(wc,p,cast){// 回傳 [前手角度, 後手角度, 武器角�
     case'spear':{if(!hit)return[.5,1.2,-.15,.9];const ext=Math.sin(Math.min(1,t/.5)*Math.PI);return[lerp(.5,.05,ext),1.0,-.05,.9+ext*.6]}
     default:{if(!hit)return[1.0,1.55,wc==='two'||wc==='axe'?-.9:.35,1];const a=t<.25?lerp(1.0,-2.3,t/.25):lerp(-2.3,.85,(t-.25)/.45);return[a,1.4,a-.1,1]}}}
 /* ---- 觀戰畫面：頭飾、披肩、盾牌外觀（原創 Q 版造型，依裝備名稱自動對應模板＋配色） ---- */
+
+/* 熱門頭飾專屬造型（轉蛋頂級、MVP 掉落）：原創設計，依名稱詮釋 */
+const HGSP={
+ '燃燒的太陽帽子':(g,hy,now,O,P)=>{for(let i=0;i<4;i++){const f=Math.sin(now/90+i*1.7)*1.5;g.fillStyle=i%2?'#ffb03a':'#ff6a2a';P(()=>{g.moveTo(-6+i*4,hy-5);g.lineTo(-4+i*4+f*.5,hy-13-Math.abs(f)*2);g.lineTo(-2+i*4,hy-5)})}g.fillStyle='#8a2a2a';P(()=>{g.arc(0,hy+2,8,Math.PI,0);g.closePath()});O(0,hy+2,14,2.8,'#6a1f1f');g.fillStyle='#ffd04a';O(0,hy-2,3,3,'#ffd04a');for(let i=0;i<8;i++){const a=i*.785+now/900;g.fillRect(Math.cos(a)*4.6-.5,hy-2+Math.sin(a)*4.6-.5,1,1)}},
+ '無精打彩的愛麗瑟娃娃帽':(g,hy,now,O,P)=>{const sw=Math.sin(now/700)*.15;g.save();g.translate(0,hy-1);g.rotate(-.35+sw);g.fillStyle='#4a3a6a';P(()=>{g.moveTo(-4,0);g.lineTo(4,0);g.lineTo(5,-6);g.lineTo(-5,-6)});O(0,-10,4,4,'#f6dcc4');g.fillStyle='#e8c060';g.fillRect(-4.5,-14,9,3);g.fillRect(-4.5,-12,2,6);g.fillStyle='#3a2a22';g.fillRect(-.5,-10,2,.8);g.fillRect(2,-10,2,.8);g.restore()},
+ '愛麗絲女僕娃娃頭飾':(g,hy,now,O,P)=>{const b=Math.abs(Math.sin(now/400))*.8;g.save();g.translate(1,hy-1-b);g.fillStyle='#2a2a33';P(()=>{g.moveTo(-4,0);g.lineTo(4,0);g.lineTo(3,-6);g.lineTo(-3,-6)});g.fillStyle='#fff';g.fillRect(-2,-5,4,5);O(0,-10,4,4,'#f6dcc4');g.fillStyle='#7a4a2a';g.fillRect(-4.5,-14,9,3);g.fillRect(-4.5,-12,2,5);g.fillRect(2.5,-12,2,5);g.fillStyle='#fff';g.fillRect(-3.5,-15,7,1.5);g.fillStyle='#3a2a22';g.fillRect(-1,-10,1.2,1.5);g.fillRect(1.5,-10,1.2,1.5);g.restore()},
+ '咕咕雞帽':(g,hy,now,O,P)=>{const b=Math.sin(now/220)*.8;O(0,hy-3+b,8,5,'#f8f8f2');O(5,hy-8+b,3.6,3.4,'#f8f8f2');g.fillStyle='#e03a3a';O(4,hy-12+b,1.4,1.6,'#e03a3a');O(6,hy-12+b,1.4,1.6,'#e03a3a');g.fillStyle='#f0b03a';P(()=>{g.moveTo(8,hy-8.5+b);g.lineTo(11,hy-7.5+b);g.lineTo(8,hy-6.5+b)});g.fillStyle='#222';g.fillRect(5.6,hy-9+b,1.2,1.2);O(-6,hy-4+b,3,2,'#e8e8e0')},
+ '虎王娃娃頭飾':(g,hy,now,O,P)=>{O(0,hy-3,8.5,6,'#ee9a3a');O(-6,hy-8,2.6,2.6,'#ee9a3a');O(6,hy-8,2.6,2.6,'#ee9a3a');g.fillStyle='#2a2a2a';g.fillRect(-1,hy-9,2,3);g.fillRect(-6,hy-5,3,1.2);g.fillRect(3,hy-5,3,1.2);O(0,hy-1,3.5,2.2,'#fff4e0');g.fillStyle='#222';g.fillRect(-3.5,hy-5,1.5,1.5);g.fillRect(2,hy-5,1.5,1.5);g.fillRect(-.6,hy-2,1.2,1)},
+ '鮮花頭飾':(g,hy,now,O,P)=>{[[-6,hy-1,'#f06a8a'],[-1,hy-4,'#f6d24a'],[4,hy-1,'#9a7ae8']].forEach(([x,y,c],j)=>{for(let i=0;i<5;i++){const a=i*1.2566+now/(1600+j*300);O(x+Math.cos(a)*2.4,y+Math.sin(a)*2.4,1.9,1.9,c)}O(x,y,1.3,1.3,'#fff3b0')});O(-8,hy+2,2.5,1.2,'#5aa84a');O(6,hy+2,2.5,1.2,'#5aa84a')},
+ '墨蛇君帽子':(g,hy,now,O,P)=>{for(let i=0;i<3;i++)O(0,hy+1-i*3.2,8.5-i*2,2.4,i%2?'#2a4a3a':'#1f3a2e');const t=Math.sin(now/300)*1.5;O(4+t*.3,hy-10,3.4,2.4,'#2a4a3a');g.fillStyle='#ff3a3a';g.fillRect(5+t*.3,hy-11,1.2,1.2);if((now%1400)<300){g.strokeStyle='#e04a6a';g.lineWidth=.7;g.beginPath();g.moveTo(7.2+t*.3,hy-10);g.lineTo(10+t*.3,hy-10);g.stroke()}},
+ '狐貍耳朵鈴鐺髮帶':(g,hy,now,O,P)=>{for(const s of [-1,1]){g.fillStyle='#ee8a3a';P(()=>{g.moveTo(s*8.5,hy+2);g.lineTo(s*7,hy-8);g.lineTo(s*2.5,hy+0.5)});g.fillStyle='#fff';P(()=>{g.moveTo(s*7.6,hy-5);g.lineTo(s*7,hy-8);g.lineTo(s*6,hy-5.5)})}g.fillStyle='#c83a3a';g.fillRect(-8.5,hy+0.5,17,1.8);const sw=Math.sin(now/250)*1.2;O(5+sw,hy+4,1.8,1.8,'#f0c83a');g.fillStyle='#8a6a1a';g.fillRect(4.6+sw,hy+4.8,.8,.8)},
+ '流浪狼王頭盔':(g,hy,now,O,P)=>{g.fillStyle='#8a8a96';P(()=>{g.arc(0,hy+5,10.5,Math.PI,0);g.closePath()});g.fillRect(-10.5,hy+4,4,10);for(const s of [-1,1]){P(()=>{g.moveTo(s*8,hy-2);g.lineTo(s*6.5,hy-10);g.lineTo(s*3,hy-3)})}O(7,hy-1,5,2.6,'#9a9aa6');g.fillStyle='#222';g.fillRect(10.5,hy-2,1.5,1.2);g.fillStyle='#fff';g.fillRect(6,hy+1,1,1.5);g.fillRect(8.5,hy+1,1,1.5);g.fillStyle='#ffd04a';g.fillRect(4,hy-3,1.5,1.2)},
+ '人面獅身帽':(g,hy,now,O,P)=>{g.fillStyle='#e8bf3a';P(()=>{g.moveTo(-10,hy+14);g.lineTo(-9,hy-2);g.quadraticCurveTo(0,hy-7,9,hy-2);g.lineTo(5,hy+3);g.lineTo(-5,hy+3);g.lineTo(-6,hy+14)});g.fillStyle='#3a5ab0';for(let i=0;i<5;i++)g.fillRect(-10,hy+i*3,4,1.2);g.fillRect(-7,hy-3,14,1.3);O(0,hy-5,1.6,1.6,'#3a5ab0')},
+ '海盜船長帽':(g,hy,now,O,P)=>{g.fillStyle='#2a2a33';P(()=>{g.moveTo(-13,hy+1);g.quadraticCurveTo(-8,hy-4,-6,hy-9);g.quadraticCurveTo(0,hy-11,6,hy-9);g.quadraticCurveTo(8,hy-4,13,hy+1);g.quadraticCurveTo(0,hy-2,-13,hy+1)});g.strokeStyle='#e8bf3a';g.lineWidth=.8;g.stroke();O(0,hy-5,2.2,2,'#f4f4f4');g.fillStyle='#222';g.fillRect(-1,hy-5.5,.8,.8);g.fillRect(.4,hy-5.5,.8,.8)},
+ '黃金帽':(g,hy,now,O,P)=>{g.fillStyle='#e8bf3a';P(()=>{g.arc(0,hy+2,8.5,Math.PI,0);g.closePath()});O(0,hy+2,12,2.5,'#c89a2a');g.fillStyle='#fff6c0';g.fillRect(-4,hy-4,2,4);if(Math.sin(now/300)>.6){g.fillStyle='#fff';g.fillRect(4,hy-6,1.5,1.5);g.fillRect(3.5,hy-5.5,2.5,.5)}},
+ '首領冠冕':(g,hy,now,O,P)=>{g.fillStyle='#b8342a';g.fillRect(-7,hy-6,14,8);g.fillStyle='#e8bf3a';g.fillRect(-7.5,hy,15,2.5);g.fillRect(-7.5,hy-7,15,1.5);for(let i=0;i<3;i++){const f=Math.sin(now/260+i)*1;O(-4+i*4,hy-11+f,1.6,4,['#3a8ae8','#f4f4f4','#5ac85a'][i])}O(0,hy-3,1.4,1.4,'#e04848')},
+ '整人面具':(g,hy,now,O,P)=>{g.fillStyle='#f4f0e0';g.fillRect(-1,hy+3.5,9.5,10);g.fillStyle='#222';g.fillRect(1,hy+5.5,2.4,1.2);g.fillRect(5,hy+5.5,2.4,1.2);O(5,hy+9,2.2,2,'#e86a5a');g.fillStyle='#3a2a22';g.fillRect(1,hy+11,7,1.5);g.fillRect(0,hy+10.5,1.5,1);g.fillRect(7.5,hy+10.5,1.5,1)},
+ '骨製頭盔':(g,hy,now,O,P)=>{g.fillStyle='#ecece0';P(()=>{g.arc(0,hy+4,10,Math.PI,0);g.closePath()});g.fillRect(-10,hy+3,20,2.5);g.fillStyle='#3a3a3a';O(-3,hy-1,2,1.8,'#3a3a3a');O(3,hy-1,2,1.8,'#3a3a3a');g.fillRect(-.5,hy+1,1,1.5);for(const s of [-1,1]){g.fillStyle='#d8d4c0';P(()=>{g.moveTo(s*8,hy-2);g.quadraticCurveTo(s*13,hy-5,s*12,hy-10);g.lineTo(s*9.5,hy-4)})}},
+ '修女的帽子':(g,hy,now,O,P)=>{g.fillStyle='#22222a';P(()=>{g.moveTo(-10,hy+16);g.lineTo(-10,hy);g.quadraticCurveTo(0,hy-6,9,hy);g.lineTo(9,hy+3);g.lineTo(-6,hy+3);g.lineTo(-6,hy+16)});g.fillStyle='#f4f4f4';g.fillRect(-7,hy+1,16,2)},
+ '望遠鏡':(g,hy,now,O,P)=>{g.fillStyle='#8a5a2a';g.fillRect(6,hy+5.5,7,3.2);g.fillStyle='#c89a2a';g.fillRect(12.5,hy+5,2.5,4.2);g.fillRect(6,hy+5.2,1,3.8);g.fillStyle='rgba(180,220,255,.8)';g.fillRect(14.5,hy+5.6,.8,3)},
+ '香蕉帽':(g,hy,now,O,P)=>{const f=Math.sin(now/400)*.15;g.fillStyle='#f6d24a';for(const a of [-1.1,-.4,.4,1.1]){g.save();g.translate(0,hy);g.rotate(a+f*a);P(()=>{g.moveTo(-2,0);g.quadraticCurveTo(-3,-6,0,-10);g.quadraticCurveTo(3,-6,2,0)});g.restore()}O(0,hy+1,6,2.5,'#f0dc8a');g.fillStyle='#6a4a2a';g.fillRect(-.6,hy-10,1.2,2)},
+ '黑暗巴西里昂冠':(g,hy,now,O,P)=>{g.globalAlpha=.35+.2*Math.sin(now/250);O(0,hy-3,11,6,'#9a4ae8');g.globalAlpha=1;g.fillStyle='#2a1f33';g.fillRect(-7,hy-2,14,3.5);P(()=>{g.moveTo(-7,hy-1);g.lineTo(-7,hy-9);g.lineTo(-4,hy-3);g.lineTo(-1,hy-11);g.lineTo(1,hy-11);g.lineTo(4,hy-3);g.lineTo(7,hy-9);g.lineTo(7,hy-1)});O(0,hy-.5,1.5,1.5,'#c86aff')},
+ '寶石頭盔':(g,hy,now,O,P)=>{g.fillStyle='#c6cad4';P(()=>{g.arc(0,hy+5,10.5,Math.PI,0);g.closePath()});g.fillRect(-10.5,hy+4,21,2.5);g.fillRect(-10.5,hy+4,4,9);[['#e04848',-5,-1],['#4a9ae8',0,-4],['#5ac85a',5,-1]].forEach(([c,x,y])=>{O(x,hy+y,1.8,2.2,c);g.fillStyle='rgba(255,255,255,.7)';g.fillRect(x-.6,hy+y-1.2,.8,.8)})}
+};
+const HGSP_FRONT=new Set(['整人面具','望遠鏡']);
 const HGC=[[/熊貓/,'#f4f4f4'],[/銀|鋼|鐵|金屬/,'#c6cad4'],[/粉紅|粉/,'#f29cc2'],[/紅|赤/,'#d9483f'],[/藍|水/,'#4a7bd8'],[/黃金|金/,'#e8bf3a'],[/黃/,'#efd24a'],[/綠|草|葉/,'#5aa84a'],[/白|雪|天使|神聖|聖/,'#f2f0ea'],[/漆黑|黑|暗|惡魔|死|亡/,'#3a3340'],[/灰/,'#9a9aa6'],[/紫/,'#9a6ad0'],[/銀|鋼|鐵|金屬/,'#c6cad4'],[/橘|南瓜/,'#ee9a3a'],[/咖啡|棕|木|熊|狸|猴/,'#8a5a32']];
 const _hgHash=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))%360;return h};
 const hgCol=(n,def)=>{for(const [r,c] of HGC)if(r.test(n))return c;if(def)return def;const h=_hgHash(n)/60,C=.55*(1-Math.abs(2*.58-1)),X=C*(1-Math.abs(h%2-1)),m=.58-C/2,[r,g,b]=h<1?[C,X,0]:h<2?[X,C,0]:h<3?[0,C,X]:h<4?[0,X,C]:h<5?[X,0,C]:[C,0,X];return'#'+[r,g,b].map(v=>Math.round((v+m)*255).toString(16).padStart(2,'0')).join('')};
 const _HGL={};
-function hgLook(k){if(!k)return null;const b=baseOf(k);if(_HGL[b])return _HGL[b];const it=ITEMS[b];if(!it)return null;const n=String(it.n).replace(/\[\d\]/,'');let t='cap',col=null,ex=null;
+function hgLook(k){if(!k)return null;const b=baseOf(k);if(_HGL[b])return _HGL[b];const it=ITEMS[b];if(!it)return null;const n=String(it.n).replace(/\[\d\]/,'');if(HGSP[n])return _HGL[b]={t:'sp',sp:n,col:'#ccc',n};let t='cap',col=null,ex=null;
   const R_=(re,tt,c)=>{if(re.test(n)){t=tt;if(c&&!HGC.some(([r])=>r.test(n)))col=c;return true}return false};
   R_(/./,'cap')&&(
   R_(/太陽眼鏡|風鏡|泳鏡/,'shades','#2a2a33')||R_(/眼鏡|單眼/,'glasses','#3a3a44')||R_(/眼罩/,'patch','#222')||
@@ -5709,7 +5734,9 @@ function hgLook(k){if(!k)return null;const b=baseOf(k);if(_HGL[b])return _HGL[b]
   return _HGL[b]={t,ex,col:col||hgCol(n,t==='helm'?'#c6cad4':t==='crown'?'#e8bf3a':null),n}}
 /* 臉前（眼鏡、面具、嘴邊）在 front 階段畫；其他在頭上 */
 const HG_FRONT=new Set(['shades','glasses','patch','mmask','mask','beard','mouth','blush','bandaid']);
-function hgDraw(g,lk,hy,hair,now,front){if(!lk)return;const c=lk.col,t=lk.t;if(HG_FRONT.has(t)!==!!front)return;
+function hgDraw(g,lk,hy,hair,now,front){if(!lk)return;const c=lk.col,t=lk.t;
+  if(t==='sp'){if(HGSP_FRONT.has(lk.sp)!==!!front)return;const P=f=>{g.beginPath();f();g.fill()},O=(x,y,rx,ry,cc)=>{g.fillStyle=cc;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()};HGSP[lk.sp](g,hy,now,O,P);return}
+  if(HG_FRONT.has(t)!==!!front)return;
   const P=(f)=>{g.beginPath();f();g.fill()},dk=shade(c,-30),lt=shade(c,25);
   const ell=(x,y,rx,ry)=>P(()=>g.ellipse(x,y,rx,ry,0,0,7)),dome=(x,y,r)=>P(()=>{g.arc(x,y,r,Math.PI,0);g.closePath()});
   const ears=(ex,ec)=>{if(ex==='bunny'){g.fillStyle=ec;ell(-4,hy-8,2.6,7);ell(3,hy-9,2.6,7);g.fillStyle='#f6b8c8';ell(-4,hy-8,1.2,5);ell(3,hy-9,1.2,5)}
@@ -5752,9 +5779,9 @@ function hgDraw(g,lk,hy,hair,now,front){if(!lk)return;const c=lk.col,t=lk.t;if(H
     case'blush':g.fillStyle='rgba(242,140,160,.6)';ell(0,hy+10,1.8,1);ell(7,hy+10,1.6,1);break;
     case'bandaid':g.fillStyle=c;g.fillRect(-2,hy+9,4,1.8);break}}
 const HS=1.35;
-function arChar(g,me,face,now,moving,wele){const L=C().look,J0=J(),hcs=['#f0a0a0','#3b2a20','#e6c35a','#8a5a2b','#c9c9d6','#6a8fd8','#7fbf6a','#d26aa8','#2a2a2a'];
+function arChar(g,me,face,now,moving,wele){const L=me.look||C().look,J0=J(),hcs=['#f0a0a0','#3b2a20','#e6c35a','#8a5a2b','#c9c9d6','#6a8fd8','#7fbf6a','#d26aa8','#2a2a2a'];
   const hair=hcs[L.hc]||hcs[0],skin='#f6d2ad',cloth=J0.col||'#4a7a3a',pants='#3a3a4a',boot='#5a3a24',dk='rgba(0,0,0,.35)';
-  const wc=wcls(),w=W(),p=me.lunge||0,cast=me.cast||0,sit=sitting&&!target;
+  const wc=wcls(),w=W(),p=me.lunge||0,cast=me.cast||0,sit=me.sit!=null?me.sit:sitting&&!target;
   const [fa,ba,wa,ext,pull]=arArmPose(wc,p,cast);const atkSt=sit||me.ride?0:(['bow','gun'].includes(wc)&&target&&!moving?.55:0)+(p>0&&!moving?Math.sin((1-p)*Math.PI)*(['staff','book'].includes(wc)?.4:1):0)+(cast>0?.3:0);
   g.save();g.translate(me.x,me.y);g.scale((face<0?-1:1)*HS,HS);
   const lean=p>0&&!['bow','gun','staff','book'].includes(wc)?Math.sin((1-p)*Math.PI)*.12:0,hurt=me.hurt>.5?-.12:0;
@@ -5778,17 +5805,17 @@ function arChar(g,me,face,now,moving,wele){const L=C().look,J0=J(),hcs=['#f0a0a0
   // 身體
   g.fillStyle=cloth;g.fillRect(-6,-29+by,12,16);g.fillStyle=dk;g.fillRect(-6,-16+by,12,2);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(-6,-29+by,12,2);
   // 頭（Q 版大頭）＋頭飾
-  const hy=-44+by,hgl=hgLook(S.eq&&S.eq.head),cover=hgl&&['helm','animal','bandana','beanie','hard','wig'].includes(hgl.t);
+  const hy=-44+by,hgl=hgLook(S.eq&&S.eq.head),cover=hgl&&(['helm','animal','bandana','beanie','hard','wig'].includes(hgl.t)||/流浪狼王|人面獅身|骨製頭盔|修女|寶石頭盔/.test(hgl.sp||''));
   if(hgl&&(hgl.t==='wings'||hgl.t==='veil'))hgDraw(g,hgl,hy,hair,now,false);
   if(L.g==='f'&&!cover){g.fillStyle=hair;g.fillRect(-9,hy+3,4,13)}
   g.fillStyle=skin;g.fillRect(-8,hy+1,16,13);g.fillRect(-7,hy,14,15);
   g.fillStyle=hair;g.fillRect(-9,hy-2,18,5);g.fillRect(-9,hy,4,(L.g==='f'?13:8));g.fillRect(4,hy+1,4,2);
-  if(L.hair===1&&!cover){g.fillRect(-4,hy-4,3,2);g.fillRect(2,hy-4,3,2)}if((L.hair===3||L.g==='f')&&!cover)g.fillRect(-10,hy+8,3,9);
+  if(L.hair===1&&!cover){g.fillRect(-4,hy-4,3,2);g.fillRect(2,hy-4,3,2)}if((L.hair===3||L.g==='f')&&!cover)g.fillRect(-10,hy+8,3,9);if(L.hair===2&&!cover)g.fillRect(-7,hy+1,13,3);if(L.hair===4&&!cover){g.fillRect(-13,hy+3,4,3);g.fillRect(-13,hy+5,3,11)}
   if(J0.lbl==='喵族'&&!cover){g.beginPath();g.moveTo(-8,hy-1);g.lineTo(-6,hy-9);g.lineTo(-2,hy-1);g.fill();g.beginPath();g.moveTo(8,hy-1);g.lineTo(6,hy-9);g.lineTo(2,hy-1);g.fill();g.fillStyle='#f2b8c6';g.fillRect(-6,hy-5,1.5,2.5);g.fillRect(4.5,hy-5,1.5,2.5)}
   if(J0.tier===4&&J0.lbl!=='喵族'&&J0.lbl!=='擴充'&&!hgl){g.fillStyle='rgba(255,215,90,.9)';g.fillRect(-5,hy-2,10,1.5)}
-  {const blink=(now%3800)<120;g.fillStyle='#3a2a22';if(blink){g.fillRect(1,hy+8,2.4,1);g.fillRect(5,hy+8,2.4,1)}else{g.fillRect(1,hy+6,2.4,3.4);g.fillRect(5,hy+6,2.4,3.4);g.fillStyle='#fff';g.fillRect(1.4,hy+6.4,.9,.9);g.fillRect(5.4,hy+6.4,.9,.9)}
+  if(me.back){g.fillStyle=hair;g.fillRect(-9,hy-1,18,15)}else{const blink=(now%3800)<120;g.fillStyle='#3a2a22';if(blink){g.fillRect(1,hy+8,2.4,1);g.fillRect(5,hy+8,2.4,1)}else{g.fillRect(1,hy+6,2.4,3.4);g.fillRect(5,hy+6,2.4,3.4);g.fillStyle='#fff';g.fillRect(1.4,hy+6.4,.9,.9);g.fillRect(5.4,hy+6.4,.9,.9)}
     g.fillStyle='rgba(240,140,150,.35)';g.fillRect(-1,hy+10,2,1.2);g.fillRect(6.5,hy+10,1.5,1.2);g.fillStyle='#c8766a';g.fillRect(4,hy+12,2,1)}
-  if(hgl&&hgl.t!=='wings'&&hgl.t!=='veil'){hgDraw(g,hgl,hy,hair,now,false);hgDraw(g,hgl,hy,hair,now,true)}
+  if(hgl&&hgl.t!=='wings'&&hgl.t!=='veil'){hgDraw(g,hgl,hy,hair,now,false);if(!me.back)hgDraw(g,hgl,hy,hair,now,true)}
   // 盾牌
   {const sk=S.eq&&S.eq.shield;if(sk&&ITEMS[baseOf(sk)]&&!sit&&wc!=='bow'){const n=ITEMS[baseOf(sk)].n,sc=hgCol(n,/盾/.test(n)&&/金屬|鋼|鐵|騎士|聖/.test(n)?'#c6cad4':'#9a6a3a');g.fillStyle=shade(sc,-30);g.beginPath();g.ellipse(-3,-21+by,5.6,7,0,0,7);g.fill();g.fillStyle=sc;g.beginPath();g.ellipse(-3,-21+by,4.6,6,0,0,7);g.fill();g.fillStyle=shade(sc,30);g.fillRect(-3.6,-25+by,1.2,8)}}
   // 前手＋武器
@@ -5935,8 +5962,14 @@ const ARCH=[['slime',/波利/],['coffin',/諾可伊/],['wolf',/木乃伊犬/],['
  ['mushroom',/菇/],['tree',/樹|森靈|機木|樹精/],['flower',/草|花|藤|堇|葵|蔘|捕蟲|豬籠|向日/],['slime',/波利|等離子|克瑞米|米糕|泥人|土人/],
  ['golem',/石|岩|魔像|黑曜|礦/],['doll',/娃娃|玩偶|玩具|人偶|皮影|紙妖|傘妖|小丑|甜餅/],['chest',/箱|禮盒/],['eye',/眼/],['bell',/鐘/],['book',/書/],
  ['soldier',/兵|士|哥布靈|獸人|犬妖|戰士|弓箭|劍士|騎士|武士|刺客|浪人|海盜|流氓|首領|酋長|英雄|行刑|監護/],['mage',/巫|法|魔女|術|神官|魔導|妖仙|妖君|妖道|仙人|魔靈/]];
-const ARCOL={coffin:'#3a3a4a',horse:'#6a4a3a',wolf:'#8a8a92',cat:'#d8a050',bear:'#7a5a3a',boar:'#6a4a3a',rabbit:'#f0e6e0',rodent:'#9a8a7a',monkey:'#8a5a3a',bat:'#5a4a6a',bird:'#c8a060',snake:'#5a9a4a',frog:'#6ab04a',turtle:'#5a8a4a',crab:'#d0603a',squid:'#c87ab0',star:'#e89a5a',fish:'#5a9ad0',dragon:'#4a8a5a',spider:'#4a3a3a',scorpion:'#8a5a2a',bee:'#e8c040',beetle:'#5a4a3a',worm:'#c08a7a',egg:'#efe6c8',mushroom:'#c8503a',tree:'#7a5a3a',flower:'#5aa04a',slime:'#e89ab0',golem:'#8a8a8a',doll:'#e8c8a8',chest:'#9a6a3a',eye:'#e8e8e8',bell:'#b89a4a',book:'#7a4a3a',soldier:'#7a8a6a',mage:'#6a4a8a',skeleton:'#e6e6d6',zombie:'#7a9a6a',ghost:'#e6eef8',angel:'#f6f0e0',demon:'#8a3a4a',goatdemon:'#3a2a3a',merfolk:'#4a9ab0'};
-function mobArch(t){if(t._arch)return t._arch;const n=t.n||'';for(const [k,re] of ARCH)if(re.test(n))return t._arch=k;return t._arch=null}
+const ARCOL={coffin:'#3a3a4a',horse:'#6a4a3a',wolf:'#8a8a92',cat:'#d8a050',bear:'#7a5a3a',boar:'#6a4a3a',rabbit:'#f0e6e0',rodent:'#9a8a7a',monkey:'#8a5a3a',bat:'#5a4a6a',bird:'#c8a060',snake:'#5a9a4a',frog:'#6ab04a',turtle:'#5a8a4a',crab:'#d0603a',squid:'#c87ab0',star:'#e89a5a',fish:'#5a9ad0',dragon:'#4a8a5a',spider:'#4a3a3a',scorpion:'#8a5a2a',bee:'#e8c040',beetle:'#5a4a3a',worm:'#c08a7a',egg:'#efe6c8',mushroom:'#c8503a',tree:'#7a5a3a',flower:'#5aa04a',slime:null,golem:'#8a8a8a',doll:'#e8c8a8',chest:'#9a6a3a',eye:'#e8e8e8',bell:'#b89a4a',book:'#7a4a3a',soldier:'#7a8a6a',mage:'#6a4a8a',skeleton:'#e6e6d6',zombie:'#7a9a6a',ghost:'#e6eef8',angel:'#f6f0e0',demon:'#8a3a4a',goatdemon:'#3a2a3a',merfolk:'#4a9ab0'};
+const RACEARCH={'魚貝':'fish','惡魔':'demon','人形':'soldier','動物':'wolf','植物':'tree','無形':'ghost','龍族':'dragon','天使':'angel','不死':'zombie','昆蟲':'spider'};
+function mobArch(t){if(t._arch)return t._arch;const n=t.n||'';for(const [k,re] of ARCH)if(re.test(n))return t._arch=k;
+  /* 名稱對不到時依種族給原創造型 */
+  if(/機器人|零件|機械|BESTIA|^DR\d|^GC\d|倉庫管理者|搓澡師|守護者零件/.test(n))return t._arch='golem';
+  if(/祭司|大主教|智者|創造者|學者|賢|魔力|傳教者/.test(n))return t._arch=/魔力/.test(n)?'ghost':'mage';
+  if(/舞姬|樂師|藝人|愛麗|艾莉|伊西拉/.test(n))return t._arch='doll';
+  return t._arch=RACEARCH[t.race]||null}
 /* 有專屬圖片的魔物：直接畫圖（玩家提供的圖） */
 const MONIMG={1373:'img/1a712dbc26.webp',1708:'img/fb1a906529.webp'},MONIMGC={};
 /* 麻將 MVP 頭像 → 觀戰畫面（圓形頭像） */
@@ -5955,12 +5988,12 @@ function arMonImg(g,t,x,y,a,big,atk){const src=MONIMG[t.id];if(!src)return arMon
   g.save();g.globalAlpha=a*.35;g.fillStyle='#000';g.beginPath();g.ellipse(x,y+1,ww*.38,4,0,0,7);g.fill();g.globalAlpha=a;g.translate(x+(atk||0)*face*6,y+bob);if(face<0)g.scale(-1,1);const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,-ww/2,-hh+3,ww,hh);g.imageSmoothingEnabled=sm;g.restore();
   if(t.mvp||t.boss){g.globalAlpha=a;g.fillStyle=t.mvp?'#ffd84a':'#ff9a3a';g.beginPath();const cy=y-hh-6;g.moveTo(x-6,cy+5);g.lineTo(x-6,cy);g.lineTo(x-3,cy+3);g.lineTo(x,cy-2);g.lineTo(x+3,cy+3);g.lineTo(x+6,cy);g.lineTo(x+6,cy+5);g.fill()}
   g.globalAlpha=1;return hh*.62}
-function arMon(g,t,x,y,a,big,mv,atk){{const r=arMonImg(g,t,x,y,a,big,atk);if(r)return r}const s=(t.size==='大'?1.45:t.size==='中'?1.15:.85)*(big?1:.8),arch=mobArch(t),ec=ELC[eleBase(t.ele)]||'#ddd',now=performance.now(),bob=Math.sin(now/260+x)*1.2,face=t._face||1,walk=Math.sin(mv||0)*.7;
-  const col=/木乃伊/.test(t.n)?'#e0d8be':arch?ARCOL[arch]:(ELC[eleBase(t.ele)]||'#ddd'),dk=shade(col,-55),lt=shade(col,40);
+function arMon(g,t,x,y,a,big,mv,atk){{const r=arMonImg(g,t,x,y,a,big,atk);if(r)return r}const s=(t.size==='大'?1.45:t.size==='中'?1.15:.85)*(big?1:.8)*1.3,arch=mobArch(t),ec=ELC[eleBase(t.ele)]||'#ddd',now=performance.now(),bob=Math.sin(now/260+x)*1.2,face=t._face||1,walk=Math.sin(mv||0)*.7;
+  const col=/木乃伊/.test(t.n)?'#e0d8be':arch&&ARCOL[arch]?ARCOL[arch]:(ELC[eleBase(t.ele)]||'#ddd'),dk=shade(col,-55),lt=shade(col,40);
   g.save();g.globalAlpha=a;g.translate(x+(atk||0)*face*6,y);
   g.strokeStyle=ec;g.lineWidth=2;g.globalAlpha=a*.8;g.beginPath();g.ellipse(0,1,12*s,4*s,0,0,7);g.stroke();g.globalAlpha=a;
   g.scale(s*face,s);g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(0,1,10,3,0,0,7);g.fill();
-  const E=(ex,ey,r)=>{g.fillStyle='#fff';g.beginPath();g.arc(ex,ey,r||1.6,0,7);g.fill();g.fillStyle='#222';g.beginPath();g.arc(ex+.4,ey,(r||1.6)*.55,0,7);g.fill()};
+  const E=(ex,ey,r)=>{r=(r||1.6)*1.4;g.fillStyle='#fff';g.beginPath();g.arc(ex,ey,r,0,7);g.fill();g.fillStyle='#222';g.beginPath();g.arc(ex+.35,ey+.15,r*.62,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(ex+.05,ey-.4,r*.24,0,7);g.fill()};
   const L=(x1,y1,x2,y2,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
   const O=(cx,cy,rx,ry,c,r)=>{g.fillStyle=c;g.beginPath();g.ellipse(cx,cy,rx,ry,r||0,0,7);g.fill()};
   const legs4=(y0,len,c)=>{L(-7,y0,-7+walk*3,y0+len,c,2.5);L(-4,y0,-4-walk*3,y0+len,c,2.5);L(5,y0,5-walk*3,y0+len,c,2.5);L(8,y0,8+walk*3,y0+len,c,2.5)};
@@ -6039,7 +6072,7 @@ function arMon(g,t,x,y,a,big,mv,atk){{const r=arMonImg(g,t,x,y,a,big,atk);if(r)r
    case'mage':{human('#5a3a7a','#e8c8a0',()=>{g.fillStyle='#3a2a5a';g.beginPath();g.moveTo(-6,-28);g.lineTo(6,-28);g.lineTo(1,-38);g.fill();E(2,-26,1);L(6,-26,7,-6,'#7a5230',1.6);O(6.5,-27,2,2,ec)});break}
    default:{O(0,-7+bob,10,8,col);E(-3,-8+bob,1.5);E(3,-8+bob,1.5)}}
   g.restore();g.globalAlpha=1;
-  const sz=(t.size==='大'?20:t.size==='中'?16:12)*(big?1:.8);
+  const sz=(t.size==='大'?20:t.size==='中'?16:12)*(big?1:.8)*1.3;
   if(t.mvp||t.boss){g.globalAlpha=a;g.fillStyle=t.mvp?'#ffd84a':'#ff9a3a';g.beginPath();const cy=y-sz*1.9-6;g.moveTo(x-6,cy+5);g.lineTo(x-6,cy);g.lineTo(x-3,cy+3);g.lineTo(x,cy-2);g.lineTo(x+3,cy+3);g.lineTo(x+6,cy);g.lineTo(x+6,cy+5);g.fill();g.globalAlpha=1}
   return sz*1.3}
 
@@ -6075,33 +6108,13 @@ function arenaStart(){AR.on=ROOT.ui.arena!==false;if(!AR.on)return;
   const slot=$('arenaSlot');if(slot&&AR.cv.parentNode!==slot)slot.appendChild(AR.cv);if(!$('sprArena')){const c=document.createElement('canvas');c.id='sprArena';c.width=40;c.height=56;c.hidden=true;document.body.appendChild(c);drawSprite('sprArena')}
   if(!AR.raf){AR.last=0;AR.raf=requestAnimationFrame(arenaFrame)}}
 function drawSprite(id){
-  const cv=$(id||'spr');if(!cv)return;const g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);
-  const L=C().look.saved||id?C().look:(ui.look||C().look);const P=cv.width/20;
-  const hcs=['#f0a0a0','#3b2a20','#e6c35a','#8a5a2b','#c9c9d6','#6a8fd8','#7fbf6a','#d26aa8','#2a2a2a'];
-  const hair=hcs[L.hc]||hcs[0],skin='#f6d2ad',out=J().col,dark='#00000055',boot='#6b4a32',line='#3a2a22';
-  const px=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x*P,y*P,w*P,h*P)};
-  const dir=id?0:ui.dir,sit=id?sitting:ui.lookSit,back=dir===2,side=dir===1||dir===3;
-  g.save();if(dir===3){g.translate(cv.width,0);g.scale(-1,1)}
-  const oy=sit?4:0;
-  // 腿與鞋
-  if(sit){px(6,22,8,3,out);px(4,24,4,2,boot);px(12,24,4,2,boot)}
-  else{px(7,21,2,4,out);px(11,21,2,4,out);px(6,25,3,2,boot);px(11,25,3,2,boot)}
-  // 身體
-  px(6,13+oy,8,8,out);px(6,13+oy,8,1,line+'66');px(9,13+oy,2,8,dark);
-  if(!side){px(4,14+oy,2,5,out);px(14,14+oy,2,5,out);px(4,19+oy,2,1,skin);px(14,19+oy,2,1,skin)}else{px(8,14+oy,3,6,out);px(8,20+oy,3,1,skin)}
-  // 頭
-  px(5,4+oy,10,9,skin);
-  if(!back){if(side){px(12,8+oy,1,2,line)}else{px(7,8+oy,1,2,line);px(12,8+oy,1,2,line);px(9,11+oy,2,1,'#d98a7a')}}
-  // 頭髮
-  px(4,2+oy,12,3,hair);px(4,4+oy,2,(L.g==='f'?8:4),hair);px(14,4+oy,2,(L.g==='f'?8:4),hair);
-  if(back)px(5,4+oy,10,8,hair);
-  if(L.hair===1){px(5,1+oy,2,1,hair);px(9,0+oy,2,2,hair);px(13,1+oy,2,1,hair)}
-  if(L.hair===2){px(5,5+oy,10,2,hair)}
-  if(L.hair===3){px(4,10+oy,2,6,hair);px(14,10+oy,2,6,hair)}
-  if(L.hair===4){px(15,5+oy,3,2,hair);px(16,7+oy,2,6,hair)}
-  if(side&&!back)px(5,4+oy,3,6,hair);
-  g.restore();
-}
+  const cv=$(id||'spr');if(!cv)return;const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+  const L=C().look.saved||id?C().look:(ui.look||C().look);
+  const dir=id?0:ui.dir,sit=id?sitting:!!ui.lookSit;
+  /* 和戰鬥畫面同一套 Q 版造型（頭飾、披肩、盾牌、武器） */
+  const k=cv.height/96;g.save();g.scale(k,k);
+  try{arChar(g,{x:cv.width/2/k,y:(cv.height-5)/k,walk:0,lunge:0,cast:0,hurt:0,look:L,sit,back:dir===2},dir===3?-1:1,performance.now(),false,D().wele)}catch(e){}
+  g.restore()}
 
 /* 狀態更新 */
 function setBar(id,v,max,txt){const f=$(id+'f');if(!f)return;f.style.width=clamp(v/max*100,0,100)+'%';$(id+'t').textContent=txt}
