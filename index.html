@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261129231301";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261130012609";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -5654,9 +5654,9 @@ function arenaDraw(g,now,dt){const cv=g.canvas;if(g.reset)g.reset();g.setTransfo
   g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(me.x,me.y+2,12,4,0,0,7);g.fill();
   if(me.cast>0){g.strokeStyle=me.castCol||'#b8f0ff';g.globalAlpha=me.cast;g.lineWidth=1.5;g.beginPath();g.ellipse(me.x,me.y+2,18,7,0,0,7);g.stroke();g.beginPath();g.ellipse(me.x,me.y+2,12,4.5,now/300,0,7);g.stroke();g.globalAlpha=1}
   me.cast=Math.max(0,(me.cast||0)-dt*1.6);
-  arHero(g,{...me,x:me.x+lx*.5},face,now,me.moving,D().wele);arTop(g,me.x,me.y-78);if(me.hurt>.5){g.fillStyle='rgba(255,60,60,.25)';g.fillRect(me.x-9,me.y-44,18,44)}
+  arHero(g,{...me,x:me.x+lx*.5},face,now,me.moving,D().wele);arTop(g,me.x,me.y-104);if(me.hurt>.5){g.fillStyle='rgba(255,60,60,.25)';g.fillRect(me.x-12,me.y-62,24,62)}
   me.hurt=Math.max(0,me.hurt-dt*3);
-  if(sitting)arTxt(g,'…休息中',me.x,me.y-54,'#cfe',10);
+  if(sitting)arTxt(g,'…休息中',me.x,me.y-76,'#cfe',10);
   const d=D();arBar(g,me.x,me.y+6,30,S.hp/d.maxHp,'#5ad25a');arBar(g,me.x,me.y+11,30,S.sp/d.maxSp,'#4a8ae8');
   // 特效
   AR.fx=AR.fx.filter(f=>{if(f.type==='spell'){try{return arSpell(g,f,me,mo&&mo.ref&&!mo.dead?mo:null,now)}catch(e){return false}}const age=(now-f.t0)/1000,base=f.who==='mon'&&mo&&mo.ref?mo:me;if(age>1.2)return false;const x=base.x+(f.ox||(f.ox=(R()-.5)*22)),y=base.y-44-(f.dy||0)-age*28;
@@ -5682,11 +5682,81 @@ function arArmPose(wc,p,cast){// 回傳 [前手角度, 後手角度, 武器角�
     case'whip':{if(!hit)return[1.1,1.5,1.2,1];const a=t<.3?lerp(1.1,-2,t/.3):lerp(-2,.4,(t-.3)/.4);return[a,1.5,a,1]}
     case'spear':{if(!hit)return[.5,1.2,-.15,.9];const ext=Math.sin(Math.min(1,t/.5)*Math.PI);return[lerp(.5,.05,ext),1.0,-.05,.9+ext*.6]}
     default:{if(!hit)return[1.0,1.55,wc==='two'||wc==='axe'?-.9:.35,1];const a=t<.25?lerp(1.0,-2.3,t/.25):lerp(-2.3,.85,(t-.25)/.45);return[a,1.4,a-.1,1]}}}
+/* ---- 觀戰畫面：頭飾、披肩、盾牌外觀（原創 Q 版造型，依裝備名稱自動對應模板＋配色） ---- */
+const HGC=[[/熊貓/,'#f4f4f4'],[/銀|鋼|鐵|金屬/,'#c6cad4'],[/粉紅|粉/,'#f29cc2'],[/紅|赤/,'#d9483f'],[/藍|水/,'#4a7bd8'],[/黃金|金/,'#e8bf3a'],[/黃/,'#efd24a'],[/綠|草|葉/,'#5aa84a'],[/白|雪|天使|神聖|聖/,'#f2f0ea'],[/漆黑|黑|暗|惡魔|死|亡/,'#3a3340'],[/灰/,'#9a9aa6'],[/紫/,'#9a6ad0'],[/銀|鋼|鐵|金屬/,'#c6cad4'],[/橘|南瓜/,'#ee9a3a'],[/咖啡|棕|木|熊|狸|猴/,'#8a5a32']];
+const _hgHash=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))%360;return h};
+const hgCol=(n,def)=>{for(const [r,c] of HGC)if(r.test(n))return c;if(def)return def;const h=_hgHash(n)/60,C=.55*(1-Math.abs(2*.58-1)),X=C*(1-Math.abs(h%2-1)),m=.58-C/2,[r,g,b]=h<1?[C,X,0]:h<2?[X,C,0]:h<3?[0,C,X]:h<4?[0,X,C]:h<5?[X,0,C]:[C,0,X];return'#'+[r,g,b].map(v=>Math.round((v+m)*255).toString(16).padStart(2,'0')).join('')};
+const _HGL={};
+function hgLook(k){if(!k)return null;const b=baseOf(k);if(_HGL[b])return _HGL[b];const it=ITEMS[b];if(!it)return null;const n=String(it.n).replace(/\[\d\]/,'');let t='cap',col=null,ex=null;
+  const R_=(re,tt,c)=>{if(re.test(n)){t=tt;if(c&&!HGC.some(([r])=>r.test(n)))col=c;return true}return false};
+  R_(/./,'cap')&&(
+  R_(/太陽眼鏡|風鏡|泳鏡/,'shades','#2a2a33')||R_(/眼鏡|單眼/,'glasses','#3a3a44')||R_(/眼罩/,'patch','#222')||
+  R_(/口罩|氧氣罩|防毒/,'mmask','#f0f0f0')||R_(/假面|面具/,'mask','#f3efe6')||
+  R_(/鬍鬚/,'beard','#f4f4f4')||R_(/煙斗|菸斗|香菸|嘴咬|舌頭|奶嘴|吉事棒|針筒|玫瑰|光碟|吐司|領巾|小丑鼻子|鼻子/,'mouth','#c84')||
+  R_(/紅暈/,'blush','#f29cb0')||R_(/OK繃/,'bandaid','#e8c49a')||R_(/假髮/,'wig')||R_(/頭紗/,'veil','#ffffff')||
+  R_(/光環/,'halo','#ffe27a')||R_(/翅膀|羽翼|翼/,'wings','#f4f4f4')||
+  R_(/王冠|后冠|冠冕|神冠|聖冠|頭冠|王冠/,'crown','#e8bf3a')||R_(/花冠|月桂|新娘花/,'wreath','#f29cc2')||
+  R_(/頭盔|盔|頭具/,'helm','#c6cad4')||R_(/學士帽|學生帽/,'grad','#2e2a33')||R_(/安全帽/,'hard','#efd24a')||
+  R_(/魔法帽|魔法師帽|巫|妖|妖道|妖君|魔術無邊/,'witch','#5a3f8a')||R_(/禮帽|紳士|高帽|魔術師|魔術|豪華|偵探|宮廷/,'tophat','#2e2a33')||
+  R_(/草帽|牛仔|墨西哥|遮陽|漁夫|避暑|荒野|土匪|海盜/,'brim','#d8b66a')||R_(/廚師|護士|蛋糕/,'chef','#f6f6f6')||
+  R_(/毛帽|無邊帽|貝雷|防寒|軟呢/,'beanie')||R_(/頭巾|方頭巾/,'bandana')||
+  R_(/貓|兔|狗|熊|狐|狸|狼|猴|浣熊|海獺|海豹|青蛙|企鵝|鯊魚|章魚|魚|雞|鳥|蜂|蛇|象|龜|羊/,'animal')||
+  R_(/髮帶|蝴蝶結|髮夾|蝶/,'ribbon','#e85a7a')||R_(/花|向日葵|芙蓉|葉/,'flower','#f2d24a')||
+  R_(/角/,'horns','#5a3a46')||R_(/耳/,'ears')||R_(/天線|觸角/,'antenna','#555')||
+  R_(/髮箍|髮圈|頭箍|頭飾/,'band')||true);
+  if(t==='band'||t==='animal'||t==='cap'||t==='beanie'){if(/兔/.test(n))ex='bunny';else if(/貓|狐|狼|狗|豹/.test(n))ex='cat';else if(/熊|猴|浣熊|狸|海獺|鼠/.test(n))ex='round';else if(/角|惡魔|山羊|羊/.test(n))ex='horn';else if(/天使/.test(n))ex='halo';else if(/天線|觸角/.test(n))ex='ant'}
+  if(t==='helm'&&/角|山羊|龍/.test(n))ex='horn';
+  return _HGL[b]={t,ex,col:col||hgCol(n,t==='helm'?'#c6cad4':t==='crown'?'#e8bf3a':null),n}}
+/* 臉前（眼鏡、面具、嘴邊）在 front 階段畫；其他在頭上 */
+const HG_FRONT=new Set(['shades','glasses','patch','mmask','mask','beard','mouth','blush','bandaid']);
+function hgDraw(g,lk,hy,hair,now,front){if(!lk)return;const c=lk.col,t=lk.t;if(HG_FRONT.has(t)!==!!front)return;
+  const P=(f)=>{g.beginPath();f();g.fill()},dk=shade(c,-30),lt=shade(c,25);
+  const ell=(x,y,rx,ry)=>P(()=>g.ellipse(x,y,rx,ry,0,0,7)),dome=(x,y,r)=>P(()=>{g.arc(x,y,r,Math.PI,0);g.closePath()});
+  const ears=(ex,ec)=>{if(ex==='bunny'){g.fillStyle=ec;ell(-4,hy-8,2.6,7);ell(3,hy-9,2.6,7);g.fillStyle='#f6b8c8';ell(-4,hy-8,1.2,5);ell(3,hy-9,1.2,5)}
+    else if(ex==='cat'){g.fillStyle=ec;for(const s of [-1,1])P(()=>{g.moveTo(s*8.5,hy+2);g.lineTo(s*6.5,hy-6);g.lineTo(s*2.5,hy+0.5)});g.fillStyle='#f6b8c8';for(const s of [-1,1])P(()=>{g.moveTo(s*7,hy+1);g.lineTo(s*6.2,hy-3.5);g.lineTo(s*4,hy+0.5)})}
+    else if(ex==='round'){g.fillStyle=ec;ell(-7,hy-1,3.2,3.2);ell(7,hy-1,3.2,3.2);g.fillStyle='#f6c8b8';ell(-7,hy-1,1.6,1.6);ell(7,hy-1,1.6,1.6)}
+    else if(ex==='horn'){g.fillStyle='#5a3a46';for(const s of [-1,1])P(()=>{g.moveTo(s*4,hy+1);g.quadraticCurveTo(s*9,hy-2,s*7,hy-8);g.lineTo(s*7.5,hy-1)})}
+    else if(ex==='halo'){g.strokeStyle='#ffe27a';g.lineWidth=1.6;g.globalAlpha=.75+.25*Math.sin(now/300);g.beginPath();g.ellipse(0,hy-6,7,2,0,0,7);g.stroke();g.globalAlpha=1}
+    else if(ex==='ant'){g.strokeStyle='#444';g.lineWidth=1;for(const s of [-1,1]){g.beginPath();g.moveTo(s*3,hy);g.lineTo(s*6,hy-8+Math.sin(now/250+s)*1);g.stroke();g.fillStyle=c;ell(s*6,hy-8+Math.sin(now/250+s),1.8,1.8)}}};
+  switch(t){
+    case'cap':g.fillStyle=c;dome(0,hy+3,9);g.fillRect(2,hy+1.5,10,2.5);g.fillStyle=lt;g.fillRect(-3,hy-4,4,2);ears(lk.ex,c);break;
+    case'beanie':g.fillStyle=c;dome(0,hy+4,9.5);g.fillStyle=dk;g.fillRect(-9.5,hy+1.5,19,3.5);if(!lk.ex){g.fillStyle='#fafafa';ell(0,hy-6,2.8,2.8)}ears(lk.ex,c);break;
+    case'animal':{g.fillStyle=c;dome(0,hy+5,10);g.fillRect(-10,hy+3,20,3);ears(lk.ex||'round',c);g.fillStyle='#222';g.fillRect(-4,hy-1,2,2);g.fillRect(2,hy-1,2,2);g.fillStyle=lt;ell(0,hy+2,2.5,1.5)}break;
+    case'witch':{g.fillStyle=c;const tip=-4+Math.sin(now/500)*1.2;P(()=>{g.moveTo(-8,hy+1);g.quadraticCurveTo(-2,hy-6,tip-6,hy-17);g.quadraticCurveTo(4,hy-6,8,hy+1)});ell(0,hy+1.5,14,2.8);g.fillStyle=dk;g.fillRect(-7.5,hy-1.5,15,2)}break;
+    case'tophat':g.fillStyle=c;g.fillRect(-7,hy-12,14,13);ell(0,hy+1,12,2.6);g.fillStyle=/魔術/.test(lk.n)?'#d9483f':'#c9b27a';g.fillRect(-7,hy-3,14,2.5);break;
+    case'brim':g.fillStyle=c;dome(0,hy+1,7.5);ell(0,hy+1.5,15,3.2);g.fillStyle=/海盜|土匪/.test(lk.n)?'#eee':'#b8483f';g.fillRect(-7.5,hy-1.5,15,2);break;
+    case'grad':g.fillStyle=c;g.fillRect(-7,hy-2,14,4);P(()=>{g.moveTo(-12,hy-3);g.lineTo(0,hy-7);g.lineTo(12,hy-3);g.lineTo(0,hy+0.5)});g.strokeStyle='#e8bf3a';g.lineWidth=1;g.beginPath();g.moveTo(0,hy-4);g.lineTo(8,hy-2);g.lineTo(8,hy+5);g.stroke();break;
+    case'hard':g.fillStyle=c;dome(0,hy+3,9.5);g.fillRect(-11,hy+1.5,22,2.5);g.fillStyle=lt;g.fillRect(-1,hy-6,2,8);break;
+    case'chef':g.fillStyle=c;g.fillRect(-7,hy-7,14,9);ell(-4,hy-8,4.5,4);ell(4,hy-8,4.5,4);ell(0,hy-10,5,4.5);g.fillStyle='#ddd';g.fillRect(-7,hy,14,2.5);if(/護士/.test(lk.n)){g.fillStyle='#e04848';g.fillRect(-1,hy-7,2,6);g.fillRect(-3,hy-5,6,2)}break;
+    case'helm':g.fillStyle=c;dome(0,hy+5,10.5);g.fillRect(-10.5,hy+4,4,9);g.fillRect(-10.5,hy+4,21,2.5);g.fillStyle=lt;g.fillRect(-4,hy-4,3,6);g.fillStyle=dk;g.fillRect(-10.5,hy+6,21,1);if(lk.ex)ears(lk.ex,c);if(/羽/.test(lk.n)){g.fillStyle='#d9483f';ell(-5,hy-7,2.5,5)}break;
+    case'crown':{g.fillStyle=c;g.fillRect(-7,hy-2,14,3.5);P(()=>{g.moveTo(-7,hy-1);g.lineTo(-6,hy-7);g.lineTo(-3,hy-2);g.lineTo(0,hy-8);g.lineTo(3,hy-2);g.lineTo(6,hy-7);g.lineTo(7,hy-1)});const gm=['#e04848','#4a9ae8','#5ac85a'];gm.forEach((x,i)=>{g.fillStyle=x;ell(-4+i*4,hy,1.1,1.1)});g.fillStyle='rgba(255,255,255,.7)';if(Math.sin(now/400)>.7)g.fillRect(-1,hy-8,1.5,1.5)}break;
+    case'wreath':for(let i=0;i<7;i++){const a=Math.PI+i*Math.PI/6,x=Math.cos(a)*8.5,y=hy+3+Math.sin(a)*5;g.fillStyle=i%2?'#5aa84a':c;ell(x,y,2.2,2.2)}break;
+    case'band':g.fillStyle=c;g.fillRect(-8.5,hy+0.5,17,2.2);ears(lk.ex,lk.ex==='halo'?c:c);break;
+    case'ears':ears(/兔/.test(lk.n)?'bunny':/精靈|妖精|長耳/.test(lk.n)?'elf':'cat',hair);if(/精靈|妖精|長耳/.test(lk.n)){g.fillStyle='#f6d2ad';P(()=>{g.moveTo(-7,hy+7);g.lineTo(-14,hy+2);g.lineTo(-7,hy+10)})}break;
+    case'horns':ears('horn',c);break;
+    case'halo':ears('halo',c);break;
+    case'antenna':ears('ant',c);break;
+    case'ribbon':{g.fillStyle=c;const x=-5,y=hy-1;P(()=>{g.moveTo(x,y);g.lineTo(x-5,y-4);g.lineTo(x-5,y+3)});P(()=>{g.moveTo(x,y);g.lineTo(x+5,y-4);g.lineTo(x+5,y+3)});g.fillStyle=dk;ell(x,y,1.6,1.6)}break;
+    case'flower':{const x=-5,y=hy;for(let i=0;i<5;i++){const a=i*1.2566+now/2000;g.fillStyle=c;ell(x+Math.cos(a)*2.4,y+Math.sin(a)*2.4,1.8,1.8)}g.fillStyle='#e8903a';ell(x,y,1.4,1.4)}break;
+    case'bandana':g.fillStyle=c;dome(0,hy+3.5,9.2);g.fillRect(-9.2,hy+1.5,18.4,2.5);P(()=>{g.moveTo(-8,hy+2);g.lineTo(-14,hy+1+Math.sin(now/200));g.lineTo(-12,hy+6)});g.fillStyle='rgba(255,255,255,.5)';ell(-2,hy-2,1,1);ell(3,hy-3,1,1);break;
+    case'wings':{const f=Math.sin(now/180)*1.5;g.fillStyle=c;for(const s of [-1,1]){P(()=>{g.moveTo(s*7,hy+5);g.quadraticCurveTo(s*15,hy-3+f,s*16,hy-7+f);g.quadraticCurveTo(s*12,hy+3,s*7,hy+8)})}}break;
+    case'veil':g.fillStyle='rgba(255,255,255,.55)';P(()=>{g.moveTo(-8,hy);g.lineTo(8,hy);g.lineTo(-2,hy+26);g.lineTo(-14,hy+24)});g.fillStyle='#fff';g.fillRect(-8,hy-0.5,16,2);break;
+    case'wig':g.fillStyle=c;for(const [x,y,r] of [[-7,hy+1,5],[0,hy-3,6],[7,hy+1,5],[-9,hy+7,4.5],[9,hy+7,4]])ell(x,y,r,r);break;
+    case'shades':g.fillStyle=c;g.fillRect(-1,hy+6,4,3);g.fillRect(4,hy+6,4,3);g.fillRect(-8,hy+6.5,8,1);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,hy+6,1,1);break;
+    case'glasses':g.strokeStyle=c;g.lineWidth=.9;g.strokeRect(-.5,hy+5.5,3.5,3.5);if(!/單眼/.test(lk.n))g.strokeRect(4,hy+5.5,3.5,3.5);g.beginPath();g.moveTo(-.5,hy+6.5);g.lineTo(-8,hy+6);g.stroke();break;
+    case'patch':g.fillStyle=c;g.fillRect(3.5,hy+5.5,3.5,4);g.fillRect(-8,hy+4,12,1);if(/愛心/.test(lk.n)){g.fillStyle='#e85a7a';g.fillRect(3.5,hy+5.5,3.5,4)}break;
+    case'mmask':g.fillStyle=c;g.fillRect(0,hy+9.5,8.5,4.5);g.fillStyle='rgba(0,0,0,.15)';g.fillRect(0,hy+11,8.5,.8);g.fillRect(-8,hy+9,8,1);break;
+    case'mask':g.fillStyle=c;g.fillRect(-1,hy+3.5,9.5,10);g.fillStyle='#222';g.fillRect(1,hy+6,2,2);g.fillRect(5,hy+6,2,2);g.fillRect(2,hy+10.5,4,1);break;
+    case'beard':g.fillStyle=c;P(()=>{g.moveTo(-2,hy+11);g.lineTo(9,hy+11);g.lineTo(3,hy+20)});break;
+    case'mouth':{g.fillStyle=c;if(/煙斗|菸斗/.test(lk.n)){g.fillRect(6,hy+11,6,1.2);g.fillRect(11,hy+8,2.6,4)}else if(/香菸/.test(lk.n)){g.fillStyle='#fff';g.fillRect(6,hy+11,5,1.2);g.fillStyle='#e85';g.fillRect(11,hy+11,1,1.2)}else if(/鼻子/.test(lk.n)){g.fillStyle='#e04848';ell(8.5,hy+9,1.8,1.8)}else if(/舌頭/.test(lk.n)){g.fillStyle='#e8708a';g.fillRect(5,hy+12,3,5)}else{ell(9,hy+11.5,3,2)}}break;
+    case'blush':g.fillStyle='rgba(242,140,160,.6)';ell(0,hy+10,1.8,1);ell(7,hy+10,1.6,1);break;
+    case'bandaid':g.fillStyle=c;g.fillRect(-2,hy+9,4,1.8);break}}
+const HS=1.35;
 function arChar(g,me,face,now,moving,wele){const L=C().look,J0=J(),hcs=['#f0a0a0','#3b2a20','#e6c35a','#8a5a2b','#c9c9d6','#6a8fd8','#7fbf6a','#d26aa8','#2a2a2a'];
   const hair=hcs[L.hc]||hcs[0],skin='#f6d2ad',cloth=J0.col||'#4a7a3a',pants='#3a3a4a',boot='#5a3a24',dk='rgba(0,0,0,.35)';
   const wc=wcls(),w=W(),p=me.lunge||0,cast=me.cast||0,sit=sitting&&!target;
   const [fa,ba,wa,ext,pull]=arArmPose(wc,p,cast);const atkSt=sit||me.ride?0:(['bow','gun'].includes(wc)&&target&&!moving?.55:0)+(p>0&&!moving?Math.sin((1-p)*Math.PI)*(['staff','book'].includes(wc)?.4:1):0)+(cast>0?.3:0);
-  g.save();g.translate(me.x,me.y);g.scale(face<0?-1:1,1);
+  g.save();g.translate(me.x,me.y);g.scale((face<0?-1:1)*HS,HS);
   const lean=p>0&&!['bow','gun','staff','book'].includes(wc)?Math.sin((1-p)*Math.PI)*.12:0,hurt=me.hurt>.5?-.12:0;
   const ph=me.walk||0,sw=moving&&!sit?Math.sin(ph)*.6:0,bob=moving&&!sit?Math.abs(Math.sin(ph))*-1.5:0;
   const limb=(x,y,a,len,wd,col,end,endCol)=>{const ex=x+Math.cos(a)*len,ey=y+Math.sin(a)*len;g.strokeStyle=col;g.lineWidth=wd;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(ex,ey);g.stroke();if(end){g.fillStyle=endCol;g.beginPath();g.arc(ex,ey,end,0,7);g.fill()}return[ex,ey]};
@@ -5703,15 +5773,24 @@ function arChar(g,me,face,now,moving,wele){const L=C().look,J0=J(),hcs=['#f0a0a0
   else bh=limb(bsh[0],bsh[1],moving&&!p&&!cast?Math.PI/2+sw*.8:ba,9,2.6,shade(cloth,-25),1.8,skin);
   // 三轉披風、喵族尾巴（在身體後面）
   if(J0.tier===4&&!sit){const cap=J0.lbl==='喵族'?null:shade(cloth,-35);if(cap){g.fillStyle=cap;g.beginPath();g.moveTo(-6,-28+by);g.lineTo(6,-28+by);g.lineTo(9+(moving?Math.sin(ph)*1.5:0),-10+by);g.lineTo(-11-(moving?Math.sin(ph)*2:1),-9+by);g.closePath();g.fill();g.fillStyle='rgba(255,215,90,.8)';g.fillRect(-6,-29+by,12,1.5)}}
+  {const gk=S.eq&&S.eq.garment;if(gk&&ITEMS[baseOf(gk)]&&!(J0.tier===4&&J0.lbl!=='喵族')&&!sit){const gc=hgCol(ITEMS[baseOf(gk)].n,'#7a4a8a');g.fillStyle=gc;g.beginPath();g.moveTo(-6,-28+by);g.lineTo(5,-28+by);g.lineTo(7+(moving?Math.sin(ph)*1.5:0),-11+by);g.lineTo(-12-(moving?Math.sin(ph)*2:1),-10+by);g.closePath();g.fill();g.fillStyle=shade(gc,-30);g.fillRect(-6,-29+by,11,2)}}
   if(J0.lbl==='喵族'){g.strokeStyle=hair;g.lineWidth=2.5;g.beginPath();g.moveTo(-6,-16+by);g.quadraticCurveTo(-14,-18+by,-12,-28+by+Math.sin(now/300)*2);g.stroke()}
   // 身體
   g.fillStyle=cloth;g.fillRect(-6,-29+by,12,16);g.fillStyle=dk;g.fillRect(-6,-16+by,12,2);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(-6,-29+by,12,2);
-  // 頭
-  g.fillStyle=skin;g.fillRect(-6,-41+by,12,12);g.fillStyle=hair;g.fillRect(-7,-43+by,14,4);g.fillRect(-7,-41+by,4,(L.g==='f'?11:6));
-  if(J0.lbl==='喵族'){g.fillStyle=hair;g.beginPath();g.moveTo(-7,-42+by);g.lineTo(-5,-49+by);g.lineTo(-2,-43+by);g.fill();g.beginPath();g.moveTo(7,-42+by);g.lineTo(5,-49+by);g.lineTo(2,-43+by);g.fill();g.fillStyle='#f2b8c6';g.fillRect(-5,-45+by,1.5,2);g.fillRect(4,-45+by,1.5,2);g.fillStyle=hair}
-  if(J0.tier===4&&J0.lbl!=='喵族'&&J0.lbl!=='擴充'){g.fillStyle='rgba(255,215,90,.9)';g.fillRect(-4,-44+by,8,1.5)}
-  if(L.hair===1){g.fillRect(-3,-45+by,3,2);g.fillRect(2,-45+by,3,2)}if(L.hair===3||L.g==='f')g.fillRect(-7,-35+by,3,8);
-  g.fillStyle='#3a2a22';g.fillRect(2,-36+by,2,3);g.fillStyle='#d98a7a';g.fillRect(4,-32+by,2,1);
+  // 頭（Q 版大頭）＋頭飾
+  const hy=-44+by,hgl=hgLook(S.eq&&S.eq.head),cover=hgl&&['helm','animal','bandana','beanie','hard','wig'].includes(hgl.t);
+  if(hgl&&(hgl.t==='wings'||hgl.t==='veil'))hgDraw(g,hgl,hy,hair,now,false);
+  if(L.g==='f'&&!cover){g.fillStyle=hair;g.fillRect(-9,hy+3,4,13)}
+  g.fillStyle=skin;g.fillRect(-8,hy+1,16,13);g.fillRect(-7,hy,14,15);
+  g.fillStyle=hair;g.fillRect(-9,hy-2,18,5);g.fillRect(-9,hy,4,(L.g==='f'?13:8));g.fillRect(4,hy+1,4,2);
+  if(L.hair===1&&!cover){g.fillRect(-4,hy-4,3,2);g.fillRect(2,hy-4,3,2)}if((L.hair===3||L.g==='f')&&!cover)g.fillRect(-10,hy+8,3,9);
+  if(J0.lbl==='喵族'&&!cover){g.beginPath();g.moveTo(-8,hy-1);g.lineTo(-6,hy-9);g.lineTo(-2,hy-1);g.fill();g.beginPath();g.moveTo(8,hy-1);g.lineTo(6,hy-9);g.lineTo(2,hy-1);g.fill();g.fillStyle='#f2b8c6';g.fillRect(-6,hy-5,1.5,2.5);g.fillRect(4.5,hy-5,1.5,2.5)}
+  if(J0.tier===4&&J0.lbl!=='喵族'&&J0.lbl!=='擴充'&&!hgl){g.fillStyle='rgba(255,215,90,.9)';g.fillRect(-5,hy-2,10,1.5)}
+  {const blink=(now%3800)<120;g.fillStyle='#3a2a22';if(blink){g.fillRect(1,hy+8,2.4,1);g.fillRect(5,hy+8,2.4,1)}else{g.fillRect(1,hy+6,2.4,3.4);g.fillRect(5,hy+6,2.4,3.4);g.fillStyle='#fff';g.fillRect(1.4,hy+6.4,.9,.9);g.fillRect(5.4,hy+6.4,.9,.9)}
+    g.fillStyle='rgba(240,140,150,.35)';g.fillRect(-1,hy+10,2,1.2);g.fillRect(6.5,hy+10,1.5,1.2);g.fillStyle='#c8766a';g.fillRect(4,hy+12,2,1)}
+  if(hgl&&hgl.t!=='wings'&&hgl.t!=='veil'){hgDraw(g,hgl,hy,hair,now,false);hgDraw(g,hgl,hy,hair,now,true)}
+  // 盾牌
+  {const sk=S.eq&&S.eq.shield;if(sk&&ITEMS[baseOf(sk)]&&!sit&&wc!=='bow'){const n=ITEMS[baseOf(sk)].n,sc=hgCol(n,/盾/.test(n)&&/金屬|鋼|鐵|騎士|聖/.test(n)?'#c6cad4':'#9a6a3a');g.fillStyle=shade(sc,-30);g.beginPath();g.ellipse(-3,-21+by,5.6,7,0,0,7);g.fill();g.fillStyle=sc;g.beginPath();g.ellipse(-3,-21+by,4.6,6,0,0,7);g.fill();g.fillStyle=shade(sc,30);g.fillRect(-3.6,-25+by,1.2,8)}}
   // 前手＋武器
   const fsh=[1,-25+by];const flen=9*(ext||1);const fh=limb(fsh[0],fsh[1],wc==='bow'?-.05:fa,flen,2.8,cloth,2,skin);
   arWeapon2(g,wc,w,fh,wa,p,cast,pull,bh,wele,now);
@@ -5764,9 +5843,9 @@ function arHero(g,me,face,now,moving,wele){
   if(gold||red){const pul=.35+.15*Math.sin(now/160);o.globalCompositeOperation='source-atop';o.fillStyle=gold?`rgba(255,205,60,${pul})`:`rgba(255,60,40,${pul})`;o.fillRect(0,0,OW,OH);o.globalCompositeOperation='source-over'}
   g.save();if(gold||red){g.shadowColor=gold?'rgba(255,215,80,.95)':'rgba(255,80,60,.95)';g.shadowBlur=10+4*Math.sin(now/200)}g.drawImage(AR.off,me.x-ox,me.y-oy);g.restore();
   if(gold||red){for(let i=0;i<3;i++){const a=now/400+i*2.1,yy=me.y-10-((now/12+i*20)%40);g.globalAlpha=.8;g.fillStyle=gold?'#ffe680':'#ff8a6a';g.fillRect(me.x+Math.cos(a)*10,yy,2,2)}g.globalAlpha=1}
-  if(kyrie){g.strokeStyle='rgba(200,230,255,.8)';g.lineWidth=1.5;g.beginPath();g.ellipse(me.x,me.y-20-(ride?8:0),16,26,0,0,7);g.stroke();g.fillStyle='rgba(200,230,255,.12)';g.fill()}
+  if(kyrie){g.strokeStyle='rgba(200,230,255,.8)';g.lineWidth=1.5;g.beginPath();g.ellipse(me.x,me.y-28-(ride?8:0),21,35,0,0,7);g.stroke();g.fillStyle='rgba(200,230,255,.12)';g.fill()}
   if(fast&&moving){g.strokeStyle='rgba(160,255,170,.6)';g.lineWidth=1;for(let i=0;i<3;i++){g.beginPath();g.moveTo(me.x-face*(10+i*4),me.y-8-i*8);g.lineTo(me.x-face*(20+i*4),me.y-8-i*8);g.stroke()}}
-  if(fal&&!AR.falconOut)arFalcon(g,me.x-face*10,me.y-31-(ride?16:0),face,Math.sin(now/600)>.9?now/40:0)}
+  if(fal&&!AR.falconOut)arFalcon(g,me.x-face*13,me.y-42-(ride?16:0),face,Math.sin(now/600)>.9?now/40:0)}
 /* 怪物身上的狀態：冰凍、被陷阱夾住、睡著、暈眩、石化 */
 function arMonState(g,t,x,y,sz,now){
   if(t.frozen>0){g.fillStyle='rgba(150,210,255,.45)';g.strokeStyle='rgba(230,248,255,.9)';g.lineWidth=1.5;g.beginPath();g.moveTo(x-sz*.9,y+2);g.lineTo(x-sz,y-sz*1.3);g.lineTo(x-sz*.3,y-sz*1.7);g.lineTo(x+sz*.6,y-sz*1.5);g.lineTo(x+sz,y-sz*.6);g.lineTo(x+sz*.8,y+2);g.closePath();g.fill();g.stroke();
