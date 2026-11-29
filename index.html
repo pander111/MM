@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261129174828";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261129231301";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3404,6 +3404,7 @@ function winReward(d,t,bd){
       addItem(k,1);bd.push(ITEMS[k].n);log(ITEMS[k].t==='card'?'lvl':'drop',`撿取物品：${ITEMS[k].n} ×1。`);if(ITEMS[k].t==='card')toast(`撿取物品：${ITEMS[k].n} ×1。`)}}}
 }
 function gainExp(be,je){
+  if(FF&&FF.acc){const a=FF.acc[CUR]||(FF.acc[CUR]={be:0,je:0});a.be+=be;a.je+=je}
   S.stats.exp+=be;let up=false;
   if(S.lv<maxBase()){S.exp+=be;while(S.lv<maxBase()&&S.exp>=nextBase(S.lv)){S.exp-=nextBase(S.lv);S.lv++;S.pts+=S.lv>=100?STPT[S.lv-100]:Math.floor(S.lv/5)+3;up=true;
     log('lvl',`★ Base 等級提升！現在是 Lv.${S.lv}。`);toast(`${partyOn()&&inParty(CUR)?S.name+' ':''}Base Lv ${S.lv}！`)}}
@@ -6079,6 +6080,7 @@ window.addEventListener('pagehide',()=>{if(!hiddenAt)pauseAll()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&!document.hidden)resumeAll()});
 /* 離線收益：用快轉把離開期間的掛機一次算完 */
 const OFF_CAP=48*3600000;
+const binom=(n,p)=>{if(n<=0||p<=0)return 0;if(p>=1)return n;const m=n*p;if(m<30){const L=Math.exp(-m);let k=0,q=1;do{k++;q*=Math.random()}while(q>L);return Math.min(n,k-1)}const v=Math.sqrt(m*(1-p));let z=0;for(let i=0;i<12;i++)z+=Math.random();return Math.max(0,Math.min(n,Math.round(m+(z-6)*v)))};
 function offlineRun(gap){
   instPause();
   const runners=RUNNERS().filter(i=>ROOT.chars[i].auto);
@@ -6091,6 +6093,31 @@ function offlineRun(gap){
   const usedTxt=o=>usedOf(o).map(([k,n])=>`${ITEMS[k].n} ×${fmt(n)}`).join('、');
   runners.forEach(i=>withChar(i,()=>halt()));
   FF={now:0,q:[],hl:[]};
+  /* 長時間離線抽樣：超過 6 小時時，每 4 小時實際模擬 1 小時，其餘 3 小時依這 1 小時的收益推算（擺攤中不抽樣） */
+  const BL=4*3600000,SM=3600000,SAMP=g>6*3600000&&!runners.some(i=>ROOT.chars[i].vend&&ROOT.chars[i].vend.on);let blk=0;
+  const snapB=()=>{FF.acc={};FF.bs=runners.map(i=>{const c=ROOT.chars[i];return{i,zeny:c.zeny,sz:c.stats.zeny||0,inv:{...c.inv},kills:{...c.stats.kills},items:{...c.stats.items},used:{...(c.stats.used||{})},zout:{...(c.stats.zout||{})},deaths:c.stats.deaths}})};
+  const extra=skip=>{const k=skip/SM,sr=x=>{const f=Math.floor(x);return f+(R()<x-f?1:0)};
+    const AC=FF.acc||{};FF.acc=null;
+    for(const b of FF.bs)withChar(b.i,()=>{const acc=AC[b.i];
+      const kd=Object.entries(S.stats.kills).map(([n,v])=>[n,v-(b.kills[n]||0)]).filter(([,v])=>v>0);
+      for(const [n,v] of kd)S.stats.kills[n]+=sr(v*k);
+      const dd=S.stats.deaths-b.deaths;if(dd>0)S.stats.deaths+=sr(dd*k);
+      /* 一般道具：依抽樣期間的淨增減放大（含消耗、自動賣出） */
+      const keys=new Set([...Object.keys(S.inv),...Object.keys(b.inv)]);
+      for(const it of keys){if(!ITEMS[it]||ITEMS[it].t==='card')continue;const d=(S.inv[it]||0)-(b.inv[it]||0);if(!d)continue;
+        if(d>0){const n=sr(d*k);if(n>0)S.inv[it]=(S.inv[it]||0)+n}else{const n=Math.min(S.inv[it]||0,sr(-d*k));if(n>0){S.inv[it]-=n;if(!S.inv[it])delete S.inv[it]}}}
+      for(const it in S.stats.items){if(!ITEMS[it]||ITEMS[it].t==='card')continue;const d=S.stats.items[it]-(b.items[it]||0);if(d>0)S.stats.items[it]+=sr(d*k)}
+      S.stats.used=S.stats.used||{};for(const it in S.stats.used){const d=S.stats.used[it]-(b.used[it]||0);if(d>0)S.stats.used[it]+=sr(d*k)}
+      S.stats.zout=S.stats.zout||{};for(const z in S.stats.zout){const d=S.stats.zout[z]-(b.zout[z]||0);if(d>0)S.stats.zout[z]+=Math.round(d*k)}
+      /* 卡片：照推算出的擊殺數，用實際掉落率重新擲，不放大抽樣期間的運氣 */
+      const mons=(MAPS[S.cfg.map]||{}).mons||[],luk=1+((D().st||{}).luk||0)*.005,db=DROPB();
+      for(const [n,v] of kd){const m=mons.find(x=>x.n===n)||Object.values(MON).find(x=>x.n===n);if(!m||!Array.isArray(m.drops))continue;const kn=sr(v*k);
+        for(const [it,r] of m.drops){if(!ITEMS[it]||ITEMS[it].t!=='card'||!ih(it).pick)continue;const c=binom(kn,Math.min(1,r*luk*db/100));if(c>0){addItem(it,c);if(FF.hl.length<40)FF.hl.push(`${partyOn()&&inParty(CUR)?`[${S.name}] `:''}撿取物品：${ITEMS[it].n} ×${c}（推算）`)}}}
+      const dz=S.zeny-b.zeny;S.zeny=Math.max(0,S.zeny+Math.round(dz*k));const dsz=(S.stats.zeny||0)-b.sz;if(dsz>0)S.stats.zeny=(S.stats.zeny||0)+Math.round(dsz*k);
+      S.stats.play+=skip;
+      if(acc&&(acc.be||acc.je))gainExp(Math.round(acc.be*k),Math.round(acc.je*k))});
+    for(const e of FF.q)e.at+=skip;FF.now+=skip;FF.sampled=(FF.sampled||0)+skip};
+  if(SAMP)snapB();
   runners.forEach(i=>withChar(i,()=>{target=null;sitting=false;if(mode==='idle'||mode==='lock'||mode==='fight')mode=S.vend.on?'vend':'search';schedule(step,200)}));
   $('ovl').hidden=false;$('ovlOk').hidden=true;$('ovlX').hidden=true;$('ovlT').textContent='離線收益計算中…';
   $('ovlB').innerHTML=`<div class="note">你離開了 ${dur(gap)}${gap>OFF_CAP?`（最多計算 ${OFF_CAP/3600000} 小時）`:''}，正在快轉掛機…</div><div class="prog"><i id="ovlP"></i></div>`;
@@ -6098,10 +6125,11 @@ function offlineRun(gap){
   const slice=()=>{const t0=Date.now();
     while(Date.now()-t0<250){let bi=-1,ba=Infinity;for(let k=0;k<FF.q.length;k++){const e=FF.q[k];if(e.dead){FF.q.splice(k,1);k--;continue}if(e.at<ba){ba=e.at;bi=k}}
       if(bi<0||ba>g||++guard>3e6){finish();return}
+      if(SAMP&&ba>=blk+SM&&g-blk>SM){extra(Math.min(BL,g-blk)-SM);blk+=BL;snapB();continue}
       const ev=FF.q.splice(bi,1)[0];FF.now=ev.at;const idx=ROOT.chars.indexOf(ev.ch);if(idx<0)continue;
       try{withChar(idx,()=>{timer=null;tick(ev.ms);ev.fn()})}catch(err){console.error(err)}}
     const pg=$('ovlP');if(pg)pg.style.width=Math.min(100,FF.now/g*100)+'%';setTimeout(slice,0)};
-  const finish=()=>{const hl=FF.hl;FF=null;lastLive=Date.now();
+  const finish=()=>{const hl=FF.hl,smp=FF.sampled||0;FF=null;lastLive=Date.now();
     runners.forEach(i=>withChar(i,()=>{timer=null;if(S.auto){if(mode==='idle')mode='search';schedule(S.vend.on?step:(mode==='fight'?step2:step),500)}}));
     const rows=snap.map(o=>{const c=ROOT.chars[o.i];if(!c)return'';const kills=Object.values(c.stats.kills).reduce((a,b)=>a+b,0)-o.kills;
       const got=Object.entries(c.stats.items).map(([k,n])=>[k,n-(o.items[k]||0)]).filter(([k,n])=>n>0&&ITEMS[k]);
@@ -6114,7 +6142,7 @@ function offlineRun(gap){
         ${!c.auto?'<div class="bad">掛機途中停止了（例如藥水用完、死亡次數過多或負重太高），回來後請檢查。</div>':''}</div>`}).join('');
     $('ovlT').textContent='離線收益';
     {let tk=0,tz=0;for(const o of snap){const c=ROOT.chars[o.i];if(!c)continue;tk+=Object.values(c.stats.kills).reduce((a,b)=>a+b,0)-o.kills;tz+=c.zeny-o.zeny}
-    $('ovlB').innerHTML=`<div class="note">離開了 ${dur(gap)}，計算了 ${dur(g)} 的掛機。</div>
+    $('ovlB').innerHTML=`<div class="note">離開了 ${dur(gap)}，計算了 ${dur(g)} 的掛機。${smp?`（離線較久，其中 ${dur(smp)} 依實際模擬的收益推算）`:''}</div>
       <div style="border:2px solid var(--win-edge);border-radius:8px;padding:8px 10px"><b>總收益</b>
         <div class="kv"><div>角色<b>${snap.length}</b></div><div>總擊殺<b>${fmt(tk)}</b></div><div>總 Zeny<b>${tz>=0?'+':''}${fmt(tz)}</b></div></div>
         ${(()=>{const E=(ROOT.bossLog||[]).filter(x=>x.seq>bs0&&x.res==='擊殺');if(!E.length)return'';const g={};for(const x of E){const k=(x.mvp?'★ ':'')+x.n;(g[k]=g[k]||[]).push(x)}
