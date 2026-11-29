@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261130024254";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261130030707";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -5611,7 +5611,9 @@ function arGround(){const m=MAPS[C().map],now=performance.now();if(AR.mapI===C()
   const cv=document.createElement('canvas');cv.width=AR.W;cv.height=AR.H;const g=cv.getContext('2d');let h=0;for(const ch of m.c)h=(h*31+ch.charCodeAt(0))%9973;const rnd=()=>{h=(h*16807)%2147483647||1;return h/2147483647};
   for(let y=0;y<AR.H;y+=6)for(let x=0;x<AR.W;x+=6){const v=(rnd()-.5)*22;g.fillStyle=`rgb(${base[0]+v|0},${base[1]+v|0},${base[2]+v|0})`;g.fillRect(x,y,6,6)}
   for(let i=0;i<18;i++){const x=rnd()*AR.W,y=rnd()*AR.H,r=6+rnd()*14;g.fillStyle=`rgba(${dark?'30,26,34':sand?'150,120,70':snow?'180,190,205':'60,95,45'},.35)`;g.beginPath();g.ellipse(x,y,r,r*.6,0,0,7);g.fill()}
-  AR.ground=cv;AR.gBase=`rgb(${base})`;if(keep&&AR.mobs.length)return;const ms=m.mons.filter(x=>!x.mvp);for(let i=0;i<Math.min(4,ms.length);i++){const t=ms[Math.floor(rnd()*ms.length)];AR.mobs.push({t,x:30+rnd()*(AR.W-60),y:40+rnd()*(AR.H-60),tx:0,ty:0,wait:0})}}
+  AR.ground=cv;AR.gBase=`rgb(${base})`;if(keep&&AR.mobs.length)return;const ms=m.mons.filter(x=>!x.mvp);for(let i=0;i<Math.min(6,ms.length*2);i++){const t=ms[Math.floor(rnd()*ms.length)];AR.mobs.push({t,x:30+rnd()*(AR.W-60),y:40+rnd()*(AR.H-60),tx:0,ty:0,wait:0})}}
+/* 補一隻野怪（從畫面邊緣走進來） */
+function arSpawnMob(){const m=MAPS[C().map];const ms=(m.mons||[]).filter(x=>!x.mvp);if(!ms.length||AR.mobs.length>=7)return;const t=ms[Math.floor(R()*ms.length)],L2=R()<.5;AR.mobs.push({t,x:L2?-10:AR.W+10,y:50+R()*(AR.H-70),tx:0,ty:0,wait:0})}
 function arTxt(g,s,x,y,col,size,stroke){g.font=`bold ${size||11}px system-ui,sans-serif`;g.textAlign='center';g.lineWidth=3;g.strokeStyle=stroke||'rgba(0,0,0,.75)';g.strokeText(s,x,y);g.fillStyle=col;g.fillText(s,x,y)}
 function arBar(g,x,y,w,p,col){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(x-w/2-1,y-1,w+2,5);g.fillStyle=col;g.fillRect(x-w/2,y,w*Math.max(0,Math.min(1,p)),3)}
 function arFx(type,o){if(!AR.on)return;AR.fx.push(Object.assign({type,t0:performance.now()},o));if(AR.fx.length>40)AR.fx.shift()}
@@ -5632,19 +5634,39 @@ function arenaFrame(now){AR.raf=0;const cv=$('arena');if(!AR.on||!cv||tab!=='mai
 function arenaDraw(g,now,dt){const cv=g.canvas;if(g.reset)g.reset();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,cv.width,cv.height);if(!Number.isFinite(AR.me.x)||!Number.isFinite(AR.me.y)){AR.me.x=AR.W/2;AR.me.y=AR.H/2+20;AR.me.tx=AR.me.x;AR.me.ty=AR.me.y}if(AR.mon&&!(Number.isFinite(AR.mon.x)&&Number.isFinite(AR.mon.y)))AR.mon=null;arGround();g.fillStyle=AR.gBase||'#5a7a4a';g.fillRect(0,0,cv.width,cv.height);g.drawImage(AR.ground,0,0);
   const me=AR.me,t=target&&!t_dead(target)?target:null;
   // 背景怪物：慢慢晃
-  for(const b of AR.mobs){let mv=false;if(b.wait>0)b.wait-=dt;else{if(!b.tx||Math.hypot(b.tx-b.x,b.ty-b.y)<2){b.tx=20+R()*(AR.W-40);b.ty=40+R()*(AR.H-60);b.wait=1+R()*3}const a=Math.atan2(b.ty-b.y,b.tx-b.x);b.x+=Math.cos(a)*14*dt;b.y+=Math.sin(a)*14*dt;b.ph=(b.ph||0)+dt*9;mv=true;b.f=Math.cos(a)>=0?1:-1}b.t._face=b.f||1;arMon(g,{...b.t,_face:b.f||1},b.x,b.y,.45,false,mv?b.ph:0)}
+  for(const b of AR.mobs){let mv=false;if(b.wait>0)b.wait-=dt;else{if(!b.tx||Math.hypot(b.tx-b.x,b.ty-b.y)<2){b.tx=20+R()*(AR.W-40);b.ty=40+R()*(AR.H-60);b.wait=1+R()*3}const a=Math.atan2(b.ty-b.y,b.tx-b.x);b.x+=Math.cos(a)*14*dt;b.y+=Math.sin(a)*14*dt;b.ph=(b.ph||0)+dt*9;mv=true;b.f=Math.cos(a)>=0?1:-1}b.t._face=b.f||1;arMon(g,{...b.t,_face:b.f||1},b.x,b.y,b===me.goal?1:.9,false,mv?b.ph:0)}
+  if(AR.mobs.length<5&&R()<dt*.3)arSpawnMob();
   // 主角移動
-  if(!t){if(Math.hypot(me.tx-me.x,me.ty-me.y)<3&&(sitting||R()<.02)){}else if(Math.hypot(me.tx-me.x,me.ty-me.y)<3){me.tx=60+R()*(AR.W-120);me.ty=70+R()*(AR.H-100)}
+  if(!t){if(S.auto&&!sitting&&mode==='search'&&AR.mobs.length){if(!me.goal||!AR.mobs.includes(me.goal)){let best=null,bd=1e9;for(const b of AR.mobs){const d2=Math.hypot(b.x-me.x,b.y-me.y);if(b.x>8&&b.x<AR.W-8&&d2<bd){bd=d2;best=b}}me.goal=best}if(me.goal){me.tx=me.goal.x-(me.goal.x>me.x?1:-1)*26;me.ty=me.goal.y}}
+    else if(Math.hypot(me.tx-me.x,me.ty-me.y)<3&&(sitting||R()<.02)){}else if(Math.hypot(me.tx-me.x,me.ty-me.y)<3){me.tx=60+R()*(AR.W-120);me.ty=70+R()*(AR.H-100)}
     if(S.auto&&!sitting){const a=Math.atan2(me.ty-me.y,me.tx-me.x),d=Math.hypot(me.tx-me.x,me.ty-me.y);if(d>2){me.x+=Math.cos(a)*Math.min(d,40*dt);me.y+=Math.sin(a)*Math.min(d,40*dt);me.moving=true;me.walk=(me.walk||0)+dt*10;me.f=Math.cos(a)>=0?1:-1}else me.moving=false}else me.moving=false
     if(AR.mon&&!AR.mon.dead)AR.mon.dead=now}
-  else{me.moving=false;if(!AR.mon||AR.mon.ref!==t){const side=me.x<AR.W/2?1:-1;AR.mon={ref:t,x:me.x+side*80,y:me.y+(R()-.5)*30,hit:0}}
+  else{me.moving=false;if(!AR.mon||AR.mon.ref!==t){const gl=me.goal&&AR.mobs.includes(me.goal)?me.goal:AR.mobs.slice().sort((p,q)=>Math.hypot(p.x-me.x,p.y-me.y)-Math.hypot(q.x-me.x,q.y-me.y))[0];if(gl&&Math.hypot(gl.x-me.x,gl.y-me.y)<140){AR.mon={ref:t,x:gl.x,y:gl.y,hit:0};AR.mobs.splice(AR.mobs.indexOf(gl),1)}else{const side=me.x<AR.W/2?1:-1;AR.mon={ref:t,x:me.x+side*80,y:me.y+(R()-.5)*30,hit:0}}me.goal=null}
+    {const ax=AR.W/2+(me.x<AR.W/2?-40:40),ay=AR.H/2+30;me.x+=(ax-me.x)*Math.min(1,dt*.6);me.y+=(ay-me.y)*Math.min(1,dt*.6)}
     const mo=AR.mon,dist=Math.max(1,Math.min(14,t.dist||1)),want=dist*8+44,dx=mo.x-me.x,dy=mo.y-me.y,dd=Math.hypot(dx,dy)||1;
     mo.x=me.x+dx/dd*(dd+(want-dd)*Math.min(1,dt*3));mo.y=me.y+dy/dd*(dd+(want-dd)*Math.min(1,dt*3));
-    mo.x=Math.max(16,Math.min(AR.W-16,mo.x));mo.y=Math.max(30,Math.min(AR.H-14,mo.y))}
-  me.x=Math.max(16,Math.min(AR.W-16,me.x));me.y=Math.max(40,Math.min(AR.H-10,me.y));
+    mo.x=Math.max(20,Math.min(AR.W-20,mo.x));mo.y=Math.max(66,Math.min(AR.H-14,mo.y))}
+  me.x=Math.max(16,Math.min(AR.W-16,me.x));me.y=Math.max(74,Math.min(AR.H-12,me.y));
+  {const mo=AR.mon;
+  // 同地圖的隊友
+  if(partyOn()&&inParty(CUR)){const mem=P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].cfg.map===C().map&&ROOT.chars[j].hp>0).slice(0,6);AR.pm=AR.pm||{};
+    mem.forEach((j,k)=>{let p=AR.pm[j];if(!p||p.map!==C().map)p=AR.pm[j]={map:C().map,x:me.x+(k%2?-1:1)*(30+k*8),y:me.y+((k%3)-1)*18,f:1,walk:0,mob:null,lunge:0,at:R()};
+      const rt=RT[j]||{},tj=rt.target&&!t_dead(rt.target)?rt.target:null;let gx,gy;
+      if(tj&&mo&&mo.ref===tj&&!mo.dead){const base=Math.atan2(mo.y-me.y,mo.x-me.x),a3=base+(k-(mem.length-1)/2)*.8;gx=mo.x+Math.cos(a3)*(56+(k%2)*22);gy=mo.y+Math.sin(a3)*(26+(k%2)*10);p.mob=null}
+      else if(tj){if(!p.mob||p.mob.ref!==tj){const gl=AR.mobs.slice().sort((q1,q2)=>Math.hypot(q1.x-p.x,q1.y-p.y)-Math.hypot(q2.x-p.x,q2.y-p.y))[0];if(gl){p.mob={ref:tj,x:gl.x,y:gl.y};AR.mobs.splice(AR.mobs.indexOf(gl),1)}else p.mob={ref:tj,x:p.x+(p.x<AR.W/2?1:-1)*60,y:p.y+(R()-.5)*30}}gx=p.mob.x-(p.mob.x>p.x?1:-1)*26;gy=p.mob.y}
+      else{p.mob=null;gx=me.x+(k%2?-1:1)*(30+Math.floor(k/2)*18);gy=me.y+(((k>>1)%3)-1)*18}
+      gx=Math.max(16,Math.min(AR.W-16,gx));gy=Math.max(66,Math.min(AR.H-10,gy));const dx2=gx-p.x,dy2=gy-p.y,d2=Math.hypot(dx2,dy2),mvg=d2>3;if(mvg){const sp=Math.min(d2,70*dt);p.x+=dx2/d2*sp;p.y+=dy2/d2*sp;p.walk+=dt*10;p.f=dx2>=0?1:-1}
+      const foe=tj&&mo&&mo.ref===tj?mo:p.mob;if(foe&&!mvg){p.f=foe.x>=p.x?1:-1;p.at-=dt;if(p.at<=0){p.at=.7+R()*.7;p.lunge=1;if(foe.hit!=null)foe.hit=Math.max(foe.hit,.6)}}p.lunge=Math.max(0,p.lunge-dt*3);
+      if(p.mob){const pm=p.mob;pm.hit=Math.max(0,(pm.hit||0)-dt*5);const sz2=arMon(g,{...pm.ref,_face:p.x>=pm.x?1:-1},pm.x+(pm.hit>0?(R()-.5)*3:0),pm.y,1,true,0,Math.max(0,Math.sin(now/300+k))>.9?.6:0);arBar(g,pm.x,pm.y+sz2*.7+3,26,pm.ref.cur/pm.ref.hp,'#e85a4a')}
+      g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(p.x,p.y+2,10,3.5,0,0,7);g.fill();
+      try{withChar(j,()=>{g.save();g.translate(p.x,p.y);g.scale(.78,.78);g.translate(-p.x,-p.y);arHero(g,{x:p.x,y:p.y,lunge:p.lunge,walk:p.walk,cast:0,hurt:0},p.f,now,mvg,D().wele);g.restore();const d3=D();arBar(g,p.x,p.y+6,26,S.hp/d3.maxHp,'#5ad25a');arTxt(g,S.name,p.x,p.y+18,'#dfe',9)})}catch(e){}})}
+  }
   // 目標怪物
   const mo=AR.mon;if(mo&&mo.ref){const fade=mo.dead?Math.max(0,1-(now-mo.dead)/600):1;if(fade<=0&&mo.dead){AR.mon=null}else{
-      const shake=mo.hit>0&&!(mo.ref.frozen>0)?(R()-.5)*4:0;mo.hit=Math.max(0,mo.hit-dt*5);mo.atk=Math.max(0,(mo.atk||0)-dt*4);if(!mo.dead)arField(g,mo.ref,me,mo,now);const sz=arMon(g,{...mo.ref,_face:me.x>=mo.x?1:-1},mo.x+shake,mo.y,fade,true,0,mo.ref.frozen>0||mo.ref.stop>0?0:Math.sin((mo.atk||0)*Math.PI));if(!mo.dead)arMonState(g,mo.ref,mo.x,mo.y,sz,now);if(!mo.dead){const pk=pileOf?pileOf(mo.ref).filter(x=>x!==mo.ref):[];pk.slice(0,24).forEach((o2,i)=>{const a=i*2.399,r=16+Math.sqrt(i+1)*11,px=mo.x+Math.cos(a)*r*1.3+Math.sin(now/400+i)*2,py=mo.y+Math.sin(a)*r*.55;arMon(g,{...o2,_face:me.x>=px?1:-1},px,py,.85,false,(now/90+i)%7,0);if(o2.frozen>0||o2.stop>0)arMonState(g,o2,px,py,10,now)});if(pk.length>24)arTxt(g,`+${pk.length-24}`,mo.x+40,mo.y-30,'#fff',10)}
+      const shake=mo.hit>0&&!(mo.ref.frozen>0)?(R()-.5)*4:0;mo.hit=Math.max(0,mo.hit-dt*5);mo.atk=Math.max(0,(mo.atk||0)-dt*4);if(!mo.dead)arField(g,mo.ref,me,mo,now);const sz=arMon(g,{...mo.ref,_face:me.x>=mo.x?1:-1},mo.x+shake,mo.y,fade,true,0,mo.ref.frozen>0||mo.ref.stop>0?0:Math.sin((mo.atk||0)*Math.PI));if(!mo.dead)arMonState(g,mo.ref,mo.x,mo.y,sz,now);if(!mo.dead){const pk=pileOf?pileOf(mo.ref).filter(x=>x!==mo.ref&&x.owner===mo.ref.owner):[];AR.pk=AR.pk||new WeakMap();pk.slice(0,16).forEach((o2,i)=>{let p=AR.pk.get(o2);
+        if(!p){const near=AR.mobs.find(b=>b.t.id===o2.id)||AR.mobs[0];if(near){p={x:near.x,y:near.y};AR.mobs.splice(AR.mobs.indexOf(near),1)}else{const L2=R()<.5;p={x:L2?-12:AR.W+12,y:50+R()*(AR.H-70)}}AR.pk.set(o2,p)}
+        const a=i*2.399+.6,r=24+Math.sqrt(i)*9,gx=me.x+Math.cos(a)*r*1.25,gy=me.y+Math.sin(a)*r*.5,dx2=gx-p.x,dy2=gy-p.y,d2=Math.hypot(dx2,dy2),mvg=d2>2;if(mvg){const sp=Math.min(d2,55*dt);p.x+=dx2/d2*sp;p.y+=dy2/d2*sp}
+        const atk2=!mvg&&!(o2.frozen>0||o2.stop>0)?Math.max(0,Math.sin(now/260+i*1.7)):0;arMon(g,{...o2,_face:me.x>=p.x?1:-1},p.x,p.y,1,false,mvg?(now/90+i)%7:0,atk2>.85?atk2:0);arBar(g,p.x,p.y+5,18,o2.cur/o2.hp,'#e85a4a');if(o2.frozen>0||o2.stop>0)arMonState(g,o2,p.x,p.y,10,now)});if(pk.length>24)arTxt(g,`+${pk.length-24}`,mo.x+40,mo.y-30,'#fff',10)}
       if(mo.hit>0){g.globalAlpha=mo.hit*.5*fade;g.fillStyle='#fff';g.beginPath();g.ellipse(mo.x,mo.y-sz*.2,sz,sz*.8,0,0,7);g.fill();g.globalAlpha=1}
       g.globalAlpha=fade;arTxt(g,`${mo.ref.n} Lv${mo.ref.lv}`,mo.x,mo.y-sz-10,mo.ref.mvp?'#ffd84a':'#fff',10);arBar(g,mo.x,mo.y+sz*.7+3,34,mo.ref.cur/mo.ref.hp,'#e85a4a');g.globalAlpha=1;
       if(me.lunge>.6&&needAmmo(wcls())){g.strokeStyle='#ffe9a8';g.lineWidth=2;g.beginPath();const p=1-(me.lunge-.6)/.4;g.moveTo(me.x+(mo.x-me.x)*p*.8,me.y-14+(mo.y-me.y)*p*.8);g.lineTo(me.x+(mo.x-me.x)*(p*.8+.12),me.y-14+(mo.y-me.y)*(p*.8+.12));g.stroke()}}}
