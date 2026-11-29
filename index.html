@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261130014629";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261130014926";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6091,7 +6091,15 @@ function arMon(g,t,x,y,a,big,mv,atk){{const r=arMonImg(g,t,x,y,a,big,atk);if(r)r
        g.fillStyle=ac;g.fillRect(-3.5,ry-20,8,8);g.fillStyle='#ff3a3a';g.fillRect(1,ry-17,3.5,1.2);g.fillStyle='#5a1a2a';O(-1,ry-22+Math.sin(now/250)*.5,1.6,3.5,'#5a1a2a');
        g.fillStyle='#4a1a22';g.beginPath();g.moveTo(-4,ry-11);g.lineTo(-12-Math.sin(now/220)*2,ry+1);g.lineTo(-3,ry);g.fill();
        const sw=(atk||0)*1.4;g.save();g.translate(5,ry-8);g.rotate(-.9+sw);L(0,0,0,-3,'#5a3a20',2);g.fillStyle='#b8bcc8';g.fillRect(-1.2,-18,2.6,15);g.fillStyle='#e8c040';g.fillRect(-3,-3.5,6,1.5);g.restore();break}
-     const big2=/血腥/.test(n),kc=big2?'#4a1e24':col;
+     if(/冰暴騎士/.test(n)){/* 狼人騎士：藍色毛、狼頭、冰刺大劍、紅色大盾 */const fc='#4a7ad0',fl='#8ab4ee',ar='#3a4a6a';g.save();g.scale(1.2,1.2);
+       L(-4,-10,-12,-4+Math.sin(now/220)*2,fc,3.5);legs2(-10,10,ar);g.fillStyle=ar;g.fillRect(-6,-23+bob*.4,12,13);g.fillStyle=fc;g.fillRect(-6,-24+bob*.4,12,3);for(let i=0;i<4;i++)g.fillRect(-6+i*3.2,-21+bob*.4,2,2);
+       const hy2=-28+bob*.4;O(0,hy2,5.5,5,fc);O(5,hy2+1.5,4,2.4,fl);g.fillStyle='#1a1a2a';g.fillRect(8.5,hy2+.6,1.5,1.2);for(const s2 of [-1,1]){g.fillStyle=fc;g.beginPath();g.moveTo(s2*2-1,hy2-3);g.lineTo(s2*3-1,hy2-10);g.lineTo(s2*4+1,hy2-3);g.fill()}
+       g.fillStyle='#ffe04a';g.fillRect(2,hy2-1.5,2,1.4);g.fillStyle='#fff';g.fillRect(5,hy2+3.6,.9,1.3);g.fillRect(7,hy2+3.6,.9,1.3);g.fillStyle=fl;for(let i=0;i<3;i++)g.fillRect(-6+i*2,hy2-5+i,1.4,2);
+       g.fillStyle='#a8282a';g.fillRect(-14,-25,10,19);g.strokeStyle='#e8c040';g.lineWidth=1.1;g.strokeRect(-14,-25,10,19);g.fillStyle='#e8c040';O(-9,-15.5,2,2,'#e8c040');
+       const sw=(atk||0)*1.4;g.save();g.translate(8,-15);g.rotate(.45+sw);L(0,0,0,-4,'#3a3a5a',2.2);g.fillStyle='#bfe8ff';g.beginPath();g.moveTo(-2.4,-4);g.lineTo(2.6,-4);g.lineTo(3.4,-14);g.lineTo(1.5,-26);g.lineTo(0,-30);g.lineTo(-1.5,-26);g.lineTo(-3.2,-14);g.fill();
+       g.fillStyle='#e8f8ff';for(const [x2,y2] of [[3,-10],[-3,-15],[3.2,-19],[-2.6,-22]]){g.beginPath();g.moveTo(x2,y2);g.lineTo(x2+Math.sign(x2)*3,y2-2.5);g.lineTo(x2,y2-3);g.fill()}g.fillStyle='rgba(255,255,255,.8)';if(Math.sin(now/250)>.6)g.fillRect(-.5,-24,1.4,1.4);g.fillStyle='#5a6a8a';g.fillRect(-4.5,-5,9,2);g.restore();g.restore();break}
+     const big2=/血腥/.test(n),kc=big2?'#4a1e24':col,lord=/領主/.test(n);
+     if(lord){g.fillStyle='#8a1a2a';g.beginPath();g.moveTo(-5,-22);g.lineTo(5,-22);g.lineTo(7+Math.sin(now/260),-2);g.lineTo(-11-Math.sin(now/260)*1.5,-3);g.fill();g.fillStyle='#e8c040';g.fillRect(-5,-23,10,1.5)}
      if(big2){g.save();g.scale(1.25,1.25)}
      human(kc,shade(kc,10),()=>{g.fillStyle=shade(kc,10);g.fillRect(-5,-31,10,8);g.fillStyle=big2?'#ff3a3a':'#222';g.fillRect(0,-28,5,1.3);O(-1,-34+Math.sin(now/250)*.5,1.5,3.5,/血腥|暗|元靈/.test(n)?'#b8282a':'#3a6ae8');
        if(big2){g.fillStyle='#2a1418';g.fillRect(-13,-26,10,20);g.strokeStyle='#8a6a3a';g.lineWidth=1.2;g.strokeRect(-13,-26,10,20);g.fillStyle='#8a2a2a';g.fillRect(-8.6,-23,1.4,14);g.fillRect(-11.5,-17,8,1.4)}
