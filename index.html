@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261201020159";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261201020741";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -2108,9 +2108,9 @@ const H4={
  IQ_FIRM_FAITH:{k:'buff',eff:L=>({hpP:2*L,res:8*L}),fd:L=>`堅定信念：Max HP +${2*L}%、RES +${8*L}`},
  IQ_SINCERE_FAITH:{k:'buff',eff:L=>({aspdA:(1+L)>>1,sureP:4*L}),fd:L=>`真誠信念：ASPD +${(1+L)>>1}、完全命中 +${4*L}%`},
  IQ_WILL_OF_FAITH:{k:'passive',peff:L=>wcls()==='knuckle'?{race:{不死:2+L,惡魔:2+L},resRace:{不死:L,惡魔:L}}:{},fd:L=>`信念意志：拿拳套時對不死、惡魔型物理傷害 +${2+L}%、受到傷害 −${L}%`},
- IQ_FIRST_FAITH_POWER:{k:'buff',fd:()=>'首章:信仰之力：聖裁者連擊的起手狀態（本遊戲不限制連擊順序）'},
- IQ_JUDGE:{k:'buff',fd:()=>'次章:審判者：聖裁者連擊的第二段狀態（本遊戲不限制連擊順序）'},
- IQ_THIRD_EXOR_FLAME:{k:'buff',fd:()=>'最終章:驅魔火焰：聖裁者連擊的最終段狀態（本遊戲不限制連擊順序）'},
+ IQ_FIRST_FAITH_POWER:{k:'buff',fd:()=>'首章:信仰之力：聖裁者連擊的第一段，讓次章系列技能可以使用'},
+ IQ_JUDGE:{k:'buff',fd:()=>'次章:審判者：聖裁者連擊的第二段，讓審判、終章系列技能可以使用'},
+ IQ_THIRD_EXOR_FLAME:{k:'buff',fd:()=>'最終章:驅魔火焰：聖裁者連擊的最終段，所有次章、終章技能都可以使用'},
  MT_M_MACHINE:{k:'passive',fd:()=>'製造裝置：製作機甲神匠的裝置（本遊戲不需要）'},
  MT_D_MACHINE:{k:'buff',sup:1,eff:L=>({def:200+50*L,res:20*L}),fd:L=>`啟動防禦裝置：DEF +${200+50*L}、RES +${20*L}`},
  MT_TWOAXEDEF:{k:'passive',peff:L=>{const w=W();if(!w||w.wc!=='axe'||!w.two)return{};const k=Math.min(10,L)-1;return{resSize:{小:[1,2,3,4,5,6,7,8,9,10][k],中:[2,3,5,6,8,9,11,12,14,15][k],大:[3,5,7,9,10,12,13,15,16,18][k]}}},fd:L=>`雙手斧防禦：拿雙手斧時受到小／中／大型物理傷害 −${[1,2,3,4,5,6,7,8,9,10][L-1]}／${[2,3,5,6,8,9,11,12,14,15][L-1]}／${[3,5,7,9,10,12,13,15,16,18][L-1]}%`},
@@ -2176,11 +2176,12 @@ const IT4={Device_M_Book:['i1000352','裝置製作書',1,20],Device_Capsule:['i1
 
 /* ----- 四轉狀態：技能施放後在自己身上或目標身上留下的狀態（照 rAthena 技能程式） ----- */
 const ST4S={DK_DRAGONIC_AURA:'SC_DRAGONIC_AURA',IG_GRAND_JUDGEMENT:'SC_SPEAR_SCAR',IG_SHIELD_SHOOTING:'SC_SHIELD_POWER',WH_CRESCIVE_BOLT:['SC_CRESCIVEBOLT',3],WH_WILD_WALK:'SC_WILD_WALK',IQ_MASSIVE_F_BLASTER:'SC_MASSIVE_F_BLASTER',
- MT_AXE_STOMP:'SC_AXE_STOMP',MT_RUSH_QUAKE:'SC_RUSH_QUAKE2',BO_MYSTERY_POWDER:'SC_MYSTERY_POWDER',SHC_CROSS_SLASH:'SC_WEAPONBLOCK_ON',SHC_IMPACT_CRATER:'SC_WEAPONBLOCK_ON',SHC_ETERNAL_SLASH:['SC_E_SLASH_COUNT',5],ABC_HIT_AND_SLIDING:'SC_CHASING',
+ MT_AXE_STOMP:'SC_AXE_STOMP',MT_RUSH_QUAKE:['SC_RUSH_QUAKE2',0,'d2'],ABC_ABYSS_DAGGER:'SC_ABYSS_DAGGER',BO_MYSTERY_POWDER:'SC_MYSTERY_POWDER',SHC_CROSS_SLASH:'SC_WEAPONBLOCK_ON',SHC_IMPACT_CRATER:'SC_WEAPONBLOCK_ON',SHC_ETERNAL_SLASH:['SC_E_SLASH_COUNT',5],ABC_HIT_AND_SLIDING:'SC_CHASING',
  SOA_TALISMAN_OF_BLUE_DRAGON:'SC_T_FIRST_GOD',SOA_TALISMAN_OF_WHITE_TIGER:'SC_T_SECOND_GOD',SOA_TALISMAN_OF_RED_PHOENIX:'SC_T_THIRD_GOD',SOA_TALISMAN_OF_BLACK_TORTOISE:'SC_T_FOURTH_GOD',SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS:'SC_T_FIFTH_GOD',
  SS_SHIMIRU:'SC_SHADOW_CLOCK',SS_TOKEDASU:'SC_SHADOW_CLOCK',SS_KUNAIKAITEN:'SC_SHADOW_CLOCK'};
 const ST4T={TR_SOUNDBLEND:'SC_SOUNDBLEND',IQ_OLEUM_SANCTUM:'SC_HOLY_OIL',IQ_FIRST_BRAND:'SC_FIRST_BRAND',IQ_SECOND_FLAME:'SC_SECOND_BRAND',IQ_SECOND_FAITH:'SC_SECOND_BRAND',IQ_SECOND_JUDGEMENT:'SC_SECOND_BRAND',
- SS_KUNAIWAIKYOKU:'SC_NIGHTMARE',SS_KAGEGARI:'SC_NIGHTMARE',SS_FUUMASHOUAKU:'SC_NIGHTMARE',SS_ANTENPOU:'SC_NIGHTMARE'};
+ SS_KUNAIWAIKYOKU:'SC_NIGHTMARE',SS_KAGEGARI:'SC_NIGHTMARE',SS_FUUMASHOUAKU:'SC_NIGHTMARE',SS_ANTENPOU:'SC_NIGHTMARE',
+ MT_RUSH_QUAKE:'SC_RUSH_QUAKE1',HN_JACK_FROST_NOVA:['SC_MISTYFROST','d2'],HN_GROUND_GRAVITATION:['SC_GROUNDGRAVITY','d2'],HN_SHIELD_CHAIN_RUSH:['SC_SHIELDCHAINRUSH','d2'],SHC_FATAL_SHADOW_CROW:'SC_DARKCROW',SH_HOWLING_OF_CHUL_HO:'SC_HOGOGONG'};
 const ST4END={IQ_THIRD_PUNISH:'SC_SECOND_BRAND',IQ_THIRD_FLAME_BOMB:'SC_SECOND_BRAND',IQ_THIRD_CONSECRATION:'SC_SECOND_BRAND',SS_KAGEAKUMU:'SC_NIGHTMARE',SS_HITOUAKUMU:'SC_NIGHTMARE',SS_ANKOKURYUUAKUMU:'SC_NIGHTMARE',TR_ROSEBLOSSOM:'SC_SOUNDBLEND'};
 /* 四轉的異常狀態（官方 HANDICAPSTATE 系列，換成本遊戲對應的異常） */
 const HC4={DK_SERVANT_W_PHANTOM:['blind',L=>30+10*L],ABC_UNLUCKY_RUSH:['curse',L=>30+10*L],EM_CONFLAGRATION:['burning',()=>3],EM_DIAMOND_STORM:['freeze',()=>5],EM_LIGHTNING_LAND:['stun',()=>3],EM_TERRA_DRIVE:['stone',()=>5],EM_VENOM_SWAMP:['poison',()=>3],
@@ -2202,14 +2203,30 @@ const scar4=t=>{if(!t||!t.scar4)return 1;t.scar4=t.scar4.filter(x=>x>S.clock);re
 const scarAdd4=t=>{const L=buffLvC('SHC_ENCHANTING_SHADOW');if(L&&t&&R()*100<L){(t.scar4=t.scar4||[]).push(S.clock+(d4a((DB4.SHC_ENCHANTING_SHADOW||{}).d2,L)||10000));if(t.scar4.length>50)t.scar4.shift()}};
 /* 天地神靈等狀態在能力值上的效果 */
 function st4Eff(){const e={};if(st4On('SC_SHADOW_CLOCK')){const o={};for(const k of ['無','水','地','火','風','毒','聖','暗','幽靈','不死'])o[k]=15;e.resEle=o}
-  if(st4On('SC_WILD_WALK'))e.flee=50;return e}
+  if(st4On('SC_WILD_WALK'))e.flee=50+50*S.st4.SC_WILD_WALK.lv;
+  if(st4On('SC_RUSH_QUAKE2')){const v=5*S.st4.SC_RUSH_QUAKE2.lv;e.shortP=v;e.longP=v}
+  if(st4On('SC_CLIMAX_DES_HU')){e.mEle={風:30};e.matk=100}
+  if(st4On('SC_CLIMAX_CRYIMP')){e.resEle=Object.assign(e.resEle||{},{水:((e.resEle||{}).水||0)+30});e.mEle=Object.assign(e.mEle||{},{水:30});e.def=300;e.mdef=100}
+  return e}
 /* 施放後的狀態處理（自己的狀態在下一次判斷前生效，所以不會加成這一次） */
 function flush4(){const p=S.p4;if(!p)return;S.p4=null;const {c,L,t}=p,db=DB4[c]||{},ms=Math.max(1000,d4a(db.d1,L)||d4a(db.d2,L)||10000);
-  const ss=ST4S[c];if(ss){if(Array.isArray(ss))st4Set(ss[0],L,ms,ss[1]);else st4Set(ss,L,ms)}
+  const ms2=Math.max(1000,d4a(db.d2,L)||ms);const ss=ST4S[c];if(ss){if(Array.isArray(ss))st4Set(ss[0],L,ss[2]==='d2'?ms2:ms,ss[1]);else st4Set(ss,L,ms)}
+  /* 魔力巔峰 Lv4：毀滅颶風、水晶衝擊改成給自己狀態 */
+  if(buffLvC('AG_CLIMAX')===4){if(c==='AG_DESTRUCTIVE_HURRICANE')st4Set('SC_CLIMAX_DES_HU',L,ms2);if(c==='AG_CRYSTAL_IMPACT')st4Set('SC_CLIMAX_CRYIMP',L,ms2)}
   if(c==='SKE_RISING_SUN'||c==='SKE_RISING_MOON'){const A=c==='SKE_RISING_SUN'?SUN4:MOON4;const n=!A.some(st4On)?A[0]:!st4On(A[1])&&!st4On(A[2])?A[1]:!st4On(A[2])?A[2]:null;if(n)st4Set(n,L,ms)}
   if(c==='SKE_TWINKLING_GALAXY')st4Set('SC_GALAXY4',L,d4a((U4[c]||{}).d1,L)||3500);
   if(c==='SS_FOUR_CHARM'&&S.charm){const m={'火':'SC_FIRE_CHARM_POWER','水':'SC_WATER_CHARM_POWER','地':'SC_GROUND_CHARM_POWER','風':'SC_WIND_CHARM_POWER'}[S.charm.ele];if(m)st4Set(m,L,ms)}
-  if(t){const tt=ST4T[c];if(tt)tSet4(t,tt,ms);const te=ST4END[c];if(te&&t.sc4)delete t.sc4[te]}}
+  if(t){const tt=ST4T[c];if(tt){if(Array.isArray(tt))tSet4(t,tt[0],tt[1]==='d2'?ms2:ms,L);else tSet4(t,tt,ms,c==='SHC_FATAL_SHADOW_CROW'?Math.max(1,SLC('GC_DARKCROW')):L)}
+    if(buffLvC('AG_CLIMAX')===4){if(c==='AG_VIOLENT_QUAKE')tSet4(t,'SC_CLIMAX_EARTH',ms2,L);if(c==='AG_ALL_BLOOM')tSet4(t,'SC_CLIMAX_BLOOM',ms2,L)}
+    const te=ST4END[c];if(te&&t.sc4)delete t.sc4[te]}}
+/* 目標身上的四轉狀態讓受到的傷害增加（照 rAthena battle.cpp） */
+function tMul4(t,ele,kind){let m=1;const on=n=>t.sc4[n]>S.clock;
+  if(kind==='w'&&on('SC_RUSH_QUAKE1'))m*=1.5;
+  if(kind==='w'&&on('SC_HOLY_OIL')&&RANGED.has(wcls()))m*=1+.03*(t.sc4L.SC_HOLY_OIL||1);
+  if(on('SC_GROUNDGRAVITY'))m*=1.1;if(on('SC_SHIELDCHAINRUSH'))m*=1.1;
+  if(kind==='w'&&on('SC_DARKCROW')&&!RANGED.has(wcls())){const b=30*(t.sc4L.SC_DARKCROW||1);m*=1+((t.boss||t.mvp)?b/2:b)/100}
+  if(ele==='水'&&on('SC_MISTYFROST'))m*=1.15;if(ele==='火'&&on('SC_CLIMAX_BLOOM'))m*=2;if(ele==='地'&&on('SC_CLIMAX_EARTH'))m*=2;
+  return m}
 const scV=(n,v)=>{flush4();if(n==='SC_INTENSIVE_AIM_COUNT')return buffOnC('NW_INTENSIVE_AIM')?Math.min(10,S.aim4||0):0;if(n==='SC_CHARGINGPIERCE_COUNT')return buffOnC('DK_CHARGINGPIERCE')?(S.cp4||0):0;
   if(n==='SC_GIANTGROWTH')return S.rb&&(S.rb.RK_GIANTGROWTH||0)>S.clock?1:0;
   if(S.st4&&S.st4[n]&&S.st4[n].u>S.clock)return S.st4[n].lv;const c=SC4[n];if(!c)return 0;return buffLvC(c)};
@@ -2232,14 +2249,14 @@ const NEED4={IQ_FIRST_FAITH_POWER:()=>!buffOnC('IQ_JUDGE')&&!buffOnC('IQ_THIRD_E
  SS_FOUR_CHARM:()=>!!(S.charm&&S.charm.n>0),TR_RETROSPECTION:()=>false};
 const NEED4T={IQ_SECOND_FLAME:t=>tscV(t,'SC_FIRST_BRAND')||tscV(t,'SC_SECOND_BRAND'),IQ_SECOND_FAITH:t=>tscV(t,'SC_FIRST_BRAND')||tscV(t,'SC_SECOND_BRAND'),IQ_SECOND_JUDGEMENT:t=>tscV(t,'SC_FIRST_BRAND')||tscV(t,'SC_SECOND_BRAND'),
  IQ_THIRD_PUNISH:t=>tscV(t,'SC_SECOND_BRAND'),IQ_THIRD_FLAME_BOMB:t=>tscV(t,'SC_SECOND_BRAND'),IQ_THIRD_CONSECRATION:t=>tscV(t,'SC_SECOND_BRAND'),
- DK_SERVANT_W_PHANTOM:t=>tscV(t,'SC_SERVANT_SIGN'),DK_SERVANT_W_DEMOL:t=>tscV(t,'SC_SERVANT_SIGN')};
+ DK_SERVANT_W_PHANTOM:t=>tscV(t,'SC_SERVANT_SIGN'),SH_HOGOGONG_STRIKE:t=>tscV(t,'SC_HOGOGONG'),DK_SERVANT_W_DEMOL:t=>tscV(t,'SC_SERVANT_SIGN')};
 const NEED4TXT={IQ_POWERFUL_FAITH:'三種信念同時只能有一種',IQ_FIRM_FAITH:'三種信念同時只能有一種',IQ_SINCERE_FAITH:'三種信念同時只能有一種',IQ_FIRST_FAITH_POWER:'和次章、最終章互斥（依序施放）',CD_RELIGIO:'和神龜沙雕節不能同時存在',CD_BENEDICTUM:'和神龜海洋慶典不能同時存在',SH_SANDY_FESTIVAL_OF_KI_SUL:'和全心奉獻不能同時存在',SH_MARINE_FESTIVAL_OF_KI_SUL:'和祝福讚歌不能同時存在',IQ_JUDGE:'要先有「首章:信仰之力」（施放後首章結束）',IQ_THIRD_EXOR_FLAME:'要先有「次章:審判者」',IG_GUARDIAN_SHIELD:'要在防禦架式中',IG_REBOUND_SHIELD:'要在防禦架式中',IG_ULTIMATE_SACRIFICE:'要在防禦架式中，且 HP 90% 以上',
  IG_GRAND_JUDGEMENT:'要在攻擊架式中',IG_OVERSLASH:'要在攻擊架式中',IG_RADIANT_SPEAR:'要在攻擊架式中',IG_IMPERIAL_CROSS:'要在攻擊架式中',SHC_ETERNAL_SLASH:'要先用十字斬擊或衝擊隕坑（或武器格擋成功）',SHC_POTENT_VENOM:'要在致命毒藥塗佈中',
  BO_DUST_EXPLOSION:'要先用神秘粉末',IQ_BLAZING_FLAME_BLAST:'要在爆氣狀態中',SKE_SKY_SUN:'要在天氣地神中',SKE_SKY_MOON:'要在天氣地神中',SKE_STAR_LIGHT_KICK:'要在天氣地神中',
  IQ_SECOND_FAITH:'要有信仰狀態，且目標身上有烙印',IQ_THIRD_PUNISH:'要有信仰狀態，且目標身上有次章烙印',IQ_SECOND_JUDGEMENT:'要有審判者狀態，且目標身上有烙印',IQ_THIRD_CONSECRATION:'要有審判者狀態，且目標身上有次章烙印',IQ_SECOND_FLAME:'要有驅魔火焰狀態，且目標身上有烙印',IQ_THIRD_FLAME_BOMB:'要有驅魔火焰狀態，且目標身上有次章烙印',
  SKE_NOON_BLAST:'要先用天地一陽（第 1、2 次）',SKE_SUNSET_BLAST:'要先用天地一陽（第 2、3 次）',SKE_MIDNIGHT_KICK:'要先用天地一月（第 1、2 次）',SKE_DAWN_BREAK:'要先用天地一月（第 2、3 次）',SKE_STAR_BURST:'要在天地萬星的範圍內（用完會消失）',SKE_STAR_CANNON:'要在天地萬星的範圍內（用完會消失）',
  SOA_SOUL_GATHERING:'要在靈魂蓄積中',SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS:'要先用玄武符或四方五行陣',SH_TEMPORARY_COMMUNION:'要學會任一個靈物交流',EM_PSYCHIC_STREAM:'能量外套中不能用',SS_FOUR_CHARM:'身上要有符（陰陽術）',
- DK_SERVANT_W_PHANTOM:'目標要有死侍武器-標記',DK_SERVANT_W_DEMOL:'目標要有死侍武器-標記'};
+ DK_SERVANT_W_PHANTOM:'目標要有死侍武器-標記',SH_HOGOGONG_STRIKE:'目標要有鐵虎咆哮的狀態',DK_SERVANT_W_DEMOL:'目標要有死侍武器-標記'};
 const need4Ok=(c,t)=>{flush4();const f=NEED4[c];if(f&&!f())return false;const g=NEED4T[c];if(g&&t&&!g(t))return false;return true};
 /* 死侍武器：召喚時 5 把，之後每隔一段時間補 1 把（最多 5 把） */
 const svbTick=(L,ms)=>{const iv=d4a((DB4.DK_SERVANTWEAPON||{}).d2,L)||2500;S.svbT=(S.svbT||0)+ms;while(S.svbT>=iv){S.svbT-=iv;S.svb=Math.min(5,(S.svb||0)+1)}};
@@ -2339,11 +2356,18 @@ Object.assign(H4,{
  BO_BIONIC_PHARMACY:{k:'passive',fd:()=>'仿生配藥：官方是製作生命締造者的瓶子；本遊戲的瓶子在道具商人買'},
  BO_THE_WHOLE_PROTECTION:{k:'buff',pw:1,eff:()=>({noBreak:1}),fd:()=>'全體化學保護：全隊裝備不會被破壞；消耗高級護貝藥 3'},
  BO_ADVANCE_PROTECTION:{k:'buff',sup:1,eff:()=>({noBreak:1}),fd:()=>'全影化學保護：影子裝備不會被破壞；消耗高級護貝藥 1'},
- EM_ELEMENTAL_SPIRIT_M:{k:'passive',fd:L=>`元素鬥志精熟：召喚元素的效果 +${L*10}%（本遊戲召喚元素已計入）`},
+ EM_ELEMENTAL_SPIRIT_M:{k:'passive',fd:L=>`元素鬥志精熟：強化召喚出來的元素精靈（官方沒有公開數值，rAthena 也沒有實作，所以沒有額外效果）`},
 });
 for(const c in SUM4){const s=SUM4[c];H4[c]={k:'buff',sum4:1,eff:()=>s.boost?{skAtk:s.boost}:{},tick:(L,ms)=>sumTick(c,L,ms),fd:L=>`召喚 ${s.n}：${s.heal?'每 5 秒替全隊恢復 Max HP 10%、Max SP 3%':`每 ${(s.ad*2/1000).toFixed(2)} 秒攻擊目標一次（ATK = 2×你的素質攻擊 + ${s.bio?'':'200 + '}600×${s.bio?'仿生':'ABR'}精熟${s.inf?' + 2000':''}）${s.sk?`，每 5 秒施放 ${s.sk}% 技能`:''}`}${s.boost?'；召喚中強化：'+Object.keys(s.boost).map(k=>(SK[(SKBY[k]||[])[0]]||{}).n||k).join('、')+' ×2':''}`}}
 
 function usRev4(){const id=(SKBY.IG_ULTIMATE_SACRIFICE||[]).find(buffOn);if(!id)return false;delete S.buffs[id];EBV++;const d=D();S.hp=d.maxHp;S.sp=d.maxSp;S.sts={};log('skill','終極犧牲發動！HP、SP 全滿復活。');return true}
+
+/* 魔力巔峰 Lv4：這幾招不造成傷害，改成給狀態 */
+const CLX4=new Set(['AG_DESTRUCTIVE_HURRICANE','AG_CRYSTAL_IMPACT','AG_VIOLENT_QUAKE','AG_ALL_BLOOM']);
+/* 防盾之力（帝國聖衛軍的盾牌射擊）強化三轉盾牌技能；深淵匕首強化致命威脅（照 rAthena 技能程式） */
+const MULW4={PA_SHIELDCHAIN:L=>st4On('SC_SHIELD_POWER')?[LVM(14*L*SLC('IG_SHIELD_MASTERY')),1.5]:null,LG_SHIELDPRESS:L=>st4On('SC_SHIELD_POWER')?[LVM(15*L*SLC('IG_SHIELD_MASTERY')),1]:null,
+ LG_EARTHDRIVE:L=>st4On('SC_SHIELD_POWER')?[LVM(37*L*SLC('IG_SHIELD_MASTERY')),1]:null,SC_FATALMENACE:L=>st4On('SC_ABYSS_DAGGER')?[LVM(30*L),1]:null};
+function wrap4(s){const f=MULW4[s.c];if(!f||s.w4)return;s.w4=1;const m0=s.mul;s.mul=L=>{const b=m0(L),x=f(L);return x?(b+x[0])*x[1]:b}}
 
 const gunT=()=>{const w=W();if(!w||w.wc!=='gun')return'';const n=w.n||'';return /霰彈/.test(n)?'shotgun':/格林|加特林|機槍/.test(n)?'gatling':/榴彈|發射器/.test(n)?'grenade':/來福|步槍|狙擊/.test(n)?'rifle':'revolver'};
 const SH4=()=>S.eq.shield&&ITEMS[baseOf(S.eq.shield)]||null;
@@ -2381,7 +2405,7 @@ function proc4(d,t){let L;scarAdd4(t);
       const hc=dd.hit||db.hit||1,hits0=hc>1?hc:1,dot=DOT4.has(c),aoe=(dd.fl||[]).includes('Splash')||(db.fl||[]).includes('Splash')||d4a(dd.sa||db.sa,1)>0||db.tt==='Ground';
       const rc2=rc==='EB'?null:rc;const rf=(L,t,d)=>rc==='EB'?rTot4(ebPick(),L,t,d):rTot4(rc2,L,t,d);
       const nh=L=>hits0*(dot?ticks4(c,L):1);
-      const o=Object.assign(base,{k:magic?'magic':'atk',mul:()=>1,mulT:(t,L)=>rf(L,t,D())/100,hits:L=>nh(L),rng:L=>{const r=d4a(db.rng||dd.rng,L);return r>2?r:2}});
+      const o=Object.assign(base,{k:magic?'magic':'atk',mul:()=>1,mulT:(t,L)=>CLX4.has(c)&&buffLvC('AG_CLIMAX')===4?0:rf(L,t,D())/100,hits:L=>c==='SHC_ETERNAL_SLASH'?Math.max(1,scV('SC_E_SLASH_COUNT')):nh(L),rng:L=>{const r=d4a(db.rng||dd.rng,L);return r>2?r:2}});
       if(aoe)o.aoe=1;const el=rc==='EB'?null:dd.ele||db.ele;if(el&&E4[el])o.ele=E4[el];if(rc==='EB'){o.eb4=1;o.ele='火'}if(ELE4F[c]){o.ef4=ELE4F[c];o.ele0=o.ele}
       if((dd.fl||[]).includes('IgnoreDefense'))o.nodef=1;
       o.fd=L=>{let v=0;try{v=Math.round(rf(L,T4D,D()))}catch(e){}const n=nh(L);return `${nm}：${aoe?'範圍':''}${o.ele?o.ele+'屬性':''}${magic?'魔法':'物理'}攻擊，倍率約 ${fmt(v)}%${n>1?` × ${n} 下${dot?`（持續 ${(d4a((U4[c]||{}).d1,L)/1000).toFixed(1)} 秒）`:''}`:''}${FOLLOW4[c]?'，另有追加攻擊':''}${HC4[c]?`；${typeof HC4[c][1]==='function'?HC4[c][1](L):HC4[c][1]}% 讓目標${STN_[HC4[c][0]]||(HC4[c][0]==='burning'?'燃燒':HC4[c][0])}`:''}（照官方公式，依目前素質與 Base Lv 計算）${o.nodef?'；無視防禦':''}`+apTxt(L)+itTxt(L)+needTxt()};
@@ -2444,6 +2468,7 @@ skHook();
 for(const id in SK){const s=SK[id];if(XD[s.c]&&XD[s.c].cd&&!s.cd)s.cd=xa(s.c,'cd')}
 for(const id in SK){const s=SK[id];if(s.es)Object.defineProperty(s,'ele',{get(){return S&&S.buffs?D().wele:'無'},configurable:true})}
 for(const id in SK){const s=SK[id];if(s.eb4)Object.defineProperty(s,'ele',{get(){return S&&S.buffs?EB4[ebPick()][2]:'火'},configurable:true});if(s.ef4){const f=s.ef4,e0=s.ele0;Object.defineProperty(s,'ele',{get(){return (S&&S.buffs&&f())||e0},configurable:true})}}
+setTimeout(()=>{for(const id in SK)wrap4(SK[id])},0);
 for(const id in SK){const s=SK[id];if(s.c&&RNGC[s.c])s.rng=RNGC[s.c];if(s.fd&&!s.ni)s.d=L=>s.fd(L)+(s.sp?`；SP ${s.sp(L)}`:'')+(s.cast&&s.cast(L)?`；詠唱 ${(s.cast(L)/1000).toFixed(1)} 秒`:'')}
 const wRange=()=>{const w=wcls();if(S.job==='summoner'&&SLC('SU_SOULATTACK'))return 9;return w==='bow'?5+SL('vulture'):w==='gun'?9+SL('snake'):(w==='whip'||w==='instrument'||w==='spear')?2:1};
 const skRange=(s,L)=>s.k==='field'&&['snare','skid','sleep','ftrap','shock'].includes(s.f)?(target&&!target.chase?(SLC('HT_SPRINGTRAP')&&SLC('HT_FALCON')?9:0):99):s.rng?s.rng(L):(s.k==='magic'||s.k==='debuff'||s.k==='field')?9:(s.need&&s.need.some(w=>w==='bow'||w==='gun'))?wRange():Math.min(wRange(),2);
@@ -2880,7 +2905,7 @@ const _IH=new WeakMap();const invHas=(tag,f)=>{invTrack(S);const st=_IV.get(S.in
 const weight=()=>{invTrack(S);const st=_IV.get(S.inv);let w=st&&st.w;if(w==null){w=0;for(const k in S.inv){let x=_WK.get(k);if(x===undefined){x=ITEMS[k]?.w||0;_WK.set(k,x)}w+=x*S.inv[k]}if(st)st.w=w}if(S.ammo.id)w+=ITEMS[S.ammo.id].w*S.ammo.n;return w};
 const wPct=d=>Math.floor(weight()/(d||D()).maxW*100);
 const _wt=new WeakMap();const wPctT=d=>{const c=_wt.get(S);if(c&&c.ev===EBV&&S.clock>=c.ck&&S.clock-c.ck<1000)return c.v;const v=wPct(d);_wt.set(S,{v,ev:EBV,ck:S.clock});return v};
-const canWield=(it,job)=>{job=job||S.job;if(it.lv&&S.lv<it.lv)return false;if(it.up&&!(S.trans||String(job).startsWith('t_')))return false;if(it.sex&&C().look.g!==it.sex)return false;if(it.slot==='weapon'&&(it.wc==='other'||!JOBS[job].w.includes(it.wc)))return false;if(/^super_novice/.test(job)&&S.lv>=90&&/^head/.test(it.slot||'')&&buffOnC('SL_SUPERNOVICE'))return true;if(it.j3&&!(JOBS[job]&&JOBS[job].tier===4))return false;if(job==='summoner')return !it.jobs||it.jobs.includes('summoner')||it.slot!=='weapon'&&it.jobs.length>=20;return !it.jobs||it.jobs.includes(job)||it.jobs.includes(job2(job))};
+const canWield=(it,job)=>{job=job||S.job;if(it.lv&&S.lv<it.lv)return false;if(it.up&&!(S.trans||String(job).startsWith('t_')||(JOBS[job]&&JOBS[job].four)))return false;if(it.sex&&C().look.g!==it.sex)return false;if(it.slot==='weapon'&&(it.wc==='other'||!JOBS[job].w.includes(it.wc)))return false;if(/^super_novice/.test(job)&&S.lv>=90&&/^head/.test(it.slot||'')&&buffOnC('SL_SUPERNOVICE'))return true;if(it.j3&&!(JOBS[job]&&JOBS[job].tier===4))return false;const j4=JOBS[job]&&JOBS[job].four?PARENT[job]:null;if(job==='summoner'||j4==='summoner')return !it.jobs||it.jobs.includes('summoner')||it.jobs.includes(job)||it.slot!=='weapon'&&it.jobs.length>=20;return !it.jobs||it.jobs.includes(job)||it.jobs.includes(job2(job))||(j4&&it.jobs.includes(j4))};
 const DCP=[0,7,9,11,13,15,17,19,21,23,24];
 const dcPct=()=>Math.max(DCP[SL('discount')]||0,SLC('RG_COMPULSION')?5+4*SLC('RG_COMPULSION'):0);
 const dcSrc=()=>{const a=DCP[SL('discount')]||0,b=SLC('RG_COMPULSION')?5+4*SLC('RG_COMPULSION'):0;return b>a?`強迫折扣 Lv ${SLC('RG_COMPULSION')}`:`低價買入 Lv ${SL('discount')}`};
@@ -3214,7 +3239,7 @@ function maintainBuffs(d){
     else log('skill',`施放 ${sk.n} Lv ${lv}。`);return true}
   return false
 }
-const canUseBP=k=>{const it=ITEMS[k];return !!it&&(!it.lv||S.lv>=it.lv)&&(!it.jobs||it.jobs.includes(S.job)||it.jobs.includes(job2(S.job)))};
+const canUseBP=k=>{const it=ITEMS[k];return !!it&&(!it.lv||S.lv>=it.lv)&&(!it.jobs||it.jobs.includes(S.job)||it.jobs.includes(job2(S.job))||(J().four&&it.jobs.includes(PARENT[S.job])))};
 function eatFood(k,quiet){const it=ITEMS[k];if(!it||it.t!=='food'||!(S.inv[k]>0))return false;const id='food_'+it.fst;
   if(buffOn(id)&&S.buffs[id].lv>it.fv)return false;useI(k,1);if(!S.inv[k])delete S.inv[k];S.buffs[id]={lv:it.fv,until:S.clock+it.dur*1000,n:it.n};
   log('skill',`吃了 ${it.n}，${it.fst.toUpperCase()} +${it.fv}（${Math.round(it.dur/60)} 分鐘）。`);dirty=true;return true}
@@ -3309,12 +3334,12 @@ function physDmg(d,t,mul,ele,flat,opt){opt=opt||{};
   if(d.oref&&!pure)dmg+=Math.floor(R()*(d.oref+1));
   if(buffOnC('LK_AURABLADE'))dmg+=20*buffLvC('LK_AURABLADE');
   dmg*=(nocard?1:modMul(d,t))*zoneMul(ele||d.wele);
-  if(d.patk)dmg*=1+d.patk/100;{const tr=tRes4(t);if(tr)dmg*=1-resRed(tr*(1-Math.min(100,d.E.resPen||0)/100))}if(t.scar4)dmg*=scar4(t);
+  if(d.patk)dmg*=1+d.patk/100;{const tr=tRes4(t);if(tr)dmg*=1-resRed(tr*(1-Math.min(100,d.E.resPen||0)/100))}if(t.scar4)dmg*=scar4(t);if(t.sc4)dmg*=tMul4(t,ele||d.wele,'w');
   if(d.E.drain&&dmg>0)S.hp=Math.min(d.maxHp,S.hp+dmg*d.E.drain/100);
   if(d.E.hpDrain&&dmg>0)for(const [ch,pc] of d.E.hpDrain)if(R()*100<ch){const g=Math.floor(dmg*pc/100);if(g>0)S.hp=Math.min(d.maxHp,S.hp+g)}
   return{dmg:Math.max(em<=0?0:1,Math.round(dmg))}
 }
-function magDmg(d,t,mul,ele){if(ele==='聖'&&t.deb&&t.deb.oratio)mul*=1.2;if(ele==='毒'&&t.deb&&t.deb.venomI)mul*=1.5;let m=(buffOnC('WL_RECOGNIZEDSPELL')?d.matkMax:d.matkMin+R()*(d.matkMax-d.matkMin))*mul;if(ele==='幽靈'&&buffOnC('WL_TELEKINESIS_INTENSE'))m*=1+.4*buffLvC('WL_TELEKINESIS_INTENSE');{const i=insOn();if(i&&i[1]===3&&i[0]===ele)m+=(buffOnC('WL_RECOGNIZEDSPELL')?d.matkMax:(d.matkMin+d.matkMax)/2)*.25}{const ig=1-Math.min(100,((d.E.ignMdef||{})[(t.boss||t.mvp)?'b':'n']||0)+((d.E.ignMdefR||{})[t.race]||0))/100;m=m*(100-t.mdef*ig)/100-(t.smdef||0)*ig}m*=eMul(ele,t.ele)*mModMul(d,t,ele)*zoneMul(ele)*(1+(d.smatk||0)/100)*(1-resRed(tMres4(t)*(1-Math.min(100,d.E.mresPen||0)/100)))*(t.scar4?scar4(t):1);return Math.max(0,Math.round(m))}
+function magDmg(d,t,mul,ele){if(ele==='聖'&&t.deb&&t.deb.oratio)mul*=1.2;if(ele==='毒'&&t.deb&&t.deb.venomI)mul*=1.5;let m=(buffOnC('WL_RECOGNIZEDSPELL')?d.matkMax:d.matkMin+R()*(d.matkMax-d.matkMin))*mul;if(ele==='幽靈'&&buffOnC('WL_TELEKINESIS_INTENSE'))m*=1+.4*buffLvC('WL_TELEKINESIS_INTENSE');{const i=insOn();if(i&&i[1]===3&&i[0]===ele)m+=(buffOnC('WL_RECOGNIZEDSPELL')?d.matkMax:(d.matkMin+d.matkMax)/2)*.25}{const ig=1-Math.min(100,((d.E.ignMdef||{})[(t.boss||t.mvp)?'b':'n']||0)+((d.E.ignMdefR||{})[t.race]||0))/100;m=m*(100-t.mdef*ig)/100-(t.smdef||0)*ig}m*=eMul(ele,t.ele)*mModMul(d,t,ele)*zoneMul(ele)*(1+(d.smatk||0)/100)*(1-resRed(tMres4(t)*(1-Math.min(100,d.E.mresPen||0)/100)))*(t.scar4?scar4(t):1)*(t.sc4?tMul4(t,ele,'m'):1);return Math.max(0,Math.round(m))}
 
 /* 怪物技能與異常狀態 */
 const NPCN={NPC_POISON:'毒攻擊',NPC_BLINDATTACK:'黑暗攻擊',NPC_SILENCEATTACK:'沉默攻擊',NPC_STUNATTACK:'暈眩攻擊',NPC_PETRIFYATTACK:'石化攻擊',NPC_CURSEATTACK:'詛咒攻擊',
@@ -3987,9 +4012,11 @@ function gainExp(be,je){
   if(up){EBV++;const d=D();S.hp=d.maxHp;S.sp=d.maxSp;autoAlloc();dirty=true;
     const c=C();if(c.stopLv&&S.lv>=c.stopLv)stop(`到達 Base Lv ${c.stopLv}`);else if(c.stopJlv&&S.jlv>=c.stopJlv)stop(`到達 Job Lv ${c.stopJlv}`)}
 }
-function autoAlloc(){EBV++;const a=C().alloc;if(!a.on)return;let n=0;
-  for(let guard=0;guard<500;guard++){const r=a.rules.find(r=>S.st[r.st]<Math.min(statMax(),r.to));if(!r)break;const cost=statCost(S.st[r.st]);if(S.pts<cost)break;S.pts-=cost;S.st[r.st]++;n++}
-  if(n)log('sys',`自動配點：分配了 ${n} 點屬性。`)}
+function autoAlloc(){EBV++;const a=C().alloc;if(!a.on)return;let n=0,m=0;const isT=r=>TRAITS.includes(r.st);
+  for(let guard=0;guard<500;guard++){const r=a.rules.find(r=>!isT(r)&&S.st[r.st]<Math.min(statMax(),r.to));if(!r)break;const cost=statCost(S.st[r.st]);if(S.pts<cost)break;S.pts-=cost;S.st[r.st]++;n++}
+  /* 四轉特性素質：照規則順序，每點花 1 特性點 */
+  if(is4th())for(let guard=0;guard<500;guard++){S.tr=S.tr||{};const r=a.rules.find(r=>isT(r)&&(S.tr[r.st]||0)<Math.min(TRAITMAX(),r.to));if(!r||!((S.tpts||0)>0))break;S.tr[r.st]=(S.tr[r.st]||0)+1;S.tpts--;m++}
+  if(n||m)log('sys',`自動配點：分配了${n?` ${n} 點屬性`:''}${n&&m?'、':''}${m?` ${m} 點特性素質`:''}。`)}
 
 /* 回城 */
 let townQ=null;
@@ -5843,7 +5870,7 @@ function autoView(){
   // 道具處理
   const known=[...new Set([...Object.keys(S.inv).filter(k=>S.inv[k]>0),...mapMonsX(map).flatMap(m=>m.drops.map(x=>x[0]))])].filter(k=>ITEMS[k].t!=='tool');
   const ihRows=known.map(k=>{const h=ih(k);return `<tr><td>${IN(k)}</td><td class="c"><input type="checkbox" data-ih="${k}|pick" ${h.pick?'checked':''} aria-label="撿"></td><td><select data-ih="${k}|act"><option value="none" ${h.act==='none'?'selected':''}>不處理</option><option value="sell" ${h.act==='sell'?'selected':''}>賣 ${ocPct()?fmt(ITEMS[k].sell)+'⇒':''}${fmt(priceSell(k))}z</option><option value="store" ${h.act==='store'?'selected':''}>存</option></select></td><td><input type="number" min="0" inputmode="numeric" data-ih="${k}|keep" value="${h.keep}" aria-label="保留數量" style="width:4.2em;padding:3px 4px"></td></tr>`}).join('');
-  const allocRows=c.alloc.rules.map((r,i)=>`<tr><td>${i+1}</td><td>${cS(`alloc.rules.${i}.st`,STN.map(s=>[s,s.toUpperCase()]))}</td><td>${cN(`alloc.rules.${i}.to`,60)}</td><td class="r"><span class="btns" style="justify-content:flex-end"><button type="button" class="sm" data-a="amv" data-k="${i}" data-n="-1">▲</button><button type="button" class="sm" data-a="amv" data-k="${i}" data-n="1">▼</button><button type="button" class="sm" data-a="adel" data-k="${i}">✕</button></span></td></tr>`).join('');
+  const allocRows=c.alloc.rules.map((r,i)=>`<tr><td>${i+1}</td><td>${cS(`alloc.rules.${i}.st`,[...STN.map(s=>[s,s.toUpperCase()]),...(is4th()||TRAITS.includes(r.st)?TRAITS.map(s=>[s,TRN[s]+'（特性）']):[])])}</td><td>${cN(`alloc.rules.${i}.to`,60)}</td><td class="r"><span class="btns" style="justify-content:flex-end"><button type="button" class="sm" data-a="amv" data-k="${i}" data-n="-1">▲</button><button type="button" class="sm" data-a="amv" data-k="${i}" data-n="1">▼</button><button type="button" class="sm" data-a="adel" data-k="${i}">✕</button></span></td></tr>`).join('');
   return `${syncSelHtml()}<div class="cfgNav"><div class="cfgNavIn"><button type="button" class="sm" data-a="cfgjump" data-k="掛機地圖">地圖</button><button type="button" class="sm" data-a="cfgjump" data-k="選怪">選怪</button><button type="button" class="sm" data-a="cfgjump" data-k="怪物控制">怪物控制</button><button type="button" class="sm" data-a="cfgjump" data-k="攻擊方式">攻擊方式</button><button type="button" class="sm" data-a="cfgjump" data-k="自動製作">自動製作</button><button type="button" class="sm" data-a="cfgjump" data-k="掛機技能">技能</button><button type="button" class="sm" data-a="cfgjump" data-k="藥水與補給">藥水補給</button><button type="button" class="sm" data-a="cfgjump" data-k="坐下休息">坐下休息</button><button type="button" class="sm" data-a="cfgjump" data-k="解除異常狀態">解除異常</button><button type="button" class="sm" data-a="cfgjump" data-k="組隊行為">組隊</button><button type="button" class="sm" data-a="cfgjump" data-k="撿取與負重">撿取負重</button><button type="button" class="sm" data-a="cfgjump" data-k="逃生">逃生</button><button type="button" class="sm" data-a="cfgjump" data-k="回城處理">整理</button><button type="button" class="sm" data-a="cfgjump" data-k="箭矢與子彈">箭矢子彈</button><button type="button" class="sm" data-a="cfgjump" data-k="自動配點">配點</button><button type="button" class="sm" data-a="cfgjump" data-k="匯入">匯入匯出</button><button type="button" class="sm" data-a="openall">▼全開</button><button type="button" class="sm" data-a="closeall">▲全收</button></div></div><div class="note" style="margin:-4px 0 8px">上方分類框固定在畫面頂端，點一下直接跳到那個設定；設定修改後立即生效。</div>`+
   (GHM?'':card('掉寶倍率（測試用）',`<label class="chk">掉寶率 <select data-a2="droprate">${[1,2,5,10].map(x=>`<option value="${x}" ${DROPM()===x?'selected':''}>×${x}${x===1?'（官方）':''}</option>`).join('')}</select></label><div class="note">全部角色一起套用，卡片也一樣變多。測試完記得改回 ×1。</div>`))+
   card('掛機地圖',syncBtn('掛機地圖')+`${(()=>{const RP=realPop();const top=Object.entries(RP).filter(([i])=>MAPS[i]).sort((a,b)=>b[1]-a[1]).slice(0,8);return top.length?`<div style="margin-bottom:8px"><b>現在大家在哪掛機</b><div class="btns" style="margin-top:4px">${top.map(([i,n])=>`<button type="button" class="sm ${+i===c.map?'on':''}" data-a="map" data-k="${i}">${esc(MAPS[i].n)} <b class="good">${n} 人</b></button>`).join('')}</div></div>`:''})()}<div class="row"><input type="search" id="mapMonQ" placeholder="🔍 搜尋怪物名稱：查牠出現在哪些地圖" value="${esc(ui.mapMonQ||'')}" style="flex:1;min-width:10em" autocomplete="off" autocorrect="off" spellcheck="false"></div><div id="mapMonRes">${mapMonQHtml()}</div><div class="btns" style="margin:6px 0"><button type="button" class="sm ${rbm?'':'on'}" data-a="rebmode" data-k="0">正常地圖</button><button type="button" class="sm ${rbm?'on':''}" data-a="rebmode" data-k="1">轉生地圖</button><span class="note">轉生：怪物 HP／攻擊／防禦 ×2，經驗、掉寶 ×2，MVP 20% 給商城幣</span></div><div class="maplist">${mapList}</div><div class="note">人數是真人玩家（包含你自己）在這張地圖掛機的<b>角色數</b>，關掉遊戲在離線掛機的也算（48 小時內有開過遊戲的）。每個角色各自一個世界，不會被搶怪；同地圖的跨玩家隊友可以分經驗。</div><b>${map.n}</b>${monT}`)+
