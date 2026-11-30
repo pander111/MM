@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261201015208";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261201020159";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -2168,10 +2168,10 @@ const H4={
 };
 
 /* ----- 四轉技能專用道具（照 rAthena item_db，台版沒有正式名稱的先用暫名） ----- */
-const IT4={Device_M_Book:['i1000352','裝置製作書',1,20],Device_Capsule:['i1000289','裝置膠囊',0.5,20],Auto_Battle_Capsule:['i1000290','自動戰鬥膠囊',1,20],Hawk_Pipe:['i1000311','獵鷹笛',0,20],Special_Alloy_Trap:['x8','特殊合金陷阱',2,200],
- High_Coating_Bottle:['i1000280','高級塗層瓶',0.1,20],Icicle_Acid_Bottle:['i1000279','冰柱強酸瓶',0.1,20],Earth_Acid_Bottle:['i1000277','大地強酸瓶',0.1,20],Gale_Acid_Bottle:['i1000278','疾風強酸瓶',0.1,20],Flame_Acid_Bottle:['i1000276','火焰強酸瓶',0.1,20],High_Plant_Bottle:['i1000281','高級植物瓶',0.1,20],
- Protect_Neck_Candy:['i11513','喉糖',0.1,250],Flame_Stone_4th:['i1000293','高級火焰元素石',0.1,1000],Ice_Stone_4th:['i1000295','高級冰凍元素石',0.1,1000],Wind_Stone_4th:['i1000291','高級疾風元素石',0.1,1000],Earth_Stone_4th:['i1000292','高級大地元素石',0.1,1000],Poison_Stone_4th:['i1000294','高級毒性元素石',0.1,1000],
- Nw_Grenade:['i1000564','手榴彈',0.1,30],Soa_Charm:['i1000563','符紙',0.1,30],SS_Charm_F:['i1000566','火之符',0.1,30],SS_Charm_W:['i1000567','水之符',0.1,30],SS_Charm_L:['i1000569','雷之符',0.1,30],SS_Charm_G:['i1000568','土之符',0.1,30],SS_Charm:['i1000565','暗之符',0.1,30]};
+const IT4={Device_M_Book:['i1000352','裝置製作書',1,20],Device_Capsule:['i1000289','裝置膠囊',0.5,20],Auto_Battle_Capsule:['i1000290','ABR膠囊',1,20],Hawk_Pipe:['i1000311','獵鷹笛',0,20],Special_Alloy_Trap:['x8','特殊合金陷阱',2,200],
+ High_Coating_Bottle:['i1000280','高級護貝藥',0.1,20],Icicle_Acid_Bottle:['i1000279','水屬性強酸瓶',0.1,20],Earth_Acid_Bottle:['i1000277','地屬性強酸瓶',0.1,20],Gale_Acid_Bottle:['i1000278','風屬性強酸瓶',0.1,20],Flame_Acid_Bottle:['i1000276','火屬性強酸瓶',0.1,20],High_Plant_Bottle:['i1000281','高級植物瓶',0.1,20],
+ Protect_Neck_Candy:['i11513','喉糖',0.1,250],Flame_Stone_4th:['i1000293','高級火屬性精靈石',0.1,1000],Ice_Stone_4th:['i1000295','高級水屬性精靈石',0.1,1000],Wind_Stone_4th:['i1000291','高級風屬性精靈石',0.1,1000],Earth_Stone_4th:['i1000292','高級地屬性精靈石',0.1,1000],Poison_Stone_4th:['i1000294','高級毒屬性精靈石',0.1,1000],
+ Nw_Grenade:['i1000564','手榴彈',0.1,30],Soa_Charm:['i1000563','符紙',0.1,30],SS_Charm_F:['i1000566','火之符咒',0.1,30],SS_Charm_W:['i1000567','水之符咒',0.1,30],SS_Charm_L:['i1000569','風之符咒',0.1,30],SS_Charm_G:['i1000568','地之符咒',0.1,30],SS_Charm:['i1000565','暗之符咒',0.1,30]};
 {for(const a in IT4){const [k,n,w,buy]=IT4[a];if(!BASE[k])BASE[k]={n,w,sell:Math.floor(buy/2),t:'etc',buy,d:'四轉技能消耗品（道具商人販賣）'};if(!SHOP.tool.includes(k))SHOP.tool.push(k)}}
 
 /* ----- 四轉狀態：技能施放後在自己身上或目標身上留下的狀態（照 rAthena 技能程式） ----- */
@@ -2337,8 +2337,8 @@ Object.assign(H4,{
  ABC_STRIP_SHADOW:{k:'debuff',st:'sstrip4',sc4:'SC_SHADOW_STRIP',chance:()=>100,dur:L=>d4a((DB4.ABC_STRIP_SHADOW||{}).d1,L)||10000,fd:()=>'卸除影子：目標 RES、MRES −25%'},
  MT_M_MACHINE:{k:'passive',fd:()=>'製造裝置：可以使用裝置類技能；身上要有裝置製作書'},
  BO_BIONIC_PHARMACY:{k:'passive',fd:()=>'仿生配藥：官方是製作生命締造者的瓶子；本遊戲的瓶子在道具商人買'},
- BO_THE_WHOLE_PROTECTION:{k:'buff',pw:1,eff:()=>({noBreak:1}),fd:()=>'全體化學保護：全隊裝備不會被破壞；消耗高級塗層瓶 3'},
- BO_ADVANCE_PROTECTION:{k:'buff',sup:1,eff:()=>({noBreak:1}),fd:()=>'全影化學保護：影子裝備不會被破壞；消耗高級塗層瓶 1'},
+ BO_THE_WHOLE_PROTECTION:{k:'buff',pw:1,eff:()=>({noBreak:1}),fd:()=>'全體化學保護：全隊裝備不會被破壞；消耗高級護貝藥 3'},
+ BO_ADVANCE_PROTECTION:{k:'buff',sup:1,eff:()=>({noBreak:1}),fd:()=>'全影化學保護：影子裝備不會被破壞；消耗高級護貝藥 1'},
  EM_ELEMENTAL_SPIRIT_M:{k:'passive',fd:L=>`元素鬥志精熟：召喚元素的效果 +${L*10}%（本遊戲召喚元素已計入）`},
 });
 for(const c in SUM4){const s=SUM4[c];H4[c]={k:'buff',sum4:1,eff:()=>s.boost?{skAtk:s.boost}:{},tick:(L,ms)=>sumTick(c,L,ms),fd:L=>`召喚 ${s.n}：${s.heal?'每 5 秒替全隊恢復 Max HP 10%、Max SP 3%':`每 ${(s.ad*2/1000).toFixed(2)} 秒攻擊目標一次（ATK = 2×你的素質攻擊 + ${s.bio?'':'200 + '}600×${s.bio?'仿生':'ABR'}精熟${s.inf?' + 2000':''}）${s.sk?`，每 5 秒施放 ${s.sk}% 技能`:''}`}${s.boost?'；召喚中強化：'+Object.keys(s.boost).map(k=>(SK[(SKBY[k]||[])[0]]||{}).n||k).join('、')+' ×2':''}`}}
