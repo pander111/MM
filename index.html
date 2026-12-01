@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261201201429";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261201201929";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -511,6 +511,10 @@ for(const m of GD.maps)if(/^bl_/.test(m.c))for(const [id] of m.m){const o=GD.mob
 for(const m of GD.maps)if(['bl_grass','bl_lava','bl_ice','bl_death'].includes(m.c))for(const [id] of m.m){const o=GD.mobs[id];if(o&&Array.isArray(o.drops))for(const k of ['i450199','i480144','i470107'])if(!o.drops.some(d=>d[0]===k))o.drops.push([k,o.mvp?5:0.1])}
 /* 武器強化原石：官方取得方式查不到，暫訂研究所 3、4 樓和戰死者之墓掉落 */
 for(const [r,n,c,m] of GD.maps.map(x=>[x.r,x.n,x.c,x.m]))if(/^lhz_dun0[34]$|^lhz_dun_n$/.test(c))for(const [id] of m){const o=GD.mobs[id];if(o&&Array.isArray(o.drops)){const add=(k,v)=>{if(!o.drops.some(d=>d[0]===k))o.drops.push([k,v])};if(c==='lhz_dun_n'){add('i1000419',3);add('i1000420',1)}else add('i1000419',2)}}
+/* 台版魔物掉落（0.03%）：兔子花紋襯衫、女巫掃帚、腐蝕的庭院刀 */
+{const o=GD.mobs[20176];if(o&&Array.isArray(o.drops)&&!o.drops.some(d=>d[0]==='i15282'))o.drops.push(['i15282',0.03]);const it=GD.items['i15282'];if(it){it.relic=1;it.src='伊莉莎白掉落';it.d=String(it.d).replace(/來源：.*$/,'來源：伊莉莎白掉落（0.03%）')}}
+{const o=GD.mobs[20175];if(o&&Array.isArray(o.drops)&&!o.drops.some(d=>d[0]==='i26140'))o.drops.push(['i26140',0.03]);const it=GD.items['i26140'];if(it){it.relic=1;it.src='超異小丑掉落';it.d=String(it.d).replace(/來源：.*$/,'來源：超異小丑掉落（0.03%）')}}
+{const o=GD.mobs[20179];if(o&&Array.isArray(o.drops)&&!o.drops.some(d=>d[0]==='i510049'))o.drops.push(['i510049',0.03]);const it=GD.items['i510049'];if(it){it.relic=1;it.src='吉克勞斯甲蟲掉落';it.d=String(it.d).replace(/來源：.*$/,'來源：吉克勞斯甲蟲掉落（0.03%）')}}
 const MAPS=GD.maps.map(m=>({r:m.r,n:m.n,c:m.c,mons:m.m.filter(([id])=>MON[id]).map(([id,c])=>({...MON[id],count:c}))}));
 /* 轉生地圖：每張地圖都有一份轉生版，怪物 HP、攻擊、防禦、經驗 ×2，掉寶率 ×2；MVP 被打倒時 20% 給 1 枚商城幣 */
 const MAPNB=MAPS.length;
