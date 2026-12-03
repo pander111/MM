@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261203134250";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="20261203220058";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -114,7 +114,7 @@ button.pill{padding:4px 10px}
 .eqc.r .eqs button.eqx{right:auto;left:2px}
 .eqs img{flex:none}
 .eqw canvas{width:120px}
-@media (max-width:400px){.eqs .eqn{font-size:12px}.eqw{gap:4px}.eqw canvas{width:90px}}
+@media (max-width:400px){.eqs .eqn{font-size:12px}.eqw{gap:4px}.eqw canvas{width:104px}}
 canvas{image-rendering:pixelated}
 .die{display:inline-block;margin:0 4px;transition:transform .06s}
 .mj{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:40px;height:56px;margin:0 3px;background:#fffdf4;border:1px solid #b9b2a0;border-bottom:5px solid #2e7d4f;border-radius:6px;color:#c62828;font-weight:700;font-size:20px;line-height:1.05;vertical-align:middle;box-shadow:0 1px 2px rgba(0,0,0,.25)}
@@ -7787,13 +7787,64 @@ function arenaStart(){AR.on=ROOT.ui.arena!==false;if(!AR.on)return;
   if(!AR.cv){const c=document.createElement('canvas');c.id='arena';c.width=360;c.height=210;c.style.cssText='width:100%;max-width:720px;aspect-ratio:360/210;display:block;margin-top:6px;border-radius:6px;image-rendering:pixelated;background:#3a5a2a';AR.cv=c}
   const slot=$('arenaSlot');if(slot&&AR.cv.parentNode!==slot)slot.appendChild(AR.cv);if(!$('sprArena')){const c=document.createElement('canvas');c.id='sprArena';c.width=40;c.height=56;c.hidden=true;document.body.appendChild(c);drawSprite('sprArena')}
   if(!AR.raf){AR.last=0;AR.raf=requestAnimationFrame(arenaFrame)}}
+/* ---- 人物頁紙娃娃：正面／背面，穿上的頭飾、鎧甲、披肩、盾牌、鞋子、飾品、武器都畫在身上（原創 Q 版造型） ---- */
+function drawDoll(g,x,y,L,sit,back,now){const J0=J(),hcs=['#f0a0a0','#3b2a20','#e6c35a','#8a5a2b','#c9c9d6','#6a8fd8','#7fbf6a','#d26aa8','#2a2a2a'];
+  const hair=hcs[L.hc]||hcs[0],skin='#f6d2ad',cloth=J0.col||'#4a7a3a',pants='#3a3a4a';const E=s=>{const k=S.eq&&S.eq[s];return k&&ITEMS[baseOf(k)]?k:null},N=k=>String(ITEMS[baseOf(k)].n).replace(/\[\d\]/,'');
+  const ak=E('armor'),gk=E('garment'),sk=E('shield'),fk=E('shoes'),a1=E('acc1'),a2=E('acc2'),wk=E('weapon');
+  const P=f=>{g.beginPath();f();g.fill()},O=(cx,cy,rx,ry,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.fill()};
+  const bob=sit?0:Math.sin(now/420)*.6,by=(sit?7:0)+bob;
+  g.save();g.translate(x,y);g.scale(HS,HS);
+  O(0,0,11,2.2,'rgba(0,0,0,.18)');
+  // 披肩（身體後面，正面從兩側露出來）
+  if(gk&&!sit){const gc=hgCol(N(gk),'#7a4a8a'),sw=Math.sin(now/600)*1.2;g.fillStyle=back?gc:shade(gc,-25);P(()=>{g.moveTo(-7,-29+by);g.lineTo(7,-29+by);g.lineTo(12+sw,-7+by);g.quadraticCurveTo(0,-4+by,-12-sw,-7+by)});
+    if(back){g.fillStyle=shade(gc,-30);g.fillRect(-7,-30+by,14,2);g.fillStyle=shade(gc,20);g.fillRect(-1,-27+by,2,18)}}
+  else if(J0.tier===4&&J0.lbl!=='喵族'&&!sit){const cap=shade(cloth,-35);g.fillStyle=cap;P(()=>{g.moveTo(-7,-29+by);g.lineTo(7,-29+by);g.lineTo(11,-8+by);g.lineTo(-11,-8+by)})}
+  // 腿＋鞋
+  const bc=fk?hgCol(N(fk),'#7a4a2a'):'#5a3a24';
+  if(sit){g.fillStyle=pants;g.fillRect(-7,-8+by,6,4);g.fillRect(1,-8+by,6,4);O(-8,-5+by,3.2,2.4,bc);O(8,-5+by,3.2,2.4,bc)}
+  else{g.fillStyle=pants;g.fillRect(-5,-14+by,4,12);g.fillRect(1,-14+by,4,12);
+    for(const sx of [-3,3]){g.fillStyle=bc;g.fillRect(sx-3,-4,6,4);g.fillRect(sx-2.5,-6,5,2);if(fk){g.fillStyle=shade(bc,35);g.fillRect(sx-2.5,-5.6,5,1);g.fillStyle=shade(bc,-30);g.fillRect(sx-3,-1,6,1)}}}
+  // 手臂（兩側）
+  const sh=-27+by,arm=(sx,hx,hy)=>{g.strokeStyle=shade(cloth,-10);g.lineWidth=3.2;g.lineCap='round';g.beginPath();g.moveTo(sx,sh);g.lineTo(hx,hy);g.stroke();O(hx,hy,1.9,1.9,skin);return[hx,hy]};
+  const wc=wcls(),w=W();const rh=arm(back?7:-7,back?10:-10,-17+by),lh=arm(back?-7:7,back?-10:10,-17+by);
+  // 身體＋鎧甲
+  g.fillStyle=cloth;g.fillRect(-7,-29+by,14,16);g.fillStyle='rgba(0,0,0,.3)';g.fillRect(-7,-16+by,14,2);
+  if(ak){const n=N(ak),ac=hgCol(n,/鎧|甲|盔|鐵|鋼|板|騎士/.test(n)?'#b8bcc8':'#d9cdb0'),heavy=/鎧|甲|盔|鐵|鋼|板|騎士|聖|龍/.test(n);
+    g.fillStyle=ac;g.fillRect(-6,-28+by,12,12);g.fillStyle=shade(ac,-30);g.fillRect(-6,-17+by,12,2);g.fillStyle=shade(ac,30);g.fillRect(-5,-27+by,2,8);
+    if(!back){g.fillStyle=shade(ac,-15);g.fillRect(-1,-27+by,2,10)}
+    if(heavy){O(-7.5,-27+by,3.2,2.4,shade(ac,-10));O(7.5,-27+by,3.2,2.4,shade(ac,-10))}else{g.fillStyle=shade(ac,-20);g.fillRect(-7,-29+by,14,1.5)}}
+  // 飾品：項鍊、手環
+  if(a1&&!back){const c=hgCol(N(a1),'#7fd0ff');g.strokeStyle='#e8c55a';g.lineWidth=.8;g.beginPath();g.arc(0,-29+by,4,.3,Math.PI-.3);g.stroke();O(0,-25.5+by,1.6,1.6,c);g.fillStyle='rgba(255,255,255,.8)';g.fillRect(-.6,-26.3+by,.8,.8)}
+  if(a2){const c=hgCol(N(a2),'#ffd04a');O(lh[0],lh[1]-2.2,2.3,1.1,c)}
+  // 頭
+  const hy=-45+by,hgl=hgLook(E('head')),cover=hgl&&(['helm','animal','bandana','beanie','hard','wig'].includes(hgl.t)||/流浪狼王|人面獅身|骨製頭盔|修女|寶石頭盔/.test(hgl.sp||''));
+  if(hgl&&(hgl.t==='wings'||hgl.t==='veil'))hgDraw(g,hgl,hy,hair,now,false);
+  if(L.g==='f'&&!cover){g.fillStyle=hair;g.fillRect(-10,hy+3,4,14);g.fillRect(6,hy+3,4,14)}
+  g.fillStyle=skin;g.fillRect(-8,hy+1,16,13);g.fillRect(-7,hy,14,15);
+  g.fillStyle=hair;g.fillRect(-9,hy-2,18,5);g.fillRect(-9,hy,3,8);g.fillRect(6,hy,3,8);
+  if(!cover){if(L.hair===1){g.fillRect(-4,hy-4,3,2);g.fillRect(1,hy-4,3,2)}if(L.hair===2)g.fillRect(-7,hy+1,14,3);if(L.hair===3){g.fillRect(-11,hy+7,3,9);g.fillRect(8,hy+7,3,9)}if(L.hair===4){g.fillRect(-7,hy+1,6,4);g.fillRect(1,hy+1,3,2)}}
+  if(back){g.fillStyle=hair;g.fillRect(-9,hy-1,18,15)}
+  else{const blink=(now%3800)<120;g.fillStyle='#3a2a22';if(blink){g.fillRect(-4.5,hy+8,2.6,1);g.fillRect(2,hy+8,2.6,1)}else{g.fillRect(-4.5,hy+6,2.6,3.6);g.fillRect(2,hy+6,2.6,3.6);g.fillStyle='#fff';g.fillRect(-4.1,hy+6.4,1,1);g.fillRect(2.4,hy+6.4,1,1)}
+    g.fillStyle='rgba(240,140,150,.4)';g.fillRect(-6.5,hy+10,2.2,1.3);g.fillRect(4.3,hy+10,2.2,1.3);g.fillStyle='#c8766a';g.fillRect(-1,hy+12,2,1)}
+  if(J0.lbl==='喵族'&&!cover){g.fillStyle=hair;P(()=>{g.moveTo(-8,hy-1);g.lineTo(-6,hy-9);g.lineTo(-2,hy-1)});P(()=>{g.moveTo(8,hy-1);g.lineTo(6,hy-9);g.lineTo(2,hy-1)})}
+  if(hgl&&hgl.t!=='wings'&&hgl.t!=='veil'){hgDraw(g,hgl,hy,hair,now,false);if(!back)hgDraw(g,hgl,hy,hair,now,true)}
+  // 盾牌（左手）、武器（右手）
+  const drawShield=()=>{if(!sk||wc==='bow')return;const n=N(sk),sc=hgCol(n,/金屬|鋼|鐵|騎士|聖|鏡/.test(n)?'#c6cad4':'#9a6a3a'),sx=lh[0]+(back?-1:1),sy=lh[1]-2;
+    O(sx,sy,6.2,7.6,shade(sc,-35));O(sx,sy,5.2,6.6,sc);g.fillStyle=shade(sc,35);g.fillRect(sx-2.6,sy-5,1.3,8);if(!back)O(sx,sy,1.6,1.6,shade(sc,-20))};
+  const drawWeapon=()=>{if(!wk)return;g.save();if(back)g.scale(-1,1);const h=back?[-rh[0],rh[1]]:rh;
+    if(wc==='bow'||wc==='gun'){g.translate(h[0],h[1]);g.rotate(-Math.PI/2);arWeapon2(g,wc,w,[0,0],0,0,0,0,[0,0],D().wele,now)}
+    else arWeapon2(g,wc,w,h,wc==='staff'||wc==='spear'?-1.75:-1.95,0,0,0,lh,D().wele,now);
+    const rf=refineOf(wk);if(rf>=7){const t=now/300;g.fillStyle=rf>=10?'rgba(255,220,90,.9)':'rgba(200,230,255,.9)';for(let i=0;i<3;i++){const a=t+i*2.1;g.fillRect(h[0]+Math.cos(a)*7-.6,h[1]-12+Math.sin(a*1.3)*6-.6,1.3,1.3)}}g.restore()};
+  if(back){drawWeapon();drawShield()}else{drawShield();drawWeapon()}
+  g.restore()}
+if(!window.__dollT)window.__dollT=setInterval(()=>{if(typeof tab!=='undefined'&&tab==='char'&&document.getElementById('spr')&&!document.hidden)drawSprite()},120);
 function drawSprite(id){
   const cv=$(id||'spr');if(!cv)return;const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
   const L=C().look.saved||id?C().look:(ui.look||C().look);
   const dir=id?0:ui.dir,sit=id?sitting:!!ui.lookSit;
   /* 和戰鬥畫面同一套 Q 版造型（頭飾、披肩、盾牌、武器） */
   const k=cv.height/96;g.save();g.scale(k,k);
-  try{arChar(g,{x:cv.width/2/k,y:(cv.height-5)/k,walk:0,lunge:0,cast:0,hurt:0,look:L,sit,back:dir===2},dir===3?-1:1,performance.now(),false,D().wele)}catch(e){}
+  try{if(!id&&(dir===0||dir===2))drawDoll(g,cv.width/2/k,(cv.height-5)/k,L,sit,dir===2,performance.now());else arChar(g,{x:cv.width/2/k,y:(cv.height-5)/k,walk:0,lunge:0,cast:0,hurt:0,look:L,sit,back:dir===2},dir===3?-1:1,performance.now(),false,D().wele)}catch(e){console.warn(e)}
   g.restore()}
 
 /* 狀態更新 */
