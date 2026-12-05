@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612051137";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612051146";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -414,10 +414,10 @@ const nl=s=>esc(s).replace(/\n/g,'<br>');
 function itemInfo(k,full){const it=ITEMS[k];if(!it)return'';
   if(it.t==='eq'){const head=(it.slot==='weapon'?`Lv${it.wl||1} ${WCLS[it.wc]||'其他'}・ATK ${it.atk}${it.matk?`・MATK ${it.matk}`:''}`:`${CT[it.slot]}・DEF ${it.def}`)+(it.nr?'・不能精煉':'');
     const bk=baseOf(k),rf=refineOf(k),ee=CARDJS[bk]!=null?addEff({},cardEff(bk,cardCtx(S,rf,gradeOf(k),roOf(k))).e):addEff({},(BASE[bk]||{}).eff||{});cardsOf(k).forEach(c=>{if(BASE[c])addEff(ee,cardEff(c,cardCtx(S,rf)).e)});enchOf(k).forEach(c=>{if(BASE[c])addEff(ee,cardEff(c,cardCtx(S,rf)).e)});roOf(k).forEach(o=>addEff(ee,roEff(o)));const et=effText(ee);
-    const cb=(COMBO_OF[baseOf(k)]||[]).map(i=>COMBOS[i]).map(c=>`<br><span class="note">套裝：和 ${c.i.filter(x=>x!==baseOf(k)).map(x=>ITEMS[x]?ITEMS[x].n:x).join('、')} 一起裝備時：<br>${c.d&&c.d.length?c.d.join('；'):effText(c.e)}${c.i.every(x=>eqSet().has(x))?'<b class="good">（已生效）</b>':''}</span>`).join('');
+    const cb=(COMBO_OF[baseOf(k)]||[]).map(i=>COMBOS[i]).map(c=>`<br><span class="note">套裝：和 ${c.i.filter(x=>x!==baseOf(k)).map(x=>ITEMS[x]?ITEMS[x].n:x).join('、')} 一起裝備時：<br>${c.d&&c.d.length?c.d.map(zhT).join('；'):effText(c.e)}${c.i.every(x=>eqSet().has(x))?'<b class="good">（已生效）</b>':''}</span>`).join('');
     const roT=roOf(k).length?`<br><span class="good">隨機能力：${roOf(k).map(o=>effText(roEff(o))).join('；')}</span>`:'';
     return `${roT?roT.slice(4)+'<br>':''}${head}・洞數 ${cardsOf(k).length}/${it.slots}・職業：${eqJobTxt(it)}${enchOf(k).length?`・附魔 ${enchOf(k).map(c=>BASE[c]?BASE[c].sn||BASE[c].n:c).join('、')}`:''}${it.lv?`・需要 Lv ${it.lv}`:''}${it.sex?`・限${it.sex==='m'?'男':'女'}性`:''}${et?`<br>${rf||/\b(if|r|bl|jl|st|gsl|grf)\b|\?/.test(CARDJS[bk]||'')?`目前效果（+${rf}${/\bbl\b/.test(CARDJS[bk]||'')?`、Lv ${S.lv}`:''}）：`:''}${et}`:''}${(()=>{const dd=(it.d||'').split('\n').filter(l=>l.trim()&&!/^(裝備|系列|位置|重量|要求等級)\s*[:：]/.test(l)).join('\n');return dd&&(full||!et||/\b(if|r|bl|jl|st|gsl|grf)\b|\?/.test(CARDJS[bk]||''))?`<br><span class="note">說明：${nl(dd)}</span>`:''})()}${cb}`}
-  if(it.t==='card'){const ce=cardEff(k,cardCtx(S,0)),et=effText(ce.e);const una=[...ce.u];const uh=una.length?`<br><span class="note">（本遊戲不適用：${una.join('、')}）</span>`:'';const cb=(COMBO_OF[k]||[]).map(i=>COMBOS[i]).map(c=>`<br><span class="note">套裝：和 ${c.i.filter(x=>x!==k).map(x=>ITEMS[x]?ITEMS[x].n:x).join('、')} 一起時：<br>${c.d&&c.d.length?c.d.join('；'):effText(c.e)}${c.i.every(x=>eqSet().has(x))?'<b class="good">（已生效）</b>':''}</span>`).join('');return `插在${CT[it.ctype]}：${it.d?nl(it.d):et}${it.d&&et?`<br><span class="note">目前效果：${et}</span>`:''}${et||una.length?'':/B\(/.test(CARDJS[k]||'')?'<br><span class="note">（目前的職業、精煉值或素質沒有達到條件，效果還沒啟動）</span>':'<br><span class="bad">（這張卡的觸發型效果本遊戲還沒有實作）</span>'}${uh}${cb}`}
+  if(it.t==='card'){const ce=cardEff(k,cardCtx(S,0)),et=effText(ce.e);const una=[...ce.u];const uh=una.length?`<br><span class="note">（本遊戲不適用：${una.join('、')}）</span>`:'';const cb=(COMBO_OF[k]||[]).map(i=>COMBOS[i]).map(c=>`<br><span class="note">套裝：和 ${c.i.filter(x=>x!==k).map(x=>ITEMS[x]?ITEMS[x].n:x).join('、')} 一起時：<br>${c.d&&c.d.length?c.d.map(zhT).join('；'):effText(c.e)}${c.i.every(x=>eqSet().has(x))?'<b class="good">（已生效）</b>':''}</span>`).join('');return `插在${CT[it.ctype]}：${it.d?nl(it.d):et}${it.d&&et?`<br><span class="note">目前效果：${et}</span>`:''}${et||una.length?'':/B\(/.test(CARDJS[k]||'')?'<br><span class="note">（目前的職業、精煉值或素質沒有達到條件，效果還沒啟動）</span>':'<br><span class="bad">（這張卡的觸發型效果本遊戲還沒有實作）</span>'}${uh}${cb}`}
   if(k==='i12103')return '折斷後在目前所在的地圖召喚一隻隨機 MVP，停留 24 小時（可一次折很多根）。剛折完下一次搜尋必定遇到，之後每次搜尋 25% 機率遇到；打倒的才會從地圖上消失';
   if(k==='i604')return '折斷後會隨機召喚一隻怪物（不會是 MVP，但可能很強）。在背包按「折斷」，掛機時下一次搜尋就會遇到';
   if(it.t==='food')return `料理：${it.fst.toUpperCase()} +${it.fv}，持續 ${Math.round(it.dur/60)} 分鐘`;
@@ -561,6 +561,38 @@ for(const [r,n,c,m] of GD.maps.map(x=>[x.r,x.n,x.c,x.m]))if(/^lhz_dun0[34]$|^lhz
  for(const id of [21951,21952,21953,21954,21955]){const o=GD.mobs[id],b=id===21955;add(o,'i1001204',b?100:5);add(o,'i1001203',b?30:1);for(const k of EIN_BP)add(o,k,b?1:0.01)}
  for(const m of GD.maps)if(m.c==='lhz_dun_n')for(const [id] of m.m)add(GD.mobs[id],'i1000421',0.5)}
 for(const id of DIM_MOB){const m=GD.mobs[id];if(!m)continue;m.drops=m.drops||[];if(!m.drops.some(d=>d[0]==='chsore')){m.drops.push(['chsore',1]);for(const k of DIM_WP)m.drops.push([k,.01])}}
+/* ===== 腳本代碼翻成中文（階級、技能代碼） ===== */
+const ZH_SK={SS_RAIDENPOU:'雷電砲',SS_KINRYUUHOU:'金龍砲',SS_SEKIENHOU:'赤炎砲',SS_REIKETSUHOU:'冷血砲',SS_ANTENPOU:'暗天砲',SS_KAGEGISSEN:'影一閃',SS_KUNAIKAITEN:'苦無迴轉',SS_KUNAIKUSSETSU:'苦無屈折',SS_KAGENOMAI:'影之舞',
+SKE_MIDNIGHT_KICK:'午夜踢',SKE_NOON_BLAST:'正午爆擊',SKE_SUNSET_BLAST:'日落爆擊',SKE_DAWN_BREAK:'黎明破曉',NW_SPIRAL_SHOOTING:'螺旋射擊',NW_WILD_FIRE:'曠野之火',NW_ONLY_ONE_BULLET:'唯一子彈',NW_MAGAZINE_FOR_ONE:'單發彈匣',NW_THE_VIGILANTE_AT_NIGHT:'夜之警戒者',
+BO_MAYHEMIC_THORNS:'混亂的荊棘',BO_EXPLOSIVE_POWDER:'爆炸炸藥',HN_DOUBLEBOWLINGBASH:'雙重怪物互擊',HN_NAPALM_VULCAN_STRIKE:'汽油彈雷擊',HN_HELLS_DRIVE:'地獄驅動',HN_JUPITEL_THUNDER_STORM:'雷鳴風暴',
+SOA_TALISMAN_OF_RED_PHOENIX:'朱雀符',SOA_TALISMAN_OF_BLACK_TORTOISE:'玄武符',SOA_TALISMAN_OF_BLUE_DRAGON:'青龍符',SOA_TALISMAN_OF_WHITE_TIGER:'白虎符',SOA_TALISMAN_OF_FOUR_BEARING_GOD:'四方神符',SOA_EXORCISM_OF_MALICIOUS_SOUL:'惡靈退散',
+SH_HYUN_ROKS_BREEZE:'玄鹿微風',SH_HYUN_ROK_CANNON:'玄鹿砲',SH_CHUL_HO_SONIC_CLAW:'喆虎音速爪',SH_HOWLING_OF_CHUL_HO:'喆虎咆哮',SH_HOGOGONG_STRIKE:'虎狗打擊',
+MT_SPARK_BLASTER:'火花爆破',MT_MIGHTY_SMASH:'強力粉碎',MT_TRIPLE_LASER:'三連雷射',DK_DRAGONIC_BREATH:'天龍氣息',DK_DRAGONIC_PIERCE:'天龍穿刺',
+EM_ELEMENTAL_BUSTER_FIRE:'元素破壞(火)',EM_ELEMENTAL_BUSTER_WATER:'元素破壞(水)',EM_ELEMENTAL_BUSTER_WIND:'元素破壞(風)',EM_ELEMENTAL_BUSTER_POISON:'元素破壞(毒)',EM_ELEMENTAL_BUSTER_GROUND:'元素破壞(地)',EM_PSYCHIC_STREAM:'念力流',
+IQ_BLAZING_FLAME_BLAST:'熾炎爆擊',IG_RADIANT_SPEAR:'光輝之矛',NPC_WIDECRITICALWOUND:'大範圍致命傷',SHADOW_ACC_ARMOR:'影子鎧甲',SHADOW_ACC_SHOES:'影子鞋子',SHADOW_ACC_SHIELD:'影子盾牌',EAJ_THIRDMASK:'三轉職業',EAJL_THIRD:'三轉職業',EAJ_MECHANIC:'機械工匠'};
+const ZH_SLOT={HAND_R:'武器',HAND_L:'副手',HEAD_TOP:'頭上',HEAD_MID:'頭中',HEAD_LOW:'頭下',ARMOR:'鎧甲',GARMENT:'披肩',SHOES:'鞋子',ACC_L:'左飾品',ACC_R:'右飾品',COMPOUND_ON:'本裝備'};
+const ZH_WT={W_DAGGER:'短劍',W_1HSWORD:'單手劍',W_2HSWORD:'雙手劍',W_1HSPEAR:'單手矛',W_2HSPEAR:'雙手矛',W_1HAXE:'單手斧',W_2HAXE:'雙手斧',W_MACE:'鈍器',W_2HMACE:'雙手鈍器',W_STAFF:'單手杖',W_2HSTAFF:'雙手杖',W_BOW:'弓',W_KNUCKLE:'拳套',W_MUSICAL:'樂器',W_WHIP:'鞭子',W_BOOK:'書',W_KATAR:'拳刃',W_REVOLVER:'手槍',W_RIFLE:'來福槍',W_GATLING:'機關槍',W_SHOTGUN:'霰彈槍',W_GRENADE:'榴彈發射器',W_HUUMA:'風魔飛鏢',W_FIST:'空手'};
+const ZH_GR=g=>g+' 階級';for(const c in ZH_SK)if(!GD.skn[c])GD.skn[c]=ZH_SK[c];
+const zhSn=c=>{const K=GD.skn;if(ZH_SK[c])return ZH_SK[c];if(K[c])return K[c];const b=c.replace(/_(ATK2?|MELEE|MAGIC)$/,'');if(K[b])return K[b];return null};
+function zhT(s){if(typeof s!=='string'||!/[A-Z]{2,}_|getenchant|getequip|getiteminfo|vip_status|geteleminfo|eaclass|pow\(|rand\(|getiteminfo|checkmadogear/.test(s))return s;
+  s=s.replace(/getiteminfo\(getequipid\(EQI_([A-Z_]+)\)\s*,\s*ITEMINFO_VIEW\)\s*(==|=)\s*(W_[A-Z0-9]+)/g,(m,a,o,w)=>`${ZH_SLOT[a]||a}是${ZH_WT[w]||w}`);
+  s=s.replace(/getenchantgrade\((?:EQI_([A-Z_]+))?\)\s*(≥|>=)\s*ENCHANTGRADE_([A-D])/g,(m,a,o,g)=>`${a?ZH_SLOT[a]||a:'本裝備'}階級 ${g} 以上`);
+  s=s.replace(/getenchantgrade\((?:EQI_([A-Z_]+))?\)\s*(==|=)\s*ENCHANTGRADE_([A-D])/g,(m,a,o,g)=>`${a?ZH_SLOT[a]||a:'本裝備'}階級為 ${g}`);
+  s=s.replace(/getenchantgrade\((?:EQI_([A-Z_]+))?\)/g,(m,a)=>`${a?ZH_SLOT[a]||a:'本裝備'}階級`);
+  s=s.replace(/ENCHANTGRADE_([A-D])/g,'$1');
+  s=s.replace(/getequiprefinerycnt\(EQI_([A-Z_]+)\)/g,(m,a)=>`${ZH_SLOT[a]||a}精煉值`);
+  s=s.replace(/getequipid\(EQI_([A-Z_]+)\)/g,(m,a)=>`${ZH_SLOT[a]||a}裝備`);
+  s=s.replace(/\(?getiteminfo\((武器|副手|本裝備)裝備\s*,\s*(11|ITEMINFO_VIEW)\)\)?\s*(==|=)\s*([^ 】，時)]+)/g,(m,a,x,o,w)=>`${a}是${w}`);
+  s=s.replace(/pow\(最小值\(精煉值,15\),2\)/g,'精煉值²（最多算到 15）').replace(/\bLvrand\((\d+),(\d+)\)/g,'Lv$1~$2 隨機').replace(/\s*且\s*!checkmadogear\(\)/g,' 且沒有搭乘魔導機甲').replace(/!?checkmadogear\(\)/g,'搭乘魔導機甲');
+  s=s.replace(/vip_status\(VIP_STATUS_ACTIVE\)/g,'VIP 狀態').replace(/geteleminfo\(ELEMINFO_CLASS\)/g,'召喚精靈種類').replace(/eaclass\(\)/g,'職業').replace(/JOB_NOVICE/g,'初學者');
+  s=s.replace(/\b(W_[A-Z0-9]+)\b/g,(m,w)=>ZH_WT[w]||m);
+  s=s.replace(/\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b/g,m=>zhSn(m)||m);
+  s=s.replace(/≥/g,'≥').replace(/\s*\|\|\s*/g,' 或 ').replace(/\s*&&\s*/g,' 且 ');
+  return s}
+for(const k in GD.items){const it=GD.items[k];if(typeof it.d==='string')it.d=zhT(it.d)}
+for(const c of GD.combos||[]){if(Array.isArray(c.d))c.d=c.d.map(zhT)}
+window.__zhLeft=()=>{const r={};const re=/[A-Z][A-Z0-9]*_[A-Z0-9_]+|[a-z_]+\([^)]*\)/g;for(const c of GD.combos||[])for(const s of c.d||[])for(const m of s.match(re)||[])r[m]=(r[m]||0)+1;for(const k in GD.items){const d=GD.items[k].d;if(typeof d==='string')for(const m of d.match(re)||[])r[m]=(r[m]||0)+1}return r};
+
 const MAPS=GD.maps.map(m=>({r:m.r,n:m.n,c:m.c,mons:m.m.filter(([id])=>MON[id]).map(([id,c])=>({...MON[id],count:c}))}));
 /* 轉生地圖：每張地圖都有一份轉生版，怪物 HP、攻擊、防禦、經驗 ×2，掉寶率 ×2；MVP 被打倒時 20% 給 1 枚商城幣 */
 const MAPNB=MAPS.length;
@@ -3291,7 +3323,7 @@ function showItem(k){const it=ITEMS[k];if(!it)return;document.getElementById('ii
     <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="display:flex;align-items:center;gap:10px"><img src="${icoSrc(k)}" width="64" height="64" style="border-radius:10px;flex-shrink:0"><b style="font-size:17px">${it.n}</b></span><button type="button" class="sm" data-iiclose="1">關閉</button></div>
     <div class="note">${TN[it.t]||'道具'}・重量 ${it.w}${it.sell>0?`・賣 NPC ${fmt(it.sell)}z`:''}${shop?`・商店買 ${fmt(priceBuy(k))}z`:''}</div>
     <div style="margin-top:8px">${info||(it.t==='etc'?'一般雜物，可以賣給 NPC 或拿來製作、任務。':'（沒有特別效果說明）')}</div>
-    ${src.length?`<div class="note" style="margin-top:8px">掉落的怪物：${src.slice(0,10).map(([m,r])=>`${m.n}${m.mvp?'（MVP）':m.boss?'（BOSS）':''} ${r}%`).join('、')}${src.length>10?` 等 ${src.length} 種`:''}</div>`:''}</div>`;
+    ${src.length?`<div class="note" style="margin-top:8px">掉落的怪物：${src.slice(0,10).map(([m,r])=>`${m.n}${m.mvp?'（MVP）':m.boss?'（BOSS）':''} ${r}%`).join('、')}${src.length>10?` 等 ${src.length} 種`:''}</div>`:''}${(()=>{const h=acqHtml(k);return h+(it.t==='eq'&&!src.length&&!shop&&!/取得方式/.test(h)?'<div class="note" style="margin-top:8px"><b>取得方式：</b>目前遊戲裡還沒有開放取得方式</div>':'')})()}</div>`;
   o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-iiclose]'))o.remove()});document.body.appendChild(o)}
 document.addEventListener('click',e=>{const el=e.target.closest('.iname');if(!el)return;e.preventDefault();e.stopPropagation();showItem(el.dataset.ii)},true);
 let EBV=0;document.addEventListener('click',()=>EBV++,true);document.addEventListener('change',()=>EBV++,true);
@@ -5990,6 +6022,34 @@ function varmUp(){const L=vupList(),sel=L.find(x=>x[0]===ui.vuSel)||L[0];if(!sel
 function varmDo(i,n){const r=VARM_R[i];if(!r)return;let c=0;ROOT.stor=ROOT.stor||{};for(;c<n;c++){if(!r[2].every(([k,m])=>qHave(k)>=m)||S.zeny<r[1])break;for(const [k,m] of r[2])qTake(k,m);S.zeny-=r[1];zOut('兌換',r[1]);addItem(r[0],1)}
   if(!c){toast('材料或 Zeny 不夠');return}log('lvl',`🔥 霸肋門德符文兌換：${ITEMS[r[0]].n}×${c}`);toast(`換到 ${ITEMS[r[0]].n}×${c}`);dirty=true}
 /* ===== 塔諾斯武器改造（台版：精煉 +9 以上塔諾斯武器 → 塔諾斯武器-AD）＋礦石研究員 ===== */
+/* ===== 取得方式／用途查詢：把各種製作、兌換、改造配方整理成一份索引 ===== */
+let ACQ=null;
+function acqBuild(){const A={},U={};const add=(out,w,req,z,base)=>{if(!out)return;const e={w,req:req||[],z:z||0,base:base||null};(A[out]=A[out]||[]).push(e);for(const [x] of e.req)(U[x]=U[x]||[]).push([out,w]);if(base)(U[base]=U[base]||[]).push([out,w])};
+  const T=(f)=>{try{f()}catch(e){}};
+  T(()=>QREC.forEach(r=>add(r.k,'工匠 → '+r.g,r.req,r.z)));
+  T(()=>GODREC.forEach(r=>add(r.k,'工匠 → 神器工匠',r.req)));
+  T(()=>NPCR.forEach(r=>add(r.out,'工匠 NPC',r.mats)));
+  T(()=>CRAFT.forEach(r=>add(r.out,'技能製作：'+(r.sk==='COOK'?'料理':((SKBY[r.sk]||[]).map(x=>SK[x]).find(Boolean)||{}).n||r.sk),r.mats)));
+  T(()=>{for(const b in EIN_UP){const [t,req]=EIN_UP[b];add(t,'現場管理員艾曼（增幅改造）',req,0,b)}});
+  T(()=>{for(const b in YOR_UP)add(YOR_UP[b],'鐵匠珊珊（升級改造，精煉／附魔／卡片保留）',YOR_REQ,0,b)});
+  T(()=>YOR_CR.forEach(k=>add(k,'魏格納商隊兌換員',YOR_CRQ,YOR_CRZ)));
+  T(()=>DIM_CR.forEach(k=>add(k,'深淵研究員',DIM_CRQ)));
+  T(()=>MOC_R.forEach(([o,z,req,c])=>add(o,'鐵匠習內松（'+c+'）',req,z)));
+  T(()=>ORE.forEach(([o,r,z])=>add(o,'礦石研究員',[[r,5]],z)));
+  T(()=>{for(const b in THAD)add(THAD[b],'塔諾斯武器改造（要 +9 以上，'+THR.map(R0=>R0.n).join('或')+'）',THR[0].req,0,b)});
+  T(()=>{for(const id in RELIC){const R=RELIC[id];const seen=new Set();for(const [k,c] of R.L){if(seen.has(k))continue;seen.add(k);add(k,R.n+'（副本通關）')}}});
+  T(()=>GA_ALL.forEach(([k])=>{if(!A[k]||!A[k].some(e=>e.w==='轉蛋'))add(k,'轉蛋')}));
+  T(()=>GBOX.forEach(([k,r])=>add(k,'公會寶箱（'+r+'%）')));
+  T(()=>T4L.forEach(k=>add(k,'四轉裝備兌換員（兌換券）')));
+  ACQ={A,U};return ACQ}
+const acqNm=x=>`<span class="iname" data-ii="${x}" style="text-decoration:underline dotted;cursor:pointer">${ITEMS[x]?ITEMS[x].n:x}</span>`;
+function acqHtml(k){const {A,U}=ACQ||acqBuild();const b=baseOf(k);const L=A[b]||[];let h='';
+  if(L.length)h+=`<div class="note" style="margin-top:8px"><b>取得方式：</b>${L.map(e=>`<div style="padding-left:1em">・${esc(e.w)}${e.base?`：拿 ${acqNm(e.base)} 改造`:''}${e.req.length?`<br><span style="padding-left:1em">材料：${e.req.map(([x,n])=>`${acqNm(x)}×${fmt(n)}`).join('、')}${e.z?`、${fmt(e.z)}z`:''}</span>`:e.z?`（${fmt(e.z)}z）`:''}</div>`).join('')}</div>`;
+  else{const it=ITEMS[b]||{};const m=String(it.d||'').match(/來源：([^\n]*)/);const s=it.src||(m&&m[1]);if(s&&!/怪物掉落/.test(s))h+=`<div class="note" style="margin-top:8px"><b>取得方式：</b>${esc(s)}</div>`}
+  const us=U[b]||[];if(us.length){const seen=new Set();const u=us.filter(([o,w])=>{const key=o+w;if(seen.has(key))return false;seen.add(key);return true});
+    h+=`<div class="note" style="margin-top:8px"><b>可以拿來做（${u.length}）：</b>${u.slice(0,40).map(([o,w])=>`${acqNm(o)}<span style="opacity:.7">（${esc(w)}）</span>`).join('、')}${u.length>40?` 等 ${u.length} 種`:''}</div>`}
+  return h}
+
 const THR=[{n:'下級改造',req:[['i6672',100],['i1000430',100]],dn:5},{n:'中級改造',req:[['i6672',300],['i1000431',100]],dn:1}];
 const ORE=[['i1000430','i1000419',10000],['i1000431','i1000420',20000],['i1000432','i1000421',50000]];
 function thList(){const L=[];for(const s in S.eq){const k=S.eq[s];if(k&&THAD[baseOf(k)])L.push(['eq:'+s,k,'身上'])}for(const k in S.inv)if(THAD[baseOf(k)])L.push(['inv:'+k,k,'背包']);return L}
@@ -6228,7 +6288,7 @@ query(){const q=ui.q.trim();let res='';
       const drops=allm.filter(m=>m.drops.some(x=>x[0]===k)).map(m=>[m,m.drops.find(x=>x[0]===k)[1]]).sort((a,b)=>(mapsOf(b[0].id).length?1:0)-(mapsOf(a[0].id).length?1:0)||b[1]-a[1]);
       const shops=towns.filter(t=>Object.values(t.s).some(l=>l.includes(k))).map(t=>t.n);
       const crafts=CRAFT.filter(r=>r.out===k).map(r=>r.sk==='COOK'?'料理':(SKBY[r.sk]||[]).map(x=>SK[x]).find(Boolean)?.n||r.sk);
-      const src=[shops.length?`<div class="note">🏪 商店：${shops.join('、')}</div>`:'',crafts.length?`<div class="note">🔨 製作：${[...new Set(crafts)].join('、')}</div>`:'',
+      const src=[shops.length?`<div class="note">🏪 商店：${shops.join('、')}</div>`:'',acqHtml(k),
         drops.length?`<div class="note">💀 掉落（${drops.length} 種怪）：</div>${drops.map(([m,r])=>`<div class="note" style="padding-left:1em">・<b>${m.n}</b> Lv${m.lv} <b>${r}%</b>　${mapTxt(m.id,3)}</div>`).join('')}`:''].join('');
       return `<tr><td><b>${IN(k)}</b>${itemInfo(k)?`<div class="note">${itemInfo(k)}</div>`:''}${src||'<div class="note">（沒有怪物掉落、商店也沒賣）</div>'}</td><td class="r">${i.w}</td><td class="r">${i.buy&&shops.length?fmt(i.buy):'—'}</td><td class="r">${fmt(i.sell)}</td></tr>`}).join('')}</tbody></table></div>`:'')||'<div class="note">找不到符合的怪物或道具。</div>'}
   return box('查詢',`<input type="text" id="qIn" placeholder="輸入怪物、道具或卡片名稱，例如：波利、卡片、短劍" value="${esc(ui.q)}" style="width:100%" autocomplete="off" autocorrect="off" spellcheck="false"><div id="qRes">${res||'<div class="note">可以查怪物的等級、屬性、掉落和出現地圖（含每張圖的數量），或查道具從哪隻怪掉、哪裡買、能不能做。地圖後面的數字是那張圖上這種怪的數量，越多越好打。</div>'}</div>`)},
