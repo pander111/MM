@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612051353";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612051620";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6163,6 +6163,10 @@ function qBox(){const g=ui.qG||'頭飾製作',q=(ui.qQ||'').trim();const gs=['�
  for(const c in NAMEF)if(GD.skn)GD.skn[c]=NAMEF[c];
  for(const id of ['cg_longingfreedom','cg_longingfreedom_t_dancer'])delete SK[id];
  const mg=SK.magnus;if(mg){delete mg.vs;mg.mul=()=>1;mg.mulT=t=>(eleOf(t.ele)==='不死'||eleOf(t.ele)==='暗'||t.race==='惡魔'||t.race==='不死')?1.3:1;mg.note='';const od=mg.d;mg.d=function(L){return String(od.call(this,L)).replace(/只對[^；]*有效；/,'對惡魔型、不死型、暗屬性、不死屬性目標傷害 +30%；')}}}
+/* v346：照台版改霜凍之術、艾斯提倍率 */
+for(const id in SK){const s=SK[id];
+ if(s.c==='WZ_FROSTNOVA'){s.mul=L=>(100+10*L)*2/3/100;const od=s.d;s.d=function(L){return String(od.call(this,L)).replace(/MATK \d+%/,'MATK '+Math.round((100+10*L)*2/3)+'%')}}
+ if(s.c==='SL_STIN'){s.mul=L=>.1*L;const od=s.d;s.d=function(L){return String(od.call(this,L)).replace(/MATK \d+%（中、大型只有 1%/,'MATK '+(10*L)+'%（中、大型沒有傷害、只擊退')}}}
 const VIEWS={
 main(){const d=D(),c=C();const notes=[];
   if(S.pts>=statCost(2))notes.push(`尚有 <b>${S.pts}</b> 屬性點（人物）`);
