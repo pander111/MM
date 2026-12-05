@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612051208";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612051211";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -597,6 +597,7 @@ window.__zhLeft=()=>{const r={};const re=/[A-Z][A-Z0-9]*_[A-Z0-9_]+|[a-z_]+\([^)
 {const add=(id,k,v)=>{const o=GD.mobs[id];if(o&&Array.isArray(o.drops)&&!o.drops.some(d=>d[0]===k))o.drops.push([k,v])};
  [[1492,'i1235',0.8],[1134,'i1355',0.03],[1408,'i1802',0.03],[1736,'i1810',0.1],[1416,'i1904',0.04],[1404,'i1904',0.02],[1416,'i1906',0.01],[1493,'i1951',0.8],[1413,'i1951',0.01],[1033,'i2329',0.3],[1628,'i13101',0.05],[1613,'i13103',0.05],[1405,'i13301',0.04],[1293,'i1550',0.08]].forEach(([id,k,v])=>add(id,k,v));
  const prt=(GD.towns||[]).find(t=>t.n==='普隆德拉');if(prt&&prt.s&&Array.isArray(prt.s.armor)&&!prt.s.armor.includes('i2216'))prt.s.armor.push('i2216')}
+if(GD.items.i1185){GD.items.i1185.src='台版已關閉魔物終結塔，夜勝魔與雙子銳劍都拿不到，目前沒有取得方式';GD.items.i1185.d=String(GD.items.i1185.d||'').replace(/\n?來源：.*$/m,'')+'\n來源：'+GD.items.i1185.src}
 const MAPS=GD.maps.map(m=>({r:m.r,n:m.n,c:m.c,mons:m.m.filter(([id])=>MON[id]).map(([id,c])=>({...MON[id],count:c}))}));
 /* 轉生地圖：每張地圖都有一份轉生版，怪物 HP、攻擊、防禦、經驗 ×2，掉寶率 ×2；MVP 被打倒時 20% 給 1 枚商城幣 */
 const MAPNB=MAPS.length;
