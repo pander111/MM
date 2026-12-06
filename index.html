@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612062144";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612062238";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -7603,6 +7603,7 @@ function arHero(g,me,face,now,moving,wele){
   if(ride)(heroMount()==='dragon'?arDragon:heroMount()==='warg'?arWarg:heroMount()==='mado'?arMado:arBird)(o,ox,oy,face,me.walk||0,moving);
   arChar(o,{...me,x:ox,y:oy-(ride?16:0),ride},face,now,moving&&!ride,wele);
   if(gold||red){const pul=.35+.15*Math.sin(now/160);o.globalCompositeOperation='source-atop';o.fillStyle=gold?`rgba(255,205,60,${pul})`:`rgba(255,60,40,${pul})`;o.fillRect(0,0,OW,OH);o.globalCompositeOperation='source-over'}
+  stkShade(AR.off);stkOutline(g,AR.off,me.x-ox,me.y-oy,OW,OH,.7);
   g.save();if(gold||red){g.shadowColor=gold?'rgba(255,215,80,.95)':'rgba(255,80,60,.95)';g.shadowBlur=10+4*Math.sin(now/200)}g.drawImage(AR.off,me.x-ox,me.y-oy,OW,OH);g.restore();
   if(gold||red){for(let i=0;i<3;i++){const a=now/400+i*2.1,yy=me.y-10-((now/12+i*20)%40);g.globalAlpha=.8;g.fillStyle=gold?'#ffe680':'#ff8a6a';g.fillRect(me.x+Math.cos(a)*10,yy,2,2)}g.globalAlpha=1}
   if(kyrie){g.strokeStyle='rgba(200,230,255,.8)';g.lineWidth=1.5;g.beginPath();g.ellipse(me.x,me.y-28-(ride?8:0),21,35,0,0,7);g.stroke();g.fillStyle='rgba(200,230,255,.12)';g.fill()}
@@ -8107,13 +8108,20 @@ if(!window.__dollT)window.__dollT=setInterval(()=>{if(typeof tab!=='undefined'&&
 /* 高解析度畫布：畫面大小不變，實際像素照螢幕密度（最多 3 倍）畫，手機上就不會糊 */
 function hiCv(cv){if(!cv.dataset.lw){cv.dataset.lw=cv.width;cv.dataset.lh=cv.height;cv.style.width=cv.width+'px';cv.style.height=cv.height+'px';cv.style.imageRendering='auto'}
   const lw=+cv.dataset.lw,lh=+cv.dataset.lh,r=Math.max(1,Math.min(3,Math.round((window.devicePixelRatio||1)*2)/2));if(cv.width!==lw*r){cv.width=lw*r;cv.height=lh*r}return {lw,lh,r}}
+/* 貼紙風輪廓：把整個角色（含頭飾、武器、披肩、坐騎）先畫在另一張畫布，加上立體光影，再描一圈深色外框 */
+const STK={};function stkCanvas(key,w,h){let c=STK[key];if(!c){c=STK[key]=document.createElement('canvas')}if(c.width!==w||c.height!==h){c.width=w;c.height=h}return c}
+function stkShade(src){const o=src.getContext('2d');o.save();o.setTransform(1,0,0,1,0,0);o.globalCompositeOperation='source-atop';const gr=o.createLinearGradient(0,0,src.width*.35,src.height);gr.addColorStop(0,'rgba(255,255,255,.10)');gr.addColorStop(.55,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(40,20,60,.16)');o.fillStyle=gr;o.fillRect(0,0,src.width,src.height);o.restore()}
+function stkOutline(g,src,x,y,w,h,ow){const t=stkCanvas('t'+src.width+'x'+src.height,src.width,src.height),tg=t.getContext('2d');tg.setTransform(1,0,0,1,0,0);tg.globalCompositeOperation='source-over';tg.clearRect(0,0,t.width,t.height);tg.drawImage(src,0,0);tg.globalCompositeOperation='source-in';tg.fillStyle='rgba(42,28,30,.9)';tg.fillRect(0,0,t.width,t.height);tg.globalCompositeOperation='source-over';
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;g.drawImage(t,x+Math.cos(a)*ow,y+Math.sin(a)*ow,w,h)}}
 function drawSprite(id){
   const cv=$(id||'spr');if(!cv)return;if(id!=='sprArena')hiCv(cv);const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
   const L=C().look.saved||id?C().look:(ui.look||C().look);
   const dir=id?0:ui.dir,sit=id?sitting:!!ui.lookSit;
   /* 和戰鬥畫面同一套 Q 版造型（頭飾、披肩、盾牌、武器） */
-  const k=cv.height/96;g.save();g.scale(k,k);
-  try{if(!id&&(dir===0||dir===2))drawDoll(g,cv.width/2/k,(cv.height-5)/k,L,sit,dir===2,performance.now());else arChar(g,{x:cv.width/2/k,y:(cv.height-5)/k,walk:0,lunge:0,cast:0,hurt:0,look:L,sit,back:dir===2},dir===3?-1:1,performance.now(),false,D().wele);if(S.pet&&dir!==2){const pf=dir===3?-1:1;arPet(g,cv.width/2/k-pf*21,(cv.height-5)/k,pf,performance.now(),false,20)}}catch(e){console.warn(e)}
+  const k=cv.height/96,off=stkCanvas('spr'+(id||''),cv.width,cv.height),og=off.getContext('2d');og.setTransform(1,0,0,1,0,0);og.clearRect(0,0,off.width,off.height);og.save();og.scale(k,k);
+  try{if(!id&&(dir===0||dir===2))drawDoll(og,cv.width/2/k,(cv.height-5)/k,L,sit,dir===2,performance.now());else arChar(og,{x:cv.width/2/k,y:(cv.height-5)/k,walk:0,lunge:0,cast:0,hurt:0,look:L,sit,back:dir===2},dir===3?-1:1,performance.now(),false,D().wele)}catch(e){console.warn(e)}
+  og.restore();stkShade(off);stkOutline(g,off,0,0,cv.width,cv.height,Math.max(1,k*.75));g.drawImage(off,0,0);
+  g.save();g.scale(k,k);try{if(S.pet&&dir!==2){const pf=dir===3?-1:1;arPet(g,cv.width/2/k-pf*21,(cv.height-5)/k,pf,performance.now(),false,20)}}catch(e){console.warn(e)}
   g.restore()}
 
 /* 狀態更新 */
