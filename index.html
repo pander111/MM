@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612061448";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612061459";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -7481,8 +7481,13 @@ function arWarg(g,x,y,face,ph,moving){g.save();g.translate(x,y);g.scale(face<0?-
 function arMado(g,x,y,face,ph,moving){g.save();g.translate(x,y);g.scale(face<0?-1:1,1);const b=moving?Math.abs(Math.sin(ph))*-1:0;
   g.fillStyle='#7a7f8c';g.fillRect(-14,-20+b,28,12);g.fillStyle='#5a5f6a';g.fillRect(-14,-10+b,28,3);g.fillStyle='#c9a24a';g.fillRect(-12,-18+b,4,4);g.fillRect(8,-18+b,4,4);
   g.fillStyle='#4a4e58';for(const lx of [-11,7]){g.fillRect(lx,-7+b,5,8);g.fillRect(lx-1,0,7,2)}g.fillStyle='#9aa0ad';g.fillRect(12,-16+b,10,3);g.fillStyle='rgba(255,140,40,.7)';if(moving){g.fillRect(-16,-12+b,2,3)}g.restore()}
+/* 寵物：跟在角色後面，用遊戲自己的原創 Q 版怪物造型縮小畫 */
+function arPet(g,x,y,face,now,moving){const p=S.pet;if(!p||!MON[p.mob])return;const t=Object.assign({},MON[p.mob],{_face:face,size:'小'}),hop=moving?Math.abs(Math.sin(now/110))*-3:0;
+  g.save();g.translate(x,y+hop);g.scale(.78,.78);g.translate(-x,-y);try{arMon(g,t,x,y,1,false,moving?now/110:0,0)}catch(e){}g.restore();
+  if(p.int>=910){g.fillStyle='#ff7aa8';const yy=y-26+hop+Math.sin(now/300)*2;g.font='bold 8px sans-serif';g.textAlign='center';g.fillText('♥',x,yy)}}
 function arHero(g,me,face,now,moving,wele){
   const ride=heroRide(),cart=heroCart(),fal=heroFalcon();
+  arPet(g,me.x-face*26,me.y+2,face,now,moving);
   const gold=AURA_GOLD.some(buffOnC),red=AURA_RED.some(buffOnC),kyrie=buffOnC('PR_KYRIE')||buffOnC('CR_REFLECTSHIELD')||buffOnC('MG_ENERGYCOAT'),fast=buffOnC('AL_INCAGI')||buffOnC('AL_BLESSING');
   if(cart)arCart(g,me.x-face*20,me.y,face,me.walk||0,moving);
   const OW=150,OH=130,ox=75,oy=118;if(!AR.off){AR.off=document.createElement('canvas');AR.off.width=OW;AR.off.height=OH}
@@ -8003,7 +8008,7 @@ function drawSprite(id){
   const dir=id?0:ui.dir,sit=id?sitting:!!ui.lookSit;
   /* 和戰鬥畫面同一套 Q 版造型（頭飾、披肩、盾牌、武器） */
   const k=cv.height/96;g.save();g.scale(k,k);
-  try{if(!id&&(dir===0||dir===2))drawDoll(g,cv.width/2/k,(cv.height-5)/k,L,sit,dir===2,performance.now());else arChar(g,{x:cv.width/2/k,y:(cv.height-5)/k,walk:0,lunge:0,cast:0,hurt:0,look:L,sit,back:dir===2},dir===3?-1:1,performance.now(),false,D().wele)}catch(e){console.warn(e)}
+  try{if(!id&&(dir===0||dir===2))drawDoll(g,cv.width/2/k,(cv.height-5)/k,L,sit,dir===2,performance.now());else arChar(g,{x:cv.width/2/k,y:(cv.height-5)/k,walk:0,lunge:0,cast:0,hurt:0,look:L,sit,back:dir===2},dir===3?-1:1,performance.now(),false,D().wele);if(S.pet&&dir!==2){const pf=dir===3?-1:1;arPet(g,cv.width/2/k-pf*23,(cv.height-5)/k,pf,performance.now(),false)}}catch(e){console.warn(e)}
   g.restore()}
 
 /* 狀態更新 */
