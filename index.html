@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612061459";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612061504";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -4812,6 +4812,17 @@ function massRefine(){const sel=rfSel();if(!sel.length){toast('先勾選要精�
   log(q.ok?'lvl':'warn',msg);toast(msg);dirty=true;save()}
 function purify(raw,out){if((S.inv[raw]||0)<5){toast(`需要 5 個 ${ITEMS[raw].n}`);return}useI(raw,5);if(!S.inv[raw])delete S.inv[raw];addItem(out,1);log('sys',`把 5 個 ${ITEMS[raw].n} 純化成 ${ITEMS[out].n}。`);save()}
 /* ===== 寵物 ===== */
+function petLive(){const p=S.pet;if(!p||!PETS[p.mob])return;const P=PETS[p.mob],h=p.hunger;
+  const L=h<=0?['餓昏了','bad']:h<=25?['肚子餓','bad']:h<=75?['普通','']:h<=90?['飽了','good']:['很飽','good'];
+  const l=$('petHgL');if(l){l.textContent=L[0];l.className=L[1]}const b=$('petHgB');if(b){b.style.width=h+'%';b.style.background=h<=25?'var(--bad)':'#6ab04c'}
+  const t=$('petHgT');if(t)t.textContent=`${Math.round(h)} / 100`;
+  const n=$('petHgN');if(n)n.textContent=h>25?`大約 ${Math.ceil((h-25)/P.full)} 分鐘後肚子餓`:h>0?`大約 ${Math.ceil(h/P.full)} 分鐘後餓到 0，親密度會開始下降`:'親密度正在下降，快餵食！';petDraw()}
+function petDraw(){const cv=$('petCv');if(!cv)return;const p=S.pet;const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);if(!p||!MON[p.mob])return;
+  const now=performance.now(),x=cv.width/2,y=cv.height-30;g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(x,y+4,40,9,0,0,7);g.fill();
+  g.save();g.translate(x,y);g.scale(1.6,1.6);g.translate(-x,-y);try{arMon(g,Object.assign({},MON[p.mob],{_face:1}),x,y,1,true,0,0)}catch(e){}g.restore();
+  g.textAlign='center';if(p.int>=910){g.fillStyle='#ff5a9a';g.font='bold 16px sans-serif';for(let i=0;i<2;i++){const a=(now/1400+i*.5)%1;g.globalAlpha=1-a;g.fillText('♥',x+(i?26:-26),y-70-a*20)}g.globalAlpha=1}
+  if(p.hunger<=25){g.fillStyle='#fff';g.strokeStyle='#999';g.beginPath();g.roundRect?g.roundRect(x+18,14,44,20,8):g.rect(x+18,14,44,20);g.fill();g.stroke();g.fillStyle='#d04040';g.font='bold 12px sans-serif';g.fillText('好餓…',x+40,28)}}
+
 const PETS=GD.pets||{};const EGG2MOB={};for(const m in PETS)EGG2MOB[PETS[m].egg]=m;
 const petLv=i=>i>=910?['忠誠','good']:i>=750?['親密','']:i>=250?['普通','']:i>=100?['害羞','bad']:['尷尬','bad'];
 function petTick(ms){const p=S.pet;if(!p)return;const P=PETS[p.mob];if(!P)return;
@@ -5537,7 +5548,7 @@ ${SLOT.S.slice().reverse().map(x=>`<tr><td><img src="${(SLIMG[x[0]]||{}).src||''
     <div class="note">戰鬥教範、泡泡糖用遊戲時間計算，離線掛機也會照常倒數；再用一次會重新計時（不會疊加時間）。負重增加卷是永久的，每隻角色分開算，<b>暫定每隻最多 20 次（+2000）</b>，之後會再看情況開放。</div>`)+
    card('統計',`<div class="kv"><div>總押注<b>${fmt(F.st.bet)}z</b></div><div>總共贏得<b>${fmt(F.st.coin)} 幣</b></div><div>轉轉樂次數<b>${fmt(F.st.spins)}</b></div><div>免費遊戲<b>${fmt(F.st.free)} 次</b></div><div>最大一次<b>${Math.round(F.st.best)} 倍</b></div></div>`,false)}
 
-const TABS=[['main','主控台'],['char','人物'],['job','職業'],['bag','背包'],['shop','商店與 NPC'],['craft','工匠'],['ench','附魔'],['gacha','轉蛋'],['stor','倉庫'],['query','查詢'],
+const TABS=[['main','主控台'],['char','人物'],['pet','寵物'],['job','職業'],['bag','背包'],['shop','商店與 NPC'],['craft','工匠'],['ench','附魔'],['gacha','轉蛋'],['stor','倉庫'],['query','查詢'],
   ['auto','掛機設定'],['stats','統計'],['rank','排行榜'],['party','隊伍'],['guild','公會'],['trade','交易會'],['cart','手推車與攤位'],['fun','娛樂'],['inst','副本'],['help','說明']];
 let tab='main',dirty=true,lastTouch=0,armed=null,ui={town:ROOT.ui.town||'普隆德拉',jobTab:null,shopTab:'tool',q:'',mapOpen:{},look:null,dir:0,lookSit:false};
 $('tabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join('');
@@ -5777,7 +5788,7 @@ function renderTab(){EBV++;
   ui.lastTab=tab;
   lockH();
   if(tab==='stor')storFilter();if(tab==='trade'){mkFilter();fairFilter()}
-  if(tab==='char')drawSprite();
+  if(tab==='char')drawSprite();if(tab==='pet')petLive();
   if(tab==='main'){drawSprite('sprMain');arenaStart()}
   refresh();
 }
@@ -6239,23 +6250,37 @@ main(){const d=D(),c=C();const notes=[];
   `<div style="height:10px"></div>`+box('觀戰畫面',`<label class="chk"><input type="checkbox" data-a2="arena" ${ROOT.ui.arena!==false?'checked':''}> 顯示即時戰鬥畫面</label>${ROOT.ui.arena!==false?`<div id="arenaSlot"></div><div class="note">畫面是用原創的簡易圖案把目前的掛機戰鬥畫出來（怪物照名稱畫成對應的動物或生物，腳下圓環顏色＝屬性，皇冠＝BOSS／MVP）。戰鬥結果跟文字紀錄完全一樣，關掉這個畫面也不影響掛機。</div>`:''}`)+
   (partyOn()?`<div style="height:10px"></div>`+fbox('party',`隊伍（${P().members.length} 人）`,`<div style="display:grid;gap:6px">${P().members.map(j=>{const o=ROOT.chars[j];return `<div style="display:grid;grid-template-columns:minmax(0,9em) 1fr 6.5em;gap:8px;align-items:center;height:22px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${j===P().members[0]?'★':''}${esc(o.name)} <small class="note">${jobName(o)} ${o.lv}</small></span><div class="bar"><i id="pb${j}f" style="background:var(--hp)"></i><span id="pb${j}t"></span></div><span class="note" id="ps${j}" style="text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:22px"></span></div>`}).join('')}</div>`):'')
 },
-char(){const d=D();const L=C().look;
-  const petBox=()=>{const p=S.pet,c=C();let h='';
-    if(p){const P=PETS[p.mob],[ln,lc]=petLv(p.int);const et=effText(P.e);
-      h+=`<div><b style="font-size:16px">${esc(p.name)}</b>　親密度 <b class="${lc}">${ln}</b>（${p.int} / 1000）</div>
-        <div class="bar"><i style="width:${p.hunger}%;background:${p.hunger<=25?'var(--bad)':'#6ab04c'}"></i><span>飽足 ${Math.round(p.hunger)} / 100</span></div>
-        <div class="note">忠誠（910 以上）時的加成：${et||'（沒有）'}${p.int>=910?' <span class="good">● 生效中</span>':''}</div>
-        <div class="note">食物：${ITEMS[P.food].n}（身上 ${S.inv[P.food]||0}）。肚子餓（飽足 25 以下）時餵親密度加最多；太飽還餵會扣親密度；餓到 0 會一直掉，掉到 0 就離家出走。</div>
-        <div class="row">${c.petFeed!==false?'<span class="note">自動餵食：開</span>':'<span class="note">自動餵食：關</span>'}<button type="button" class="sm" data-a="petautofeed">${c.petFeed!==false?'關閉自動餵食':'開啟自動餵食'}</button><button type="button" class="sm" data-a="petfeed" ${(S.inv[P.food]||0)?'':'disabled'}>手動餵食</button><button type="button" class="sm" data-a="petstore">收回寵物蛋</button></div>`}
-    const eggs=Object.keys(S.inv).filter(k=>S.inv[k]>0&&EGG2MOB[k]);
-    if(eggs.length)h+=`<div class="row">${eggs.map(k=>`<button type="button" class="sm pri" data-a="pethatch" data-k="${k}">孵化 ${ITEMS[k].n}</button>`).join('')}</div>`;
-    if(!p&&!eggs.length)h+='<div class="note">還沒有寵物。用下面的設定在掛機時捕捉。</div>';
-    const map=MAPS[c.map];const here=map.mons.filter(m=>PETS[m.id]).map(m=>String(m.id));const all=Object.keys(PETS).filter(m=>MON[m]);
+pet(){const p=S.pet,c=C();let out='';
+  if(p&&PETS[p.mob]){const P=PETS[p.mob],[ln,lc]=petLv(p.int),eff=(effText(P.e)||'').split('、').filter(Boolean),on=p.int>=910;
+    const marks=[[100,'害羞'],[250,'普通'],[750,'親密'],[910,'忠誠']].map(([v,n])=>`<i style="position:absolute;left:${v/10}%;top:0;bottom:0;width:1px;background:rgba(0,0,0,.35)" title="${n} ${v}"></i>`).join('');
+    out+=box(esc(p.name),`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><canvas id="petCv" width="150" height="150" aria-label="寵物造型" style="flex:none;border-radius:10px;background:linear-gradient(#e8f4ff,#cfe8c4)"></canvas>
+      <div style="flex:1;min-width:180px;display:grid;gap:6px">
+        <div>${esc(MON[p.mob].n)} <span class="note">Lv ${MON[p.mob].lv||'—'}・${MON[p.mob].race||''}・${MON[p.mob].ele||''}</span> <button type="button" class="sm" data-a="petname">改名</button></div>
+        <div>親密度 <b class="${lc}">${ln}</b></div>
+        <div class="bar" style="position:relative"><i style="width:${p.int/10}%;background:${on?'#e85a9a':'#f0a0c0'}"></i>${marks}<span>${p.int} / 1000</span></div>
+        <div>飽足度 <b id="petHgL">—</b></div>
+        <div class="bar"><i id="petHgB" style="width:${p.hunger}%"></i><span id="petHgT"></span></div>
+        <div class="note" id="petHgN"></div></div></div>`);
+    out+=`<div style="height:10px"></div>`+box('寵物加成',`<div class="row"><span class="chip ${on?'good':'bad'}">${on?'● 生效中':'○ 未生效'}</span><span class="note">${on?'親密度已達忠誠（910 以上），加成已算進角色能力。':`親密度要到忠誠（910）才會生效，還差 ${910-p.int}。`}</span></div>
+      ${eff.length?`<div style="display:grid;gap:4px;margin-top:6px">${eff.map(t=>`<div style="${on?'':'opacity:.55'}">${on?'✔':'✘'} ${esc(t)}</div>`).join('')}</div>`:'<div class="note">這隻寵物沒有能力加成。</div>'}`);
+    const fn=S.inv[P.food]||0,h=p.hunger,di=h<=25?P.fed:h<=75?Math.floor(P.fed/2):h<=90?-Math.floor(P.fed/2):-P.fed;
+    out+=`<div style="height:10px"></div>`+box('餵食',`<div class="kv"><div>食物<b>${ITEMS[P.food].n}</b></div><div>身上<b>${fmt(fn)} 個</b></div><div>飽足下降<b>每分鐘 ${P.full}</b></div><div>現在餵<b class="${di>=0?'good':'bad'}">親密度 ${di>=0?'+':''}${di}</b></div></div>
+      <div class="note">飽足 25 以下（肚子餓）餵：親密度 +${P.fed}；26～75：+${Math.floor(P.fed/2)}；76～90：-${Math.floor(P.fed/2)}；91 以上：-${P.fed}。飽足掉到 0 每分鐘親密度 -20，掉到 0 就會離家出走。</div>
+      <div class="row">${c.petFeed!==false?'<span class="note">自動餵食：開（肚子餓時自動餵）</span>':'<span class="note">自動餵食：關</span>'}<button type="button" class="sm" data-a="petautofeed">${c.petFeed!==false?'關閉自動餵食':'開啟自動餵食'}</button><button type="button" class="sm" data-a="petfeed" ${fn?'':'disabled'}>手動餵食</button><button type="button" class="sm" data-a="petstore">收回寵物蛋</button></div>`)+`<div style="height:10px"></div>`}
+  else out+=box('寵物','<div class="note">目前沒有帶寵物。孵化寵物蛋後，這裡會顯示寵物的樣子、親密度、飽足度和加成。</div>')+`<div style="height:10px"></div>`;
+  const eggs=Object.keys(S.inv).filter(k=>S.inv[k]>0&&EGG2MOB[k]);
+  out+=box('寵物蛋',eggs.length?`<div style="display:grid;gap:6px">${eggs.map(k=>{const m=EGG2MOB[k],sv=(S.petSave||{})[m],P=PETS[m];return `<div class="row"><b>${ITEMS[k].n}</b> <span class="note">${sv?`${esc(sv.name)}・親密度 ${petLv(sv.int)[0]}（${sv.int}）`:'新的蛋（親密度 250）'}・加成：${effText(P.e)||'無'}</span><button type="button" class="sm pri" data-a="pethatch" data-k="${k}">孵化</button></div>`}).join('')}</div><div class="note">孵化別的蛋時，目前的寵物會自動收回蛋裡（親密度和飽足度會保留）。</div>`:'<div class="note">身上沒有寵物蛋。</div>');
+  {let h='';const map=MAPS[c.map];const here=map.mons.filter(m=>PETS[m.id]).map(m=>String(m.id));const all=Object.keys(PETS).filter(m=>MON[m]);
     const tm=c.tame||{};const P2=tm.mob&&PETS[tm.mob];
     h+=`<div style="margin-top:6px"><b>捕捉寵物</b></div><div class="row"><select data-a2="tamemob"><option value="">— 選擇要捕捉的怪物 —</option>${[...here,...all.filter(m=>!here.includes(m))].map(m=>`<option value="${m}" ${tm.mob===m?'selected':''}>${MON[m].n}${here.includes(m)?'（這張地圖有）':''}・${PETS[m].tame?ITEMS[PETS[m].tame].n:'無法捕捉'}</option>`).join('')}</select>
       <label class="chk"><input type="checkbox" data-a2="tameon" ${tm.on?'checked':''}> 遇到時自動捕捉</label></div>
       ${P2?`<div class="note">需要 ${P2.tame?ITEMS[P2.tame].n:'—'}（身上 ${P2.tame?S.inv[P2.tame]||0:0}）。每次使用消耗 1 個；怪物血越少、你等級和 LUK 越高越容易成功。${here.includes(tm.mob)?'':'<span class="bad">目前的掛機地圖沒有這種怪物。</span>'}</div>`:''}`;
-    return `<div style="height:10px"></div>`+box('寵物',h)};
+out+=`<div style="height:10px"></div>`+box('捕捉寵物',h.replace('<div style="margin-top:6px"><b>捕捉寵物</b></div>',''))}
+  return out},
+char(){const d=D();const L=C().look;
+  const petBox=()=>{const p=S.pet;const eggs=Object.keys(S.inv).filter(k=>S.inv[k]>0&&EGG2MOB[k]);
+    const h=p?`<div class="row"><b>${esc(p.name)}</b><span class="note">親密度 ${petLv(p.int)[0]}（${p.int}）・飽足 ${Math.round(p.hunger)}${p.int>=910?'・<span class="good">加成生效中</span>':''}</span></div>`:`<div class="note">${eggs.length?`身上有 ${eggs.length} 種寵物蛋可以孵化。`:'還沒有寵物。'}</div>`;
+    return `<div style="height:10px"></div>`+box('寵物',h+`<div class="row"><button type="button" class="sm pri" data-a="gotab" data-k="pet">打開寵物畫面</button></div>`)};
   const hcs=['#f0a0a0','#3b2a20','#e6c35a','#8a5a2b','#c9c9d6','#6a8fd8','#7fbf6a','#d26aa8','#2a2a2a'];
   const look=ui.look||(ui.look={...L});
   const dirs=['正面','左側','背面','右側'];
@@ -6999,6 +7024,8 @@ panel.addEventListener('click',e=>{
   case'petfeed':petFeed(false);break;
   case'petautofeed':c.petFeed=c.petFeed===false;break;
   case'petstore':petStore();break;
+  case'gotab':tab=k;break;
+  case'petname':if(S.pet){const v=prompt('寵物的新名字（最多 12 字）',S.pet.name);if(v&&v.trim()){S.pet.name=v.trim().slice(0,12);toast('已改名')}}break;
   case'pethatch':petHatch(k);break;
   case'homcall':homCall();break;
   case'homrest':homRest();break;
@@ -8001,7 +8028,7 @@ function drawDoll(g,x,y,L,sit,back,now){const J0=J(),hcs=['#f0a0a0','#3b2a20','#
     const rf=refineOf(wk);if(rf>=7){const t=now/300;g.fillStyle=rf>=10?'rgba(255,220,90,.9)':'rgba(200,230,255,.9)';for(let i=0;i<3;i++){const a=t+i*2.1;g.fillRect(h[0]+Math.cos(a)*7-.6,h[1]-12+Math.sin(a*1.3)*6-.6,1.3,1.3)}}g.restore()};
   if(back){drawWeapon();drawShield()}else{drawShield();drawWeapon()}
   g.restore()}
-if(!window.__dollT)window.__dollT=setInterval(()=>{if(typeof tab!=='undefined'&&tab==='char'&&document.getElementById('spr')&&!document.hidden)drawSprite()},120);
+if(!window.__dollT)window.__dollT=setInterval(()=>{if(typeof tab!=='undefined'&&tab==='char'&&document.getElementById('spr')&&!document.hidden)drawSprite();if(typeof tab!=='undefined'&&tab==='pet'&&!document.hidden)petDraw()},120);
 function drawSprite(id){
   const cv=$(id||'spr');if(!cv)return;const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
   const L=C().look.saved||id?C().look:(ui.look||C().look);
@@ -8021,6 +8048,7 @@ function refresh(){if(FF)return;
   setBar('jx',S.jexp,nextJob(S.jlv),S.jlv>=j.max?'MAX':`Job ${S.jlv}　${(S.jexp/nextJob(S.jlv)*100).toFixed(2)}%`);
   setBar('wt',weight(),d.maxW,`${fmt(weight())} / ${fmt(d.maxW)}（${wPct(d)}%）`);
   if(tab==='main'&&!FF)drawSprite('sprMain');
+  if(tab==='pet')petLive();
   const ls=$('lstop');if(ls){const L=S.stopLog&&S.stopLog[S.stopLog.length-1];const show=L&&!S.auto;ls.style.display=show?'':'none';if(show){const dt=new Date(L.t);ls.textContent=`⚠ 上次自動停止：${L.why}（${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}）`}}
   const tg=$('tgt');if(tg)tg.textContent=target&&mode==='fight'?`目標：${target.n} Lv.${target.lv}　HP ${Math.max(0,Math.floor(target.cur))} / ${target.hp}　命中 ${clamp(80+d.hit-target.flee,5,100)}%　被打中 ${Math.round(clamp(80+target.hit*(target.deb&&target.deb.blind?.75:1)-d.flee,5,95)*(1-Math.min(100,1+d.st.luk/10+(d.E.pd||0))/100))}%　距離 ${Math.ceil(target.dist||0)} 格${target.stop>0||target.frozen>0?'（不能動）':''}\n屬性 ${target.ele}・我方${d.wele}攻擊 ×${eMul(d.wele,target.ele)}${eMul(d.wele,target.ele)>1?'（有加成）':eMul(d.wele,target.ele)<1?'（被減傷！）':''}`:'目標：—';
   const an=$('ammoN');if(an)an.textContent=`${S.ammo.id&&ITEMS[S.ammo.id]&&S.ammo.n>0?ITEMS[S.ammo.id].n+' ':''}${fmt(S.ammo.n||0)}`;
