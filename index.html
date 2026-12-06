@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612062244";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612062250";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3098,11 +3098,18 @@ function icoBadge(n){
   return ''}
 const ICO_CACHE=new Map();let ICO_CM=null;
 function icoCardMob(k){if(!ICO_CM){ICO_CM={};for(const id in MON){const m=MON[id];for(const [d] of m.drops||[])if(String(d).startsWith('card_')&&!ICO_CM[d])ICO_CM[d]=m}}return ICO_CM[k]}
-function icoBody(k){const it=ITEMS[k];if(!it)return '';const n=it.n||'';
-  if(ICO_CU[k])return ICO_CU[k];
-  const sh=icoShape(it);let base=icoColor(n),sub='#8a5a2a';
+/* 裝備的主色／副色：名稱有顏色字就用；沒有的話依名稱算出專屬色，讓每件裝備長得不一樣（圖示和角色身上一致） */
+const ICO_WPN=new Set(['sword','two','dagger','spear','katar','axe','huuma','mace','staff','hammer','whip','instrument','bow','gun','knuckle','book']),ICO_WEAR=new Set(['armor','robe','garment','shoes','hat','helm','band','shield']);
+function icoBase(it,sh,n){let base=icoColor(n),sub='#8a5a2a';const hh=icoHash(n);
   if(['sword','two','dagger','spear','katar','axe','huuma'].includes(sh)&&!base)base='#c8d0dc';
   if(['ring','necklace','band','crown'].includes(sh))sub='#d8b45a';
+  if(it.t==='eq'&&ICO_WPN.has(sh))sub=icoHex(hh%360,48,40);
+  if(it.t==='eq'&&!base&&ICO_WEAR.has(sh))base=icoHex(hh%360,['armor','helm','shield'].includes(sh)?22:46,['armor','helm','shield'].includes(sh)?60:52);
+  return {base,sub}}
+function icoTint(k){const it=ITEMS[baseOf(k)];if(!it)return null;const n=it.n||'',sh=icoShape(it);let {base}=icoBase(it,sh,n);return base||ICO_DEF[sh]||null}
+function icoBody(k){const it=ITEMS[k];if(!it)return '';const n=it.n||'';
+  if(ICO_CU[k])return ICO_CU[k];
+  const sh=icoShape(it);let {base,sub}=icoBase(it,sh,n);
   if(sh==='card'){const m=icoCardMob(k);const rc=m?ICO_RC[m.race]:null;const col=rc||icoHex(icoHash(n)%360,40,45);const emb=(m&&ICO_EMB[m.race])||'<circle cx="50" cy="36" r="11" fill="#fff4e0" opacity=".8"/>';
     return ICO_SH.card.replace('{F}',m&&m.mvp?'#e8c040':m&&m.boss?'#c8c8d0':'#c8a86a').replace('{A}',col).replace('{EMB}',emb)}
   if(!base)base=ICO_DEF[sh]||icoHex(icoHash(n)%360,40,55);
@@ -3111,7 +3118,10 @@ function icoBody(k){const it=ITEMS[k];if(!it)return '';const n=it.n||'';
   if(sh!=='card')body+=icoBadge(n);
   return body}
 function icoSVG(k){k=baseOf(k);if(typeof TOPICON!=='undefined'&&TOPICON[k])return TOPICON[k];if(ICO_CACHE.has(k))return ICO_CACHE.get(k);
-  const svg=`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${ICO_FR}${icoBody(k)}</svg>`;ICO_CACHE.set(k,svg);return svg}
+  const svg=`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${ICO_DEFS}${ICO_FR2}<g filter="url(#q)">${icoBody(k)}</g></svg>`;ICO_CACHE.set(k,svg);return svg}
+/* 圖示質感：深色外框、左上打光的立體亮面、淡淡投影；底框中間微亮 */
+const ICO_DEFS='<defs><radialGradient id="bg" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#4a3e34"/><stop offset="1" stop-color="#211b17"/></radialGradient><filter id="q" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1.7" result="d"/><feFlood flood-color="#120c0a"/><feComposite in2="d" operator="in" result="ol"/><feOffset in="d" dx="1.6" dy="2.6" result="so"/><feGaussianBlur in="so" stdDeviation="1.6" result="sb"/><feFlood flood-color="#000" flood-opacity=".45"/><feComposite in2="sb" operator="in" result="sh"/><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="3.2" specularConstant=".75" specularExponent="16" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComponentTransfer in="sp2" result="sp3"><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode in="sh"/><feMergeNode in="ol"/><feMergeNode in="SourceGraphic"/><feMergeNode in="sp3"/></feMerge></filter></defs>';
+const ICO_FR2='<rect x="2" y="2" width="96" height="96" rx="12" fill="url(#bg)"/><rect x="2" y="2" width="96" height="96" rx="12" fill="none" stroke="#7a6a56" stroke-width="2"/><rect x="5" y="5" width="90" height="90" rx="10" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1.5"/>';
 const icoURL=k=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(icoSVG(k));
 const ICO_URLS=new Map();const icoSrc=k=>{k=baseOf(k);let u=ICO_URLS.get(k);if(!u){u=icoURL(k);ICO_URLS.set(k,u)}return u};
 const icoImg=(k,px)=>`<img class="ico" src="${icoSrc(k)}" width="${px||22}" height="${px||22}" alt="">`;
@@ -7428,7 +7438,7 @@ function hgLook(k){if(!k)return null;const b=baseOf(k);if(_HGL[b])return _HGL[b]
   R_(/髮箍|髮圈|頭箍|頭飾/,'band')||true);
   if(t==='band'||t==='animal'||t==='cap'||t==='beanie'){if(/兔/.test(n))ex='bunny';else if(/貓|狐|狼|狗|豹/.test(n))ex='cat';else if(/熊|猴|浣熊|狸|海獺|鼠/.test(n))ex='round';else if(/角|惡魔|山羊|羊/.test(n))ex='horn';else if(/天使/.test(n))ex='halo';else if(/天線|觸角/.test(n))ex='ant'}
   if(t==='helm'&&/角|山羊|龍/.test(n))ex='horn';
-  return _HGL[b]={t,ex,col:col||hgCol(n,t==='helm'?'#c6cad4':t==='crown'?'#e8bf3a':null),n}}
+  return _HGL[b]={t,ex,col:col||(HGC.some(([r])=>r.test(n))?hgCol(n):(t==='crown'?'#e8bf3a':icoTint(b)||hgCol(n,t==='helm'?'#c6cad4':null))),n}}
 /* 臉前（眼鏡、面具、嘴邊）在 front 階段畫；其他在頭上 */
 const HG_FRONT=new Set(['shades','glasses','patch','mmask','mask','beard','mouth','blush','bandaid']);
 /* 頭飾（v359 重畫）：配合圓頭 Q 版；HGV＝'front' 正面／'side' 面向右／'back' 背面 */
@@ -7496,8 +7506,8 @@ const HS=1.35;
 /* ---- Q 版角色：圓頭、大眼、有輪廓線的頭髮與身體（人物頁與觀戰畫面共用；front=正面，否則面向右的側面） ---- */
 /* 鎧甲與披肩外觀（v359）：依名稱分成重甲、長袍、洋裝、外套、輕裝；披肩分成披風、翅膀、圍巾 */
 function armKind(n){return /鎧|甲|板金|騎士|盔|鐵|鋼|龍鱗|鎖子/.test(n)?'heavy':/袍|法衣|聖職|神官|修女|僧|巫女|祭司|道服|和服|長衫|法師/.test(n)?'robe':/裙|禮服|洋裝|女僕|舞|婚紗|旗袍/.test(n)?'dress':/大衣|外套|夾克|風衣|西裝|軍服|制服|大氅/.test(n)?'coat':'light'}
-function armDraw(g,n,by,view,cloth){const k=armKind(n),F=view==='front',B=view==='back',hw=F||B?7:6,y0=-29+by,cx=F||B?0:1.2;
-  const c=hgCol(n,k==='heavy'?'#b8bcc8':k==='robe'?'#eef0f6':k==='dress'?'#e87aa8':k==='coat'?'#5a6a8a':shade(cloth,10)),dk=shade(c,-38),lt=shade(c,40),ln=shade(c,-62);
+function armDraw(g,n,by,view,cloth,tint){const k=armKind(n),F=view==='front',B=view==='back',hw=F||B?7:6,y0=-29+by,cx=F||B?0:1.2;
+  const c=tint||hgCol(n,k==='heavy'?'#b8bcc8':k==='robe'?'#eef0f6':k==='dress'?'#e87aa8':k==='coat'?'#5a6a8a':shade(cloth,10)),dk=shade(c,-38),lt=shade(c,40),ln=shade(c,-62);
   const gr=(a,b,y1,y2)=>{const q=g.createLinearGradient(-hw,y1,hw,y2);q.addColorStop(0,a);q.addColorStop(1,b);return q},trim=/聖|神|天使|王|皇|金/.test(n)?'#e8c55a':shade(c,-25);
   g.save();g.lineJoin='round';g.lineCap='round';g.lineWidth=.7;g.strokeStyle=ln;
   const fillS=f=>{g.fillStyle=f;g.fill();g.stroke()};
@@ -7522,7 +7532,7 @@ function armDraw(g,n,by,view,cloth){const k=armKind(n),F=view==='front',B=view==
     rrect(g,-hw,y0+11.4,2*hw,2.4,1);g.fillStyle='#6a4a2a';g.fill();g.stroke();rrect(g,cx-1.2,y0+11.2,2.4,2.8,.5);g.fillStyle='#d8b060';g.fill()}
   g.restore()}
 function garmKind(n){return /翅膀|羽翼|翼|羽毛/.test(n)?'wings':/圍巾|領巾|圍脖|披巾/.test(n)?'scarf':'cape'}
-function garmBack(g,n,by,view,sw){const k=garmKind(n),F=view==='front',B=view==='back',c=hgCol(n,k==='wings'?'#f4f4fa':'#7a4a8a'),dk=shade(c,-40),ln=shade(c,-62),y0=-29+by;
+function garmBack(g,n,by,view,sw,tint){const k=garmKind(n),F=view==='front',B=view==='back',c=tint||hgCol(n,k==='wings'?'#f4f4fa':'#7a4a8a'),dk=shade(c,-40),ln=shade(c,-62),y0=-29+by;
   g.save();g.lineJoin='round';g.lineWidth=.7;g.strokeStyle=ln;
   if(k==='wings'){const f=Math.sin(performance.now()/260)*1.5;for(const s of F||B?[-1,1]:[-1,-.55]){g.beginPath();g.moveTo(s*3,y0+5);g.quadraticCurveTo(s*14,y0-6+f,s*20,y0-4+f);g.quadraticCurveTo(s*17,y0+1,s*19,y0+3);g.quadraticCurveTo(s*14,y0+5,s*16,y0+9);g.quadraticCurveTo(s*10,y0+10,s*3,y0+11);g.closePath();const q=g.createLinearGradient(0,y0-6,0,y0+11);q.addColorStop(0,'#ffffff');q.addColorStop(1,c);g.fillStyle=q;g.fill();g.stroke();g.strokeStyle='rgba(0,0,0,.15)';g.beginPath();g.moveTo(s*6,y0+6);g.lineTo(s*15,y0+1);g.moveTo(s*6,y0+8);g.lineTo(s*14,y0+6);g.stroke();g.strokeStyle=ln}}
   else if(k==='cape'){const q=g.createLinearGradient(0,y0,0,y0+24);q.addColorStop(0,B?c:dk);q.addColorStop(1,shade(c,-55));g.fillStyle=q;g.beginPath();
@@ -7531,7 +7541,7 @@ function garmBack(g,n,by,view,sw){const k=garmKind(n),F=view==='front',B=view===
     g.closePath();g.fill();g.stroke();if(B){g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=1.2;for(const x of [-4,0,4]){g.beginPath();g.moveTo(x,y0+3);g.lineTo(x*1.5,y0+22);g.stroke()}}
     rrect(g,-7,y0-1,14,2.4,1);g.fillStyle=/聖|神|王|金/.test(n)?'#e8c55a':shade(c,-20);g.fill();g.stroke()}
   g.restore()}
-function garmFront(g,n,by,view,sw){if(garmKind(n)!=='scarf')return;const F=view==='front',B=view==='back',c=hgCol(n,'#d9483f'),ln=shade(c,-60),y0=-29+by,t=performance.now()/400;
+function garmFront(g,n,by,view,sw,tint){if(garmKind(n)!=='scarf')return;const F=view==='front',B=view==='back',c=tint||hgCol(n,'#d9483f'),ln=shade(c,-60),y0=-29+by,t=performance.now()/400;
   g.save();g.lineJoin='round';g.lineWidth=.7;g.strokeStyle=ln;rrect(g,-6.6,y0-1.6,13.2,4,2);g.fillStyle=c;g.fill();g.stroke();
   g.fillStyle=shade(c,-18);g.beginPath();if(F){g.moveTo(2,y0+1.6);g.lineTo(5,y0+1.6);g.lineTo(5.6,y0+10);g.lineTo(2.6,y0+10);}else if(B){g.moveTo(-1.6,y0+1.6);g.lineTo(1.6,y0+1.6);g.lineTo(2,y0+9);g.lineTo(-2,y0+9)}else{g.moveTo(-5,y0);g.quadraticCurveTo(-10,y0+1+Math.sin(t),-14,y0+3+Math.sin(t)*1.5);g.lineTo(-13,y0+6+Math.sin(t)*1.5);g.quadraticCurveTo(-9,y0+3,-5,y0+2.4)}g.closePath();g.fill();g.stroke();
   g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=.6;for(const x of [-4,-1,2,5]){g.beginPath();g.moveTo(x,y0-1.2);g.lineTo(x,y0+2);g.stroke()}g.restore()}
@@ -7566,7 +7576,7 @@ function qHead(g,hy,L,hair,skin,now,cover,back,front){const cy=hy+7,ol='rgba(70,
   g.strokeStyle='#b05a50';g.lineWidth=.75;g.beginPath();const mx=front?0:4;g.arc(mx,hy+12.4,1,.2,Math.PI-.2);g.stroke();
   g.restore()}
 function arChar(g,me,face,now,moving,wele){const L=me.look||C().look,J0=J(),hcs=['#f0a0a0','#3b2a20','#e6c35a','#8a5a2b','#c9c9d6','#6a8fd8','#7fbf6a','#d26aa8','#2a2a2a'];
-  const hair=hcs[L.hc]||hcs[0],skin='#f6d2ad',cloth=J0.col||'#4a7a3a',pants='#3a3a4a',boot='#5a3a24',dk='rgba(0,0,0,.35)';
+  const hair=hcs[L.hc]||hcs[0],skin='#f6d2ad',cloth=J0.col||'#4a7a3a',pants='#3a3a4a',boot=S.eq&&S.eq.shoes&&ITEMS[baseOf(S.eq.shoes)]?(icoTint(S.eq.shoes)||'#5a3a24'):'#5a3a24',dk='rgba(0,0,0,.35)';
   const wc=wcls(),w=W(),p=me.lunge||0,cast=me.cast||0,sit=me.sit!=null?me.sit:sitting&&!target;
   const [fa,ba,wa,ext,pull]=arArmPose(wc,p,cast);const atkSt=sit||me.ride?0:(['bow','gun'].includes(wc)&&target&&!moving?.55:0)+(p>0&&!moving?Math.sin((1-p)*Math.PI)*(['staff','book'].includes(wc)?.4:1):0)+(cast>0?.3:0);
   g.save();g.translate(me.x,me.y);g.scale((face<0?-1:1)*HS,HS);
@@ -7586,11 +7596,11 @@ function arChar(g,me,face,now,moving,wele){const L=me.look||C().look,J0=J(),hcs=
   else bh=limb(bsh[0],bsh[1],moving&&!p&&!cast?Math.PI/2+sw*.8:ba,9,2.6,shade(cloth,-25),1.8,skin);
   // 三轉披風、喵族尾巴（在身體後面）
   if(J0.tier===4&&!sit){const cap=J0.lbl==='喵族'?null:shade(cloth,-35);if(cap){g.fillStyle=cap;g.beginPath();g.moveTo(-6,-28+by);g.lineTo(6,-28+by);g.lineTo(9+(moving?Math.sin(ph)*1.5:0),-10+by);g.lineTo(-11-(moving?Math.sin(ph)*2:1),-9+by);g.closePath();g.fill();g.fillStyle='rgba(255,215,90,.8)';g.fillRect(-6,-29+by,12,1.5)}}
-  {const gk=S.eq&&S.eq.garment;if(gk&&ITEMS[baseOf(gk)]&&!sit&&!me.back&&(garmKind(ITEMS[baseOf(gk)].n)!=='cape'||!(J0.tier===4&&J0.lbl!=='喵族')))garmBack(g,ITEMS[baseOf(gk)].n,by,me.back?'back':'side',moving?Math.sin(ph)*1.5:0)}
+  {const gk=S.eq&&S.eq.garment;if(gk&&ITEMS[baseOf(gk)]&&!sit&&!me.back&&(garmKind(ITEMS[baseOf(gk)].n)!=='cape'||!(J0.tier===4&&J0.lbl!=='喵族')))garmBack(g,ITEMS[baseOf(gk)].n,by,me.back?'back':'side',moving?Math.sin(ph)*1.5:0,icoTint(gk))}
   if(J0.lbl==='喵族'){g.strokeStyle=hair;g.lineWidth=2.5;g.beginPath();g.moveTo(-6,-16+by);g.quadraticCurveTo(-14,-18+by,-12,-28+by+Math.sin(now/300)*2);g.stroke()}
   // 身體
   qBody(g,-6,-29+by,12,16,cloth);
-  {const ak=S.eq&&S.eq.armor;if(ak&&ITEMS[baseOf(ak)])armDraw(g,String(ITEMS[baseOf(ak)].n).replace(/\[\d\]/,''),by,me.back?'back':'side',cloth);const gk=S.eq&&S.eq.garment;if(gk&&ITEMS[baseOf(gk)]&&!sit&&me.back)garmBack(g,ITEMS[baseOf(gk)].n,by,'back',0);if(gk&&ITEMS[baseOf(gk)]&&!sit)garmFront(g,ITEMS[baseOf(gk)].n,by,me.back?'back':'side',0)}
+  {const ak=S.eq&&S.eq.armor;if(ak&&ITEMS[baseOf(ak)])armDraw(g,String(ITEMS[baseOf(ak)].n).replace(/\[\d\]/,''),by,me.back?'back':'side',cloth,icoTint(ak));const gk=S.eq&&S.eq.garment;if(gk&&ITEMS[baseOf(gk)]&&!sit&&me.back)garmBack(g,ITEMS[baseOf(gk)].n,by,'back',0,icoTint(gk));if(gk&&ITEMS[baseOf(gk)]&&!sit)garmFront(g,ITEMS[baseOf(gk)].n,by,me.back?'back':'side',0,icoTint(gk))}
   // 頭（Q 版大頭）＋頭飾
   const hy=-44+by,hgl=hgLook(S.eq&&S.eq.head),cover=hgl&&(['helm','animal','bandana','beanie','hard','wig'].includes(hgl.t)||/流浪狼王|人面獅身|骨製頭盔|修女|寶石頭盔/.test(hgl.sp||''));
   HGV=me.back?'back':'side';HGHAT=!!(hgl&&!HG_NOHAT.has(hgl.t));if(hgl&&(hgl.t==='wings'||hgl.t==='veil'))hgDraw(g,hgl,hy,hair,now,false);
@@ -7599,7 +7609,7 @@ function arChar(g,me,face,now,moving,wele){const L=me.look||C().look,J0=J(),hcs=
   if(J0.tier===4&&J0.lbl!=='喵族'&&J0.lbl!=='擴充'&&!hgl){g.fillStyle='rgba(255,215,90,.9)';g.fillRect(-5,hy-2.4,10,1.5)}
   if(hgl&&hgl.t!=='wings'&&hgl.t!=='veil'){hgDraw(g,hgl,hy,hair,now,false);if(!me.back)hgDraw(g,hgl,hy,hair,now,true)}
   // 盾牌
-  {const sk=S.eq&&S.eq.shield;if(sk&&ITEMS[baseOf(sk)]&&!sit&&wc!=='bow'){const n=ITEMS[baseOf(sk)].n,sc=hgCol(n,/盾/.test(n)&&/金屬|鋼|鐵|騎士|聖/.test(n)?'#c6cad4':'#9a6a3a');g.fillStyle=shade(sc,-30);g.beginPath();g.ellipse(-3,-21+by,5.6,7,0,0,7);g.fill();g.fillStyle=sc;g.beginPath();g.ellipse(-3,-21+by,4.6,6,0,0,7);g.fill();g.fillStyle=shade(sc,30);g.fillRect(-3.6,-25+by,1.2,8)}}
+  {const sk=S.eq&&S.eq.shield;if(sk&&ITEMS[baseOf(sk)]&&!sit&&wc!=='bow'&&sIcoDraw(g,sk,-3,-21+by,16)){}else if(sk&&ITEMS[baseOf(sk)]&&!sit&&wc!=='bow'){const n=ITEMS[baseOf(sk)].n,sc=hgCol(n,/盾/.test(n)&&/金屬|鋼|鐵|騎士|聖/.test(n)?'#c6cad4':'#9a6a3a');g.fillStyle=shade(sc,-30);g.beginPath();g.ellipse(-3,-21+by,5.6,7,0,0,7);g.fill();g.fillStyle=sc;g.beginPath();g.ellipse(-3,-21+by,4.6,6,0,0,7);g.fill();g.fillStyle=shade(sc,30);g.fillRect(-3.6,-25+by,1.2,8)}}
   // 前手＋武器
   const fsh=[1,-25+by];const flen=9*(ext||1);const fh=limb(fsh[0],fsh[1],wc==='bow'?-.05:fa,flen,2.8,cloth,2,skin);
   arWeapon2(g,wc,w,fh,wa,p,cast,pull,bh,wele,now);
@@ -7729,21 +7739,31 @@ function arSpell(g,f,me,mo,now){const age=(now-f.t0)/1000,k=f.k,T=k==='storm'||k
    default:{if(p<.6){g.globalAlpha=1-p/.6;g.strokeStyle='#fff';g.lineWidth=2.5;for(let i=0;i<3;i++){const a=i*1.05+.4;g.beginPath();g.moveTo(M.x-Math.cos(a)*14,M.y-14-Math.sin(a)*14);g.lineTo(M.x+Math.cos(a)*14,M.y-14+Math.sin(a)*14);g.stroke()}g.globalAlpha=1}}}
   g.restore();if(k==='falcon'&&p>=.95)AR.falconOut=false;return true}
 function shade(c,amt){try{const n=parseInt(c.slice(1),16);let r=(n>>16)+amt,gg=((n>>8)&255)+amt,b=(n&255)+amt;r=Math.max(0,Math.min(255,r));gg=Math.max(0,Math.min(255,gg));b=Math.max(0,Math.min(255,b));return `rgb(${r},${gg},${b})`}catch(e){return c}}
+/* 角色手上的武器、盾牌直接用這件裝備自己的圖示（每件都不一樣），以向量圖高解析繪製 */
+const WICO={},WSPEC={sword:[[28,72],[82,18],21],two:[[24,76],[87,13],29],dagger:[[38,64],[75,25],14],spear:[[26,78],[84,12],33],axe:[[36,72],[62,24],21],mace:[[30,78],[70,30],19],staff:[[32,76],[78,20],25],hammer:[[36,76],[58,36],19],katar:[[50,74],[50,10],15]};
+function wIco(k){k=baseOf(k);let im=WICO[k];if(!im){im=WICO[k]=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg viewBox="0 0 100 100" width="200" height="200" xmlns="http://www.w3.org/2000/svg">${ICO_DEFS}<g filter="url(#q)">${icoBody(k)}</g></svg>`)}return im.complete&&im.naturalWidth?im:null}
+function wIcoDraw(g,k,hx,hy,ang,wc){const it=ITEMS[baseOf(k)];if(!it)return false;const sh=icoShape(it),sp=WSPEC[sh];const im=wIco(k);if(!im||!sp)return false;
+  const [gp,tp,L]=sp,ax=Math.atan2(tp[1]-gp[1],tp[0]-gp[0]),s=L/Math.hypot(tp[0]-gp[0],tp[1]-gp[1]);
+  g.save();g.translate(hx,hy);g.rotate(ang-ax);g.scale(s,s);g.translate(-gp[0],-gp[1]);const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,0,0,100,100);g.imageSmoothingEnabled=sm;g.restore();return true}
+function sIcoDraw(g,k,cx,cy,size,flip){const im=wIco(k);if(!im)return false;g.save();g.translate(cx,cy);if(flip)g.scale(-1,1);const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,-size/2,-size/2,size,size);g.imageSmoothingEnabled=sm;g.restore();return true}
 function arWeapon2(g,wc,w,h,ang,p,cast,pull,bh,wele,now){const two=w&&w.two;const ec={'無':'#eaeaea','水':'#7cc4ff','地':'#d2a86a','火':'#ff7a4a','風':'#c8f070','毒':'#c58aff','聖':'#fff3a0','暗':'#a98ad8','幽靈':'#e8f0ff','不死':'#a8c8a0'}[eleBase(wele)]||'#eaeaea';
   const line=(x1,y1,x2,y2,c,wd)=>{g.strokeStyle=c;g.lineWidth=wd;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
   const [hx,hy]=h,dx=Math.cos(ang),dy=Math.sin(ang);
   if(wc==='bow'){g.strokeStyle='#8a5a2b';g.lineWidth=2.2;g.beginPath();g.arc(hx-5,hy,11,-1.2,1.2);g.stroke();const tx=hx-5+11*Math.cos(1.2),t1=hy-11*Math.sin(1.2),t2=hy+11*Math.sin(1.2);
     g.strokeStyle='#eee';g.lineWidth=1;g.beginPath();g.moveTo(tx,t1);g.lineTo(bh[0],bh[1]);g.lineTo(tx,t2);g.stroke();if((pull||0)>0.05&&p>.55)line(bh[0],bh[1],bh[0]+16,bh[1],'#d8c49a',1.5);return}
   if(wc==='gun'){line(hx-2,hy,hx+12,hy-1,'#4a4a4a',3.5);if(p>.7){g.fillStyle='#ffd27a';g.beginPath();g.arc(hx+15,hy-1,3+R()*3,0,7);g.fill()}return}
+  if(wc==='book'&&S.eq&&S.eq.weapon&&sIcoDraw(g,S.eq.weapon,hx+3,hy-2,10)){if(cast>0||p>0){g.fillStyle=ec;g.globalAlpha=.6;g.beginPath();g.arc(hx+3,hy-9,3,0,7);g.fill();g.globalAlpha=1}return}
   if(wc==='book'){g.fillStyle='#7a4a2a';g.fillRect(hx-1,hy-5,8,7);g.fillStyle='#f3e6c6';g.fillRect(hx,hy-4,6,5);if(cast>0||p>0){g.fillStyle=ec;g.globalAlpha=.6;g.beginPath();g.arc(hx+3,hy-9,3,0,7);g.fill();g.globalAlpha=1}return}
   if(wc==='fist')return;
   if(wc==='knuckle'){g.fillStyle='#c9a24a';g.beginPath();g.arc(hx,hy,2.6,0,7);g.fill();return}
   if(wc==='whip'){g.strokeStyle='#6b3e1f';g.lineWidth=1.5;g.beginPath();g.moveTo(hx,hy);for(let i=1;i<=8;i++){const t=i/8,len=p>0?28:10;g.lineTo(hx+(dx*len)*t-dy*Math.sin(t*6+now/60)*3*(1-t),hy+(dy*len)*t+dx*Math.sin(t*6+now/60)*3*(1-t))}g.stroke();return}
+  if((wc==='staff'||wc==='spear')&&S.eq&&S.eq.weapon&&wIcoDraw(g,S.eq.weapon,hx-dx*5,hy-dy*5,ang,wc)){if(wc==='staff'&&(cast>0||p>0)){g.fillStyle=cast>0?(AR.me.castCol||ec):'#9ad8ff';g.globalAlpha=.5*Math.max(cast,p);g.beginPath();g.arc(hx+dx*15,hy+dy*15,3+Math.max(cast,p)*3,0,7);g.fill();g.globalAlpha=1}return}
   if(wc==='staff'){const Lg=two?26:22;const bx=hx-dx*7,by=hy-dy*7,tx=hx+dx*(Lg-7),ty=hy+dy*(Lg-7);line(bx,by,tx,ty,'#7a5230',2.5);g.fillStyle=cast>0?(AR.me.castCol||ec):'#9ad8ff';g.globalAlpha=.6+.4*Math.max(cast,p,.3);g.beginPath();g.arc(tx,ty,2.5+Math.max(cast,p)*3,0,7);g.fill();g.globalAlpha=1;return}
   const Lg={dagger:10,katar:11,sword:16,two:23,spear:26,axe:17,mace:15,huuma:20,instrument:12}[wc]||16;
   if(wc==='spear'){line(hx-dx*8,hy-dy*8,hx+dx*Lg,hy+dy*Lg,'#8a6a40',2.2);g.fillStyle='#e6eef6';g.beginPath();g.moveTo(hx+dx*(Lg+5),hy+dy*(Lg+5));g.lineTo(hx+dx*Lg-dy*2.5,hy+dy*Lg+dx*2.5);g.lineTo(hx+dx*Lg+dy*2.5,hy+dy*Lg-dx*2.5);g.fill();return}
   if(wc==='instrument'){g.fillStyle='#b07a3a';g.beginPath();g.ellipse(hx+3,hy+2,5,4,0,0,7);g.fill();line(hx+3,hy+2,hx+12,hy-6,'#6b4a2a',2);return}
   if(p>.1&&p<.8){g.strokeStyle=ec;g.globalAlpha=.5*Math.sin(p*Math.PI);g.lineWidth=4;g.beginPath();g.arc(h[0]-dx*9,h[1]-dy*9,Lg+6,ang-1.6,ang+.1);g.stroke();g.globalAlpha=1}
+  if(S.eq&&S.eq.weapon&&wIcoDraw(g,S.eq.weapon,hx,hy,ang,wc))return;
   line(hx,hy,hx+dx*3,hy+dy*3,'#6b4a2a',3);line(hx+dx*3,hy+dy*3,hx+dx*Lg,hy+dy*Lg,wc==='axe'||wc==='mace'?'#b8b8c0':'#e6eef6',wc==='two'||wc==='axe'?3.5:2.5);
   if(wc==='katar'){g.fillStyle='#d8dde4';g.beginPath();g.moveTo(hx+dx*(Lg+3),hy+dy*(Lg+3));g.lineTo(hx-dy*3,hy+dx*3);g.lineTo(hx+dy*3,hy-dx*3);g.fill()}
   if(wc==='axe'){g.fillStyle='#c8ccd4';g.beginPath();g.moveTo(hx+dx*Lg,hy+dy*Lg);g.arc(hx+dx*(Lg-3),hy+dy*(Lg-3),5,ang+1.2,ang+2.6);g.fill()}
@@ -8129,10 +8149,10 @@ function drawDoll(g,x,y,L,sit,back,now){const J0=J(),hcs=['#f0a0a0','#3b2a20','#
   g.save();g.translate(x,y);g.scale(HS,HS);
   O(0,0,11,2.2,'rgba(0,0,0,.18)');
   // 披肩（身體後面，正面從兩側露出來）
-  if(gk&&!sit&&!back){garmBack(g,N(gk),by,'front',Math.sin(now/600)*1.2)}
+  if(gk&&!sit&&!back){garmBack(g,N(gk),by,'front',Math.sin(now/600)*1.2,icoTint(gk))}
   else if(J0.tier===4&&J0.lbl!=='喵族'&&!sit){const cap=shade(cloth,-35);g.fillStyle=cap;P(()=>{g.moveTo(-7,-29+by);g.lineTo(7,-29+by);g.lineTo(11,-8+by);g.lineTo(-11,-8+by)})}
   // 腿＋鞋
-  const bc=fk?hgCol(N(fk),'#7a4a2a'):'#5a3a24';
+  const bc=fk?(icoTint(fk)||hgCol(N(fk),'#7a4a2a')):'#5a3a24';
   if(sit){g.fillStyle=pants;g.fillRect(-7,-8+by,6,4);g.fillRect(1,-8+by,6,4);O(-8,-5+by,3.2,2.4,bc);O(8,-5+by,3.2,2.4,bc)}
   else{g.fillStyle=pants;rrect(g,-5,-14+by,4,12,1.8);g.fill();rrect(g,1,-14+by,4,12,1.8);g.fill();
     for(const sx of [-3,3]){rrect(g,sx-3.2,-5.5,6.4,5.5,2.2);g.fillStyle=bc;g.fill();g.strokeStyle=shade(bc,-40);g.lineWidth=.7;g.stroke();if(fk){g.fillStyle=shade(bc,35);g.fillRect(sx-2.5,-5.6,5,1);g.fillStyle=shade(bc,-30);g.fillRect(sx-3,-1,6,1)}}}
@@ -8141,9 +8161,9 @@ function drawDoll(g,x,y,L,sit,back,now){const J0=J(),hcs=['#f0a0a0','#3b2a20','#
   const wc=wcls(),w=W();const rh=arm(back?7:-7,back?10:-10,-17+by),lh=arm(back?-7:7,back?-10:10,-17+by);
   // 身體＋鎧甲
   qBody(g,-7,-29+by,14,16,cloth);
-  if(ak)armDraw(g,N(ak),by,back?'back':'front',cloth);
-  if(gk&&!sit&&back)garmBack(g,N(gk),by,'back',Math.sin(now/600)*1.2);
-  if(gk&&!sit)garmFront(g,N(gk),by,back?'back':'front',0);
+  if(ak)armDraw(g,N(ak),by,back?'back':'front',cloth,icoTint(ak));
+  if(gk&&!sit&&back)garmBack(g,N(gk),by,'back',Math.sin(now/600)*1.2,icoTint(gk));
+  if(gk&&!sit)garmFront(g,N(gk),by,back?'back':'front',0,icoTint(gk));
   // 飾品：項鍊、手環
   if(a1&&!back){const c=hgCol(N(a1),'#7fd0ff');g.strokeStyle='#e8c55a';g.lineWidth=.8;g.beginPath();g.arc(0,-29+by,4,.3,Math.PI-.3);g.stroke();O(0,-25.5+by,1.6,1.6,c);g.fillStyle='rgba(255,255,255,.8)';g.fillRect(-.6,-26.3+by,.8,.8)}
   if(a2){const c=hgCol(N(a2),'#ffd04a');O(lh[0],lh[1]-2.2,2.3,1.1,c)}
@@ -8154,7 +8174,7 @@ function drawDoll(g,x,y,L,sit,back,now){const J0=J(),hcs=['#f0a0a0','#3b2a20','#
   if(J0.lbl==='喵族'&&!cover){g.fillStyle=hair;P(()=>{g.moveTo(-8,hy-1);g.lineTo(-6,hy-9);g.lineTo(-2,hy-1)});P(()=>{g.moveTo(8,hy-1);g.lineTo(6,hy-9);g.lineTo(2,hy-1)})}
   if(hgl&&hgl.t!=='wings'&&hgl.t!=='veil'){hgDraw(g,hgl,hy,hair,now,false);if(!back)hgDraw(g,hgl,hy,hair,now,true)}
   // 盾牌（左手）、武器（右手）
-  const drawShield=()=>{if(!sk||wc==='bow')return;const n=N(sk),sc=hgCol(n,/金屬|鋼|鐵|騎士|聖|鏡/.test(n)?'#c6cad4':'#9a6a3a'),sx=lh[0]+(back?-1:1),sy=lh[1]-2;
+  const drawShield=()=>{if(!sk||wc==='bow')return;if(sIcoDraw(g,sk,lh[0]+(back?-1:1),lh[1]-2,18,back))return;const n=N(sk),sc=hgCol(n,/金屬|鋼|鐵|騎士|聖|鏡/.test(n)?'#c6cad4':'#9a6a3a'),sx=lh[0]+(back?-1:1),sy=lh[1]-2;
     O(sx,sy,6.2,7.6,shade(sc,-35));O(sx,sy,5.2,6.6,sc);g.fillStyle=shade(sc,35);g.fillRect(sx-2.6,sy-5,1.3,8);if(!back)O(sx,sy,1.6,1.6,shade(sc,-20))};
   const drawWeapon=()=>{if(!wk)return;g.save();if(back)g.scale(-1,1);const h=back?[-rh[0],rh[1]]:rh;
     if(wc==='bow'||wc==='gun'){g.translate(h[0],h[1]);g.rotate(-Math.PI/2);arWeapon2(g,wc,w,[0,0],0,0,0,0,[0,0],D().wele,now)}
