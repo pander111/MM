@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612061440";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612061448";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -395,6 +395,9 @@ function effText(e){if(!e)return'';const o=[];for(const k in e){const v=e[k];
   else if(k==='reflect')o.push(`反彈近身物理傷害 ${v}%`);else if(k==='mreflect')o.push(`反彈魔法傷害 ${v}%`);else if(k==='matk')o.push(`MATK +${v}`)
   else if(k==='noSize')o.push('武器對所有體型都 100% 傷害');else if(k==='noGem')o.push('施放技能不消耗魔力礦石');else if(k==='fullRev')o.push('復活時 HP、SP 全滿')
   else if(k==='zenyKill')for(const [n,c] of v)o.push(`打倒怪物時 ${c}% 撿到 1～${n} Zeny`);else if(k==='speedP')o.push(`移動速度 +${v}%`);else if(k==='critLong')o.push(`使用遠距離武器時 CRI +${v}`)
+  else if(k==='unbrk'){const N={weapon:'武器',armor:'鎧甲',head:'頭盔',shield:'盾牌',garment:'披肩',shoes:'鞋子'};o.push(Object.keys(v).map(x=>N[x]||x).join('、')+'不會被破壞')}
+   else if(k==='splash')o.push(`普通攻擊會打到同一群的其他怪物（範圍 ${v}）`);else if(k==='healRecv')o.push(`受到的治癒量 ${v>=0?'+':''}${v}%`);
+   else if(k==='asSk')for(const [a,b,l,r] of v)o.push(`施放「${GD.skn[a]||a}」時有 ${r/10}% 機率自動施放「${GD.skn[b]||b}」Lv ${l}`);
   else if(k==='brkW')o.push(`攻擊時 ${v}% 打壞怪物武器`);else if(k==='brkA')o.push(`攻擊時 ${v}% 打壞怪物鎧甲`);else if(k==='defRatio')o.push('無視防禦，對方防禦越高傷害越高')
   else if(k==='coma'){if(v.n)o.push(`攻擊時 ${v.n}% 讓一般怪物只剩 1 HP`);if(v.b)o.push(`攻擊時 ${v.b}% 讓 BOSS 只剩 1 HP`)}
   else if(k==='hpRegen')for(const [a,b] of v)o.push(`每 ${b/1000} 秒 HP +${a}`);else if(k==='spRegen')for(const [a,b] of v)o.push(`每 ${b/1000} 秒 SP +${a}`);else if(k==='hpLoss')for(const [a,b] of v)o.push(`每 ${b/1000} 秒 HP -${a}`)
@@ -2880,7 +2883,7 @@ const C_EF={Eff_Stun:'stun',Eff_Freeze:'freeze',Eff_Stone:'stone',Eff_Sleep:'sle
 const C_SIMPLE={bPow:'pow',bSta:'sta',bWis:'wis',bSpl:'spl',bCon:'con',bCrt:'crt',bPAtk:'patk',bSMatk:'smatk',bRes:'res',bMRes:'mres',bHPlus:'hplus',bCRate:'crate',bMaxAP:'ap',bStr:'str',bAgi:'agi',bVit:'vit',bInt:'int',bDex:'dex',bLuk:'luk',bAtk:'atk',bBaseAtk:'atk',bDef:'def',bMdef:'mdef',bMaxHP:'hp',bMaxSP:'sp',bMaxHPrate:'hpP',bMaxSPrate:'spP',bHit:'hit',bFlee:'flee',bFlee2:'pd',bCritical:'crit',bAspdRate:'aspdP',bMatkRate:'matkP',bMatk:'matk',bHPrecovRate:'hpRegP',bSPrecovRate:'spRegP',bUseSPrate:'spCostP',bAtkRate:'atkP',bCritAtkRate:'critAtk',bHealPower:'healP',bDoubleRate:'dbl',bPerfectHitRate:'sureP',
   bSPDrainValue:'spHit',bSPGainValue:'spKill',bHPGainValue:'hpKill',bLongAtkDef:'resLong',bLongAtkRate:'longP',bShortAtkRate:'shortP',bAspd:'aspdA',bMaxHPRate:'hpP',bMaxSPRate:'spP',bMAtkRate:'matkP',bAGI:'agi',bdex:'dex',bPerfectHitAddRate:'sureP',bDefRate:'defP',bMdefRate:'mdefP',bDef2Rate:'softP',bFixedCast:'fctA',bShortWeaponDamageReturn:'reflect',bMagicDamageReturn:'mreflect',bSpeedRate:'speedP',bCriticalLong:'critLong'};
 const C_FLAG={bNoSizeFix:'noSize',bNoGemStone:'noGem',bRestartFullRecover:'fullRev'};
-const C_NA={bAutoBonusNA:'機率觸發的暫時增益',bAutoSpellOnSkill:'施放技能時自動施放技能',bAddEffOnSkill:'施放技能時附加異常狀態',bUnbreakableShield:'盾牌不會損壞',bUnbreakableHelm:'頭盔不會損壞',bUnbreakableGarment:'披肩不會損壞',bUnbreakableShoes:'鞋子不會損壞',bSPLossRate:'每隔一段時間失去 SP',bHealPower2:'受到的治癒量',bComaRace:'讓特定種族怪物只剩 1 HP',bAtkRange:'攻擊距離',bUnbreakableArmor:'鎧甲不會損壞',bUnbreakableWeapon:'武器不會損壞',bNoCastCancel:'詠唱不會被打斷',bNoWalkDelay:'被打不會停頓',bNoKnockback:'不會被擊退',bIntravision:'看得見隱匿的對手',bSplashRange:'普通攻擊範圍擴大',bAddSkillBlow:'技能擊退距離',bClassChange:'把怪物變成別的怪',bSPVanishRate:'讓對手 SP 消失',bAddEff2:'攻擊時自己陷入異常狀態',bAddMonsterDropItemGroup:'打倒怪物時掉落特定道具群組'};
+const C_NA={bAutoBonusNA:'機率觸發的暫時增益',bAddEffOnSkill:'施放技能時附加異常狀態',bSPLossRate:'每隔一段時間失去 SP',bComaRace:'讓特定種族怪物只剩 1 HP',bAtkRange:'攻擊距離',bNoCastCancel:'詠唱不會被打斷',bNoWalkDelay:'被打不會停頓',bNoKnockback:'不會被擊退',bIntravision:'看得見隱匿的對手',bAddSkillBlow:'技能擊退距離',bClassChange:'把怪物變成別的怪',bSPVanishRate:'讓對手 SP 消失',bAddEff2:'攻擊時自己陷入異常狀態',bAddMonsterDropItemGroup:'打倒怪物時掉落特定道具群組'};
 const cAll=(o,set,v)=>{for(const x of set)o[x]=(o[x]||0)+v};
 function cardB(e,u,name,a){a=a.map(x=>typeof x==='number'?Math.trunc(x):x);const v=+a[a.length-1]||0;if(v===0&&C_SIMPLE[name]&&a.length<=1)return;
   if(C_SIMPLE[name]&&a.length<=1){e[C_SIMPLE[name]]=(e[C_SIMPLE[name]]||0)+v;return}
@@ -2929,6 +2932,10 @@ function cardB(e,u,name,a){a=a.map(x=>typeof x==='number'?Math.trunc(x):x);const
     case'bHPLossRate':(e.hpLoss=e.hpLoss||[]).push([+a[0],+a[1]]);return;
     case'bComaClass':{const o=sub('coma');o[a[0]==='Class_Boss'?'b':'n']=(o[a[0]==='Class_Boss'?'b':'n']||0)+v/100;return}
     case'bDefRatioAtkClass':e.defRatio=1;return;
+    case'bUnbreakableWeapon':case'bUnbreakableArmor':case'bUnbreakableHelm':case'bUnbreakableShield':case'bUnbreakableGarment':case'bUnbreakableShoes':{const o=sub('unbrk');o[{bUnbreakableWeapon:'weapon',bUnbreakableArmor:'armor',bUnbreakableHelm:'head',bUnbreakableShield:'shield',bUnbreakableGarment:'garment',bUnbreakableShoes:'shoes'}[name]]=1;return}
+    case'bSplashRange':e.splash=Math.max(e.splash||0,v||1);return;
+    case'bHealPower2':e.healRecv=(e.healRecv||0)+v;return;
+    case'bAutoSpellOnSkill':(e.asSk=e.asSk||[]).push([a[0],a[1],+a[2]||1,+a[3]||0]);return;
     case'bNoRegen':if(+a[0]===1)e.hpRegP=(e.hpRegP||0)-100;else if(+a[0]===2)e.spRegP=(e.spRegP||0)-100;return;
     case'bWeaponDamageRate':e.shortP=(e.shortP||0)+v;e.longP=(e.longP||0)+v;return;
     case'abon':(e.abon=e.abon||[]).push([a[0],+a[1],+a[2],a[3]]);return;
@@ -3974,7 +3981,7 @@ function mbTick(t){if(!t.mb)return;for(const k in t.mb){const o=t.mb[k];if(o.u>S
 function mHeal(t,v,nm){v=Math.min(Math.round(v),t.hp-t.cur);if(v<=0)return;t.cur+=v;log('warn',`${t.n} 施放「${nm}」，恢復 ${fmt(v)} HP。`)}
 function pDebuff(k,ms,L){S.sts=S.sts||{};const was=hasS(k);S.sts[k]=Math.max(S.sts[k]||0,S.clock+ms);if(k==='decagi')S.decagiL=L;if(!was){log('warn',`你陷入「${MDBN[k]}」！`);dirty=true}}
 const brkSlot={brkA:'armor',brkW:'weapon',brkH:'head',brkS:'shield'};
-const mBreak=(k,pct)=>(t,L,d)=>{const sl=brkSlot[k];if(sl==='head'?!(S.eq.head||S.eq.head_top):!S.eq[sl]){log('warn',`${t.n} 使用 ${msn(Object.keys(MBRK).find(c=>MBRK[c]===k))}，但你沒有裝備可以破壞。`);return}if(R()*100<pct(L))pDebuff(k,60000,L);else log('battle',`${t.n} 想破壞你的裝備，但失敗了。`)};
+const mBreak=(k,pct)=>(t,L,d)=>{const sl=brkSlot[k];{const ub=(D().E.unbrk||{});if(ub[sl]){log('battle',`${t.n} 想破壞你的裝備，但裝備不會損壞。`);return}}if(sl==='head'?!(S.eq.head||S.eq.head_top):!S.eq[sl]){log('warn',`${t.n} 使用 ${msn(Object.keys(MBRK).find(c=>MBRK[c]===k))}，但你沒有裝備可以破壞。`);return}if(R()*100<pct(L))pDebuff(k,60000,L);else log('battle',`${t.n} 想破壞你的裝備，但失敗了。`)};
 const MBRK={NPC_ARMORBRAKE:'brkA',NPC_WEAPONBRAKER:'brkW',NPC_HELMBRAKE:'brkH',NPC_SHIELDBRAKE:'brkS'};
 Object.assign(MSK,{
  AL_HEAL:{cond:t=>t.cur<t.hp*.7,fx:(t,L)=>mHeal(t,Math.floor((t.lv+t.int)/8)*(4+8*L)+(t.matk||0),'治癒術')},
@@ -4166,7 +4173,7 @@ function fight(d){
   // 回復技能
   if(!acted&&!sil&&c.healSk.on&&!SL('heal')&&SLC('NV_FIRSTAID')&&S.sp>=3&&S.hp<d.maxHp*c.healSk.pct/100){S.sp-=3;S.hp=Math.min(d.maxHp,S.hp+5);log('skill','緊急治療，恢復 5 HP。');acted=true;el=1000}
   if(!acted&&!sil&&c.healSk.on&&SL('heal')&&S.hp<d.maxHp*c.healSk.pct/100){const L=SL('heal'),cost=spc(SK.heal,L);
-    if(S.sp>=cost){S.sp-=cost;const v=Math.floor(Math.floor((S.lv+d.st.int)/8)*(4+8*L)*(1+(d.E.healP||0)/100));S.hp=Math.min(d.maxHp,S.hp+v);log('skill',`施放 治癒術 Lv ${L}，恢復 ${v} HP。`);acted=true;el=1000}}
+    if(S.sp>=cost){S.sp-=cost;const v=Math.floor(Math.floor((S.lv+d.st.int)/8)*(4+8*L)*(1+(d.E.healP||0)/100)*HRV(CUR));S.hp=Math.min(d.maxHp,S.hp+v);log('skill',`施放 治癒術 Lv ${L}，恢復 ${v} HP。`);acted=true;el=1000}}
   if(!acted&&!sil&&c.healSk.on&&j3Heal(d,[CUR])){acted=true;el=1000}
   if(!acted&&!inc&&(reviveMates(d)||healMates(d,35))){acted=true;el=1000}
   if(!acted){const w=swallStep(d);if(w){acted=true;el=w}}
@@ -4247,6 +4254,7 @@ function fight(d){
       const ct=castT(sk,L,d);const sp=S.sp+cost;S.sp=0;S.asuraLock=S.clock+ct+300000;for(const id in S.buffs)if(SK[id]&&SK[id].c==='MO_EXPLOSIONSPIRITS')delete S.buffs[id];
       const base=d.atk-(d.refA||0)-(d.mastA||0);const dmg=Math.max(1,Math.round((base*(8+sp/10)*sizeMul(d,t)+250+150*L)*eMul(d.wele,t.ele)*modMul(d,t)));
       hitT(t,dmg);log('skill',`${ct>0?`詠唱 ${(ct/1000).toFixed(1)} 秒…`:''}阿修羅霸凰拳！！（消耗 SP ${fmt(sp)}）對 ${t.n} 造成 ${fmt(dmg)} 點傷害。爆氣結束，5 分鐘內 SP 不會自然恢復。`);el=ct+3500-500*L}
+    if(d.E.asSk&&t&&t.cur>0&&!sil)for(const [a,b,l,r] of d.E.asSk)if(sk.c===a&&R()*1000<r)autoCast(d,t,b,l,'裝備效果：');
     if(is4th())after4(sk,L,t,d);break}}
   if(!acted&&t.bsLock&&S.bsUntil>S.clock){acted=true;el=500}
   // 普通攻擊
@@ -4287,7 +4295,7 @@ function fight(d){
               if(tL&&t.cur>0&&(S.spheres||0)>=1&&S.sp>=mkSp(2+2*tL)){S.sp-=mkSp(2+2*tL);S.spheres--;const b2=physDmg(d,t,.4+tL);if(!b2.miss){hitT(t,b2.dmg);log('skill',`伏虎拳！對 ${t.n} 造成 ${b2.dmg} 點傷害。`)}crush()}
               else if(cL2&&t.cur>0&&(S.spheres||0)>=2&&S.sp>=mkSp(2+2*cL2))crush();
               else if(pL&&t.cur>0&&buffOnC('MO_EXPLOSIONSPIRITS')&&S.sp>=2*pL){S.sp-=2*pL;const a=physDmg(d,t,2+pL);if(!a.miss){hitT(t,a.dmg);log('skill',`猛虎硬爬山！對 ${t.n} 造成 ${a.dmg} 點傷害。`)}}}}}
-        else log('battle',`對 ${t.n} 造成 ${dmg} 點傷害${crit?'（爆擊！）':hits>1?'（二連擊）':''}。`);hitT(t,dmg);S.lastHit=dmg;cardOnHit(d,t,dmg);
+        else log('battle',`對 ${t.n} 造成 ${dmg} 點傷害${crit?'（爆擊！）':hits>1?'（二連擊）':''}。`);hitT(t,dmg);S.lastHit=dmg;cardOnHit(d,t,dmg);if(d.E.splash&&i===0){const ot=(t.pack||[]).filter(o=>o!==t&&!o.dead&&o.cur>0);if(ot.length){ot.forEach(o=>hitT(o,dmg));log('battle',`範圍攻擊波及 ${ot.length} 隻怪物，各造成 ${dmg} 點傷害。`)}}
         if(t.cur>0)onHitEff(d,t);
         if(LW&&t.cur>0&&i===0){const rw=W()?W().atk:1;const lv=Math.max(1,Math.round(dmg*(LW.atk/Math.max(1,rw))*(job2(S.job)==='ninja'?50+10*SLC('KO_LEFT'):30+10*SLC('AS_LEFT'))/100));hitT(t,lv);log('battle',`左手追擊 ${t.n}，造成 ${lv} 點傷害。`)}
         if(SL('snatcher')&&!t.stolen&&R()*100<SL('snatcher')&&R()<.5){const it=pick(t.drops.filter(x=>!x[0].startsWith('card_')))[0];t.stolen=1;addItem(it,1);log('drop',`強奪成功！獲得 ${ITEMS[it].n} ×1。`)}
@@ -4437,7 +4445,7 @@ function j3Heal(d,js){if(is4th()&&heal4(d,partyOn()&&inParty(CUR)&&C().partySupp
   {const L=SLC('NC_REPAIR');if(L){const it=L<=2?'i12392':L<=4?'i12393':'i12394',cost=[25,30,35,40,45][L-1];const tg=low.find(([j])=>j===CUR?madoOn():withChar(j,()=>madoOn()));
     if(tg&&S.sp>=cost){if(!(S.inv[it]>0))skItemWarn({n:'修復'},it);else{useI(it,1);if(!S.inv[it])delete S.inv[it];S.sp-=cost;const [j,o,m]=tg,v=Math.floor(m*[4,7,13,17,23][L-1]/100);o.hp=Math.min(m,o.hp+v);log('skill',`對 ${j===CUR?'自己':o.name} 施放 修復 Lv ${L}，恢復 ${fmt(v)} HP（消耗 ${ITEMS[it].n}）。`);return true}}}}
   {const L=SLC('SR_GENTLETOUCH_CURE');if(L&&cdOk('SR_GENTLETOUCH_CURE')){const cost=[40,50,60,70,80][L-1];if(S.sp>=cost){const [j,o,m]=low[0];S.sp-=cost;setCd('SR_GENTLETOUCH_CURE',L);const v=120*L+Math.floor(m*L/100);o.hp=Math.min(m,o.hp+v);log('skill',`對 ${j===CUR?'自己':o.name} 施放 點穴－快 Lv ${L}，恢復 ${fmt(v)} HP。`);return true}}}
-  if(solo){const hL=SLC('AB_HIGHNESSHEAL');if(hL){const cost=[70,100,130,160,190][Math.min(5,hL)-1];if(S.sp>=cost){S.sp-=cost;const v=Math.floor(Math.floor((d.st.int+S.lv)/5)*30*(17+3*hL)/10*(1+(d.E.healP||0)/100));S.hp=Math.min(d.maxHp,S.hp+v);log('skill',`施放 高階治癒術，恢復 ${fmt(v)} HP。`);return true}}
+  if(solo){const hL=SLC('AB_HIGHNESSHEAL');if(hL){const cost=[70,100,130,160,190][Math.min(5,hL)-1];if(S.sp>=cost){S.sp-=cost;const v=Math.floor(Math.floor((d.st.int+S.lv)/5)*30*(17+3*hL)/10*(1+(d.E.healP||0)/100)*HRV(CUR));S.hp=Math.min(d.maxHp,S.hp+v);log('skill',`施放 高階治癒術，恢復 ${fmt(v)} HP。`);return true}}
     const tL=SLC('SU_TUNABELLY');if(tL){const cost=[20,30,40,50,60][Math.min(5,tL)-1];if(S.sp>=cost){S.sp-=cost;const v=Math.floor(d.maxHp*(2*tL-1)*10/100);S.hp=Math.min(d.maxHp,S.hp+v);log('skill',`施放 鮪魚肚肉，恢復 ${fmt(v)} HP。`);return true}}}
   return false}
 /* 惡魔火焰還在燒的時候，火焰擴散才能放 */
@@ -4551,10 +4559,11 @@ function supNeed(d){const c=C();if(!c.partySupport||!partyOn()||!inParty(CUR))re
     if(lack)need=Math.max(need,cost)}
   return need}
 /* cap：只補 HP 低於這個 % 的隊友（危急時先補，其餘的先讓暗之障壁） */
+function HRV(j){try{const e=j===CUR?D().E:withChar(j,()=>D().E);return Math.max(0,1+((e&&e.healRecv)||0)/100)}catch(err){return 1}}
 function healMates(d,cap){const c=C();if(!c.healSk.on||!c.partySupport||!partyOn()||!inParty(CUR)||!SL('heal')||hasS('silence')||incap())return false;
   const L=SL('heal'),cost=spc(SK.heal,L);if(S.sp<cost)return false;
   let best=null,br=1;for(const j of P().members){const o=ROOT.chars[j];if(!o||o.hp<=0||o.cfg.map!==c.map)continue;const mx=j===CUR?d.maxHp:withChar(j,()=>D().maxHp);const r=o.hp/mx;if(r<Math.min(c.healSk.pct,cap||100)/100&&r<br){br=r;best=[j,o,mx]}}
-  if(!best)return false;const [j,o,mx]=best;S.sp-=cost;const v=Math.floor(Math.floor((S.lv+d.st.int)/8)*(4+8*L)*(1+(d.E.healP||0)/100));o.hp=Math.min(mx,o.hp+v);
+  if(!best)return false;const [j,o,mx]=best;S.sp-=cost;const v=Math.floor(Math.floor((S.lv+d.st.int)/8)*(4+8*L)*(1+(d.E.healP||0)/100)*HRV(j));o.hp=Math.min(mx,o.hp+v);
   log('skill',`對 ${j===CUR?'自己':o.name} 施放 治癒術 Lv ${L}，恢復 ${v} HP（剩 ${Math.round(br*100)}% → ${Math.round(o.hp/mx*100)}%）。`);return true}
 
 /* 悟靈士：靈魂只能給對應職業；凱系列只能給悟靈士（自己有悟靈士之魂時可給所有人） */
@@ -4581,9 +4590,9 @@ function supportMates(d){
 
   if(c.healSk.on&&!hasS('silence')&&mates.length&&j3Heal(d,mates))return true;
   {const hL=SLC('AB_HIGHNESSHEAL');if(hL&&c.healSk.on&&!hasS('silence')){const cost=[70,100,130,160,190][Math.min(5,hL)-1];if(S.sp>=cost){let best=null,br=1;for(const j of [CUR,...mates]){const o=ROOT.chars[j],mx=j===CUR?d.maxHp:withChar(j,()=>D().maxHp);const r=o.hp/mx;if(r<c.healSk.pct/100&&r<br){br=r;best=[j,o,mx]}}
-    if(best){const [j,o,mx]=best;S.sp-=cost;const v=Math.floor(Math.floor((d.st.int+S.lv)/5)*30*(17+3*hL)/10*(1+(d.E.healP||0)/100));o.hp=Math.min(mx,o.hp+v);log('skill',`對 ${j===CUR?'自己':o.name} 施放 高階治癒術，恢復 ${fmt(v)} HP。`);return true}}}}
+    if(best){const [j,o,mx]=best;S.sp-=cost;const v=Math.floor(Math.floor((d.st.int+S.lv)/5)*30*(17+3*hL)/10*(1+(d.E.healP||0)/100)*HRV(j));o.hp=Math.min(mx,o.hp+v);log('skill',`對 ${j===CUR?'自己':o.name} 施放 高階治癒術，恢復 ${fmt(v)} HP。`);return true}}}}
   {const cL=SLC('AB_CHEAL');if(cL&&c.healSk.on&&!hasS('silence')){const cost=[200,220,240][Math.min(3,cL)-1];if(S.sp>=cost){const all=[CUR,...mates];const low=all.some(j=>{const o=ROOT.chars[j];return o.hp<(j===CUR?d.maxHp:withChar(j,()=>D().maxHp))*c.healSk.pct/100});
-    if(low&&all.length>=2){S.sp-=cost;const hl=Math.max(1,SL('heal'));const v=Math.floor(Math.floor((S.lv+d.st.int)/8)*(4+8*hl)*[1,1.1,1.2][cL-1]*(1+(d.E.healP||0)/100));all.forEach(j=>{const o=ROOT.chars[j];o.hp=Math.min(j===CUR?d.maxHp:withChar(j,()=>D().maxHp),o.hp+v)});log('skill',`燦爛聖光！全隊恢復 ${fmt(v)} HP。`);return true}}}}
+    if(low&&all.length>=2){S.sp-=cost;const hl=Math.max(1,SL('heal'));const v=Math.floor(Math.floor((S.lv+d.st.int)/8)*(4+8*hl)*[1,1.1,1.2][cL-1]*(1+(d.E.healP||0)/100));all.forEach(j=>{const o=ROOT.chars[j];o.hp=Math.min(j===CUR?d.maxHp:withChar(j,()=>D().maxHp),o.hp+Math.floor(v*HRV(j)))});log('skill',`燦爛聖光！全隊恢復 ${fmt(v)} HP。`);return true}}}}
   {const tL=SLC('SU_TUNABELLY');if(tL&&c.healSk.on){const cost=[20,30,40,50,60][Math.min(5,tL)-1];if(S.sp>=cost&&!hasS('silence'))for(const j of [CUR,...mates]){const o=ROOT.chars[j],mx=j===CUR?d.maxHp:withChar(j,()=>D().maxHp);if(o.hp<mx*c.healSk.pct/100){S.sp-=cost;const v=Math.floor(mx*(2*tL-1)*10/100);o.hp=Math.min(mx,o.hp+v);log('skill',`對 ${j===CUR?'自己':o.name} 施放 鮪魚肚肉，恢復 ${fmt(v)} HP。`);return true}}}}
   {const sL2=SLC('CR_SLIMPITCHER');if(sL2&&c.healSk.on){const all=[CUR,...mates];const low=all.some(j=>{const o=ROOT.chars[j];return o.hp<withChar(j,()=>D().maxHp)*c.healSk.pct/100});
     if(low){const pot=sL2>=10?'i547':sL2>=6?'i546':'i545';if(S.inv[pot]>0&&S.sp>=30){useI(pot,1);if(!S.inv[pot])delete S.inv[pot];S.sp-=30;const v=Math.round((ITEMS[pot].heal||200)*(1+.1*sL2));all.forEach(j=>{const o=ROOT.chars[j];o.hp=Math.min(withChar(j,()=>D().maxHp),o.hp+v)});log('skill',`丟出 ${ITEMS[pot].n}，全隊恢復 ${v} HP。`);return true}}}}
@@ -6203,6 +6212,13 @@ function qBox(){const g=ui.qG||'頭飾製作',q=(ui.qQ||'').trim();const gs=['�
   card_27327:`B('abon',['hurt',1+r,10000,'B("bAtkRate",[25]);B("bMatkRate",[25]);']);`};
  for(const k in AB)if(CARDJS[k]!=null){CARDJS[k]=stripAB(CARDJS[k])+' '+AB[k];if(typeof _cfn!=='undefined')delete _cfn[k]}}
 
+/* v348：補 3 隻官方寵物（台版仙境全書寵物表；數值照 rAthena pet_db） */
+{const add=(k,o)=>{if(!GD.items[k])GD.items[k]=o};
+ add('i9030',{n:'小青寵物蛋',w:0,sell:10,t:'egg',buy:20});add('i9100',{n:'小妖精寵物蛋',w:0,sell:10,t:'egg',buy:20});add('i9128',{n:'暗黑祭司寵物蛋',w:0,sell:10,t:'egg',buy:20});
+ add('i25232',{n:'廉價潤滑油',w:1,sell:500,t:'etc',buy:1000,d:'小妖精的寵物飼料。'});add('i1000552',{n:'紫光邪惡暗水',w:1,sell:500,t:'etc',buy:1000,d:'暗黑祭司的寵物飼料。'});
+ const NP={1519:{tame:'i12395',egg:'i9030',food:'i6115',full:3,fed:50,cap:2000,e:{resRace:{'人形':2},def:2}},1632:{tame:'i23188',egg:'i9100',food:'i25232',full:4,fed:50,cap:2000,e:{hit:1,dex:2}},1198:{tame:'i100796',egg:'i9128',food:'i1000552',full:2,fed:15,cap:200,e:{int:2,mEleT:{'聖':5}}}};
+ for(const m in NP)if(GD.mobs[m]&&!PETS[m]){PETS[m]=NP[m];EGG2MOB[NP[m].egg]=m}
+ const prt=(GD.towns||[]).find(t=>t.n==='普隆德拉');if(prt)for(const k of ['i6115','i25232','i1000552'])if(!prt.s.tool.includes(k))prt.s.tool.push(k)}
 /* v346：照台版改霜凍之術、艾斯提倍率 */
 for(const id in SK){const s=SK[id];
  if(s.c==='WZ_FROSTNOVA'){s.mul=L=>(100+10*L)*2/3/100;const od=s.d;s.d=function(L){return String(od.call(this,L)).replace(/MATK \d+%/,'MATK '+Math.round((100+10*L)*2/3)+'%')}}
