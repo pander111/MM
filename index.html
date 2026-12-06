@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612062016";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612062125";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -4817,8 +4817,8 @@ function petLive(){const p=S.pet;if(!p||!PETS[p.mob])return;const P=PETS[p.mob],
   const l=$('petHgL');if(l){l.textContent=L[0];l.className=L[1]}const b=$('petHgB');if(b){b.style.width=h+'%';b.style.background=h<=25?'var(--bad)':'#6ab04c'}
   const t=$('petHgT');if(t)t.textContent=`${Math.round(h)} / 100`;
   const n=$('petHgN');if(n)n.textContent=h>25?`大約 ${Math.ceil((h-25)/P.full)} 分鐘後肚子餓`:h>0?`大約 ${Math.ceil(h/P.full)} 分鐘後餓到 0，親密度會開始下降`:'親密度正在下降，快餵食！';petDraw()}
-function petDraw(){const cv=$('petCv');if(!cv)return;const p=S.pet;const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);if(!p||!MON[p.mob])return;
-  const now=performance.now(),x=cv.width/2,y=cv.height-30;g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(x,y+4,40,9,0,0,7);g.fill();
+function petDraw(){const cv=$('petCv');if(!cv)return;const p=S.pet;const hc=hiCv(cv),g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.setTransform(hc.r,0,0,hc.r,0,0);if(!p||!MON[p.mob])return;
+  const now=performance.now(),x=hc.lw/2,y=hc.lh-30;g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(x,y+4,40,9,0,0,7);g.fill();
   {const im=petImg(p.mob);if(im)petImgDraw(g,im,x,y+4,104,1,now,0);else{g.save();g.translate(x,y);g.scale(1.6,1.6);g.translate(-x,-y);try{arMon(g,Object.assign({},MON[p.mob],{_face:1}),x,y,1,true,0,0)}catch(e){}g.restore()}}
   g.textAlign='center';if(p.int>=910){g.fillStyle='#ff5a9a';g.font='bold 16px sans-serif';for(let i=0;i<2;i++){const a=(now/1400+i*.5)%1;g.globalAlpha=1-a;g.fillText('♥',x+(i?26:-26),y-70-a*20)}g.globalAlpha=1}
   if(p.hunger<=25){g.fillStyle='#fff';g.strokeStyle='#999';g.beginPath();g.roundRect?g.roundRect(x+18,14,44,20,8):g.rect(x+18,14,44,20);g.fill();g.stroke();g.fillStyle='#d04040';g.font='bold 12px sans-serif';g.fillText('好餓…',x+40,28)}}
@@ -8083,8 +8083,11 @@ function drawDoll(g,x,y,L,sit,back,now){const J0=J(),hcs=['#f0a0a0','#3b2a20','#
   if(back){drawWeapon();drawShield()}else{drawShield();drawWeapon()}
   g.restore()}
 if(!window.__dollT)window.__dollT=setInterval(()=>{if(typeof tab!=='undefined'&&tab==='char'&&document.getElementById('spr')&&!document.hidden)drawSprite();if(typeof tab!=='undefined'&&tab==='pet'&&!document.hidden)petDraw()},120);
+/* 高解析度畫布：畫面大小不變，實際像素照螢幕密度（最多 3 倍）畫，手機上就不會糊 */
+function hiCv(cv){if(!cv.dataset.lw){cv.dataset.lw=cv.width;cv.dataset.lh=cv.height;cv.style.width=cv.width+'px';cv.style.height=cv.height+'px';cv.style.imageRendering='auto'}
+  const lw=+cv.dataset.lw,lh=+cv.dataset.lh,r=Math.max(1,Math.min(3,Math.round((window.devicePixelRatio||1)*2)/2));if(cv.width!==lw*r){cv.width=lw*r;cv.height=lh*r}return {lw,lh,r}}
 function drawSprite(id){
-  const cv=$(id||'spr');if(!cv)return;const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+  const cv=$(id||'spr');if(!cv)return;if(id!=='sprArena')hiCv(cv);const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
   const L=C().look.saved||id?C().look:(ui.look||C().look);
   const dir=id?0:ui.dir,sit=id?sitting:!!ui.lookSit;
   /* 和戰鬥畫面同一套 Q 版造型（頭飾、披肩、盾牌、武器） */
