@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612080142";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612080147";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6409,8 +6409,8 @@ job(){const j=J(),ch=chain(S.job);if(S.trans&&JOBS[S.job].tier===2)ch.push('t_'+
   h+=`<div style="height:10px"></div>`+box('技能',`<div class="btns">${tabs}</div><div>${sks}</div><div class="note">Job Level 每升一級得 1 技能點。任務技能達到 Job 等級後可直接學。${J().tier===4&&false?'<br><b>三轉技能陸續加入中</b>，目前先沿用二轉、轉生的技能；三轉後 Base 上限 175、能力上限 130、Job 上限 70。':''}</div>`);
   h+=rebirthBox();
   {const sib=swapJobs();if(sib.length){const blocks=sib.map(k=>{const n=jobOf({job:k,trans:S.trans});const bad=JOBS[k].sex&&C().look.g!==JOBS[k].sex?(JOBS[k].sex==='m'?'詩人限男性角色（在「人物 → 形象」設定性別）':'舞孃限女性角色（在「人物 → 形象」設定性別）'):'';
-      return `<div class="jobc"><b style="font-size:16px">${n.n}</b> <span class="note">${sameLine(k)?'同系':'跨系（'+JOBS[PARENT[k]].n+'系）'}</span><ul class="note" style="margin:4px 0;padding-left:20px"><li>可用武器：${n.w.map(w=>WCLS[w]).join('、')}</li></ul>${bad?`<div class="bad">✕ ${bad}</div>`:`<button type="button" class="pri" data-a="jobswap" data-k="${k}">${armed==='swap'+k?'再按一次確認互轉':'互轉為 '+n.n}${payNote(swapCost())}</button>`}</div>`}).join('');
-    h+=`<div style="height:10px"></div>`+box('無痛互轉',`<div class="note">${GHM?(swapCost()?`二轉以後互轉要收費：每隻角色分開算，第 1 次 1,000,000z、第 2 次 2,000,000z，依此類推。這隻角色已付費互轉 ${S.swapN||0} 次，下一次 <b>${fmt(swapCost())}z</b>。`:'一轉免費、隨時可轉。'):'免費、隨時可轉。'}保留 Base／Job 等級、經驗、屬性、背包與 Zeny。<br>・<b>同系</b>（例如騎士↔十字軍）：只退回二轉技能點，一轉技能保留。<br>・<b>跨系</b>（例如騎士↔巫師）：一轉＋二轉技能點全部退回（初心者技能保留），一轉職業也一起換。<br>不能用的武器會自動卸下；離開商人系時手推車裡的東西會自動存進倉庫。</div><div class="joblist">${blocks}</div>`)}}
+      return `<div class="jobc"><b style="font-size:16px">${n.n}</b> <span class="note">${sameLine(k)?'同系':'跨系（'+JOBS[jobRoot(k)].n+'系）'}</span><ul class="note" style="margin:4px 0;padding-left:20px"><li>可用武器：${n.w.map(w=>WCLS[w]).join('、')}</li></ul>${bad?`<div class="bad">✕ ${bad}</div>`:`<button type="button" class="pri" data-a="jobswap" data-k="${k}">${armed==='swap'+k?'再按一次確認互轉':'互轉為 '+n.n}${payNote(swapCost())}</button>`}</div>`}).join('');
+    h+=`<div style="height:10px"></div>`+box('無痛互轉',`<div class="note">${GHM?(swapCost()?`二轉以後互轉要收費：每隻角色分開算，第 1 次 1,000,000z、第 2 次 2,000,000z，依此類推。這隻角色已付費互轉 ${S.swapN||0} 次，下一次 <b>${fmt(swapCost())}z</b>。`:'一轉免費、隨時可轉。'):'免費、隨時可轉。'}保留 Base／Job 等級、經驗、屬性、背包與 Zeny。<br>・只能換同一階：一轉↔一轉、二轉↔二轉、三轉↔三轉、四轉↔四轉（轉生過的角色換完還是轉生）。<br>・<b>同系</b>（同一個一轉，例如盧恩騎士↔皇家禁衛隊）：一轉技能保留，其他不同的職業技能退回。<br>・<b>跨系</b>（例如盧恩騎士↔大主教）：除了初心者技能，全部技能點退回，前面的職業也一起換。<br>新職業不能用的武器、防具會自動卸下；離開商人系時手推車裡的東西會自動存進倉庫。</div><div class="joblist">${blocks}</div>`)}}
   if(transNext(j).length){
     const reqLv=jReq(j);
     const blocks=transNext(j).map(k=>{const n=jobOf({job:k,trans:S.trans});const reasons=[];
@@ -6840,10 +6840,14 @@ function traitBox(d){if(!is4th())return '';const tr=traitTot(d.E),b=S.tr||{},tp=
   const rows=TRAITS.map(k=>`<div class="stat"><b>${TRN[k]}</b><span>${b[k]||0} <span class="plus">+${tr[k]-(b[k]||0)}</span></span><button type="button" class="sm" data-a="tr" data-k="${k}" ${!tp||(b[k]||0)>=mx?'disabled':''}>＋</button><button type="button" class="sm" data-a="tr" data-k="${k}" data-n="10" ${!tp||(b[k]||0)>=mx?'disabled':''}>＋10</button><span class="note">${TD[k]}</span></div>`).join('');
   return `<div style="height:10px"></div>`+box('特性素質（四轉）',`<div style="display:grid;gap:6px">${rows}</div><div class="row" style="justify-content:space-between"><span>剩餘特性點：<b>${tp}</b></span><span>AP：<b>${Math.floor(S.ap||0)} / ${d.maxAp}</b></span></div><div class="note">照官方：Base Lv 201～275 每升一級得到特性點（共 285 點），每點花 1，單項上限 ${mx}。四轉 Job 等級越高，職業附加的特性素質越多。「重置屬性點」時一起退回。</div>`)}
 function transNext(j){if(j.four)return [];if(FOURTH[S.job])return S.lv>=200?FOURTH[S.job]:[];if(EXN[S.job]&&!S.trans)return S.lv>=99?EXN[S.job]:[];if(j.tier===2&&THIRD[S.job])return S.lv>=99?THIRD[S.job]:[];if(!S.trans)return j.next;const tj=S.transJob;if(!tj)return j.next;if(j.tier===4)return [];const ch=chain(tj),ix=ch.indexOf(S.job);if(ix<0)return [];const want=ch[ix+1];return want?[want]:[]}
-function swapJobs(){const j=JOBS[S.job];if(!j||j.ext||(j.tier!==1&&j.tier!==2))return[];const pa=PARENT[S.job];
-  const all=Object.keys(JOBS).filter(k=>k!==S.job&&!k.startsWith('t_')&&JOBS[k].tier===j.tier&&!JOBS[k].ext);
-  return all.sort((a,b)=>(PARENT[b]===pa)-(PARENT[a]===pa))}
-const sameLine=k=>PARENT[k]===PARENT[S.job];
+/* 無痛互轉：一轉、二轉、三轉、四轉都可以，只能換同一階（不含轉生前後、擴充職業） */
+const jobRoot=k=>chain(k)[1]||k;
+const swapOkJob=k=>!!JOBS[k]&&!k.startsWith('t_')&&k!=='summoner'&&!chain(k).some(x=>JOBS[x]&&JOBS[x].ext)&&(JOBS[k].tier<=1||PARENT[k]!=null);
+const effChain=k=>{const ch=chain(k);if(S.trans&&JOBS[k].tier===2)ch.push('t_'+k);if(S.trans&&JOBS[k].tier===4&&JOBS[k].p3)ch.splice(ch.length-1,0,'t_'+JOBS[k].p3);return ch};
+function swapJobs(){const j=JOBS[S.job];if(!j||![1,2,4].includes(j.tier)||!swapOkJob(S.job))return[];const rt=jobRoot(S.job);
+  const all=Object.keys(JOBS).filter(k=>k!==S.job&&JOBS[k].tier===j.tier&&!!JOBS[k].four===!!j.four&&swapOkJob(k));
+  return all.sort((a,b)=>(jobRoot(b)===rt)-(jobRoot(a)===rt))}
+const sameLine=k=>jobRoot(k)===jobRoot(S.job);
 const DROPM=()=>GHM?1:(ROOT.ui.drop||1);const DROPB=()=>DROPM()*DROPX();const freeTier=()=>(JOBS[S.job]||{}).tier<=1;
 const swapCost=()=>!GHM||freeTier()?0:1e6*((S.swapN||0)+1);const resetCost=()=>!GHM||freeTier()?0:1e6;
 const payNote=z=>z?`（費用 ${fmt(z)}z${S.zeny<z?'，<span class="bad">Zeny 不夠</span>':''}）`:'';
@@ -7189,11 +7193,11 @@ panel.addEventListener('click',e=>{
   case'learn':{const s=SK[k];if(SL(k)>=s.max)break;{const miss=skReqMiss(k);if(miss.length){toast('需要先學：'+miss[0]);break}}if(s.quest){S.sk[k]=SL(k)+1;SKV++;log('sys',`學會任務技能 ${s.n}。`)}else if(S.skp>0){S.skp--;S.sk[k]=SL(k)+1;SKV++;log('sys',`${s.n} 提升到 Lv ${S.sk[k]}。`)}
     if(SK[k].k==='buff'&&!c.buffs[k])c.buffs[k]={on:true,lv:S.sk[k],early:0,spMin:0};if(SK[k].k==='buff'&&c.buffs[k])c.buffs[k].lv=Math.max(c.buffs[k].lv,S.sk[k]);}break;
   case'jobswap':if(armed==='swap'+k&&swapJobs().includes(k)&&(!JOBS[k].sex||c.look.g===JOBS[k].sex)){const zc=swapCost();if(S.zeny<zc){toast(`Zeny 不夠，這次互轉需要 ${fmt(zc)}z`);break}if(zc){S.zeny-=zc;zOut('職業互轉',zc);S.swapN=(S.swapN||0)+1}const old=J().n,oj=S.job;let kp=0;
-    const cross=PARENT[k]!==PARENT[oj],drop=cross?new Set(chain(oj).filter(x=>x!=='novice')):new Set([oj]);
+    const nk=new Set(effChain(k)),drop=new Set(effChain(oj).filter(x=>x!=='novice'&&!nk.has(x))),cross=jobRoot(k)!==jobRoot(oj);
     for(const id of Object.keys(S.sk))if(SK[id]&&drop.has(SK[id].j)){if(!SK[id].quest)kp+=S.sk[id];delete S.sk[id];SKV++;if(c.buffs[id])delete c.buffs[id]}
     S.skp+=kp;S.job=k;
-    if(cross&&chain(oj).includes('merch')&&!chain(k).includes('merch')){let m=0;for(const[x,n]of Object.entries(S.cart||{}))if(n>0){ROOT.stor[x]=(ROOT.stor[x]||0)+n;m+=n}S.cart={};if(S.vend){S.vend.on=false;S.vend.list={}}if(m)log('sys',`手推車裡的 ${m} 個道具已存進倉庫。`)}if(S.hom&&oj==='alchemist')S.hom.out=false;
-    if(S.eq.weapon&&!canWield(ITEMS[S.eq.weapon])){S.inv[S.eq.weapon]=(S.inv[S.eq.weapon]||0)+1;S.eq.weapon=null;log('sys','新職業不能用原本的武器，已卸下。')}
+    if(cross&&chain(oj).includes('merch')&&!chain(k).includes('merch')){let m=0;for(const[x,n]of Object.entries(S.cart||{}))if(n>0){ROOT.stor[x]=(ROOT.stor[x]||0)+n;m+=n}S.cart={};if(S.vend){S.vend.on=false;S.vend.list={}}if(m)log('sys',`手推車裡的 ${m} 個道具已存進倉庫。`)}if(S.hom&&chain(oj).includes('alchemist')&&!chain(k).includes('alchemist'))S.hom.out=false;
+    {const off=[];for(const sl in S.eq){const q=S.eq[sl];if(q&&ITEMS[q]&&!canWield(ITEMS[q])){S.inv[q]=(S.inv[q]||0)+1;S.eq[sl]=null;off.push(ITEMS[q].n)}}if(off.length)log('sys',`新職業不能用的裝備已卸下：${off.join('、')}。`)}
     EBV++;const d=D();S.hp=Math.min(S.hp,d.maxHp);S.sp=Math.min(S.sp,d.maxSp);
     log('lvl',`★ 無痛互轉：${old} → ${J().n}！退回 ${kp} 點技能點${zc?`（花費 ${fmt(zc)}z，這隻角色第 ${S.swapN} 次付費互轉）`:''}。`);toast(`互轉為 ${J().n}，退回 ${kp} 點技能點`);ui.jobTab=k}else{armed='swap'+k;keepArm=true}break;
   case'jobchg':if(armed==='job'+k&&jobReady()&&transNext(J()).includes(k)&&(k!=='super_novice'||S.lv>=45)&&(!JOBS[k].sex||c.look.g===JOBS[k].sex)){const old=J().n;S.job=k;S.jlv=1;S.jexp=0;
