@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612071933";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612071936";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -7100,8 +7100,8 @@ panel.addEventListener('click',e=>{
   case'petstore':petStore();break;
   case'gotab':tab=k;break;
   case'advrun':ui.adv=advCalc();break;
-  case'advsel':{const mi=+k;if(ui.advSel===mi){ui.advSel=null}else{ui.advSel=mi;ui.advDet=advMap(mi,advCtx());ui.advDetCh=CUR}}break;
-  case'advpick':{const el=document.getElementById('advMapSel'),mi=el?+el.value:NaN;if(MAPS[mi]){ui.advSel=mi;ui.advDet=advMap(mi,advCtx());ui.advDetCh=CUR;setTimeout(()=>{const b=document.querySelector('[data-advbox] .advdet');b&&b.scrollIntoView({block:'start',behavior:'smooth'})},50)}}break;
+  case'advsel':advPop(+k);break;
+  case'advpick':{const el=document.getElementById('advMapSel'),mi=el?+el.value:NaN;if(MAPS[mi]){ui.advSel=mi;advPop(mi)}}break;
   case'petname':if(S.pet){const v=prompt('寵物的新名字（最多 12 字）',S.pet.name);if(v&&v.trim()){S.pet.name=v.trim().slice(0,12);toast('已改名')}}break;
   case'pethatch':petHatch(k);break;
   case'homcall':homCall();break;
@@ -7750,6 +7750,11 @@ function advDetHtml(R){if(!R)return '';const f=n=>fmt(Math.round(n));
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b>🗺 ${esc(R.n)}</b><button type="button" class="sm" data-a="map" data-k="${R.i}">去這張掛機</button></div>
     <div class="note">${esc(R.r||'')}・約 ${f(R.eh)} Base/時、${f(R.jh)} Job/時・危險 ${R.risk<.25?'低':R.risk<.6?'中':'高'}${R.slow?'・<span class="bad">這張你打不太動</span>':''}</div>
     ${rows}<div class="note" style="margin-top:4px">點道具名字可以看說明；掉落率是官方原始機率。</div></div>`}
+function advPop(mi){const R=advMap(mi,advCtx());if(!R){toast('這張地圖沒有怪物');return}document.getElementById('advPop')?.remove();
+  const o=document.createElement('div');o.id='advPop';o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9990;display:flex;align-items:center;justify-content:center;padding:12px';
+  o.innerHTML=`<div style="background:var(--win,#fff);color:var(--ink,#222);border-radius:10px;padding:12px 14px;max-width:520px;width:100%;max-height:86vh;overflow:auto;line-height:1.6;position:relative">
+    <div style="display:flex;justify-content:flex-end;position:sticky;top:-12px;margin:-12px -14px 0;padding:8px 10px 0;background:var(--win,#fff);z-index:1"><button type="button" class="sm" data-advclose="1">✕ 關閉</button></div>${advDetHtml(R)}</div>`;
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-advclose]'))o.remove();else{const g=e.target.closest('[data-a="map"]');if(g){const mi=+g.dataset.k,c=C();if(ROOT.inst&&ROOT.inst.mem.includes(CUR)){toast('副本進行中，要換地圖請先放棄副本');return}if(partyOn()&&inParty(CUR))setPartyMap(mi);else{c.map=mi;target=null;sitting=false;log('sys',`掛機地圖改為 ${MAPS[c.map].n}。`);if(S.auto&&!S.vend.on){mode='search';schedule(step,800)}}toast('掛機地圖改為「'+MAPS[mi].n+'」');o.remove();save();renderTab()}}});document.body.appendChild(o)}
 function advMapOpts(){const g={};MAPS.forEach((m,i)=>{if(m.inst||!m.mons||!m.mons.length)return;(g[m.r||'其他']=g[m.r||'其他']||[]).push(`<option value="${i}" ${ui.advSel===i||(ui.advSel==null&&C().map===i)?'selected':''}>${esc(m.n)}</option>`)});return Object.entries(g).map(([r,o])=>`<optgroup label="${esc(r)}">${o.join('')}</optgroup>`).join('')}
 function advHtml(){const A=ui.adv&&ui.adv.ch===CUR?ui.adv:null,d=D(),st=d.st,tips=[];
   /* 素質 */
@@ -7760,7 +7765,7 @@ function advHtml(){const A=ui.adv&&ui.adv.ch===CUR?ui.adv:null,d=D(),st=d.st,tip
   const eq=[];for(const s of ['weapon','shield','armor','head','garment','shoes','acc1','acc2']){const k=S.eq[s];if(!k){if(s!=='shield'||!W()||W().wc!=='two')eq.push(`${SLOTS[s]}：<span class="bad">空著</span>`);continue}
     const it=ITEMS[baseOf(k)]||{},sl=it.slots||0,cs=cardsOf(k).length,r=refineOf(k)||0,p=[];if(sl>cs)p.push(`還有 ${sl-cs} 個洞沒插卡`);if(it.t==='eq'&&!/acc/.test(s)&&r<7)p.push(`精煉只有 +${r}`);if(p.length)eq.push(`${SLOTS[s]}（${esc(ITEMS[k]?ITEMS[k].n:it.n||'')}）：${p.join('、')}`)}
   let mapH='<div class="note">按「開始分析」會用你現在的素質、裝備，估算每張地圖每小時的經驗值。</div>';
-  if(A){const f=n=>fmt(Math.round(n)),row=m=>`<tr><td>${esc(m.n)}<div class="note">${esc(m.r||'')}・怪 Lv ${m.lv[0]}～${m.lv[1]}</div></td><td class="r">${f(m.eh)}<div class="note">${(m.eh/A.need*100).toFixed(1)}%/時</div></td><td class="r">${f(m.jh)}</td><td class="r">${Math.round(m.hitL)}%</td><td class="r">${m.risk<.25?'<span class="good">低</span>':m.risk<.6?'中':'<span class="bad">高</span>'}</td><td><button type="button" class="sm" data-a="advsel" data-k="${m.i}">${ui.advSel===m.i?'收起':'怪物'}</button> <button type="button" class="sm" data-a="map" data-k="${m.i}">去這張</button></td></tr>`;
+  if(A){const f=n=>fmt(Math.round(n)),row=m=>`<tr><td>${esc(m.n)}<div class="note">${esc(m.r||'')}・怪 Lv ${m.lv[0]}～${m.lv[1]}</div></td><td class="r">${f(m.eh)}<div class="note">${(m.eh/A.need*100).toFixed(1)}%/時</div></td><td class="r">${f(m.jh)}</td><td class="r">${Math.round(m.hitL)}%</td><td class="r">${m.risk<.25?'<span class="good">低</span>':m.risk<.6?'中':'<span class="bad">高</span>'}</td><td><button type="button" class="sm" data-a="advsel" data-k="${m.i}">怪物</button> <button type="button" class="sm" data-a="map" data-k="${m.i}">去這張</button></td></tr>`;
     mapH=`<div class="tw"><table><thead><tr><th>地圖</th><th class="r">Base/時</th><th class="r">Job/時</th><th class="r">命中</th><th class="r">危險</th><th></th></tr></thead><tbody>${A.top.map(row).join('')}</tbody></table></div>
     ${A.cur?`<div class="note" style="margin-top:6px">現在這張「${esc(A.cur.n)}」：約 ${f(A.cur.eh)} Base/時${A.top[0]&&A.top[0].eh>A.cur.eh*1.2?`，換到「${esc(A.top[0].n)}」大約快 <b>${(A.top[0].eh/Math.max(1,A.cur.eh)).toFixed(1)} 倍</b>`:'，已經是前段班'}。</div>`:''}
     ${A.risky.length?`<div class="note">經驗更高但很危險（容易被打死）：${A.risky.map(m=>`${esc(m.n)}（${f(m.eh)}/時）`).join('、')}</div>`:''}
@@ -7770,7 +7775,6 @@ function advHtml(){const A=ui.adv&&ui.adv.ch===CUR?ui.adv:null,d=D(),st=d.st,tip
   return `<section class="card" data-advbox="1"><h3 style="margin:0">📋 角色健檢（升級效率建議）</h3>
     <div style="margin:8px 0"><button type="button" class="pri" data-a="advrun">${A?'重新分析':'開始分析'}</button></div>${mapH}
     <div style="margin-top:10px"><b>查任一張地圖</b><div class="row" style="gap:6px;margin-top:4px"><select id="advMapSel" style="max-width:100%">${advMapOpts()}</select><button type="button" class="sm pri" data-a="advpick">計算這張</button></div></div>
-    ${ui.advSel!=null&&ui.advDet&&ui.advDet.i===ui.advSel&&ui.advDetCh===CUR?advDetHtml(ui.advDet):''}
     <div style="margin-top:8px"><b>素質與狀態</b><ul class="note" style="margin:4px 0;padding-left:20px">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
     <div><b>裝備</b>${eq.length?`<ul class="note" style="margin:4px 0;padding-left:20px">${eq.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<div class="note">每格都有裝、洞都插滿、精煉都 +7 以上。</div>'}</div></section>`}
 {const _vc=VIEWS.char;VIEWS.char=function(){return advHtml()+_vc.apply(this,arguments)}}
