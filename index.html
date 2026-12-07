@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612072301";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612072346";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -7740,22 +7740,24 @@ function advMap(i,X){const M=MAPS[i];if(!M||M.inst||!M.mons||!M.mons.length)retu
   const dmgOn=m=>{const t={...m,deb:{},fld:{},cur:m.hp,used:{},dmgBy:{}};let s=0;for(let k=0;k<8;k++){try{const r=mag?{dmg:magDmg(d,t,1.5,'無')}:physDmg(d,t,1);s+=r.miss?0:(r.dmg||0)}catch(e){}}return s/8};
   let exp=0,jexp=0,tim=0,cnt=0,risk=0,hitL=100,avL=100,lvs=[],hasB=0,mvpBad=0;const mobs=[];
   for(const m of ms){const big=m.mvp||m.boss,w=m.count||1,avg=dmgOn(m)*(big?(X.pm||1):1);
-    const tk=avg>0?Math.ceil(m.hp/avg)*iv/1000+1.5:Infinity,pen=(m.mvp?100:penRate(REPEN.Exp,m.lv-S.lv))/100;
+    const tk=avg>0?Math.ceil(m.hp/avg)*iv/1000+1.5:Infinity,pen0=(m.mvp?100:penRate(REPEN.Exp,m.lv-S.lv))/100,xr=(1+(((d.E.expRace||{})[m.race]||0)+(d.E.expAll||0)+sgBless(m))/100)*EXPB(),pen=pen0*xr;
     const hc=clamp(80+d.hit-(m.flee||0),5,100),av=100-clamp(80+(m.hit||0)-d.flee,5,95);
     const md=Math.max(1,((m.atk||0)+(m.batk||0))*(100-d.hard)/100-d.soft),dps=md*1000/Math.max(100,m.aspd||1500)*(1-av/100),rk=isFinite(tk)?dps*tk/d.maxHp:9;
-    mobs.push({kill:isFinite(tk)&&(!big||(advMvp()&&tk<=1800)),id:m.id,n:m.n,lv:m.lv,hp:m.hp,ele:m.ele,race:m.race,size:m.size,beh:m.beh,w,big,mvp:m.mvp,tk,pen,exp:Math.round(m.exp*pen),jexp:Math.round(m.jexp*pen),hc,av,rk,drops:m.drops||[]});
+    mobs.push({kill:isFinite(tk)&&(!big||(advMvp()&&tk<=1800)),pen0,xr,rexp:m.exp,rjexp:m.jexp,id:m.id,n:m.n,lv:m.lv,hp:m.hp,ele:m.ele,race:m.race,size:m.size,beh:m.beh,w,big,mvp:m.mvp,tk,pen,exp:Math.round(m.exp*pen),jexp:Math.round(m.jexp*pen),hc,av,rk,drops:m.drops||[]});
     if(big){hasB=1;if(!advMvp()){tim+=w*1.5;continue}if(!isFinite(tk)||tk>1800){tim+=w*1800;mvpBad=1;continue}exp+=w*m.exp*pen;jexp+=w*m.jexp*pen;tim+=w*tk;risk=Math.max(risk,Math.min(rk,.59));if(rk>=.6)mvpBad=1;continue}
     if(!isFinite(tk)){tim+=w*999;cnt+=w;continue}
     exp+=w*m.exp*pen;jexp+=w*m.jexp*pen;tim+=w*tk;cnt+=w;lvs.push(m.lv);hitL=Math.min(hitL,hc);avL=Math.min(avL,av);risk=Math.max(risk,rk)}
-  const tot=mobs.filter(x=>!x.big).reduce((a,x)=>a+x.w,0)||1;mobs.forEach(x=>x.share=x.big?0:x.w/tot*100);
+  const tot=mobs.filter(x=>!x.big).reduce((a,x)=>a+x.w,0)||1;mobs.forEach(x=>{x.share=x.big?0:x.w/tot*100;x.kh=x.kill&&tim?3600*x.w/tim:0});
   return{i,n:M.n,r:M.r,eh:tim?exp/tim*3600:0,jh:tim?jexp/tim*3600:0,risk,hitL,avL,lv:lvs.length?[Math.min(...lvs),Math.max(...lvs)]:[0,0],slow:!cnt||tim/cnt>600,hasB,mvpBad,tim,luk:d.st.luk,mobs}}
 const advMvp=()=>ui.advMvp?1:0;
 const advFP=()=>{try{return JSON.stringify([CUR,S.lv,S.job,S.eq,D().st])}catch(e){return ''}};
+function advPartyExp(i,r,PI,pm){if(!PI||!PI.even||!r)return r;const K={};for(const j of PI.atk){const q=j===CUR?r:withChar(j,()=>advMap(i,{...advCtx(),pm}));if(q&&!q.slow)for(const x of q.mobs)K[x.id]=(K[x.id]||0)+x.kh}
+  const n=PI.mem.length,f=(1+.1*(n-1))/n;let e=0,jx=0;for(const x of r.mobs){const k=K[x.id]||0;e+=k*x.rexp*x.pen0*x.xr*f;jx+=k*x.rjexp*x.pen0*x.xr*f}r.eh=e;r.jh=jx;r.pt=n;return r}
 function advPartyInfo(){if(!ui.advParty||!partyOn()||!inParty(CUR))return null;const mem=P().members.filter(j=>ROOT.chars[j]);if(mem.length<2)return null;
   const atk=mem.filter(j=>!ROOT.chars[j].cfg.supOnly),lv=mem.map(j=>ROOT.chars[j].lv);return{mem,atk,even:P().expMode==='even'&&Math.max(...lv)-Math.min(...lv)<=15}}
 const advReb=()=>ui.advReb??(C().map>=MAPNB&&!MAPS[C().map].inst?1:0);
 function advCalc(){const PI=advPartyInfo(),X=advCtx(),maps=[],rb=advReb();X.pm=PI?Math.max(1,PI.atk.length):1;
-  const pAdj=(i,r)=>{if(!PI||!PI.even||!r)return r;let te=0,tj=0;for(const j of PI.atk){const q=j===CUR?r:withChar(j,()=>advMap(i,{...advCtx(),pm:X.pm}));if(q&&!q.slow){te+=q.eh;tj+=q.jh}}const n=PI.mem.length,f=(1+.1*(n-1))/n;r.eh=te*f;r.jh=tj*f;return r};
+  const pAdj=(i,r)=>advPartyExp(i,r,PI,X.pm);
   for(let i=0;i<MAPS.length;i++){if(!!MAPS[i].reb!==!!rb)continue;const r=pAdj(i,advMap(i,X));if(r&&!r.slow&&r.eh>0){r.mobs=null;maps.push(r)}}
   maps.sort((a,b)=>b.eh-a.eh);
   const cur=pAdj(C().map,advMap(C().map,X));
@@ -7789,13 +7791,13 @@ function advDetHtml(R){if(!R)return '';const f=n=>fmt(Math.round(n));
     const dr=x.drops.filter(([k])=>BASE[k]||ITEMS[k]).slice().sort((a,b)=>a[1]-b[1]).map(([k,r])=>`<span style="display:inline-flex;align-items:center;gap:2px;margin:1px 6px 1px 0;white-space:nowrap">${IN(k,18)}<span class="note">${r}%</span></span>`).join('');
     return `<div style="border-top:1px solid var(--line,#ccd);padding:6px 0">
       <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap"><b>${esc(x.n)}${x.mvp?' <span class="bad">MVP</span>':x.big?' <span class="bad">BOSS</span>':''}</b><span class="note">Lv ${x.lv}・${esc(x.ele||'')}・${esc(x.race||'')}・${esc(x.size||'')}・${esc(x.beh||'')}</span></div>
-      <div class="note">HP ${fmt(x.hp)}・${x.big?'不常出現':'出現比例 '+x.share.toFixed(0)+'%'}・擊倒約 ${tk}・經驗 ${fmt(x.exp)} / ${fmt(x.jexp)}${x.pen<1?`（等級差剩 ${Math.round(x.pen*100)}%）`:''}・命中 ${Math.round(x.hc)}%・閃避 ${Math.round(x.av)}%${x.rk>=.6?' ・<span class="bad">危險</span>':''}</div>
+      <div class="note">HP ${fmt(x.hp)}・${x.big?'不常出現':'出現比例 '+x.share.toFixed(0)+'%'}・擊倒約 ${tk}・經驗 ${fmt(x.exp)} / ${fmt(x.jexp)}${x.pen0<1?`（等級差剩 ${Math.round(x.pen0*100)}%）`:''}${x.xr!==1?`（經驗加成 ×${x.xr.toFixed(2)}）`:''}・命中 ${Math.round(x.hc)}%・閃避 ${Math.round(x.av)}%${x.rk>=.6?' ・<span class="bad">危險</span>':''}</div>
       <div style="margin-top:2px;line-height:1.9">${dr||'<span class="note">沒有掉落物</span>'}</div></div>`}).join('');
   return `<div class="advdet" style="margin-top:8px;padding:8px;border:1px solid var(--line,#ccd);border-radius:8px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b>🗺 ${esc(R.n)}</b><button type="button" class="sm" data-a="map" data-k="${R.i}">去這張掛機</button></div>
     <div class="note">${esc(R.r||'')}・${R.pt?`組隊 ${R.pt} 人平均分配後，`:''}約 ${f(R.eh)} Base/時、${f(R.jh)} Job/時・危險 ${R.risk<.25?'低':R.risk<.6?'中':'高'}${R.slow?'・<span class="bad">這張你打不太動</span>':''}${R.hasB?`・MVP ${advMvp()?(R.mvpBad?'<span class="bad">有算但打不動</span>':'有算進去'):'沒算（遇到就閃）'}`:''}</div>
     ${rows}<div class="note" style="margin-top:4px">點道具名字可以看說明；掉落率是官方原始機率。</div></div>`}
-function advPop(mi){const PI=advPartyInfo(),X=advCtx();X.pm=PI?Math.max(1,PI.atk.length):1;const R=advMap(mi,X);if(R&&PI&&PI.even){let te=0,tj=0;for(const j of PI.atk){const q=j===CUR?R:withChar(j,()=>advMap(mi,{...advCtx(),pm:X.pm}));if(q&&!q.slow){te+=q.eh;tj+=q.jh}}const n=PI.mem.length,f=(1+.1*(n-1))/n;R.eh=te*f;R.jh=tj*f;R.pt=n}if(!R){toast('這張地圖沒有怪物');return}document.getElementById('advPop')?.remove();
+function advPop(mi){const PI=advPartyInfo(),X=advCtx();X.pm=PI?Math.max(1,PI.atk.length):1;const R=advPartyExp(mi,advMap(mi,X),PI,X.pm);if(!R){toast('這張地圖沒有怪物');return}document.getElementById('advPop')?.remove();
   const o=document.createElement('div');o.id='advPop';o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9990;display:flex;align-items:center;justify-content:center;padding:12px';
   o.innerHTML=`<div style="background:var(--win,#fff);color:var(--ink,#222);border-radius:10px;padding:12px 14px;max-width:520px;width:100%;max-height:86vh;overflow:auto;line-height:1.6;position:relative">
     <div style="display:flex;justify-content:flex-end;position:sticky;top:-12px;margin:-12px -14px 0;padding:8px 10px 0;background:var(--win,#fff);z-index:1"><button type="button" class="sm" data-advclose="1">✕ 關閉</button></div>${advDetHtml(R)}</div>`;
@@ -7818,7 +7820,7 @@ function advHtml(){const A=ui.adv&&ui.adv.ch===CUR?ui.adv:null,d=D(),st=d.st,tip
     mapH=`<div class="tw"><table><thead><tr><th>地圖</th><th class="r">Base/時</th><th class="r">Job/時</th><th class="r">命中</th><th class="r">危險</th><th></th></tr></thead><tbody>${A.top.map(row).join('')}</tbody></table></div>
     ${A.cur?`<div class="note" style="margin-top:6px">現在這張「${esc(A.cur.n)}」：約 ${f(A.cur.eh)} Base/時${A.top[0]&&A.top[0].eh>A.cur.eh*1.2?`，換到「${esc(A.top[0].n)}」大約快 <b>${(A.top[0].eh/Math.max(1,A.cur.eh)).toFixed(1)} 倍</b>`:'，已經是前段班'}。</div>`:''}
     ${A.risky.length?`<div class="note">經驗更高但很危險（容易被打死）：${A.risky.map(m=>`${esc(m.n)}（${f(m.eh)}/時）`).join('、')}</div>`:''}
-    <div class="note">${A.pt?(A.pe?`以目前隊伍 ${A.pt} 人計算：攻擊型隊員各自打怪，經驗平均分配（每多 1 人總經驗 +10%），MVP 用全隊火力估算。`:`以目前隊伍 ${A.pt} 人計算，但隊伍是「依傷害比例」或等級差超過 15，經驗各拿各的，所以只有 MVP 用全隊火力估算。`):'以單人計算。'}${A.mv?'「會打」：MVP 照出現機率算進去（打一隻的時間和經驗）。':'「不打」：遇到 MVP 當作直接閃人，只扣一點時間。'}估算用${A.mag?'魔法':'普通攻擊'}傷害，沒算技能、走路和撿東西，實際數字會不同，主要看排名。${new Date(A.at).toLocaleTimeString()} 算的。</div>`;
+    <div class="note">${A.pt?(A.pe?`以目前隊伍 ${A.pt} 人計算：攻擊型隊員各自打怪，經驗平均分配（每多 1 人總經驗 +10%），MVP 用全隊火力估算。`:`以目前隊伍 ${A.pt} 人計算，但隊伍是「依傷害比例」或等級差超過 15，經驗各拿各的，所以只有 MVP 用全隊火力估算。`):'以單人計算。'}已套用新版等級差經驗規則和你身上的經驗加成。${A.mv?'「會打」：MVP 照出現機率算進去（打一隻的時間和經驗）。':'「不打」：遇到 MVP 當作直接閃人，只扣一點時間。'}估算用${A.mag?'魔法':'普通攻擊'}傷害，沒算技能、走路和撿東西，實際數字會不同，主要看排名。${new Date(A.at).toLocaleTimeString()} 算的。</div>`;
     const t0=A.top[0];if(t0){if(t0.hitL<95&&!A.mag)tips.push(`在「${esc(t0.n)}」最低命中只有 ${Math.round(t0.hitL)}%，加 DEX 或 HIT 裝備會直接變快。`);if(t0.avL<60)tips.push(`在「${esc(t0.n)}」閃避率最低 ${Math.round(t0.avL)}%，被打比較痛，可以補 AGI/Flee 或防禦。`)}}
   tips.push(`暈眩抵抗：<b>${stun}%</b>（VIT ${st.vit}＋裝備 ${(d.E.resSt||{}).stun||0}%）${stun>=100?'，已經不會暈。':'，打中級以上無限塔建議拉高。'}`);
   return `<section class="card" data-advbox="1"><h3 style="margin:0">📋 角色健檢（升級效率建議）</h3>
