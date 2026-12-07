@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612070310";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612071635";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3797,7 +3797,7 @@ function packAttack(d,t,el){if(!t.pack||!t.pack.length)return false;
       S.hp-=dmg;t.packHit=(t.packHit||0)+dmg;if(S.hp<=0){log('warn',`被聚過來的 ${o.n} 打倒了。`);die(o);return true}}}
   if(t.packHit&&!(t.packLogAt>S.clock)){t.packLogAt=S.clock+5000;log('battle',`聚過來的怪群打了你 ${fmt(t.packHit)} 點傷害${C().pullOnly?'（慢的近戰怪追不上你）':''}。`);t.packHit=0}
   return false}
-function engage(m,aggro){autoAmmo(false,m);
+function engage(m,aggro){autoWeapon(m);autoAmmo(false,m);
   let cur0=m.hp;const bbE=m._bb;if(bbE){delete m._bb;cur0=Math.max(1,Math.min(m.hp,bbE.cur??m.hp))}if(m._w){const L=(ROOT.wound||{})[C().map]||[];const i=L.indexOf(m._w);if(i>=0)L.splice(i,1);cur0=Math.min(m.hp,m._w.cur);delete m._w}
   target=mkMob(m,aggro,cur0);if(bbE)target.bb=bbE.u;
   const np=bbE?0:pullN(m);if(np>0){const map=MAPS[C().map],pool=map.mons.filter(x=>pullable(x)&&!['flee','skip'].includes(C().mc[x.n]));target.pack=[];for(let i=0;i<np&&pool.length;i++){const o=mkMob(weighted(pool),true,null);o.dist=target.dist;o.pBy=CUR;target.pack.push(o)}target.pBy=CUR;
@@ -5039,6 +5039,30 @@ function ammoBuy(k){const a=C().arrows||{};if(!a.on||!SHOP.tool.includes(k)||!IT
 function ammoTake(k,why){const fromS=!(S.inv[k]>0);if(S.ammo&&S.ammo.id&&S.ammo.id!==k&&S.ammo.n>0)S.inv[S.ammo.id]=(S.inv[S.ammo.id]||0)+S.ammo.n;
   const base=S.ammo&&S.ammo.id===k?S.ammo.n:0;let n;if(fromS){n=ROOT.stor[k];delete ROOT.stor[k]}else{n=S.inv[k];delete S.inv[k]}
   S.ammo={id:k,n:base+n};if(why!==false)log('sys',`${why||''}${fromS?'從倉庫取出並':''}裝上 ${ITEMS[k].n} ×${fmt(S.ammo.n)}。`);dirty=true}
+/* 屬性武器切換：依怪物屬性（或指定怪物）自動換上設定的武器，打其他怪時換回 */
+const WSW_ELES=['水','地','火','風','毒','聖','暗','幽靈','不死'];
+function wswBest(de){const T=ELT['1']||{};return Object.keys(T).filter(a=>a!=='無'&&(T[a][de]||100)>=125).sort((a,b)=>T[b][de]-T[a][de]).map(a=>`${a} ${T[a][de]}%`)}
+function wswSwap(k,why){const it=ITEMS[k];if(!it||!canWield(it)||!(S.inv[k]>0)||S.eq.weapon===k)return false;const old=S.eq.weapon;S.inv[k]--;if(!S.inv[k])delete S.inv[k];if(old)S.inv[old]=(S.inv[old]||0)+1;S.eq.weapon=k;
+  if(it.two&&S.eq.shield){const c=C().wsw;c._sh=S.eq.shield;S.inv[S.eq.shield]=(S.inv[S.eq.shield]||0)+1;S.eq.shield=null}
+  else if(!it.two&&!S.eq.shield){const c=C().wsw;if(c._sh&&S.inv[c._sh]>0){S.inv[c._sh]--;if(!S.inv[c._sh])delete S.inv[c._sh];S.eq.shield=c._sh;c._sh=null}}
+  EBV++;log('sys',`${why}換上 ${ITEMS[k].n}。`);dirty=true;return true}
+function autoWeapon(t){const c=C().wsw;if(!c||!c.on||!t)return;const te=eleBase(t.ele||(MON[t.id]||{}).ele),want=(c.mob||{})[t.n]||(c.ele||{})[te]||'';
+  if(want&&ITEMS[want]){if(S.eq.weapon!==want){const prev=S.eq.weapon;if(wswSwap(want,`對 ${t.n}（${te}屬性）`)&&!c._back)c._back=prev}return}
+  const back=c.def&&ITEMS[c.def]?c.def:c._back;if(back&&S.eq.weapon!==back&&wswSwap(back,'換回原本的武器：'))c._back=null}
+function wswCard(c){c.wsw=c.wsw||{};const w=c.wsw;const ks=new Set();for(const k in S.inv)if(S.inv[k]>0){const it=ITEMS[k];if(it&&it.t==='eq'&&it.slot==='weapon'&&canWield(it))ks.add(k)}if(S.eq.weapon)ks.add(S.eq.weapon);
+  for(const v of [...Object.values(w.ele||{}),...Object.values(w.mob||{}),w.def])if(v&&ITEMS[v])ks.add(v);
+  const cur=S.eq.weapon,eleOf={};for(const k of ks){if(k===cur){eleOf[k]=D().wele;continue}const sv=S.eq.weapon;S.eq.weapon=k;EBV++;try{eleOf[k]=D().wele}catch(e){eleOf[k]='?'}S.eq.weapon=sv;EBV++}D();
+  const wop=[['','（不換）'],...[...ks].map(k=>[k,`${ITEMS[k].n}【${eleOf[k]||'無'}】${k===cur?'・裝備中':''}`])];
+  const rows=WSW_ELES.map(e=>{const b=wswBest(e);return `<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:4px"><b style="min-width:4.5em">${e}屬性怪</b>${cS('wsw.ele.'+e,wop)}<span class="note">建議：${b.length?b.join('、'):'沒有特別剋制的屬性'}</span></div>`}).join('');
+  const mob=w.mob||{},mons=[...new Set(((MAPS[c.map]||{}).mons||[]).map(x=>x.n))].filter(n=>!mob[n]);
+  const mrows=Object.keys(mob).map(n=>`<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:6px"><b style="min-width:6em">${esc(n)}</b>${cS('wsw.mob.'+n,wop)}<button type="button" class="sm" data-a="wmobdel" data-k="${esc(n)}">✕</button></div>`).join('');
+  return card('屬性武器切換',syncBtn('屬性武器切換')+`<div class="row">${cC('wsw.on','打怪時依怪物屬性自動換武器')}</div>
+    <div class="note">把不同屬性的武器（屬性武器、插了屬性卡的武器）放在背包，遇到對應屬性的怪會自動換上；打其他怪時換回「預設武器」。選單會列出背包裡你能裝的武器和它的攻擊屬性。換成雙手武器時會先收起盾牌，換回單手武器時再裝回去。</div>
+    ${rows}
+    <b style="display:block;margin-top:8px">指定怪物用的武器</b>${mrows||'<div class="note">還沒有指定（指定怪物比屬性優先）。</div>'}
+    <select data-a2="wmobadd"><option value="">＋ 指定這張地圖的怪物用哪把武器…</option>${mons.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select>
+    <div class="row" style="margin-top:6px"><b>預設武器</b>${cS('wsw.def',[['','換回切換前的武器'],...wop.slice(1)])}</div>
+    <div class="note">「建議」是用遊戲的屬性傷害表算出對 Lv1 屬性怪傷害 125% 以上的攻擊屬性（百分比是傷害倍率）。怪物屬性等級越高，相剋和抗性越明顯；無屬性武器打幽靈屬性怪會被減傷。</div>`)}
 function autoAmmo(quiet,t){const need=needAmmo(wcls());if(!need)return;const a=C().arrows||{},m=a.mob||{};
   if(S.ammo&&S.ammo.id&&ITEMS[S.ammo.id]&&ITEMS[S.ammo.id].t===need&&(S.inv[S.ammo.id]||0)>0){const n=S.inv[S.ammo.id];S.ammo.n+=n;delete S.inv[S.ammo.id];if(!quiet)log('sys',`把背包的 ${ITEMS[S.ammo.id].n} ×${n} 裝上（共 ${S.ammo.n}）。`);dirty=true}
   const cur=ammoOk()?S.ammo.id:null,mk=t&&m[t.n]&&ITEMS[m[t.n]]&&ITEMS[m[t.n]].t===need?m[t.n]:null;
@@ -5750,6 +5774,7 @@ panel.addEventListener('change',e=>{const el=e.target;
   if(el.dataset.a2==='rfhd'){ui.rfHD=el.checked;armed=null;renderTab();return}
   if(el.dataset.a2==='grcat'){ui.grCat=Math.max(0,Number(el.value)||0);renderTab();return}
   if(el.dataset.a2==='rfbb'){ui.rfBB=el.checked;armed=null;renderTab();return}
+  if(el.dataset.a2==='wmobadd'&&el.value){const c=C();c.wsw=c.wsw||{};c.wsw.mob=c.wsw.mob||{};c.wsw.mob[el.value]=S.eq.weapon||'';save();renderTab();return}
   if(el.dataset.a2==='amobadd'&&el.value){const c=C();c.arrows.mob=c.arrows.mob||{};c.arrows.mob[el.value]=c.arrows.type;save();renderTab();return}
   if(el.dataset.a2==='rsadd'&&el.value){C().restock[el.value]={on:true,min:5,to:20};save();renderTab();return}
   if(el.dataset.c){const v=el.type==='checkbox'?el.checked:(el.type==='number'||el.dataset.num)?Number(el.value)||0:el.value;sp_(C(),el.dataset.c,v);save();if(el.dataset.rr)renderTab();return}
@@ -6810,7 +6835,7 @@ function realPop(){const by={};const put=(u,mc)=>{if(!by[u])by[u]=mc};
   for(const r of NET.rank||[]){if(!r.uid||r.uid===NET.uid||Date.now()-(r.at||0)>OFF_CAP)continue;if(r.mc)put(r.uid,r.mc);else if(r.maps)put(r.uid,Object.fromEntries(Object.keys(r.maps).map(k=>[k,1])))}
   const o={};for(const mc of Object.values(by))for(const [i,n] of Object.entries(mc||{}))o[i]=(o[i]||0)+(+n||0);return o}
 /* 掛機設定：把這一區的設定同步到同隊伍的其他角色 */
-const SYNCX={'掛機地圖':['map'],'選怪':['white'],'怪物控制（每隻怪物的打法）':['mc'],'自動製作':['craft'],'掛機技能':['atk.rules','buffs','healSk'],'藥水與補給':['hpPot','spPot','potList','spList','restock','bpot','food','boostAuto','wingBuy'],'解除異常狀態（技能）':['cure','cureSk'],'撿取與負重':['ih','loot'],'回城處理（回城賣、存倉）':['ih'],'箭矢與子彈':['arrows'],'自動配點':['alloc']};
+const SYNCX={'掛機地圖':['map'],'選怪':['white'],'怪物控制（每隻怪物的打法）':['mc'],'自動製作':['craft'],'掛機技能':['atk.rules','buffs','healSk'],'藥水與補給':['hpPot','spPot','potList','spList','restock','bpot','food','boostAuto','wingBuy'],'解除異常狀態（技能）':['cure','cureSk'],'撿取與負重':['ih','loot'],'回城處理（回城賣、存倉）':['ih'],'屬性武器切換':['wsw'],'箭矢與子彈':['arrows'],'自動配點':['alloc']};
 const SYNCJOB=new Set(['掛機技能','自動配點']);
 /* 同步對象：可以只選部分隊友（例如只同步給同職業的） */
 const syncMates=()=>partyOn()&&inParty(CUR)?P().members.filter(j=>j!==CUR&&ROOT.chars[j]):[];
@@ -6822,7 +6847,7 @@ function syncSelHtml(){const ms=syncMates();if(!ms.length)return '';const c=C();
    <div class="btns">${ms.map(j=>{const o=ROOT.chars[j],on=syncOn(j);return `<button type="button" class="sm ${on?'on':''}" data-a="syncsel" data-k="${j}">${on?'☑':'☐'} ${esc(o.name)} <small>${esc(jobOf(o).n)} ${o.lv}${o.cfg.map===c.map?'':'・不同地圖'}</small></button>`}).join('')}</div>
    <div class="row"><button type="button" class="sm" data-a="syncall" data-k="1">全選</button><button type="button" class="sm" data-a="syncall" data-k="0">全不選</button><button type="button" class="sm" data-a="syncjob">只選和我同職業</button></div></div></details>`}
 const syncBtn=nm=>syncMates().length?`<div class="row" style="justify-content:flex-end;margin-bottom:4px"><button type="button" class="sm" data-a="cfgsync" data-k="${nm}">${armed==='sync'+nm?'<span class="bad">再按一次確認</span>':`同步此設定給勾選的 ${syncTargets().length} 位隊友`}</button></div>`:'';
-function cfgSync(nm,btn){const box=btn.closest('details');const paths=new Set(SYNCX[nm]||[]);if(box)box.querySelectorAll('[data-c]').forEach(el=>{let p=el.dataset.c;if(/^(mc|arrows\.mob|craft)\./.test(p))p=p.split('.').slice(0,p.startsWith('arrows')?2:1).join('.');paths.add(p)});
+function cfgSync(nm,btn){const box=btn.closest('details');const paths=new Set(SYNCX[nm]||[]);if(box)box.querySelectorAll('[data-c]').forEach(el=>{let p=el.dataset.c;if(/^(mc|arrows\.mob|craft|wsw\.(mob|ele))\./.test(p))p=p.split('.').slice(0,p.startsWith('arrows')||p.startsWith('wsw')?2:1).join('.');paths.add(p)});
   if(box&&box.querySelector('[data-ih]'))paths.add('ih');
   const src=C(),job=SYNCJOB.has(nm);let n=0;const skip=[];
   for(const j of syncTargets()){const o=ROOT.chars[j];if(!o)continue;if(job&&o.job!==S.job){skip.push(o.name);continue}
@@ -6862,7 +6887,7 @@ function autoView(){
   const known=[...new Set([...Object.keys(S.inv).filter(k=>S.inv[k]>0),...mapMonsX(map).flatMap(m=>m.drops.map(x=>x[0]))])].filter(k=>ITEMS[k].t!=='tool');
   const ihRows=known.map(k=>{const h=ih(k);return `<tr><td>${IN(k)}</td><td class="c"><input type="checkbox" data-ih="${k}|pick" ${h.pick?'checked':''} aria-label="撿"></td><td><select data-ih="${k}|act"><option value="none" ${h.act==='none'?'selected':''}>不處理</option><option value="sell" ${h.act==='sell'?'selected':''}>賣 ${ocPct()?fmt(ITEMS[k].sell)+'⇒':''}${fmt(priceSell(k))}z</option><option value="store" ${h.act==='store'?'selected':''}>存</option></select></td><td><input type="number" min="0" inputmode="numeric" data-ih="${k}|keep" value="${h.keep}" aria-label="保留數量" style="width:4.2em;padding:3px 4px"></td></tr>`}).join('');
   const allocRows=c.alloc.rules.map((r,i)=>`<tr><td>${i+1}</td><td>${cS(`alloc.rules.${i}.st`,[...STN.map(s=>[s,s.toUpperCase()]),...(is4th()||TRAITS.includes(r.st)?TRAITS.map(s=>[s,TRN[s]+'（特性）']):[])])}</td><td>${cN(`alloc.rules.${i}.to`,60)}</td><td class="r"><span class="btns" style="justify-content:flex-end"><button type="button" class="sm" data-a="amv" data-k="${i}" data-n="-1">▲</button><button type="button" class="sm" data-a="amv" data-k="${i}" data-n="1">▼</button><button type="button" class="sm" data-a="adel" data-k="${i}">✕</button></span></td></tr>`).join('');
-  return `${syncSelHtml()}<div class="cfgNav"><div class="cfgNavIn"><button type="button" class="sm" data-a="cfgjump" data-k="掛機地圖">地圖</button><button type="button" class="sm" data-a="cfgjump" data-k="選怪">選怪</button><button type="button" class="sm" data-a="cfgjump" data-k="怪物控制">怪物控制</button><button type="button" class="sm" data-a="cfgjump" data-k="攻擊方式">攻擊方式</button><button type="button" class="sm" data-a="cfgjump" data-k="自動製作">自動製作</button><button type="button" class="sm" data-a="cfgjump" data-k="掛機技能">技能</button><button type="button" class="sm" data-a="cfgjump" data-k="藥水與補給">藥水補給</button><button type="button" class="sm" data-a="cfgjump" data-k="坐下休息">坐下休息</button><button type="button" class="sm" data-a="cfgjump" data-k="解除異常狀態">解除異常</button><button type="button" class="sm" data-a="cfgjump" data-k="組隊行為">組隊</button><button type="button" class="sm" data-a="cfgjump" data-k="撿取與負重">撿取負重</button><button type="button" class="sm" data-a="cfgjump" data-k="逃生">逃生</button><button type="button" class="sm" data-a="cfgjump" data-k="回城處理">整理</button><button type="button" class="sm" data-a="cfgjump" data-k="箭矢與子彈">箭矢子彈</button><button type="button" class="sm" data-a="cfgjump" data-k="自動配點">配點</button><button type="button" class="sm" data-a="cfgjump" data-k="匯入">匯入匯出</button><button type="button" class="sm" data-a="openall">▼全開</button><button type="button" class="sm" data-a="closeall">▲全收</button></div></div><div class="note" style="margin:-4px 0 8px">上方分類框固定在畫面頂端，點一下直接跳到那個設定；設定修改後立即生效。</div>`+
+  return `${syncSelHtml()}<div class="cfgNav"><div class="cfgNavIn"><button type="button" class="sm" data-a="cfgjump" data-k="掛機地圖">地圖</button><button type="button" class="sm" data-a="cfgjump" data-k="選怪">選怪</button><button type="button" class="sm" data-a="cfgjump" data-k="怪物控制">怪物控制</button><button type="button" class="sm" data-a="cfgjump" data-k="攻擊方式">攻擊方式</button><button type="button" class="sm" data-a="cfgjump" data-k="自動製作">自動製作</button><button type="button" class="sm" data-a="cfgjump" data-k="掛機技能">技能</button><button type="button" class="sm" data-a="cfgjump" data-k="藥水與補給">藥水補給</button><button type="button" class="sm" data-a="cfgjump" data-k="坐下休息">坐下休息</button><button type="button" class="sm" data-a="cfgjump" data-k="解除異常狀態">解除異常</button><button type="button" class="sm" data-a="cfgjump" data-k="組隊行為">組隊</button><button type="button" class="sm" data-a="cfgjump" data-k="撿取與負重">撿取負重</button><button type="button" class="sm" data-a="cfgjump" data-k="逃生">逃生</button><button type="button" class="sm" data-a="cfgjump" data-k="回城處理">整理</button><button type="button" class="sm" data-a="cfgjump" data-k="屬性武器切換">屬性武器</button><button type="button" class="sm" data-a="cfgjump" data-k="箭矢與子彈">箭矢子彈</button><button type="button" class="sm" data-a="cfgjump" data-k="自動配點">配點</button><button type="button" class="sm" data-a="cfgjump" data-k="匯入">匯入匯出</button><button type="button" class="sm" data-a="openall">▼全開</button><button type="button" class="sm" data-a="closeall">▲全收</button></div></div><div class="note" style="margin:-4px 0 8px">上方分類框固定在畫面頂端，點一下直接跳到那個設定；設定修改後立即生效。</div>`+
   (GHM?'':card('掉寶倍率（測試用）',`<label class="chk">掉寶率 <select data-a2="droprate">${[1,2,5,10].map(x=>`<option value="${x}" ${DROPM()===x?'selected':''}>×${x}${x===1?'（官方）':''}</option>`).join('')}</select></label><div class="note">全部角色一起套用，卡片也一樣變多。測試完記得改回 ×1。</div>`))+
   card('掛機地圖',syncBtn('掛機地圖')+`${(()=>{const RP=realPop();const top=Object.entries(RP).filter(([i])=>MAPS[i]).sort((a,b)=>b[1]-a[1]).slice(0,8);return top.length?`<div style="margin-bottom:8px"><b>現在大家在哪掛機</b><div class="btns" style="margin-top:4px">${top.map(([i,n])=>`<button type="button" class="sm ${+i===c.map?'on':''}" data-a="map" data-k="${i}">${esc(MAPS[i].n)} <b class="good">${n} 人</b></button>`).join('')}</div></div>`:''})()}<div class="row"><input type="search" id="mapMonQ" placeholder="🔍 搜尋怪物名稱：查牠出現在哪些地圖" value="${esc(ui.mapMonQ||'')}" style="flex:1;min-width:10em" autocomplete="off" autocorrect="off" spellcheck="false"></div><div id="mapMonRes">${mapMonQHtml()}</div><div class="btns" style="margin:6px 0"><button type="button" class="sm ${rbm?'':'on'}" data-a="rebmode" data-k="0">正常地圖</button><button type="button" class="sm ${rbm?'on':''}" data-a="rebmode" data-k="1">轉生地圖</button><span class="note">轉生：怪物 HP／攻擊／防禦 ×2，經驗、掉寶 ×2，MVP 20% 給商城幣</span></div><div class="maplist">${mapList}</div><div class="note">人數是真人玩家（包含你自己）在這張地圖掛機的<b>角色數</b>，關掉遊戲在離線掛機的也算（48 小時內有開過遊戲的）。每個角色各自一個世界，不會被搶怪；同地圖的跨玩家隊友可以分經驗。</div><b>${map.n}</b>${monT}`)+
   card('選怪',syncBtn('選怪')+`<div class="row">怪物等級 ${cN('lvMin',56)} ～ ${cN('lvMax',56)} <span class="note">（0 = 不限）</span></div>${cC('skipAggro','搜尋到主動怪時略過')}
@@ -6912,7 +6937,7 @@ function autoView(){
   card('回城處理（回城賣、存倉）',syncBtn('回城處理（回城賣、存倉）')+`<div class="row">負重到 ${cN('sellAt',56)}% 回城賣</div><div class="row">${cC('storeOn','負重到')} ${cN('storeAt',56)}% 回城存倉，再回掛機地圖</div>${cC('storeOnDeath','死亡復活後也順便回城整理')}
     <div class="tw"><table><thead><tr><th>道具</th><th class="c">撿</th><th>回城處理</th><th>保留</th></tr></thead><tbody>${ihRows}</tbody></table></div><div class="note">「保留」是回城賣東西時留下幾個不賣，例如回血用的蘋果預設留 30 個，多的才賣。有開自動補給的道具，至少會留到補給的數量。</div>
     <div class="note">列出背包裡的道具和這張地圖會掉的道具。設為回城補給的藥水、翅膀不會被賣掉。</div>`)+
-  (J().w.some(w=>needAmmo(w))?card('箭矢與子彈',syncBtn('箭矢與子彈')+(()=>{const nd=needAmmo(wcls())||(J().w.includes('gun')?'bullet':'arrow');const opts=SHOP.tool.filter(k=>ITEMS[k]&&ITEMS[k].t===nd).map(k=>[k,`${ITEMS[k].n}（${ITEMS[k].ele}屬性・${priceBuy(k)}z）`]);
+  wswCard(c)+(J().w.some(w=>needAmmo(w))?card('箭矢與子彈',syncBtn('箭矢與子彈')+(()=>{const nd=needAmmo(wcls())||(J().w.includes('gun')?'bullet':'arrow');const opts=SHOP.tool.filter(k=>ITEMS[k]&&ITEMS[k].t===nd).map(k=>[k,`${ITEMS[k].n}（${ITEMS[k].ele}屬性・${priceBuy(k)}z）`]);
     const nm=nd==='bullet'?'子彈':'箭矢';const all=Object.keys(ITEMS).filter(k=>ITEMS[k].t===nd&&(SHOP.tool.includes(k)||S.inv[k]>0||ROOT.stor[k]>0||(S.ammo&&S.ammo.id===k)||Object.values(c.arrows.mob||{}).includes(k)||c.arrows.type===k));
     const aop=all.map(k=>[k,`${ITEMS[k].n}（${ITEMS[k].ele}・身上 ${fmt((S.inv[k]||0)+(S.ammo&&S.ammo.id===k?S.ammo.n:0))}／倉庫 ${fmt(ROOT.stor[k]||0)}）`]);
     const mob=c.arrows.mob||{};const mons=[...new Set(((MAPS[c.map]||{}).mons||[]).map(x=>x.n))].filter(n=>!mob[n]);
@@ -7056,6 +7081,7 @@ panel.addEventListener('click',e=>{
   case'stab':ui.shopTab=k;break;
   case'shopgo':{const i=k.lastIndexOf('|');ui.town=k.slice(0,i);ROOT.ui.town=ui.town;ui.shopTab=k.slice(i+1);break}
   case'amobdel':{const m=C().arrows.mob||{};delete m[k]}break;
+  case'wmobdel':{const m=(C().wsw||{}).mob||{};delete m[k]}break;
   case'xpnew':case'xpjoin':xpAct(a,k);break;
   case'xpleave':if(armed==='xpl'){xpAct('xpleave')}else{armed='xpl';keepArm=true}break;
   case'npcg':ui.npcG=k;break;
