@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612080147";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612080201";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1809,8 +1809,8 @@ const SKI={
  CH_TIGERFIST:{k:'passive',fd:L=>`連段：猛龍誇強後接伏虎拳，ATK ${40+100*L}%，消耗氣彈 1 顆`},
  CH_CHAINCRUSH:{k:'passive',fd:L=>`連段：伏虎拳後接連柱崩擊，ATK ${400+100*L}%，消耗氣彈 2 顆`},
  CH_SOULCOLLECT:{k:'passive',fd:()=>'氣彈不足 5 顆時，一次蓄滿 5 顆（SP 20）'},
- PF_HPCONVERSION:{k:'passive',fd:L=>`SP 低於 30%、HP 高於 50% 時，把 10% Max HP 轉成 SP（轉換率 ${10*L}%）`},
- PF_SOULCHANGE:{k:'passive',fd:()=>'靈魂轉換：和隊友交換目前的 SP（在「輔助技能」設定對象與時機）；SP 5、詠唱 3 秒'},
+ PF_HPCONVERSION:{k:'passive',fd:L=>`自動施放，不用設定：SP 低於 30%、HP 高於 50% 時，把 10% Max HP 轉成 SP（轉換率 ${10*L}%）`},
+ PF_SOULCHANGE:{k:'passive',fd:()=>'靈魂轉換：和隊友交換目前的 SP。設定在「掛機設定 → 掛機技能 → 輔助技能」（要先組隊才會出現），並勾「對隊友施放輔助 / 回復技能」；SP 5、詠唱 3 秒'},
  PF_SOULBURN:{k:'passive',fd:()=>'（本遊戲的怪物沒有 SP，用不到）'},
  PF_MINDBREAKER:{k:'debuff',st:'mdefdown',chance:()=>100,dur:()=>0,sp:L=>8+4*L,cast:()=>700,fd:L=>`精神衝擊：怪物 MDEF -${12*L}%`},
  PF_MEMORIZE:{k:'buff',sp:()=>1,dur:()=>60,eff:()=>({castP:50}),fd:()=>'記憶術：詠唱時間 -50%；持續 60 秒'},
