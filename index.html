@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612080127";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612080142";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -5618,7 +5618,7 @@ const TABS=[['main','主控台'],['char','人物'],['pet','寵物'],['job','職�
   ['auto','掛機設定'],['stats','統計'],['rank','排行榜'],['party','隊伍'],['guild','公會'],['trade','交易會'],['cart','手推車與攤位'],['fun','娛樂'],['inst','副本'],['help','說明']];
 let tab='main',dirty=true,lastTouch=0,armed=null,ui={town:ROOT.ui.town||'普隆德拉',jobTab:null,shopTab:'tool',q:'',mapOpen:{},look:null,dir:0,lookSit:false};
 $('tabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join('');
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;armed=null;$('panelWin').classList.remove('min');renderTab();try{window.scrollTo(0,0)}catch(err){}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;armed=null;$('panelWin').classList.remove('min');renderTab();try{window.scrollTo(0,0);setTimeout(fixStuck,300)}catch(err){}};
 $('panelClose').onclick=()=>{tab='main';renderTab()};
 /* 視窗右上「_」：縮小／展開，並記住狀態 */
 function applyMin(){const m=(ROOT.ui&&ROOT.ui.min)||{};document.querySelectorAll('[data-min]').forEach(b=>{const w=$(b.dataset.min);if(!w)return;const on=!!m[b.dataset.min];w.classList.toggle('min',on);b.textContent=on?'□':'_';b.setAttribute('aria-label',on?'展開':'最小化')})}
@@ -5850,8 +5850,15 @@ function secNav(){if(tab==='main'||!VIEWS[tab])return;const ex=panel.querySelect
   const cs=[...panel.querySelectorAll('section.card,details.card')].filter(c=>!c.parentElement.closest('.card'));if(cs.length<2)return;
   cs.forEach((c,i)=>c.dataset.sec=i);
   panel.insertAdjacentHTML('afterbegin',`<div class="cfgNav"><div class="cfgNavIn">${top}${cs.map((c,i)=>{const t=secTitle(c);return t?`<button type="button" class="sm" data-a="secjump" data-k="${i}">${esc(t.length>8?t.slice(0,8)+'…':t)}</button>`:''}).join('')}</div></div>`)}
+/* 捲動：手機版 Claude 會把遊戲框撐到跟內容一樣高、改由外層捲動，這時 window.scrollTo 會把框內畫面推歪、拉不回來。
+   改用 scrollIntoView（會一起捲外層），並在框內不該捲動時自動歸零。 */
+const docScrollable=()=>{const se=document.scrollingElement||document.documentElement;return se.scrollHeight>innerHeight+2};
+function safeJump(el,off){try{el.style.scrollMarginTop=(off||0)+'px';el.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){const y=el.getBoundingClientRect().top+scrollY-(off||0);scrollTo(0,Math.max(0,y))}setTimeout(fixStuck,700)}
+function goTop(){try{(document.getElementById('top')||document.body.firstElementChild||document.body).scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}window.scrollTo({top:0,behavior:'smooth'});setTimeout(fixStuck,700)}
+function fixStuck(){const se=document.scrollingElement||document.documentElement,mx=Math.max(0,se.scrollHeight-innerHeight);if(scrollY>mx+2||(!docScrollable()&&scrollY>0))scrollTo(0,mx)}
+addEventListener('scroll',()=>{clearTimeout(fixStuck.t);fixStuck.t=setTimeout(fixStuck,250)},{passive:true});addEventListener('resize',()=>setTimeout(fixStuck,250));
 /* 右下角的「回到最上面」按鈕：往下捲超過一個畫面才出現 */
-(()=>{const b=document.createElement('button');b.type='button';b.id='toTop';b.textContent='⬆';b.title='回到最上面';b.setAttribute('aria-label','回到最上面');b.style.cssText='position:fixed;right:12px;bottom:72px;z-index:60;width:44px;height:44px;border-radius:50%;font-size:20px;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.35);display:none';b.className='pri';b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});document.body.appendChild(b);
+(()=>{const b=document.createElement('button');b.type='button';b.id='toTop';b.textContent='⬆';b.title='回到最上面';b.setAttribute('aria-label','回到最上面');b.style.cssText='position:fixed;right:12px;bottom:72px;z-index:60;width:44px;height:44px;border-radius:50%;font-size:20px;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.35);display:none';b.className='pri';b.onclick=()=>goTop();document.body.appendChild(b);
   addEventListener('scroll',()=>{b.style.display=window.scrollY>innerHeight*.8?'block':'none'},{passive:true})})();
 function renderTab(){EBV++;
   dirty=false;
@@ -7280,8 +7287,8 @@ panel.addEventListener('click',e=>{
   case'adel':c.alloc.rules.splice(+k,1);break;
   case'aadd':c.alloc.rules.push({st:'str',to:50});break;
   case'arun':{const o=c.alloc.on;c.alloc.on=true;autoAlloc();c.alloc.on=o}break;
-  case'secjump':{if(k==='top'){window.scrollTo({top:0,behavior:'smooth'});const sc=panel.closest('.win,.body');if(panel.scrollTop)panel.scrollTo({top:0,behavior:'smooth'})}else{const d=panel.querySelector(`[data-sec="${k}"]`);if(d){if(d.tagName==='DETAILS')d.open=true;if(d.classList.contains('cc')){const tg=d.querySelector('[data-ctog]');if(tg)tg.click()}const nav=panel.querySelector('.cfgNav'),h=nav?nav.getBoundingClientRect().height:0;const y=d.getBoundingClientRect().top+window.scrollY-h-8;window.scrollTo({top:y,behavior:'smooth'})}}rr=false}break;
-  case'cfgjump':{const d=[...panel.querySelectorAll('details.card')].find(x=>{const sm=x.querySelector('summary');return sm&&sm.textContent.trim().startsWith(k)});if(d){d.open=true;const nav=panel.querySelector('.cfgNav'),h=nav?nav.getBoundingClientRect().height:0;const y=d.getBoundingClientRect().top+window.scrollY-h-8;window.scrollTo({top:y,behavior:'smooth'});const sc=d.closest('.view,.panel');}rr=false}break;
+  case'secjump':{if(k==='top')goTop();else{const d=panel.querySelector(`[data-sec="${k}"]`);if(d){if(d.tagName==='DETAILS')d.open=true;if(d.classList.contains('cc')){const tg=d.querySelector('[data-ctog]');if(tg)tg.click()}const nav=panel.querySelector('.cfgNav'),h=nav?nav.getBoundingClientRect().height:0;safeJump(d,h+8)}}rr=false}break;
+  case'cfgjump':{const d=[...panel.querySelectorAll('details.card')].find(x=>{const sm=x.querySelector('summary');return sm&&sm.textContent.trim().startsWith(k)});if(d){d.open=true;const nav=panel.querySelector('.cfgNav'),h=nav?nav.getBoundingClientRect().height:0;safeJump(d,h+8)}rr=false}break;
   case'openall':panel.querySelectorAll('details.card').forEach(x=>x.open=true);rr=false;break;
   case'closeall':panel.querySelectorAll('details.card').forEach(x=>x.open=false);rr=false;break;
   case'exp':{const x={...c};delete x.look;$('cfgTx').value=JSON.stringify(x);$('cfgMsg').textContent='已產生設定文字。';rr=false}break;
