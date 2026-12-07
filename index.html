@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612071808";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612071821";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -639,7 +639,7 @@ const INST={boss:null,bq:[]};
 const todayTW=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
 function instMon(m,dv){const X=IDIFF[dv]||IDIFF[0],o={...m,inst:1,count:m.count||1};o.hp=Math.round(m.hp*X.hp);for(const f of ['atk','batk','matk'])if(o[f])o[f]=Math.round(o[f]*X.atk);
   if(m.rdef!=null){o.rdef=m.rdef*X.def;o.def=RDEFP(o.rdef)}if(m.rmdef!=null){o.rmdef=m.rmdef*X.def;o.mdef=RMDEFP(o.rmdef)}if(o.vdef)o.vdef*=X.def;
-  if(o.aspd)o.aspd=Math.max(100,Math.round(o.aspd/X.as));o.ws=Math.max(60,Math.round((m.ws||150)*X.ws));return o}
+  if(o.aspd)o.aspd=Math.max((m.mvp||m.boss)?600:100,Math.round(o.aspd/X.as));/* MVP／BOSS 出手間隔至少 0.6 秒（骷髏觸角魔 140ms、夜勝魔 76ms 原本會一秒打十幾下） */o.ws=Math.max(60,Math.round((m.ws||150)*X.ws));return o}
 const instLast=I=>I.k==='tower'?102:10;
 /* ===== 副本（分段）：古代吉拉斯海姆、恐怖玩具工廠、狼人研究所、天空要塞 ===== */
 const DUN={
@@ -4374,7 +4374,7 @@ function fight(d){
     if(t.rng<=3&&swOn(S)){S.sw--;log('skill',`暗之障壁擋下了 ${t.n} 的攻擊（剩 ${S.sw} 次）。`);continue}
     if(t.rng>=4&&(t.fld.pn>S.clock||(S.esPn||0)>S.clock)){log('skill',`光之障壁擋下了 ${t.n} 的遠距離攻擊。`);continue}
     if(t.sum&&monSummon(t))continue;
-    let ms=null;if(t.sk&&!t.deb.silence&&!buffOnC('BD_ROKISWEIL'))for(const [code,L,rate] of t.sk){if(MSK[code]&&(!MSK[code].cond||MSK[code].cond(t))&&R()*100<rate){ms=[code,L];break}}if(ms&&t.deb.kyomu&&R()<.25){log('skill',`${t.n} 被虛無之影干擾，技能失敗了。`);ms=null;continue}
+    let ms=null;if(t.sk&&!t.deb.silence&&!buffOnC('BD_ROKISWEIL'))for(const [code,L,rate] of t.sk){if(MSK[code]&&(!MSK[code].cond||MSK[code].cond(t))&&!((t.mvp||t.boss)&&t.skCd&&t.skCd[code]>S.clock)&&R()*100<rate){ms=[code,L];if(t.mvp||t.boss)(t.skCd=t.skCd||{})[code]=S.clock+5000;break}}/* MVP／BOSS 同一招 5 秒內不重放（照 rAthena 技能延遲） */if(ms&&t.deb.kyomu&&R()<.25){log('skill',`${t.n} 被虛無之影干擾，技能失敗了。`);ms=null;continue}
     if(ms){if(monSkill(t,ms[0],ms[1],d))return die(t);if(t.cur<=0)return win(d);continue}
     if(homAggroHit(t)){homHurt(t);continue}
     if(buffOn('autoguard')&&S.eq.shield&&R()*100<AG[buffLv('autoguard')-1]){log('skill','自動防禦擋下了攻擊！');if(SLC('CR_SHRINK')&&!(t.boss||t.mvp)&&R()<.5){t.dist+=2;log('skill',`退縮：把 ${t.n} 推開了。`)}continue}
