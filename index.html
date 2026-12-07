@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612071936";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612071940";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -7101,6 +7101,7 @@ panel.addEventListener('click',e=>{
   case'gotab':tab=k;break;
   case'advrun':ui.adv=advCalc();break;
   case'advsel':advPop(+k);break;
+  case'advreb':ui.advReb=+k;if(ui.adv&&ui.adv.ch===CUR)ui.adv=advCalc();break;
   case'advpick':{const el=document.getElementById('advMapSel'),mi=el?+el.value:NaN;if(MAPS[mi]){ui.advSel=mi;advPop(mi)}}break;
   case'petname':if(S.pet){const v=prompt('寵物的新名字（最多 12 字）',S.pet.name);if(v&&v.trim()){S.pet.name=v.trim().slice(0,12);toast('已改名')}}break;
   case'pethatch':petHatch(k);break;
@@ -7733,11 +7734,12 @@ function advMap(i,X){const M=MAPS[i];if(!M||M.inst||!M.mons||!M.mons.length)retu
     exp+=w*m.exp*pen;jexp+=w*m.jexp*pen;tim+=w*tk;cnt+=w;lvs.push(m.lv);hitL=Math.min(hitL,hc);avL=Math.min(avL,av);risk=Math.max(risk,rk)}
   const tot=mobs.filter(x=>!x.big).reduce((a,x)=>a+x.w,0)||1;mobs.forEach(x=>x.share=x.big?0:x.w/tot*100);
   return{i,n:M.n,r:M.r,eh:tim?exp/tim*3600:0,jh:tim?jexp/tim*3600:0,risk,hitL,avL,lv:lvs.length?[Math.min(...lvs),Math.max(...lvs)]:[0,0],slow:!cnt||tim/cnt>600,mobs}}
-function advCalc(){const X=advCtx(),maps=[];
-  for(let i=0;i<MAPS.length;i++){const r=advMap(i,X);if(r&&!r.slow&&r.eh>0){r.mobs=null;maps.push(r)}}
+const advReb=()=>ui.advReb??(C().map>=MAPNB&&!MAPS[C().map].inst?1:0);
+function advCalc(){const X=advCtx(),maps=[],rb=advReb();
+  for(let i=0;i<MAPS.length;i++){if(!!MAPS[i].reb!==!!rb)continue;const r=advMap(i,X);if(r&&!r.slow&&r.eh>0){r.mobs=null;maps.push(r)}}
   maps.sort((a,b)=>b.eh-a.eh);
   const cur=advMap(C().map,X);
-  return{at:Date.now(),ch:CUR,mag:X.mag,top:maps.filter(m=>m.risk<.6).slice(0,6),risky:maps.filter(m=>m.risk>=.6).slice(0,3),cur,need:nextBase(S.lv)}}
+  return{at:Date.now(),ch:CUR,rb,mag:X.mag,top:maps.filter(m=>m.risk<.6).slice(0,6),risky:maps.filter(m=>m.risk>=.6).slice(0,3),cur,need:nextBase(S.lv)}}
 function advDetHtml(R){if(!R)return '';const f=n=>fmt(Math.round(n));
   const rows=R.mobs.slice().sort((a,b)=>(a.big-b.big)||b.share-a.share).map(x=>{
     const tk=isFinite(x.tk)?(x.tk<60?x.tk.toFixed(1)+' 秒':(x.tk/60).toFixed(1)+' 分'):'打不動';
@@ -7755,7 +7757,7 @@ function advPop(mi){const R=advMap(mi,advCtx());if(!R){toast('這張地圖沒有
   o.innerHTML=`<div style="background:var(--win,#fff);color:var(--ink,#222);border-radius:10px;padding:12px 14px;max-width:520px;width:100%;max-height:86vh;overflow:auto;line-height:1.6;position:relative">
     <div style="display:flex;justify-content:flex-end;position:sticky;top:-12px;margin:-12px -14px 0;padding:8px 10px 0;background:var(--win,#fff);z-index:1"><button type="button" class="sm" data-advclose="1">✕ 關閉</button></div>${advDetHtml(R)}</div>`;
   o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-advclose]'))o.remove();else{const g=e.target.closest('[data-a="map"]');if(g){const mi=+g.dataset.k,c=C();if(ROOT.inst&&ROOT.inst.mem.includes(CUR)){toast('副本進行中，要換地圖請先放棄副本');return}if(partyOn()&&inParty(CUR))setPartyMap(mi);else{c.map=mi;target=null;sitting=false;log('sys',`掛機地圖改為 ${MAPS[c.map].n}。`);if(S.auto&&!S.vend.on){mode='search';schedule(step,800)}}toast('掛機地圖改為「'+MAPS[mi].n+'」');o.remove();save();renderTab()}}});document.body.appendChild(o)}
-function advMapOpts(){const g={};MAPS.forEach((m,i)=>{if(m.inst||!m.mons||!m.mons.length)return;(g[m.r||'其他']=g[m.r||'其他']||[]).push(`<option value="${i}" ${ui.advSel===i||(ui.advSel==null&&C().map===i)?'selected':''}>${esc(m.n)}</option>`)});return Object.entries(g).map(([r,o])=>`<optgroup label="${esc(r)}">${o.join('')}</optgroup>`).join('')}
+function advMapOpts(){const g={},rb=advReb();MAPS.forEach((m,i)=>{if(m.inst||!m.mons||!m.mons.length||!!m.reb!==!!rb)return;(g[m.r||'其他']=g[m.r||'其他']||[]).push(`<option value="${i}" ${ui.advSel===i||(ui.advSel==null&&C().map===i)?'selected':''}>${esc(m.n)}</option>`)});return Object.entries(g).map(([r,o])=>`<optgroup label="${esc(r)}">${o.join('')}</optgroup>`).join('')}
 function advHtml(){const A=ui.adv&&ui.adv.ch===CUR?ui.adv:null,d=D(),st=d.st,tips=[];
   /* 素質 */
   if(S.pts>=statCost(2))tips.push(`還有 <b>${S.pts}</b> 點屬性點沒分配。`);
@@ -7773,7 +7775,7 @@ function advHtml(){const A=ui.adv&&ui.adv.ch===CUR?ui.adv:null,d=D(),st=d.st,tip
     const t0=A.top[0];if(t0){if(t0.hitL<95&&!A.mag)tips.push(`在「${esc(t0.n)}」最低命中只有 ${Math.round(t0.hitL)}%，加 DEX 或 HIT 裝備會直接變快。`);if(t0.avL<60)tips.push(`在「${esc(t0.n)}」閃避率最低 ${Math.round(t0.avL)}%，被打比較痛，可以補 AGI/Flee 或防禦。`)}}
   tips.push(`暈眩抵抗：<b>${stun}%</b>（VIT ${st.vit}＋裝備 ${(d.E.resSt||{}).stun||0}%）${stun>=100?'，已經不會暈。':'，打中級以上無限塔建議拉高。'}`);
   return `<section class="card" data-advbox="1"><h3 style="margin:0">📋 角色健檢（升級效率建議）</h3>
-    <div style="margin:8px 0"><button type="button" class="pri" data-a="advrun">${A?'重新分析':'開始分析'}</button></div>${mapH}
+    <div class="row" style="margin:8px 0;gap:6px;align-items:center"><span class="note">地圖版本：</span><button type="button" class="sm ${advReb()?'':'on'}" data-a="advreb" data-k="0">一般</button><button type="button" class="sm ${advReb()?'on':''}" data-a="advreb" data-k="1">轉生</button><button type="button" class="pri" data-a="advrun" style="margin-left:6px">${A?'重新分析':'開始分析'}</button></div>${A&&!!A.rb!==!!advReb()?'<div class="note bad">版本換了，按「重新分析」更新排名。</div>':''}${mapH}
     <div style="margin-top:10px"><b>查任一張地圖</b><div class="row" style="gap:6px;margin-top:4px"><select id="advMapSel" style="max-width:100%">${advMapOpts()}</select><button type="button" class="sm pri" data-a="advpick">計算這張</button></div></div>
     <div style="margin-top:8px"><b>素質與狀態</b><ul class="note" style="margin:4px 0;padding-left:20px">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
     <div><b>裝備</b>${eq.length?`<ul class="note" style="margin:4px 0;padding-left:20px">${eq.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<div class="note">每格都有裝、洞都插滿、精煉都 +7 以上。</div>'}</div></section>`}
