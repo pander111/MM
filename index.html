@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612090202";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612090206";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6381,8 +6381,10 @@ const PEVO=[],PEVOTK={};
  add('pevo_4663',{n:'群葉瘋兔卡片',w:1,sell:10,t:'etc',d:'寵物進化材料（群葉瘋兔）。\n這個世界沒有群葉瘋兔，所以不能插裝備，只能用來進化。'});
  add('pevo_20525',{n:'混沌小巴風特卡片',w:1,sell:10,t:'etc',d:'寵物進化材料（混沌小巴風特）。\n這個世界沒有混沌小巴風特，所以不能插裝備，只能用來進化。'});
  add('pevo_27029',{n:'火焰巨石怪卡片',w:1,sell:10,t:'etc',d:'寵物進化材料（火焰巨石怪）。\n這個世界沒有火焰巨石怪，所以不能插裝備，只能用來進化。'});
- Object.assign(PEVOTK,{i981:1,pevo_4659:10,pevo_4663:10,pevo_20525:10,pevo_27029:10});
- if(!(MON[1632]&&(MON[1632].drops||[]).some(d=>d[0]==='i23188')))PEVOTK.i23188=1;
+ Object.assign(PEVOTK,{i981:1,pevo_4659:10,pevo_4663:10,pevo_20525:10,pevo_27029:10,i23188:1,i12371:1});
+ PEVOTK.i6100=[1,10];
+ /* 官方只在商城／活動拿得到的捕捉道具（沒有魔物掉落）：兌換券 1 張換 1 個 */
+ for(const k of ['i12357','i12358','i12360','i12361','i12362','i12364','i12365','i12366','i12367','i12369','i12370','i12372','i14569','i14570','i14571','i14572','i14573','i14574'])if(GD.items[k])PEVOTK[k]=1;
  /* 官方掉落：畢帝特龍尾（畢帝特地龍 0.5%）、妖君帽（妖君 0.5%） */
  add('i6260',{n:'畢帝特龍尾',w:1,sell:10,t:'etc',d:'畢帝特地龍的尾巴。\n寵物進化材料（七彩地龍II）。'});
  add('i5367',{n:'妖君帽',w:30,sell:10,t:'etc',d:'妖君戴的帽子。\n寵物進化材料（妖君）。'});
@@ -6398,11 +6400,12 @@ function petEvo(i){const v=PEVO[i],p=S.pet;if(!v||!p||p.mob!==v.from)return;
   ROOT.stor=ROOT.stor||{};for(const [k,n] of v.mats)qTake(k,n);
   const old=MON[v.from].n,keep=p.name!==old;p.mob=v.to;if(!keep)p.name=MON[v.to].n;
   log('lvl',`✨ ${keep?p.name+'（'+old+'）':old} 進化成「${MON[v.to].n}」了！`);toast(`進化成 ${MON[v.to].n}`);dirty=true}
-function petEvoTk(k){const c=PEVOTK[k];if(!c)return;if(qHave('t4tk')<c){toast('兌換券不夠');return}ROOT.stor=ROOT.stor||{};qTake('t4tk',c);addItem(k,1);log('lvl',`🎫 用 ${c} 張兌換券換到「${ITEMS[k].n}」。`);dirty=true}
+const pevoTk=k=>{const v=PEVOTK[k];return v?(Array.isArray(v)?v:[v,1]):null};
+function petEvoTk(k){const t=pevoTk(k);if(!t)return;const [c,q]=t;if(qHave('t4tk')<c){toast('兌換券不夠');return}ROOT.stor=ROOT.stor||{};qTake('t4tk',c);addItem(k,q);log('lvl',`🎫 用 ${c} 張兌換券換到「${ITEMS[k].n}」×${q}。`);dirty=true}
 function petEvoBox(){const p=S.pet;if(!p)return'';const L=PEVO.map((v,i)=>[v,i]).filter(([v])=>v.from===p.mob);if(!L.length)return'';const on=p.int>=910,tk=qHave('t4tk');
   return `<div style="height:10px"></div>`+box('寵物進化',`<div class="note">親密度到「忠誠」（910 以上）、湊齊材料就能進化。進化後親密度和飽足度保留，加成換成進化後的寵物（材料可放背包或倉庫）。</div>${L.map(([v,i])=>{const ok=on&&v.mats.every(([k,n])=>qHave(k)>=n);const P=PETS[v.to];
     return `<div style="margin-top:8px;padding:8px;border:1px solid var(--line,#ddd);border-radius:8px"><div class="row"><b>→ ${esc(v.n)}</b><span class="note">加成：${esc(effText(P.e)||'無')}</span></div>${v.note?`<div class="note">${esc(v.note)}</div>`:''}
-     <div style="display:grid;gap:3px;margin:6px 0">${v.mats.map(([k,n])=>{const h=qHave(k);return `<div class="row"><span class="${h>=n?'good':'bad'}">${h>=n?'✔':'✘'}</span> ${esc(ITEMS[k]?ITEMS[k].n:k)} ×${fmt(n)} <span class="note">（有 ${fmt(h)}）</span>${PEVOTK[k]&&h<n?`<button type="button" class="sm" data-a="petevtk" data-k="${k}" ${tk>=PEVOTK[k]?'':'disabled'}>兌換券 ${PEVOTK[k]} 張換 1</button>`:''}</div>`}).join('')}</div>
+     <div style="display:grid;gap:3px;margin:6px 0">${v.mats.map(([k,n])=>{const h=qHave(k);return `<div class="row"><span class="${h>=n?'good':'bad'}">${h>=n?'✔':'✘'}</span> ${esc(ITEMS[k]?ITEMS[k].n:k)} ×${fmt(n)} <span class="note">（有 ${fmt(h)}）</span>${pevoTk(k)&&h<n?`<button type="button" class="sm" data-a="petevtk" data-k="${k}" ${tk>=pevoTk(k)[0]?'':'disabled'}>兌換券 ${pevoTk(k)[0]} 張換 ${pevoTk(k)[1]}</button>`:''}</div>`}).join('')}</div>
      <button type="button" class="sm pri" data-a="petevo" data-k="${i}" ${ok?'':'disabled'}>進化</button>${on?'':` <span class="note">親密度還差 ${910-p.int}</span>`}</div>`}).join('')}
    ${L.some(([v])=>v.mats.some(([k])=>PEVOTK[k]))?`<div class="note" style="margin-top:6px">標「兌換券」的材料在官方是 NPC 製作或這裡沒有的魔物卡片，可以用四轉兌換券換（目前 ${fmt(tk)} 張）。</div>`:''}`)}
 /* v346：照台版改霜凍之術、艾斯提倍率 */
@@ -6449,7 +6452,7 @@ pet(){const p=S.pet,c=C();let out='';
     const tm=c.tame||{};const P2=tm.mob&&PETS[tm.mob];
     h+=`<div style="margin-top:6px"><b>捕捉寵物</b></div><div class="row"><select data-a2="tamemob"><option value="">— 選擇要捕捉的怪物 —</option>${[...here,...all.filter(m=>!here.includes(m))].map(m=>`<option value="${m}" ${tm.mob===m?'selected':''}>${MON[m].n}${here.includes(m)?'（這張地圖有）':''}・${PETS[m].tame?ITEMS[PETS[m].tame].n:'無法捕捉'}</option>`).join('')}</select>
       <label class="chk"><input type="checkbox" data-a2="tameon" ${tm.on?'checked':''}> 遇到時自動捕捉</label></div>
-      ${P2?`<div class="note">需要 ${P2.tame?ITEMS[P2.tame].n:'—'}（身上 ${P2.tame?S.inv[P2.tame]||0:0}）。每次使用消耗 1 個；怪物血越少、你等級和 LUK 越高越容易成功。${here.includes(tm.mob)?'':'<span class="bad">目前的掛機地圖沒有這種怪物。</span>'}</div>`:''}`;
+      ${P2?`<div class="note">需要 ${P2.tame?ITEMS[P2.tame].n:'—'}（身上 ${P2.tame?S.inv[P2.tame]||0:0}）。每次使用消耗 1 個；怪物血越少、你等級和 LUK 越高越容易成功。${P2.tame&&pevoTk(P2.tame)?`<br>這個捕捉道具在官方是商城／活動道具，可以用四轉兌換券換（目前 ${fmt(qHave('t4tk'))} 張）。<button type="button" class="sm" data-a="petevtk" data-k="${P2.tame}" ${qHave('t4tk')>=pevoTk(P2.tame)[0]?'':'disabled'}>兌換券 ${pevoTk(P2.tame)[0]} 張換 1</button>`:''}${here.includes(tm.mob)?'':'<span class="bad">目前的掛機地圖沒有這種怪物。</span>'}</div>`:''}`;
 out+=`<div style="height:10px"></div>`+box('捕捉寵物',h.replace('<div style="margin-top:6px"><b>捕捉寵物</b></div>',''))}
   return out},
 char(){const d=D();const L=C().look;
