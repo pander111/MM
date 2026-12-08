@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612080201";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612081008";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -5869,12 +5869,16 @@ function renderTab(){EBV++;
   const keep=[...panel.querySelectorAll('details.card')].map(x=>x.open);
   const FX=el=>el.id&&!el.dataset.c&&!el.dataset.ih&&!el.dataset.vp&&!el.dataset.look&&!el.dataset.p&&!el.dataset.a2&&el.type!=='checkbox'&&el.type!=='radio'&&el.id!=='qIn'&&el.id!=='svIn'&&el.id!=='svOut';
   const fv=tab===ui.lastTab&&!ui.formClear?[...panel.querySelectorAll('input[id],select[id]')].filter(FX).map(el=>[el.id,el.value]):[];ui.formClear=false;
+  /* 記住框內小捲軸（交易會、倉庫等清單）的捲動位置，重畫後放回去，不會一按按鈕就跳回清單最上面 */
+  const scl=[];if(tab===ui.lastTab){const all=panel.getElementsByTagName('*');for(let i=0;i<all.length;i++){const e=all[i];if(e.scrollTop>0&&e.scrollHeight>e.clientHeight+2){const tg=e.tagName,same=panel.getElementsByTagName(tg);scl.push([tg,Array.prototype.indexOf.call(same,e),e.scrollTop,e.className])}}}
   panel.innerHTML=fn();
+  for(const [tg,ix,st,cl] of scl){const e=panel.getElementsByTagName(tg)[ix];if(e&&e.className===cl)e.scrollTop=st}
   for(const [id,v] of fv){const el=document.getElementById(id);if(!el||!panel.contains(el))continue;if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===v))continue;el.value=v}
   if(tab===ui.lastTab){panel.querySelectorAll('details.card').forEach((x,i)=>{if(keep[i]!=null)x.open=keep[i]})}
   ui.lastTab=tab;secNav();
   lockH();
   if(tab==='stor')storFilter();if(tab==='trade'){mkFilter();fairFilter()}
+  for(const [tg,ix,st,cl] of scl){const e=panel.getElementsByTagName(tg)[ix];if(e&&e.className===cl&&e.scrollTop!==st)e.scrollTop=st}
   if(tab==='char')drawSprite();if(tab==='pet')petLive();
   if(tab==='main'){drawSprite('sprMain');arenaStart()}
   refresh();
