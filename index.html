@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612082342";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612082346";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3643,6 +3643,8 @@ function tick(ms){S.clock+=ms;S.stats.play+=ms;petTick(ms);homTick(ms);
     const hr=(tH?(30*tH+d.maxHp*tH/500)*ms/10000:0)+(d.maxHp/200+d.st.vit/5+1)*(sitting?(SLC('LK_TENSIONRELAX')?6:2):1)*(1+(d.E.hpRegP||0)/100)*ms/6000+(hL?(5*hL+d.maxHp*hL/500)*ms/10000:0)+(mL?(4*mL+d.maxHp*mL/500)*ms/10000:0);
     const sr=hasS('poison')?0:(tS?(3*tS+d.maxSp*tS/500)*(1+(SLC('SL_KAINA')?30+10*SLC('SL_KAINA'):0)/100)*ms/10000:0)+(d.maxSp/100+d.st.int/6+1)*(sitting?2:1)*(1+(d.E.spRegP||0)/100)*ms/8000+(sL?(3*sL+d.maxSp*sL/500)*ms/10000:0)+(mL?(2*mL+d.maxSp*mL/500)*ms/10000:0);
     S.hp=Math.min(d.maxHp,S.hp+hr);if(!(S.asuraLock>S.clock))S.sp=Math.min(d.maxSp,S.sp+sr)}}}
+/* 副本王還活著、自己在副本地圖：不能坐下休息（坐著只會被範圍技能打死） */
+const instBossOn=()=>C().map===INSTMAP&&typeof INST!=='undefined'&&!!INST.boss&&!INST.boss.dead&&INST.boss.cur>0;
 function setState(t){stateTxt=t}
 function stop(why){S.stopLog=(S.stopLog||[]).concat([{t:Date.now(),why}]).slice(-10);S.auto=false;mode='idle';sitting=false;halt();log('warn',why+'，停止掛機。');toast(why);dirty=true}
 
@@ -3659,6 +3661,7 @@ function step(){
     mode='search';setState('尋找怪物');return schedule(step,1500)}
   if(mode==='town')return townStep();
   if(mode==='rest'){if(reviveMates(D())||healMates(D()))return schedule(step,1000);
+    if(instBossOn()){S.restSup=0;sitting=false;mode='search';setState('尋找怪物');if(!(S.ibLog>S.clock)){S.ibLog=S.clock+15000;log('warn',`副本王 ${INST.boss.n} 還在場上，不坐下休息，站起來繼續打（喝水照設定）。`)}return schedule(step,300)}
     const hpOk=!c.rest.on||S.hp>=d.maxHp*c.rest.hpTo/100, spOk=(!c.rest.spOn||S.sp>=d.maxSp*c.rest.spTo/100)&&(!S.restSup||S.sp>=Math.min(d.maxSp*.95,S.restSup));
     if(wPct(d)>=50){sitting=false;log('warn','負重 50% 以上無法自然回復，站起來繼續。');mode='search';return schedule(step,500)}
     if(hpOk&&spOk){S.restSup=0;sitting=false;log('sys',`回復完成（HP ${Math.floor(S.hp)}／SP ${Math.floor(S.sp)}），站起來繼續掛機。`);mode='search';setState('尋找怪物');return schedule(step,500)}
@@ -3679,7 +3682,7 @@ function step(){
   if(!(S.craftAt>S.clock)){S.craftAt=S.clock+60000;autoCraft()}
   if(c.healSk.on&&!hasS('silence')&&j3Heal(d,[CUR]))return schedule(step,1000);
   const needHp=c.rest.on&&S.hp<d.maxHp*c.rest.hp/100,needSp=c.rest.spOn&&S.sp<d.maxSp*c.rest.sp/100;
-  if((needHp||needSp)&&wp<50){
+  if((needHp||needSp)&&wp<50&&!instBossOn()){
     sitting=true;mode='rest';setState('坐下休息');log('sys',`${needHp&&needSp?'HP、SP':needHp?'HP':'SP'} 偏低，坐下休息（回復速度 ×2）。`);return schedule(step,1000)}
   if(reviveMates(d)||healMates(d,35))return schedule(step,1000);
   {const w=swallStep(d);if(w)return schedule(step,w)}
@@ -3687,7 +3690,7 @@ function step(){
   if(maintainBuffs(d))return schedule(step,1000);
   if(careRes(d))return schedule(step,800);
   if(supportMates(d))return schedule(step,1000);
-  {const need=supNeed(d);if(need&&c.supRest!==false&&wp<50){sitting=true;mode='rest';setState('坐下休息');S.restSup=Math.min(d.maxSp,need*3);
+  {const need=supNeed(d);if(need&&c.supRest!==false&&wp<50&&!instBossOn()){sitting=true;mode='rest';setState('坐下休息');S.restSup=Math.min(d.maxSp,need*3);
     log('sys',`隊友缺輔助技能，SP 不夠（${Math.floor(S.sp)} / 需要 ${need}），先坐下回 SP。`);return schedule(step,1000)}}
   if(c.supOnly&&partyOn()&&inParty(CUR)&&P().members.some(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].cfg.map===c.map))return supStep(d,c);
   if((c.assist||c.assistOnly||c.assistMvp!==false)&&partyOn()&&inParty(CUR)){const all=P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].cfg.map===c.map).map(j=>(RT[j]||{}).target).filter(t=>t&&!t.dead&&t.cur>0);
