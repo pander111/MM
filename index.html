@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612090240";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612090247";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -4719,32 +4719,40 @@ function gainExp(be,je){
 }
 /* v396：自動學技能：照玩家排好的順序點技能，前置技能不夠會先補前置（只補到需要的等級） */
 function sklCfg(c){c=c||C();c.skl=c.skl||{on:false,list:[]};c.skl.list=c.skl.list||[];return c.skl}
-const sklOwn=()=>new Set(effChain(S.job));
+const sklJob=()=>{const a=sklCfg();return a.job&&JOBS[a.job]?a.job:S.job};const sklOwn=j=>new Set(effChain(j||S.job));
 const sklPick=(code,own)=>{const L=(SKBY[code]||[]).filter(i=>SK[i]);return L.find(i=>own.has(SK[i].j))||null};
 /* 算出要把 id 點到 lv 需要依序點哪些（含前置）；sim 是模擬的技能等級 */
 function sklPlan(id,lv,sim,own,out,seen){const s=SK[id];if(!s||s.quest||!own.has(s.j))return false;lv=Math.min(lv,s.max);if((sim[id]||0)>=lv)return true;
   seen=seen||new Set();if(seen.has(id))return false;seen.add(id);
   for(const [c,rl] of s.req||[]){const have=Math.max(0,...(SKBY[c]||[]).map(i=>sim[i]||0));if(have>=rl)continue;const rid=sklPick(c,own);if(!rid||!sklPlan(rid,rl,sim,own,out,seen))return false}
   seen.delete(id);while((sim[id]||0)<lv){sim[id]=(sim[id]||0)+1;out.push(id)}return true}
-function sklCost(){const a=sklCfg(),own=sklOwn(),sim={...S.sk},out=[],rows=[];for(const [id,lv] of a.list){const n0=out.length;const ok=sklPlan(id,lv,sim,own,out);rows.push({ok,n:out.length-n0})}return{total:out.length,rows}}
+function sklCost(){const a=sklCfg(),j=sklJob(),own=sklOwn(j),sim=j===S.job?{...S.sk}:{basic:9},out=[],rows=[];for(const [id,lv] of a.list){const n0=out.length;const ok=sklPlan(id,lv,sim,own,out);rows.push({ok,n:out.length-n0})}return{total:out.length,rows}}
 function skAutoLearn(force){const a=C().skl;if(!a||(!a.on&&!force)||!a.list.length||S.skp<=0)return 0;const own=sklOwn(),c=C();let n=0;const got={};
   for(const [id,lv] of a.list){if(S.skp<=0)break;const sim={...S.sk},plan=[];if(!sklPlan(id,lv,sim,own,plan))continue;
     for(const k of plan){if(S.skp<=0)break;if(skReqMiss(k).length)break;S.skp--;S.sk[k]=SL(k)+1;SKV++;n++;got[k]=S.sk[k];
       if(SK[k].k==='buff'){if(!c.buffs[k])c.buffs[k]={on:true,lv:S.sk[k],early:0,spMin:0};else c.buffs[k].lv=Math.max(c.buffs[k].lv,S.sk[k])}}
     if(plan.length&&SL(plan[plan.length-1])<Math.min(lv,SK[plan[plan.length-1]].max)&&S.skp<=0)break}
   if(n){EBV++;log('sys',`自動學技能：${Object.entries(got).map(([k,l])=>`${SK[k].n} Lv ${l}`).join('、')}（用了 ${n} 點，剩 ${S.skp} 點）。`);dirty=true}return n}
-function sklBox(){const a=sklCfg(),own=sklOwn();const ch=effChain(S.job);
+function sklBox(){const a=sklCfg(),pj=sklJob(),own=sklOwn(pj),ch=effChain(pj),other=pj!==S.job;
+  const jobOpts=[1,2,3,4].map(t=>{const L=Object.keys(JOBS).filter(k=>!k.startsWith('t_')&&JOBS[k].tier===t);return L.length?`<optgroup label="${['','一轉','二轉','三轉','四轉'][t]}">${L.map(k=>`<option value="${k}" ${k===pj?'selected':''}>${esc(JOBS[k].n)}${k===S.job?'（目前）':''}</option>`).join('')}</optgroup>`:''}).join('');
   const opts=ch.map(j=>{const L=Object.entries(SK).filter(([,s])=>s.j===j&&!s.quest).sort((x,y)=>(x[1].ord??99)-(y[1].ord??99));return L.length?`<optgroup label="${esc(JOBS[j]?JOBS[j].n:j)}">${L.map(([id,s])=>`<option value="${id}">${esc(s.n)}（最高 ${s.max}）</option>`).join('')}</optgroup>`:''}).join('');
   const cost=sklCost();
-  const rows=a.list.map(([id,lv],i)=>{const s=SK[id];const done=s&&SL(id)>=Math.min(lv,s.max);const r=cost.rows[i]||{};
-    return `<tr><td>${i+1}</td><td>${s?esc(s.n):'（未知技能）'}<div class="note">${!s||!own.has(s.j)?'<span class="bad">目前職業學不到，會跳過</span>':done?'<span class="good">✔ 已完成</span>':!r.ok?'<span class="bad">前置技能目前職業學不到</span>':`還要 ${r.n} 點（含前置）`}</div></td>
+  const rows=a.list.map(([id,lv],i)=>{const s=SK[id];const done=!other&&s&&SL(id)>=Math.min(lv,s.max);const r=cost.rows[i]||{};
+    return `<tr><td>${i+1}</td><td>${s?esc(s.n):'（未知技能）'}<div class="note">${!s||!own.has(s.j)?'<span class="bad">這個職業學不到，會跳過</span>':done?'<span class="good">✔ 已完成</span>':!r.ok?'<span class="bad">前置技能這個職業學不到</span>':`還要 ${r.n} 點（含前置）`}</div></td>
       <td><input type="number" inputmode="numeric" style="width:52px" min="1" max="${s?s.max:10}" data-a2="sklv" data-k="${i}" value="${lv}"></td>
       <td class="r"><span class="btns" style="justify-content:flex-end"><button type="button" class="sm" data-a="sklmv" data-k="${i}" data-n="-1">▲</button><button type="button" class="sm" data-a="sklmv" data-k="${i}" data-n="1">▼</button><button type="button" class="sm" data-a="skldel" data-k="${i}">✕</button></span></td></tr>`}).join('');
-  return `<div style="height:10px"></div>`+box('自動學技能',`<label class="chk"><input type="checkbox" data-a2="sklon" ${a.on?'checked':''}> 升 Job 拿到技能點時，照下面的順序自動點</label>
-    <div class="note">每一行點到目標等級才換下一行；前置技能不夠會先補前置（只補到需要的等級）。重置技能後按「現在套用一次」就能一次點好。</div>
+  const P=ROOT.sklPlans||[];
+  const plans=P.length?`<div class="tw"><table><tbody>${P.map((p,i)=>`<tr><td><b>${esc(p.n)}</b><div class="note">${esc(JOBS[p.job]?JOBS[p.job].n:p.job)}・${p.list.length} 項</div></td><td class="r"><span class="btns" style="justify-content:flex-end;flex-wrap:wrap"><button type="button" class="sm pri" data-a="sklload" data-k="${i}">套用</button><button type="button" class="sm" data-a="sklover" data-k="${i}">${armed==='sklo'+i?'<span class="bad">確認覆蓋</span>':'用目前清單覆蓋'}</button><button type="button" class="sm" data-a="skldelp" data-k="${i}">${armed==='skld'+i?'<span class="bad">確認刪除</span>':'刪除'}</button></span></td></tr>`).join('')}</tbody></table></div>`:'<div class="note">還沒有存任何方案。</div>';
+  return `<div style="height:10px"></div>`+box('自動學技能',`<label class="chk"><input type="checkbox" data-a2="sklon" ${a.on?'checked':''}> 升 Job 拿到技能點、互轉或重置技能後，照下面的順序自動點</label>
+    <div class="note">每一行點到目標等級才換下一行；前置技能不夠會先補前置（只補到需要的等級）。</div>
+    <div class="row">規劃職業 <select data-a2="skljob">${jobOpts}</select></div>
+    ${other?`<div class="note"><span class="bad">目前是 ${esc(J().n)}，</span>這份清單是給「${esc(JOBS[pj].n)}」的，互轉成這個職業後才會開始點。下面的點數是從零開始算。</div>`:''}
     ${a.list.length?`<div class="tw"><table><thead><tr><th>#</th><th>技能</th><th>目標</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="note">還沒有排順序。</div>'}
-    <div class="row"><select data-a2="skladd"><option value="">＋ 新增技能…</option>${opts}</select></div>
-    <div class="row"><span>整份清單還要 <b class="${cost.total>S.skp?'bad':'good'}">${cost.total}</b> 點（含前置），目前剩 <b>${S.skp}</b> 點</span><button type="button" class="sm pri" data-a="sklrun" ${S.skp>0&&a.list.length?'':'disabled'}>現在套用一次</button></div>`)}
+    <div class="row"><select data-a2="skladd"><option value="">＋ 新增技能…</option>${opts}</select>${a.list.length?`<button type="button" class="sm" data-a="sklclr">${armed==='sklc'?'<span class="bad">確認清空</span>':'清空清單'}</button>`:''}</div>
+    <div class="row"><span>整份清單${other?'從零開始':'還'}要 <b class="${!other&&cost.total>S.skp?'bad':'good'}">${cost.total}</b> 點（含前置）${other?'':`，目前剩 <b>${S.skp}</b> 點`}</span><button type="button" class="sm pri" data-a="sklrun" ${!other&&S.skp>0&&a.list.length?'':'disabled'}>現在套用一次</button></div>
+    <div style="margin-top:10px"><b>技能方案（整個帳號共用）</b></div>
+    <div class="note">把清單存成方案，例如「遊俠打王用」「鍊金製藥用」。同一個帳號的每個角色都看得到，按「套用」就會帶入規劃職業和清單。</div>
+    <div class="row"><input id="sklNm" maxlength="20" placeholder="方案名稱" style="flex:1;min-width:8em"><button type="button" class="sm" data-a="sklsave" ${a.list.length?'':'disabled'}>存成方案</button></div>${plans}`)}
 function autoAlloc(){EBV++;const a=C().alloc;if(!a.on)return;let n=0,m=0;const isT=r=>TRAITS.includes(r.st);
   for(let guard=0;guard<500;guard++){const r=a.rules.find(r=>!isT(r)&&S.st[r.st]<Math.min(statMax(),r.to));if(!r)break;const cost=statCost(S.st[r.st]);if(S.pts<cost)break;S.pts-=cost;S.st[r.st]++;n++}
   /* 四轉特性素質：照規則順序，每點花 1 特性點 */
@@ -5837,6 +5845,7 @@ panel.addEventListener('change',e=>{const el=e.target;
   if(el.dataset.a2==='droprate'){ROOT.ui.drop=Number(el.value)||1;save();toast(`掉寶率 ×${ROOT.ui.drop}`);renderTab();return}
   if(el.dataset.a2==='homsk'){HC().off[el.dataset.k]=!el.checked;save();return}
   if(el.dataset.a2==='sessStrict'){ROOT.ui.sessStrict=el.checked;save();toast(el.checked?'已開啟：同帳號只能在一個地方玩':'已關閉：多處同時開只會提醒');return}
+  if(el.dataset.a2==='skljob'){sklCfg().job=el.value;save();renderTab();return}
   if(el.dataset.a2==='sklon'){sklCfg().on=el.checked;if(el.checked)skAutoLearn();save();renderTab();return}
   if(el.dataset.a2==='skladd'&&el.value){const s=SK[el.value];sklCfg().list.push([el.value,s?s.max:1]);save();renderTab();return}
   if(el.dataset.a2==='sklv'){const r=sklCfg().list[+el.dataset.k];if(r){const s=SK[r[0]];r[1]=Math.max(1,Math.min(s?s.max:10,Number(el.value)||1))}save();renderTab();return}
@@ -7329,7 +7338,7 @@ panel.addEventListener('click',e=>{
   case'resetst':if(armed==='rst'){const z=resetCost();if(S.zeny<z){toast(`Zeny 不夠，需要 ${fmt(z)}z`);break}if(z){S.zeny-=z;zOut('重置費用',z)}let sp=0;for(const k in S.st){for(let v=1;v<S.st[k];v++)sp+=statCost(v);S.st[k]=1}S.pts+=sp;if(S.tr){let tp=0;for(const k in S.tr)tp+=S.tr[k]||0;S.tr={};S.tpts=(S.tpts||0)+tp;EBV++}const off=C().alloc.on;C().alloc.on=false;
     const d=D();S.hp=Math.min(S.hp,d.maxHp);S.sp=Math.min(S.sp,d.maxSp);log('sys',`重置 NPC：屬性點已重置${z?`（花費 ${fmt(z)}z）`:''}，退回 ${sp} 點，目前有 ${S.pts} 點可以分配。`+(off?'（已關閉自動配點）':''));toast('屬性點已重置');tab='char'}else{armed='rst';keepArm=true}break;
   case'resetsk':if(armed==='rsk'){const z=resetCost();if(S.zeny<z){toast(`Zeny 不夠，需要 ${fmt(z)}z`);break}if(z){S.zeny-=z;zOut('重置費用',z)}let kp=0;for(const k of Object.keys(S.sk))if(SK[k]&&!SK[k].quest&&(k!=='basic'||S.job==='novice')){kp+=S.sk[k];delete S.sk[k];SKV++}S.skp+=kp;
-    const d=D();S.hp=Math.min(S.hp,d.maxHp);S.sp=Math.min(S.sp,d.maxSp);log('sys',`重置 NPC：技能已重置${z?`（花費 ${fmt(z)}z）`:''}，退回 ${kp} 點技能點。`);toast('技能點已重置');tab='job'}else{armed='rsk';keepArm=true}break;
+    const d=D();S.hp=Math.min(S.hp,d.maxHp);S.sp=Math.min(S.sp,d.maxSp);log('sys',`重置 NPC：技能已重置${z?`（花費 ${fmt(z)}z）`:''}，退回 ${kp} 點技能點。`);toast('技能點已重置');tab='job';skAutoLearn()}else{armed='rsk';keepArm=true}break;
   case'buy':{let n=Math.floor(Number(b.dataset.n)||1);if(b.dataset.in){const qi=document.getElementById(b.dataset.in);n=qi?Math.floor(Number(qi.value)||0):1;if(n<1){toast('請輸入要買的數量');rr=false;break}n=Math.min(n,99999)}const pe=priceBuy(k);if(pe>0&&S.zeny<pe*n){const mx=Math.floor(S.zeny/pe);toast(mx>0?`錢不夠，最多只能買 ${fmt(mx)} 個`:'錢不夠');rr=false;break}const p=pe*n;if(S.zeny>=p){S.zeny-=p;zOut('手動購買',p);S.inv[k]=(S.inv[k]||0)+n;S.restockCD=0;log('sys',`購買 ${ITEMS[k].n} ×${n}（-${dcZ(ITEMS[k].buy*n,p)}）。`);if(dcPct())toast(`${fmt(ITEMS[k].buy*n)}z ⇒ ${fmt(p)}z（${dcSrc()} −${dcPct()}%）`)}}break;
   case'ssell':{const have=ROOT.stor[k]||0;if(!have||!(ITEMS[k].sell>0))break;let q;if(b.dataset.all){if(armed!=='ss_'+k){armed='ss_'+k;keepArm=true;break}q=have}else{const qi=document.getElementById('sw_'+k);q=qi?Math.floor(Number(qi.value)||0):1;if(q<1){toast('請輸入要賣的數量');rr=false;break}q=Math.min(q,have)}
     const pz=priceSell(k)*q;ROOT.stor[k]-=q;if(!ROOT.stor[k])delete ROOT.stor[k];S.zeny+=pz;zIn('倉庫賣出',pz);if(ocPct())toast(`${fmt(ITEMS[k].sell*q)}z ⇒ ${fmt(pz)}z（高價賣出 +${ocPct()}%）`);log('sys',`從倉庫賣出 ${ITEMS[k].n} ×${q}（+${ocZ(ITEMS[k].sell*q,pz)}）。`)}break;
@@ -7350,7 +7359,7 @@ panel.addEventListener('click',e=>{
     if(cross&&chain(oj).includes('merch')&&!chain(k).includes('merch')){let m=0;for(const[x,n]of Object.entries(S.cart||{}))if(n>0){ROOT.stor[x]=(ROOT.stor[x]||0)+n;m+=n}S.cart={};if(S.vend){S.vend.on=false;S.vend.list={}}if(m)log('sys',`手推車裡的 ${m} 個道具已存進倉庫。`)}if(S.hom&&chain(oj).includes('alchemist')&&!chain(k).includes('alchemist'))S.hom.out=false;
     {const off=[];for(const sl in S.eq){const q=S.eq[sl];if(q&&ITEMS[q]&&!canWield(ITEMS[q])){S.inv[q]=(S.inv[q]||0)+1;S.eq[sl]=null;off.push(ITEMS[q].n)}}if(off.length)log('sys',`新職業不能用的裝備已卸下：${off.join('、')}。`)}
     EBV++;const d=D();S.hp=Math.min(S.hp,d.maxHp);S.sp=Math.min(S.sp,d.maxSp);
-    log('lvl',`★ 無痛互轉：${old} → ${J().n}！退回 ${kp} 點技能點${zc?`（花費 ${fmt(zc)}z，這隻角色第 ${S.swapN} 次付費互轉）`:''}。`);toast(`互轉為 ${J().n}，退回 ${kp} 點技能點`);ui.jobTab=k}else{armed='swap'+k;keepArm=true}break;
+    log('lvl',`★ 無痛互轉：${old} → ${J().n}！退回 ${kp} 點技能點${zc?`（花費 ${fmt(zc)}z，這隻角色第 ${S.swapN} 次付費互轉）`:''}。`);toast(`互轉為 ${J().n}，退回 ${kp} 點技能點`);ui.jobTab=k;skAutoLearn()}else{armed='swap'+k;keepArm=true}break;
   case'jobchg':if(armed==='job'+k&&jobReady()&&transNext(J()).includes(k)&&(k!=='super_novice'||S.lv>=45)&&(!JOBS[k].sex||c.look.g===JOBS[k].sex)){const old=J().n;S.job=k;S.jlv=1;S.jexp=0;
     if(S.eq.weapon&&!canWield(ITEMS[S.eq.weapon])){S.inv[S.eq.weapon]=(S.inv[S.eq.weapon]||0)+1;S.eq.weapon=null;log('sys','目前職業不能用原本的武器，已卸下。')}
     log('lvl',`★ 恭喜！${old} 轉職為 ${J().n}！`);toast(`轉職為 ${J().n}！`);ui.jobTab=k}else{armed='job'+k;keepArm=true}break;
@@ -7441,6 +7450,11 @@ panel.addEventListener('click',e=>{
   case'amv':mv(c.alloc.rules,+k,n);break;
   case'adel':c.alloc.rules.splice(+k,1);break;
   case'skldel':sklCfg().list.splice(+k,1);break;
+  case'sklclr':if(armed==='sklc'){sklCfg().list=[]}else{armed='sklc';keepArm=true}break;
+  case'sklsave':{const a=sklCfg(),el=$('sklNm'),nm=(el&&el.value||'').trim();if(!nm){toast('請先輸入方案名稱');break}ROOT.sklPlans=ROOT.sklPlans||[];const o={n:nm,job:sklJob(),list:a.list.map(r=>[...r])};const ix=ROOT.sklPlans.findIndex(p=>p.n===nm);if(ix>=0)ROOT.sklPlans[ix]=o;else ROOT.sklPlans.push(o);if(el)el.value='';toast(`已存成方案「${nm}」`)}break;
+  case'sklload':{const p=(ROOT.sklPlans||[])[+k];if(!p)break;const a=sklCfg();a.job=p.job;a.list=p.list.map(r=>[...r]);toast(`已套用「${p.n}」`);if(a.on&&a.job===S.job)skAutoLearn()}break;
+  case'sklover':if(armed==='sklo'+k){const p=(ROOT.sklPlans||[])[+k],a=sklCfg();if(p){p.job=sklJob();p.list=a.list.map(r=>[...r]);toast(`已覆蓋「${p.n}」`)}}else{armed='sklo'+k;keepArm=true}break;
+  case'skldelp':if(armed==='skld'+k){(ROOT.sklPlans||[]).splice(+k,1)}else{armed='skld'+k;keepArm=true}break;
   case'sklmv':{const L=sklCfg().list,i=+k,j=i+(+b.dataset.n);if(j>=0&&j<L.length)[L[i],L[j]]=[L[j],L[i]]}break;
   case'sklrun':if(!skAutoLearn(true))toast('沒有可以點的技能');break;
   case'aadd':c.alloc.rules.push({st:'str',to:50});break;
