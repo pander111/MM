@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612082346";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612090123";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6333,6 +6333,64 @@ function qBox(){const g=ui.qG||'頭飾製作',q=(ui.qQ||'').trim();const gs=['�
  const NP={1519:{tame:'i12395',egg:'i9030',food:'i6115',full:3,fed:50,cap:2000,e:{resRace:{'人形':2},def:2}},1632:{tame:'i23188',egg:'i9100',food:'i25232',full:4,fed:50,cap:2000,e:{hit:1,dex:2}},1198:{tame:'i100796',egg:'i9128',food:'i1000552',full:2,fed:15,cap:200,e:{int:2,mEleT:{'聖':5}}}};
  for(const m in NP)if(GD.mobs[m]&&!PETS[m]){PETS[m]=NP[m];EGG2MOB[NP[m].egg]=m}
  const prt=(GD.towns||[]).find(t=>t.n==='普隆德拉');if(prt)for(const k of ['i6115','i25232','i1000552'])if(!prt.s.tool.includes(k))prt.s.tool.push(k)}
+/* v392：寵物進化（台版仙境全書寵物進化表；材料照官方，這裡拿不到的材料用四轉兌換券換） */
+const PEVO=[],PEVOTK={};
+{const add=(k,o)=>{if(!GD.items[k])GD.items[k]=o};
+ const EV=[
+  ['1002','1090','波利之王','i9069',[['i610',10],['i619',3]],{luk:3,crit:3}],
+  ['1090','1096','天使波利','i9088',[['i2282',1],['white_herb',50],['yellow',20],['jellopy',200]],{hpP:2,healP:8},1],
+  ['1167','1166','野豬','i9070',[['i537',10],['i627',3],['meat',100],['i949',50]],{vit:2,hp:200}],
+  ['1019','1369','七彩大嘴鳥','i9071',[['i537',10],['i632',3],['i7101',300],['card_4031',1],['i522',10]],{hp:400}],
+  ['1023','1213','獸人戰士長','i9087',[['i635',3],['i1124',1],['i931',500],['i2267',1],['card_4066',1]],{atk:25}],
+  ['1110','1301','狂暴小土人','i9089',[['i637',3],['i981',3],['i1021',300],['i969',3]],{matkP:4}],
+  ['1029','3636','小蛇女伊絲','i9090',[['i639',3],['i10006',1],['i954',300],['i732',6]],{atkP:4}],
+  ['1057','1214','巧克猴','i9091',[['i634',3],['i753',2],['i7182',300],['card_4051',1]],{crit:9,longP:3}],
+  ['1113','3495','蛋黃波利','i9092',[['i7032',20],['i7031',10],['i531',3],['pevo_4659',1]],{hit:9,atk:9}],
+  ['1188','1512','妖君','i9093',[['i5367',1],['i7277',100],['i7014',50],['card_4328',1]],{vit:4,resSt:{stun:4},spDrain:[[1,1]]}],
+  ['1063','3496','群葉瘋兔','i9094',[['i7198',100],['i705',250],['i706',30],['pevo_4663',1]],{crit:5,atk:5,race:{'無形':6},mRace:{'無形':6}}],
+  ['1155','3670','七彩地龍II','i9098',[['i640',3],['i6260',100],['i606',150],['card_4279',1]],{aspdP:3,agi:3}],
+  ['1109','3669','赤焰小惡魔II','i9097',[['i641',3],['i1039',250],['i1009',30],['card_4122',1]],{atkP:2,matkP:2,hpP:2,spP:2,as:[['MG_FIREBOLT',3,5]]}],
+  ['1632','1773','異型','i9105',[['i23188',3],['i6100',50],['i7340',200],['card_4413',1]],{dex:2,hit:2,critAtk:9}],
+  ['1052','1058','重金屬蝗蟲','i9106',[['i707',3],['i940',777],['yellow_herb',200],['card_4057',1]],{hpRegP:20,hp:70,race:{'植物':6},mRace:{'植物':6}}],
+  ['1379','20373','堅硬七彩夢魘','i9116',[['i7120',500],['blue_herb',100],['i935',100],['card_4166',1]],{int:4,spP:3,resSt:{sleep:100}}],
+  ['1208','20420','汙染邪骸浪人','i9117',[['i7005',500],['i1009',50],['i1059',100],['card_4210',1]],{agi:4,crit:3,critAtk:7}],
+  ['1275','1737','愛麗莎','i9120',[['i7047',500],['i511',200],['i985',30],['card_4253',1]],{mdef:7,healP:6}],
+  ['1107','1106','沙漠之狼','i9129',[['i628',3],['i7030',300],['i919',20],['card_4082',1]],{int:4,sp:130,mEle:{'地':5}}],
+  ['1101','20525','混沌小巴風特','pevo_egg_20525',[['i923',300],['i7054',300],['yellow_herb',100],['pevo_20525',1]],{flee:15,spP:3}],
+  ['1040','3023','火焰巨石怪','i9131',[['i953',500],['i12371',3],['i990',20],['pevo_27029',1]],{hp:500,mEle:{'火':5}}],
+  ['1505','20940','藍月魔女','pevo_egg_20940',[['i7214',500],['blue_herb',50],['i7019',1],['card_4191',10]],{vit:4,hpP:5,ash:[['PR_KYRIE',2,5]]}],
+  ['1586','1261','狂暴野貓','pevo_egg_1261',[['i7198',500],['i7206',200],['i1023',200],['card_4195',10]],{crit:7,aspdP:5}]];
+ /* 這裡拿不到的材料：官方是 NPC 製作或這裡沒有的魔物卡片 → 四轉兌換券 */
+ add('i981',{n:'紫色染料',w:15,sell:4000,t:'etc',d:'紫色的染料。\n寵物進化材料（狂暴小土人）。'});
+ add('i23188',{n:'飛空艇零件',w:1,sell:10,t:'etc',d:'飛空艇的零件。\n寵物進化材料（異型）。'});
+ add('pevo_4659',{n:'蛋黃波利卡片',w:1,sell:10,t:'etc',d:'寵物進化材料（蛋黃波利）。\n這個世界沒有蛋黃波利，所以不能插裝備，只能用來進化。'});
+ add('pevo_4663',{n:'群葉瘋兔卡片',w:1,sell:10,t:'etc',d:'寵物進化材料（群葉瘋兔）。\n這個世界沒有群葉瘋兔，所以不能插裝備，只能用來進化。'});
+ add('pevo_20525',{n:'混沌小巴風特卡片',w:1,sell:10,t:'etc',d:'寵物進化材料（混沌小巴風特）。\n這個世界沒有混沌小巴風特，所以不能插裝備，只能用來進化。'});
+ add('pevo_27029',{n:'火焰巨石怪卡片',w:1,sell:10,t:'etc',d:'寵物進化材料（火焰巨石怪）。\n這個世界沒有火焰巨石怪，所以不能插裝備，只能用來進化。'});
+ Object.assign(PEVOTK,{i981:1,pevo_4659:10,pevo_4663:10,pevo_20525:10,pevo_27029:10});
+ if(!(MON[1632]&&(MON[1632].drops||[]).some(d=>d[0]==='i23188')))PEVOTK.i23188=1;
+ /* 官方掉落：畢帝特龍尾（畢帝特地龍 0.5%）、妖君帽（妖君 0.5%） */
+ add('i6260',{n:'畢帝特龍尾',w:1,sell:10,t:'etc',d:'畢帝特地龍的尾巴。\n寵物進化材料（七彩地龍II）。'});
+ add('i5367',{n:'妖君帽',w:30,sell:10,t:'etc',d:'妖君戴的帽子。\n寵物進化材料（妖君）。'});
+ for(const [m,k,r] of [['1155','i6260',.5],['1512','i5367',.5]])if(MON[m]){MON[m].drops=MON[m].drops||[];if(!MON[m].drops.some(d=>d[0]===k))MON[m].drops.push([k,r])}
+ for(const [from,to,n,egg,mats,e] of EV){if(!PETS[from]&&!EV.some(x=>x[1]===from))continue;
+  if(!MON[to]){const b=MON[from]||{};Object.defineProperty(MON,to,{value:{...b,id:+to,n,drops:[],imm:1,petOnly:1},enumerable:false,configurable:true})}
+  add(egg,{n:n+'寵物蛋',w:0,sell:10,t:'egg',buy:20});
+  if(!PETS[to]){PETS[to]={tame:null,egg,food:'i537',full:2,fed:15,cap:0,e,evo:from};EGG2MOB[egg]=to}
+   PEVO.push({from,to,n,mats})}}
+function petEvo(i){const v=PEVO[i],p=S.pet;if(!v||!p||p.mob!==v.from)return;
+  if(p.int<910){toast('親密度要到忠誠（910）才能進化');return}
+  if(!v.mats.every(([k,n])=>qHave(k)>=n)){toast('材料不夠');return}
+  ROOT.stor=ROOT.stor||{};for(const [k,n] of v.mats)qTake(k,n);
+  const old=MON[v.from].n,keep=p.name!==old;p.mob=v.to;if(!keep)p.name=MON[v.to].n;
+  log('lvl',`✨ ${keep?p.name+'（'+old+'）':old} 進化成「${MON[v.to].n}」了！`);toast(`進化成 ${MON[v.to].n}`);dirty=true}
+function petEvoTk(k){const c=PEVOTK[k];if(!c)return;if(qHave('t4tk')<c){toast('兌換券不夠');return}ROOT.stor=ROOT.stor||{};qTake('t4tk',c);addItem(k,1);log('lvl',`🎫 用 ${c} 張兌換券換到「${ITEMS[k].n}」。`);dirty=true}
+function petEvoBox(){const p=S.pet;if(!p)return'';const L=PEVO.map((v,i)=>[v,i]).filter(([v])=>v.from===p.mob);if(!L.length)return'';const on=p.int>=910,tk=qHave('t4tk');
+  return `<div style="height:10px"></div>`+box('寵物進化',`<div class="note">親密度到「忠誠」（910 以上）、湊齊材料就能進化。進化後親密度和飽足度保留，加成換成進化後的寵物（材料可放背包或倉庫）。</div>${L.map(([v,i])=>{const ok=on&&v.mats.every(([k,n])=>qHave(k)>=n);const P=PETS[v.to];
+    return `<div style="margin-top:8px;padding:8px;border:1px solid var(--line,#ddd);border-radius:8px"><div class="row"><b>→ ${esc(v.n)}</b><span class="note">加成：${esc(effText(P.e)||'無')}</span></div>
+     <div style="display:grid;gap:3px;margin:6px 0">${v.mats.map(([k,n])=>{const h=qHave(k);return `<div class="row"><span class="${h>=n?'good':'bad'}">${h>=n?'✔':'✘'}</span> ${esc(ITEMS[k]?ITEMS[k].n:k)} ×${fmt(n)} <span class="note">（有 ${fmt(h)}）</span>${PEVOTK[k]&&h<n?`<button type="button" class="sm" data-a="petevtk" data-k="${k}" ${tk>=PEVOTK[k]?'':'disabled'}>兌換券 ${PEVOTK[k]} 張換 1</button>`:''}</div>`}).join('')}</div>
+     <button type="button" class="sm pri" data-a="petevo" data-k="${i}" ${ok?'':'disabled'}>進化</button>${on?'':` <span class="note">親密度還差 ${910-p.int}</span>`}</div>`}).join('')}
+   ${L.some(([v])=>v.mats.some(([k])=>PEVOTK[k]))?`<div class="note" style="margin-top:6px">標「兌換券」的材料在官方是 NPC 製作或這裡沒有的魔物卡片，可以用四轉兌換券換（目前 ${fmt(tk)} 張）。</div>`:''}`)}
 /* v346：照台版改霜凍之術、艾斯提倍率 */
 for(const id in SK){const s=SK[id];
  if(s.c==='WZ_FROSTNOVA'){s.mul=L=>(100+10*L)*2/3/100;const od=s.d;s.d=function(L){return String(od.call(this,L)).replace(/MATK \d+%/,'MATK '+Math.round((100+10*L)*2/3)+'%')}}
@@ -6369,11 +6427,11 @@ pet(){const p=S.pet,c=C();let out='';
     const fn=S.inv[P.food]||0,h=p.hunger,di=h<=25?P.fed:h<=75?Math.floor(P.fed/2):h<=90?-Math.floor(P.fed/2):-P.fed;
     out+=`<div style="height:10px"></div>`+box('餵食',`<div class="kv"><div>食物<b>${ITEMS[P.food].n}</b></div><div>身上<b>${fmt(fn)} 個</b></div><div>飽足下降<b>每分鐘 ${P.full}</b></div><div>現在餵<b class="${di>=0?'good':'bad'}">親密度 ${di>=0?'+':''}${di}</b></div></div>
       <div class="note">飽足 25 以下（肚子餓）餵：親密度 +${P.fed}；26～75：+${Math.floor(P.fed/2)}；76～90：-${Math.floor(P.fed/2)}；91 以上：-${P.fed}。飽足掉到 0 每分鐘親密度 -20，掉到 0 就會離家出走。</div>
-      <div class="row">${c.petFeed!==false?'<span class="note">自動餵食：開（肚子餓時自動餵）</span>':'<span class="note">自動餵食：關</span>'}<button type="button" class="sm" data-a="petautofeed">${c.petFeed!==false?'關閉自動餵食':'開啟自動餵食'}</button><button type="button" class="sm" data-a="petfeed" ${fn?'':'disabled'}>手動餵食</button><button type="button" class="sm" data-a="petstore">收回寵物蛋</button></div>`)+`<div style="height:10px"></div>`}
+      <div class="row">${c.petFeed!==false?'<span class="note">自動餵食：開（肚子餓時自動餵）</span>':'<span class="note">自動餵食：關</span>'}<button type="button" class="sm" data-a="petautofeed">${c.petFeed!==false?'關閉自動餵食':'開啟自動餵食'}</button><button type="button" class="sm" data-a="petfeed" ${fn?'':'disabled'}>手動餵食</button><button type="button" class="sm" data-a="petstore">收回寵物蛋</button></div>`)+petEvoBox()+`<div style="height:10px"></div>`}
   else out+=box('寵物','<div class="note">目前沒有帶寵物。孵化寵物蛋後，這裡會顯示寵物的樣子、親密度、飽足度和加成。</div>')+`<div style="height:10px"></div>`;
   const eggs=Object.keys(S.inv).filter(k=>S.inv[k]>0&&EGG2MOB[k]);
   out+=box('寵物蛋',eggs.length?`<div style="display:grid;gap:6px">${eggs.map(k=>{const m=EGG2MOB[k],sv=(S.petSave||{})[m],P=PETS[m];return `<div class="row"><b>${ITEMS[k].n}</b> <span class="note">${sv?`${esc(sv.name)}・親密度 ${petLv(sv.int)[0]}（${sv.int}）`:'新的蛋（親密度 250）'}・加成：${effText(P.e)||'無'}</span><button type="button" class="sm pri" data-a="pethatch" data-k="${k}">孵化</button></div>`}).join('')}</div><div class="note">孵化別的蛋時，目前的寵物會自動收回蛋裡（親密度和飽足度會保留）。</div>`:'<div class="note">身上沒有寵物蛋。</div>');
-  {let h='';const map=MAPS[c.map];const here=[...new Set(map.mons.filter(m=>PETS[petMobId(m.id)]).map(m=>petMobId(m.id)))];const all=Object.keys(PETS).filter(m=>MON[m]);
+  {let h='';const map=MAPS[c.map];const here=[...new Set(map.mons.filter(m=>PETS[petMobId(m.id)]).map(m=>petMobId(m.id)))];const all=Object.keys(PETS).filter(m=>MON[m]&&!PETS[m].evo);
     const tm=c.tame||{};const P2=tm.mob&&PETS[tm.mob];
     h+=`<div style="margin-top:6px"><b>捕捉寵物</b></div><div class="row"><select data-a2="tamemob"><option value="">— 選擇要捕捉的怪物 —</option>${[...here,...all.filter(m=>!here.includes(m))].map(m=>`<option value="${m}" ${tm.mob===m?'selected':''}>${MON[m].n}${here.includes(m)?'（這張地圖有）':''}・${PETS[m].tame?ITEMS[PETS[m].tame].n:'無法捕捉'}</option>`).join('')}</select>
       <label class="chk"><input type="checkbox" data-a2="tameon" ${tm.on?'checked':''}> 遇到時自動捕捉</label></div>
@@ -7131,6 +7189,8 @@ panel.addEventListener('click',e=>{
   case'rebirth':if(armed==='rebirth'&&!S.trans&&S.lv>=99&&S.jlv>=50&&S.zeny>=REBIRTH_Z&&TNAME[S.job]){doRebirth();tab='job'}else{armed='rebirth';keepArm=true}break;
   case'equipL':{const it=ITEMS[k];if(!it||!(S.inv[k]>0)||!(job2(S.job)==='assassin'||S.job==='kagerou'||S.job==='oboro')||W()&&W().two){if(W()&&W().two)toast('右手是雙手武器（例如拳刃）時不能雙手拿');break}const old=S.eq.shield;S.inv[k]--;if(!S.inv[k])delete S.inv[k];if(old)S.inv[old]=(S.inv[old]||0)+1;S.eq.shield=k;log('sys',`左手裝上 ${it.n}。`)}break;
   case'petfeed':petFeed(false);break;
+  case'petevo':petEvo(+k);break;
+  case'petevtk':petEvoTk(k);break;
   case'petautofeed':c.petFeed=c.petFeed===false;break;
   case'petstore':petStore();break;
   case'gotab':tab=k;break;
@@ -7857,7 +7917,7 @@ function advHtml(){const A=ui.adv&&ui.adv.ch===CUR?ui.adv:null,d=D(),st=d.st,tip
     <div style="margin-top:8px"><b>素質與狀態</b><ul class="note" style="margin:4px 0;padding-left:20px">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
     <div><b>裝備</b>${eq.length?`<ul class="note" style="margin:4px 0;padding-left:20px">${eq.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<div class="note">每格都有裝、洞都插滿、精煉都 +7 以上。</div>'}</div></section>`}
 {const _vc=VIEWS.char;VIEWS.char=function(){return advHtml()+_vc.apply(this,arguments)}}
-const PETIC={};function petImg(id){id=String(id);if(!PETIMG[id])return null;let im=PETIC[id];if(!im){im=PETIC[id]=new Image();im.src=PETIMG[id]}return im.complete&&im.naturalWidth?im:null}
+const PETIC={};function petImg(id){id=String(id);let src=PETIMG[id];if(!src&&typeof MONIMG!=='undefined'&&!MONIMG[id])for(let f=id;!src&&PETS[f]&&PETS[f].evo;){f=PETS[f].evo;src=PETIMG[f]}if(!src)return null;let im=PETIC[id];if(!im){im=PETIC[id]=new Image();im.src=src}return im.complete&&im.naturalWidth?im:null}
 /* 畫寵物圖：x,y 是腳底中心，h 是高度；圖都是朝右畫的，face=-1 時翻過來；呼吸時上下微微伸縮 */
 function petImgDraw(g,im,x,y,h,face,now,hop){const br=1+Math.sin(now/420)*.025,s=h/im.naturalHeight,w=im.naturalWidth*s;
   g.save();g.translate(x,y+(hop||0));g.scale(face<0?-1:1,br);g.drawImage(im,-w/2,-h,w,h);g.restore()}
