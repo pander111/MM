@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612091317";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612091352";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3628,7 +3628,7 @@ function schedule(fn,gameMs){if(timer&&timer.ff)timer.dead=true;else clearTimeou
   if(FF){const ev={ff:1,at:FF.now+gameMs,ch,fn,ms:gameMs};FF.q.push(ev);timer=ev;return}
   timer=setTimeout(()=>{if(hiddenAt||KICKED)return;const now=Date.now();if(!FF&&now-lastLive>60000){hiddenAt=lastLive;resumeAll();return}lastLive=now;const i=ROOT.chars.indexOf(ch);if(i<0)return;withChar(i,()=>{timer=null;tick(gameMs);fn()});refresh()},Math.max(60,gameMs*speed))}
 function hitT(t,x){if(t.plant&&x>0)x=1;if(x>0&&t.dt)x=Math.max(1,Math.round(x*t.dt));if(x>0&&t.mb){if(mbOn(t,'guard')&&R()*100<AG[Math.min(10,t.mb.guard.L)-1]){log('battle',`${t.n} 的自動防禦擋下了攻擊。`);return}if(mbOn(t,'assum'))x=Math.max(1,Math.round(x/2));if(mbOn(t,'defender')&&['bow','gun','instrument','whip'].includes(wcls()))x=Math.max(1,Math.round(x/8))}if(t.lex&&x>0){t.lex=0;x*=2;log('skill',`天使之怒發動，這一擊傷害加倍，實際造成 ${x} 點！`)}t.cur-=x;t.dmgBy[CUR]=(t.dmgBy[CUR]||0)+x;if(globalThis.__dm)globalThis.__dm[CUR]=(globalThis.__dm[CUR]||0)+Math.max(0,x);t.chase=true;if(t.stopK==='sleep'){t.stop=0;t.stopK=null}}
-function tick(ms){S.clock+=ms;S.stats.play+=ms;petTick(ms);rgnTick();homTick(ms);
+function tick(ms){S.clock+=ms;S.stats.play+=ms;petTick(ms);rgnTick();mercTick(ms);homTick(ms);
   if(S.hp>0&&mode!=='dead'){const E=EB();if(E.hpRegen||E.spRegen||E.hpLoss){const d=D();for(const [v,iv] of E.hpRegen||[])S.hp=Math.min(d.maxHp,S.hp+v*ms/iv);for(const [v,iv] of E.spRegen||[])S.sp=Math.min(d.maxSp,S.sp+v*ms/iv);for(const [v,iv] of E.hpLoss||[])S.hp=Math.max(1,S.hp-v*ms/iv)}}
   if(S.hp>0&&buffOnC('PR_SANCTUARY')){const L=buffLvC('PR_SANCTUARY');S.hp=Math.min(D().maxHp,S.hp+[100,200,300,400,500,600,777][Math.min(6,L-1)]*ms/1000)}
   if(S.sts){for(const k in S.sts)if(S.sts[k]<=S.clock){delete S.sts[k];log('sys',`「${STN_[k]||MDBN[k]||k}」狀態解除了。`);dirty=true}
@@ -4355,7 +4355,7 @@ function fight(d){
     if(buffOnC('SG_FUSION')){S.hp=Math.max(1,S.hp-Math.floor(d.maxHp*.02));if(S.hp<d.maxHp*.2){for(const id of SKBY.SG_FUSION||[])delete S.buffs[id];log('warn','HP 低於 20%，自動解除融合（官方這時攻擊會死亡）。')}}
     if(SL('blitz')&&SLC('HT_FALCON')&&wcls()==='bow'&&t.cur>0&&R()*1000<=Math.floor(d.st.luk*10/3)+1){const L=Math.max(1,Math.min(SL('blitz'),Math.floor((S.jlv+9)/10)));const v=Math.round((Math.floor(d.st.dex/10)+Math.floor(d.st.int/2)+3*SL('ht_steelcrow')+40)*2*L*eMul('無',t.ele));hitT(t,v);log('skill',`獵鷹自動發動 ${SK.blitz.n} Lv ${L}！對 ${t.n} 造成 ${v} 點傷害。`)}
   }
-  if(t.cur>0)homAct(d,t,el);if(t.cur>0)elemAct(d,t,el);if(t.cur>0)fawAct(d,t,el);
+  if(t.cur>0)homAct(d,t,el);if(t.cur>0)mercAct(d,t,el);if(t.cur>0)elemAct(d,t,el);if(t.cur>0)fawAct(d,t,el);
   if(t.cur<=0)return win(d);
   // 怪物只攻擊先打牠的人；那個人離開後改打還在打牠的人
   if(t.inst)instAggro(t);
@@ -4406,6 +4406,7 @@ function fight(d){
     if(ms&&isGroundSk(ms[0])&&lpOn()){if(!(S.lpLogAt>S.clock)){S.lpLogAt=S.clock+4000;log('skill',`地元素領域讓 ${t.n} 的「${GD.skn[ms[0]]||ms[0]}」放不出來！`)}continue}
     if(ms){if(monSkill(t,ms[0],ms[1],d))return die(t);if(t.cur<=0)return win(d);continue}
     if(homAggroHit(t)){homHurt(t);continue}
+    if(mercAggroHit(t)){mercHurt(t);continue}
     if(buffOn('autoguard')&&S.eq.shield&&R()*100<AG[buffLv('autoguard')-1]){log('skill','自動防禦擋下了攻擊！');if(SLC('CR_SHRINK')&&!(t.boss||t.mvp)&&R()<.5){t.dist+=2;log('skill',`退縮：把 ${t.n} 推開了。`)}continue}
     if(t.rng<=3&&buffOnC('LK_PARRYING')&&wcls()==='two'&&R()*100<20+3*buffLvC('LK_PARRYING')){log('skill',`雙劍挌擋擋下了 ${t.n} 的攻擊。`);continue}
     if(t.counter&&t.rng<=3){t.counter=0;const v=Math.max(1,Math.round(d.atk*2.8*sizeMul(d,t)*eMul(d.wele,t.ele)*modMul(d,t)));hitT(t,v);log('skill',`反擊！擋下 ${t.n} 的攻擊並造成 ${v} 點傷害。`);if(t.cur<=0)return win(d);continue}
@@ -4473,7 +4474,7 @@ function sgWarm(d,t){if(t.rng>3)return 0;const id=Object.keys(S.buffs).find(x=>S
   S.sp-=2;const r=physDmg(d,t,1);if(!r.miss)hitT(t,r.dmg);if(!(t.boss||t.mvp)){t.dist=Math.min(14,(t.dist||1)+2+Math.floor(R()*4));t.arrived=0}
   log('skill',`${SK[id].n}：${t.n} 被打了 ${r.miss?0:fmt(r.dmg)} 點${t.boss||t.mvp?'':'並被彈開'}。`);return 1}
 
-function shieldAbs(dmg){if(dmg>0&&homPainV())dmg=Math.max(1,dmg-homPainV());if(S.mshield>0){const a=Math.min(dmg,S.mshield);S.mshield-=a;dmg-=a;if(S.mshield<=0)log('skill','千年神盾被打破了。');if(dmg<=0)return 0}for(const c of ['AB_PRAEFATIO','RL_P_ALTER','SU_TUNAPARTY','IG_GUARDIAN_SHIELD']){const id=(SKBY[c]||[]).find(buffOn);if(!id)continue;const b=S.buffs[id];if(c==='IG_GUARDIAN_SHIELD'&&b.shield==null){const d=D();b.shield=Math.floor(d.maxHp*.3*25*b.lv/100+15*traitTot(d.E).sta)}if(!(b.shield>0))continue;const a=Math.min(dmg,b.shield);b.shield-=a;dmg-=a;if(b.shield<=0){delete S.buffs[id];EBV++;log('skill',`${SK[id].n} 的護盾被打破了。`)}if(dmg<=0)return 0}
+function shieldAbs(dmg){dmg=mercDevote(dmg);if(dmg<=0)return 0;if(dmg>0&&homPainV())dmg=Math.max(1,dmg-homPainV());if(S.mshield>0){const a=Math.min(dmg,S.mshield);S.mshield-=a;dmg-=a;if(S.mshield<=0)log('skill','千年神盾被打破了。');if(dmg<=0)return 0}for(const c of ['AB_PRAEFATIO','RL_P_ALTER','SU_TUNAPARTY','IG_GUARDIAN_SHIELD']){const id=(SKBY[c]||[]).find(buffOn);if(!id)continue;const b=S.buffs[id];if(c==='IG_GUARDIAN_SHIELD'&&b.shield==null){const d=D();b.shield=Math.floor(d.maxHp*.3*25*b.lv/100+15*traitTot(d.E).sta)}if(!(b.shield>0))continue;const a=Math.min(dmg,b.shield);b.shield-=a;dmg-=a;if(b.shield<=0){delete S.buffs[id];EBV++;log('skill',`${SK[id].n} 的護盾被打破了。`)}if(dmg<=0)return 0}
   {const id=(SKBY.KG_KAGEMUSYA||[]).find(buffOn);if(id&&dmg>0){const b=S.buffs[id];b.n=(b.n||1)-1;if(b.n<=0){delete S.buffs[id];EBV++;log('skill','影子武士消失了。')}}}return dmg}
 
 /* 擴充職業：普通攻擊打中後的效果 */
@@ -4667,6 +4668,7 @@ function supportMates(d){
       S.sp-=cost;if(sk.souls)S.souls-=sk.souls;if(sk.spirit||sk.soul)for(const x in o.buffs)if(SK[x]&&(SK[x].spirit||SK[x].soul))delete o.buffs[x];o.buffs[id]={lv,until:o.clock+sk.dur(lv)*1000,by:CUR};if(sk.c==='SL_HIGH'){const cap=Math.min(50,o.lv-10),g={};for(const k of ['str','agi','vit','int','dex','luk'])g[k]=Math.max(0,cap-((o.st&&o.st[k])||0));o.buffs[id].eff=g}EBV++;if(sk.onCast)withChar(j,()=>sk.onCast(lv,D()));log('skill',`對 ${o.name} 施放 ${sk.n} Lv ${lv}。`);return true}}
   return false}
 function win(d){
+  mercKill(target);
   if(target&&target.bb&&!target.morph){const u=target.bb;ROOT.bb=(ROOT.bb||[]).filter(e=>e.u!==u);const left=ROOT.bb.filter(e=>e.map===C().map).length;log('lvl',`🩸 打倒了血腥樹枝召喚的「${target.n}」！${left?`這張地圖還剩 ${left} 隻。`:'這張地圖的召喚 MVP 已經清空。'}`)}
   if(target&&target.morph&&MON[target.morph]){const t0=target,keep={owner:t0.owner,dist:t0.dist,pack:t0.pack};const nt=mkMob(MON[t0.morph],true);
     for(const k of Object.keys(t0))delete t0[k];Object.assign(t0,nt,keep,{dead:false});log('lvl',`「${MON[nt.id].n.replace(/（.*）/,'')}」倒下後……現出了真身！`);toast('別西卜現出真身！');
@@ -5127,6 +5129,81 @@ async function grafClean(){const code=grafCode();if(!SLC('RG_CLEANER'))return;if
   if(ROOT.graf)delete ROOT.graf[code];if(NET.graf)delete NET.graf[code];log('skill',`施放 清除塗鴉，${MAPS[C().map].n} 的地上乾淨了。`);
   if(NET.ok){try{await NET.db.doc('graffiti/'+code).delete()}catch(e){}}save();renderTab()}
 function grafNote(){const g=grafOf(grafCode());if(!g||!g.m)return'';return `<div class="note">🖌 地上有${g.flag?'公會旗':'塗鴉'}：「${esc(g.m)}」<span class="note">— ${esc(g.n||'某人')}</span></div>`}
+/* v401：傭兵系統。台版：三種兵種各 10 級、雇用 30 分鐘、Base 等級門檻（Lv1～6 每級 +10、Lv7 75、Lv8 85、Lv9 90、Lv10 95）、
+   7～10 級要該兵種信賴度 400 以上、擊殺 50 隻信賴度 +1、傭兵死亡 -1。台版查無的素質、技能、價格用 rAthena（mercenary_db、mercenary_rent：7,000z×等級）。 */
+const MERC={"bow":[{"g":1,"en":"Mina","lv":20,"hp":256,"sp":200,"a1":170,"a2":85,"def":7,"mdef":5,"st":[0,16,5,0,28,8],"rng":10,"ad":700,"sk":[["MA_DOUBLE",2],["MER_AUTOBERSERK",1]]},{"g":2,"en":"Dororu","lv":30,"hp":457,"sp":70,"a1":228,"a2":114,"def":11,"mdef":7,"st":[0,18,8,0,40,11],"rng":10,"ad":700,"sk":[["MA_SHOWER",2],["MER_SIGHT",1]]},{"g":3,"en":"Nami","lv":40,"hp":732,"sp":93,"a1":260,"a2":130,"def":15,"mdef":9,"st":[3,21,12,4,52,17],"rng":10,"ad":700,"sk":[["MA_CHARGEARROW",1],["MER_QUICKEN",1]]},{"g":4,"en":"Elfin","lv":50,"hp":1092,"sp":116,"a1":310,"a2":155,"def":18,"mdef":11,"st":[5,33,17,6,60,23],"rng":10,"ad":575,"sk":[["MER_ESTIMATION",1],["MER_MAGNIFICAT",1],["MER_TENDER",1]]},{"g":5,"en":"Clara","lv":60,"hp":2212,"sp":280,"a1":360,"a2":180,"def":20,"mdef":13,"st":[5,41,17,12,75,30],"rng":10,"ad":575,"sk":[["MA_DOUBLE",5],["MER_PROVOKE",1],["MA_REMOVETRAP",1]]},{"g":6,"en":"Dali","lv":70,"hp":3098,"sp":353,"a1":424,"a2":212,"def":21,"mdef":15,"st":[11,46,24,22,83,37],"rng":10,"ad":575,"sk":[["MA_DOUBLE",7],["MA_SKIDTRAP",3],["MER_DECAGI",1]]},{"g":7,"en":"Karaya","lv":80,"hp":4051,"sp":415,"a1":468,"a2":234,"def":22,"mdef":16,"st":[14,55,27,26,91,44],"rng":10,"ad":450,"sk":[["MA_SHOWER",10],["MER_MENTALCURE",1],["MA_FREEZINGTRAP",2]]},{"g":8,"en":"Hiyori","lv":90,"hp":5039,"sp":469,"a1":482,"a2":241,"def":24,"mdef":18,"st":[19,65,27,27,103,49],"rng":10,"ad":450,"sk":[["MER_QUICKEN",2],["MER_PROVOKE",3],["MA_SANDMAN",3]]},{"g":9,"en":"Kero","lv":95,"hp":5572,"sp":499,"a1":500,"a2":250,"def":25,"mdef":20,"st":[20,71,27,28,110,51],"rng":10,"ad":450,"sk":[["MA_DOUBLE",10],["MA_CHARGEARROW",1],["MA_LANDMINE",5]]},{"g":10,"en":"Sukye","lv":99,"hp":7381,"sp":642,"a1":816,"a2":308,"def":49,"mdef":49,"st":[21,83,27,28,123,52],"rng":10,"ad":450,"sk":[["MA_CHARGEARROW",1],["MA_SHARPSHOOTING",5],["MER_QUICKEN",5],["MER_AUTOBERSERK",1]]}],"spear":[{"g":1,"en":"Rodin","lv":22,"hp":2071,"sp":100,"a1":168,"a2":84,"def":30,"mdef":1,"st":[27,0,4,0,30,2],"rng":2,"ad":700,"sk":[["ML_PIERCE",1],["MER_REGAIN",1]]},{"g":2,"en":"Lancer","lv":34,"hp":2523,"sp":131,"a1":208,"a2":104,"def":33,"mdef":1,"st":[37,0,4,0,37,4],"rng":2,"ad":700,"sk":[["ML_BRANDISH",2],["MER_LEXDIVINA",1]]},{"g":3,"en":"Nathan","lv":41,"hp":3397,"sp":161,"a1":248,"a2":124,"def":36,"mdef":5,"st":[45,0,22,0,40,6],"rng":2,"ad":700,"sk":[["ML_PIERCE",2],["ML_DEVOTION",1],["MER_RECUPERATE",1]]},{"g":4,"en":"Roan","lv":55,"hp":4580,"sp":191,"a1":300,"a2":150,"def":39,"mdef":5,"st":[55,2,35,0,50,8],"rng":2,"ad":575,"sk":[["ML_DEFENDER",1],["MER_CRASH",4]]},{"g":5,"en":"Orizaro","lv":60,"hp":5899,"sp":221,"a1":350,"a2":160,"def":42,"mdef":10,"st":[65,2,39,0,60,10],"rng":2,"ad":575,"sk":[["ML_PIERCE",5],["ML_AUTOGUARD",3]]},{"g":6,"en":"Thyla","lv":72,"hp":7874,"sp":252,"a1":370,"a2":185,"def":46,"mdef":10,"st":[75,3,15,77,61,12],"rng":2,"ad":575,"sk":[["MER_QUICKEN",2],["ML_BRANDISH",5]]},{"g":7,"en":"Ben","lv":81,"hp":10260,"sp":330,"a1":380,"a2":190,"def":50,"mdef":15,"st":[85,3,63,20,61,14],"rng":2,"ad":450,"sk":[["ML_DEVOTION",1],["MER_AUTOBERSERK",1]]},{"g":8,"en":"Pinaka","lv":90,"hp":13167,"sp":366,"a1":400,"a2":200,"def":55,"mdef":20,"st":[95,20,74,20,63,16],"rng":2,"ad":450,"sk":[["MER_SCAPEGOAT",1],["ML_PIERCE",10],["MER_PROVOKE",5]]},{"g":9,"en":"Kuhlmann","lv":95,"hp":14648,"sp":398,"a1":440,"a2":220,"def":60,"mdef":25,"st":[100,25,77,25,63,18],"rng":2,"ad":450,"sk":[["ML_BRANDISH",10],["ML_AUTOGUARD",7],["ML_DEFENDER",3]]},{"g":10,"en":"Roux","lv":99,"hp":18000,"sp":413,"a1":700,"a2":250,"def":70,"mdef":30,"st":[120,30,90,30,70,30],"rng":2,"ad":450,"sk":[["MER_QUICKEN",5],["ML_AUTOGUARD",10],["ML_DEVOTION",3],["ML_SPIRALPIERCE",5]]}],"sword":[{"g":1,"en":"David","lv":20,"hp":502,"sp":70,"a1":174,"a2":87,"def":26,"mdef":0,"st":[21,27,5,0,30,3],"rng":2,"ad":700,"sk":[["MS_BASH",1],["MER_DECAGI",1]]},{"g":2,"en":"Ellen","lv":30,"hp":979,"sp":99,"a1":258,"a2":129,"def":31,"mdef":0,"st":[26,38,6,0,35,3],"rng":2,"ad":700,"sk":[["MER_PROVOKE",5],["MS_MAGNUM",3]]},{"g":3,"en":"Luise","lv":40,"hp":1555,"sp":134,"a1":326,"a2":163,"def":36,"mdef":3,"st":[31,45,7,6,40,6],"rng":2,"ad":700,"sk":[["MER_QUICKEN",1],["MER_BENEDICTION",1]]},{"g":4,"en":"Frank","lv":50,"hp":2397,"sp":162,"a1":382,"a2":191,"def":39,"mdef":5,"st":[37,59,8,6,40,6],"rng":2,"ad":575,"sk":[["MER_CRASH",1],["MS_MAGNUM",5]]},{"g":5,"en":"Ryan","lv":60,"hp":3387,"sp":195,"a1":406,"a2":203,"def":42,"mdef":7,"st":[48,68,9,6,45,9],"rng":2,"ad":575,"sk":[["MS_BASH",5],["MER_CRASH",4],["MER_BENEDICTION",1]]},{"g":6,"en":"Paolo","lv":70,"hp":4495,"sp":241,"a1":436,"a2":218,"def":45,"mdef":12,"st":[53,79,10,12,50,9],"rng":2,"ad":575,"sk":[["MER_QUICKEN",5],["MER_ESTIMATION",1],["MER_DECAGI",3]]},{"g":7,"en":"Jens","lv":80,"hp":5889,"sp":279,"a1":468,"a2":234,"def":47,"mdef":15,"st":[59,88,11,12,55,12],"rng":2,"ad":450,"sk":[["MS_BASH",10],["MER_AUTOBERSERK",1],["MER_SCAPEGOAT",1]]},{"g":8,"en":"Thierry","lv":90,"hp":7520,"sp":325,"a1":500,"a2":250,"def":49,"mdef":18,"st":[70,95,12,18,60,15],"rng":2,"ad":450,"sk":[["MER_QUICKEN",10],["MS_BOWLINGBASH",5],["MER_COMPRESS",1],["MS_PARRYING",4]]},{"g":9,"en":"Steven","lv":95,"hp":9052,"sp":348,"a1":524,"a2":262,"def":51,"mdef":22,"st":[80,95,18,18,60,15],"rng":2,"ad":450,"sk":[["MS_BOWLINGBASH",8],["MER_CRASH",3],["MS_REFLECTSHIELD",5]]},{"g":10,"en":"Wayne","lv":99,"hp":12355,"sp":451,"a1":760,"a2":280,"def":64,"mdef":30,"st":[99,105,30,30,60,30],"rng":2,"ad":450,"sk":[["MER_QUICKEN",10],["MS_BOWLINGBASH",10],["MS_BASH",10],["MS_BERSERK",1]]}]};
+const MERCT={sword:'劍士',bow:'弓箭手',spear:'槍兵'};
+const MERSK={MS_BASH:'狂擊',MS_MAGNUM:'怒爆',MS_BOWLINGBASH:'怪物互擊',MS_PARRYING:'格檔',MS_REFLECTSHIELD:'反射盾',MS_BERSERK:'狂暴',MA_DOUBLE:'二連矢',MA_SHOWER:'箭雨',MA_SKIDTRAP:'滑溜陷阱',MA_LANDMINE:'地雷陷阱',MA_SANDMAN:'睡眠陷阱',MA_FREEZINGTRAP:'冰凍陷阱',MA_REMOVETRAP:'解除陷阱',MA_CHARGEARROW:'衝鋒箭',MA_SHARPSHOOTING:'銳利射擊',ML_PIERCE:'連刺攻擊',ML_BRANDISH:'騎乘攻擊',ML_SPIRALPIERCE:'螺旋擊刺',ML_DEFENDER:'防衛',ML_AUTOGUARD:'自動防禦',ML_DEVOTION:'犧牲',MER_MAGNIFICAT:'聖母之頌歌',MER_QUICKEN:'雙手劍加速',MER_SIGHT:'火焰之眼',MER_CRASH:'衝擊',MER_REGAIN:'恢復',MER_TENDER:'溫柔',MER_BENEDICTION:'祝福',MER_RECUPERATE:'回復',MER_MENTALCURE:'精神治療',MER_COMPRESS:'壓迫',MER_PROVOKE:'挑釁',MER_AUTOBERSERK:'自動狂暴',MER_DECAGI:'速度減緩',MER_SCAPEGOAT:'代罪羔羊',MER_LEXDIVINA:'天使之賜福',MER_ESTIMATION:'怪物情報'};
+const mercLvReq=g=>[0,15,25,35,45,55,65,75,85,90,95][g];
+const mercCost=g=>7000*g;
+const mercFaithReq=g=>g>=7?400:0;
+const mercF=()=>{S.mfaith=S.mfaith||{sword:0,bow:0,spear:0};S.mkill=S.mkill||{sword:0,bow:0,spear:0};return S.mfaith};
+const MC=()=>{const c=C();if(!c.merc)c.merc={renew:false,auto:{}};if(!c.merc.auto)c.merc.auto={};return c.merc};
+const mercOut=()=>!!(S.merc&&!S.merc.dead&&S.merc.hp>0&&S.merc.until>S.clock);
+const mercD=()=>{const m=S.merc,M=MERC[m.type][m.g-1];let iv=M.ad;const b=k=>m.buf&&m.buf[k]>S.clock;if(b('MER_QUICKEN'))iv=Math.round(iv*.7);
+  let atk=M.a1;if(b('berserk'))atk=Math.round(atk*1.32);return{M,atk,iv:Math.max(300,iv),hit:M.lv+M.st[4]+175,flee:M.lv+M.st[1]+100,def:M.def,mhp:M.hp,msp:M.sp,lv:M.lv}};
+function mercHire(type,g){const M=MERC[type]&&MERC[type][g-1];if(!M)return;const f=mercF();
+  if(mercOut()){toast('已經有傭兵了，先解約');return false}
+  if(S.lv<mercLvReq(g)){toast(`Base 等級要 ${mercLvReq(g)} 以上`);return false}
+  if((f[type]||0)<mercFaithReq(g)){toast(`${MERCT[type]}傭兵信賴度要 ${mercFaithReq(g)} 以上`);return false}
+  if((S.zeny||0)<mercCost(g)){toast(`Zeny 不夠（要 ${fmt(mercCost(g))}z）`);return false}
+  S.zeny-=mercCost(g);S.merc={type,g,hp:M.hp,sp:M.sp,until:S.clock+1800000,acc:0,cd:{},buf:{}};
+  log('lvl',`📜 雇用了 ${g} 級${MERCT[type]}傭兵（${M.en}，Lv ${M.lv}），花費 ${fmt(mercCost(g))}z，合約 30 分鐘。`);dirty=true;return true}
+function mercEnd(why){const m=S.merc;if(!m)return;const f=mercF();
+  if(why==='die'){f[m.type]=Math.max(0,(f[m.type]||0)-1);log('warn',`${MERCT[m.type]}傭兵倒下了，合約結束（${MERCT[m.type]}信賴度 -1，目前 ${f[m.type]}）。`)}
+  else if(why==='time'){f[m.type]=(f[m.type]||0)+1;log('sys',`${MERCT[m.type]}傭兵合約時間到了（${MERCT[m.type]}信賴度 +1，目前 ${f[m.type]}）。`)}
+  else log('sys',`和 ${MERCT[m.type]}傭兵解約了。`);
+  const t=m.type,g=m.g;S.merc=null;dirty=true;if(why==='time'&&MC().renew)mercHire(t,g)}
+function mercTick(ms){const m=S.merc;if(!m)return;if(m.dead){mercEnd('die');return}if(S.clock>=m.until){mercEnd('time');return}
+  const md=mercD(),f=mode==='fight'?.5:1;m.hp=Math.min(md.mhp,m.hp+(md.mhp/200+md.M.st[2]/5+1)*ms/6000*f);m.sp=Math.min(md.msp,m.sp+(md.msp/100+md.M.st[3]/6+1)*ms/8000*f)}
+function mercKill(t){if(!S.merc||!t||t.lv<S.lv/2)return;const f=mercF(),ty=S.merc.type;S.mkill[ty]=(S.mkill[ty]||0)+1;if(S.mkill[ty]%50===0){f[ty]=(f[ty]||0)+1;log('sys',`${MERCT[ty]}傭兵擊殺數 ${S.mkill[ty]}，信賴度 +1（目前 ${f[ty]}）。`)}}
+const msl=c=>{const m=S.merc;if(!m)return 0;const s=MERC[m.type][m.g-1].sk.find(x=>x[0]===c);return s?s[1]:0};
+const mReady=(c,sp)=>{const m=S.merc;return msl(c)>0&&!MC().auto[c+'_off']&&m.sp>=sp&&!((m.cd[c]||0)>S.clock)};
+const mUse=(c,sp,cd)=>{const m=S.merc;m.sp-=sp;m.cd[c]=S.clock+cd};
+const MSP={MS_BASH:L=>L<=5?8:15,MS_MAGNUM:()=>30,MS_BOWLINGBASH:L=>12+L,MA_DOUBLE:()=>12,MA_SHOWER:()=>15,MA_CHARGEARROW:()=>15,MA_SHARPSHOOTING:L=>15+3*L,ML_PIERCE:()=>7,ML_BRANDISH:()=>12,ML_SPIRALPIERCE:L=>15+3*L,MER_CRASH:()=>10};
+function mercHit(md,t,ratio,ele){if(R()*100>=clamp(80+md.hit-t.flee,5,95))return -1;let v=md.atk*(.8+R()*.4)*ratio/100;v=v*(100-t.def)/100-t.vdef;return t.plant?1:Math.max(1,Math.round(v*eMul(ele||'無',t.ele)))}
+function mercSup(d,t,md){const m=S.merc;let L;const say=(c,x)=>log('skill',`${MERCT[m.type]}傭兵施放 ${MERSK[c]||c}${x?'，'+x:''}。`);
+  const cure=[['MER_REGAIN',['stun','sleep']],['MER_TENDER',['freeze','stone']],['MER_BENEDICTION',['curse','blind']],['MER_MENTALCURE',['confusion']],['MER_RECUPERATE',['poison','silence']],['MER_COMPRESS',['bleeding']]];
+  for(const [c,L2] of cure)if(L2.some(k=>hasS(k))&&mReady(c,10)){mUse(c,10,1000);cureS(L2,MERSK[c]);return true}
+  if(S.hp<d.maxHp*.15&&(L=msl('MER_SCAPEGOAT'))&&mReady('MER_SCAPEGOAT',5)){const v=Math.floor(m.hp);S.hp=Math.min(d.maxHp,S.hp+v);say('MER_SCAPEGOAT',`把 ${fmt(v)} HP 全給了你`);m.hp=0;m.dead=true;return true}
+  if((L=msl('ML_DEVOTION'))&&!(m.buf.dev>S.clock)&&m.hp>md.mhp*.5&&mReady('ML_DEVOTION',25)){mUse('ML_DEVOTION',25,3000);m.buf.dev=S.clock+(15+15*L)*1000;say('ML_DEVOTION','替你承受傷害');return true}
+  if((L=msl('MER_MAGNIFICAT'))&&!buffOn('merc_magni')&&mReady('MER_MAGNIFICAT',40)){mUse('MER_MAGNIFICAT',40,2000);homBuff('merc_magni',L,15+15*L,'聖母之頌歌（傭兵）',{hpRegP:100,spRegP:100});EBV++;say('MER_MAGNIFICAT','你的 HP／SP 回復加倍');return true}
+  if((L=msl('MER_QUICKEN'))&&!(m.buf.MER_QUICKEN>S.clock)&&mReady('MER_QUICKEN',10+4*L)){mUse('MER_QUICKEN',10+4*L,1000);m.buf.MER_QUICKEN=S.clock+30000*L;say('MER_QUICKEN');return true}
+  if(((L=msl('MER_AUTOBERSERK'))||(L=msl('MS_BERSERK')))&&m.hp<md.mhp*.25&&!(m.buf.berserk>S.clock)){m.buf.berserk=S.clock+60000;say(msl('MS_BERSERK')?'MS_BERSERK':'MER_AUTOBERSERK','攻擊力上升');return true}
+  if(t&&(L=msl('MER_PROVOKE'))&&!t.deb.defdown&&!(t.boss||t.mvp)&&mReady('MER_PROVOKE',3+L)){mUse('MER_PROVOKE',3+L,3000);if(R()*100<70+3*L+md.lv-t.lv){t.deb.defdown=1;say('MER_PROVOKE',`${t.n} 防禦下降`)}else say('MER_PROVOKE','沒有成功');return true}
+  if(t&&(L=msl('MER_DECAGI'))&&!t.deb.slow&&!(t.boss||t.mvp)&&mReady('MER_DECAGI',13+2*L)){mUse('MER_DECAGI',13+2*L,1000);if(R()*100<50+3*L+(md.lv+md.M.st[3])/5){t.deb.slow=1;say('MER_DECAGI',`${t.n} 變慢了`)}else say('MER_DECAGI','沒有成功');return true}
+  if(t&&(L=msl('MER_LEXDIVINA'))&&!t.deb.silence&&t.sk&&mReady('MER_LEXDIVINA',20)){mUse('MER_LEXDIVINA',20,3000);t.deb.silence=1;say('MER_LEXDIVINA',`${t.n} 被沉默了`);return true}
+  for(const [c,ch,ms] of [['MA_SANDMAN',L=>40+10*L,4000],['MA_FREEZINGTRAP',()=>100,L=>3000*L],['MA_LANDMINE',()=>10,4500],['MA_SKIDTRAP',()=>100,1000]]){if(t&&(L=msl(c))&&!(t.boss||t.mvp)&&!(t.stop>0)&&mReady(c,10)){mUse(c,10,5000);if(R()*100<ch(L)){t.stop=Math.max(t.stop||0,typeof ms==='function'?ms(L):ms);say(c,`${t.n} 停住了`)}return true}}
+  return false}
+function mercSkill(d,t,md){const m=S.merc;let L;const sz=t.size==='小'?1:t.size==='大'?3:2;
+  const A=[['MA_SHARPSHOOTING',L=>(300+300*L)*md.lv/100,1,2500],['ML_SPIRALPIERCE',L=>150+50*L,1,2500],['MS_BOWLINGBASH',L=>100+40*L,1,2500],['MA_SHOWER',L=>150+10*L,1,1200],['ML_BRANDISH',L=>100+20*L,1,1200],['MS_MAGNUM',L=>100+20*L,1,1500,'火'],['ML_PIERCE',L=>100+10*L,sz,1000],['MA_DOUBLE',L=>100+10*(L-1),2,1000],['MA_CHARGEARROW',()=>150,1,1000],['MS_BASH',L=>100+30*L,1,800],['MER_CRASH',L=>100+10*L,1,2000]];
+  for(const [c,rf,hits,cd,ele] of A){if(!(L=msl(c)))continue;const sp=MSP[c]?MSP[c](L):10;if(!mReady(c,sp))continue;mUse(c,sp,cd);let tot=0;for(let i=0;i<hits;i++){const v=mercHit(md,t,rf(L),ele);if(v>0)tot+=v}
+    hitT(t,tot);if(c==='MER_CRASH'&&tot>0&&!(t.boss||t.mvp)&&R()*100<6*L)t.stop=Math.max(t.stop||0,2000);log('skill',`${MERCT[m.type]}傭兵施放 ${MERSK[c]} Lv ${L}，${tot?`對 ${t.n} 造成 ${fmt(tot)} 點傷害。`:'落空了。'}`);return true}
+  return false}
+function mercAct(d,t,el){if(!mercOut()||!t||t.dead||t.cur<=0||t.hid>S.clock)return;const m=S.merc,md=mercD();m.acc+=el;
+  if(mercSup(d,t,md)&&!mercOut())return;if(t.cur<=0)return;let n=0;
+  while(m.acc>=md.iv&&t.cur>0&&n<4&&mercOut()){m.acc-=md.iv;n++;if(mercSkill(d,t,md))continue;const v=mercHit(md,t,100);if(v<0){if(n===1)log('battle',`${MERCT[m.type]}傭兵攻擊 ${t.n} 落空。`);continue}hitT(t,v);log('battle',`${MERCT[m.type]}傭兵對 ${t.n} 造成 ${fmt(v)} 點傷害。`)}
+  if(m.acc>md.iv*3)m.acc=md.iv*3}
+const mercAggroHit=t=>mercOut()&&R()<.25;
+function mercHurt(t,v0){const m=S.merc,md=mercD();if(v0==null){if(R()*100>=clamp(80+t.hit*(t.deb.blind?.75:1)-md.flee,5,95)){log('battle',`${MERCT[m.type]}傭兵閃過了 ${t.n} 的攻擊。`);return}
+    const ag=msl('ML_AUTOGUARD')||0,pa=msl('MS_PARRYING')||0;if((ag&&R()*100<[5,10,14,18,21,24,26,28,29,30][ag-1])||(pa&&R()*100<20+3*pa)){log('battle',`${MERCT[m.type]}傭兵擋下了 ${t.n} 的攻擊。`);return}}
+  const v=v0!=null?v0:Math.max(1,Math.round(t.atk*(.8+R()*.4)*(100-Math.min(99,md.def))/100));m.hp-=v;if(v0==null)log('battle',`${t.n} 攻擊${MERCT[m.type]}傭兵，造成 ${fmt(v)} 點傷害。`);
+  if(m.hp<=0){m.hp=0;m.dead=true;mercEnd('die')}}
+function mercDevote(dmg){const m=S.merc;if(!mercOut()||!(m.buf.dev>S.clock)||dmg<=0)return dmg;mercHurt(null,dmg);log('skill',`${MERCT[m?m.type:'sword']||''}傭兵的犧牲替你擋下 ${fmt(dmg)} 點傷害。`);return 0}
+function mercBox(){const f=mercF(),m=S.merc,c=MC();ui.mercT=ui.mercT||'sword';const ty=ui.mercT;let o='';
+  if(m&&mercOut()){const md=mercD(),M=md.M;o+=`<div><b style="font-size:16px">${m.g} 級${MERCT[m.type]}傭兵</b>（${esc(M.en)}，Lv ${M.lv}）　剩 ${Math.ceil((m.until-S.clock)/60000)} 分鐘</div>
+    <div class="bar"><i style="width:${clamp(m.hp/md.mhp*100,0,100)}%;background:var(--hp)"></i><span>HP ${Math.floor(m.hp)} / ${md.mhp}</span></div>
+    <div class="bar"><i style="width:${clamp(m.sp/md.msp*100,0,100)}%;background:var(--sp)"></i><span>SP ${Math.floor(m.sp)} / ${md.msp}</span></div>
+    <div class="kv"><div>ATK<b>${md.atk}</b></div><div>DEF<b>${md.def}</b></div><div>HIT<b>${md.hit}</b></div><div>FLEE<b>${md.flee}</b></div><div>攻擊間隔<b>${(md.iv/1000).toFixed(2)} 秒</b></div></div>
+    <div class="tw"><table><tbody>${M.sk.map(([sc,L])=>`<tr><td>${MERSK[sc]||sc} Lv ${L}</td><td class="r"><label class="chk"><input type="checkbox" data-a2="mercsk" data-k="${sc}" ${c.auto[sc+'_off']?'':'checked'}> 自動用</label></td></tr>`).join('')}</tbody></table></div>
+    <div class="row"><button type="button" class="sm" data-a="mercfire">${armed==='mfire'?'<span class="bad">確認解約</span>':'解約'}</button></div>`}
+  o+=`<div class="note" style="margin-top:6px">信賴度：劍士 <b>${f.sword||0}</b>　弓箭手 <b>${f.bow||0}</b>　槍兵 <b>${f.spear||0}</b>（擊殺等級在你一半以上的怪，每 50 隻 +1；合約到期 +1；傭兵倒下 -1）</div>
+    <div class="row">${Object.entries(MERCT).map(([k,n])=>`<button type="button" class="sm ${k===ty?'on':''}" data-a="merctab" data-k="${k}">${n}傭兵團</button>`).join('')}</div>
+    <div class="tw"><table><thead><tr><th>等級</th><th>傭兵</th><th>條件</th><th></th></tr></thead><tbody>${MERC[ty].map(M=>{const g=M.g,ok=S.lv>=mercLvReq(g)&&(f[ty]||0)>=mercFaithReq(g)&&(S.zeny||0)>=mercCost(g)&&!mercOut();
+      return `<tr><td>${g} 級</td><td>Lv ${M.lv}<div class="note">${M.sk.map(([sc,L])=>`${MERSK[sc]||sc} ${L}`).join('、')}</div></td><td class="note"><span class="${S.lv>=mercLvReq(g)?'':'bad'}">Base ${mercLvReq(g)}</span>${mercFaithReq(g)?`<br><span class="${(f[ty]||0)>=mercFaithReq(g)?'':'bad'}">信賴 ${mercFaithReq(g)}</span>`:''}<br>${fmt(mercCost(g))}z</td><td class="r"><button type="button" class="sm pri" data-a="merchire" data-k="${ty}:${g}" ${ok?'':'disabled'}>雇用</button></td></tr>`}).join('')}</tbody></table></div>
+    <div class="row">${cC('merc.renew','合約到期自動續約同一級（自動付錢）')}</div>
+    <div class="note">台版傭兵團：劍士在依斯魯得、弓箭手在斐揚弓箭手村、槍兵在普隆德拉。合約 30 分鐘；傭兵會跟你一起打怪、自動放技能，怪物有時會改打傭兵。</div>`;
+  return `<div style="height:10px"></div>`+box('傭兵',o)}
 function homBox(){const alc=['AM_BIOETHICS','AM_CALLHOMUN','AM_REST','AM_RESURRECTHOMUN'].some(c=>SLC(c));if(!alc&&!S.hom)return'';const h=S.hom,c=HC();let o='';
   if(!h){o+=`<div class="note">還沒有生命體。需要：①學「生命倫理」（任務技能）②學「召喚生命體」③身上有 <b>艾普理歐（胚胎）</b>（有 ${S.inv.i7142||0}）。</div>
     <div class="note">胚胎用「製藥」做：生命體創造指南（不消耗）＋生命的種子＋天地樹露水＋生化試管＋藥碗，材料都在艾爾帕蘭鍊金術士公會。召喚時會隨機變成 麗芙／艾咪斯可魯／飛里樂／巴尼米樂斯 其中一種。</div>
@@ -5915,6 +5992,7 @@ panel.addEventListener('change',e=>{const el=e.target;
   if(el.dataset.a2==='droprate'){ROOT.ui.drop=Number(el.value)||1;save();toast(`掉寶率 ×${ROOT.ui.drop}`);renderTab();return}
   if(el.dataset.a2==='homsk'){HC().off[el.dataset.k]=!el.checked;save();return}
   if(el.dataset.a2==='sessStrict'){ROOT.ui.sessStrict=el.checked;save();toast(el.checked?'已開啟：同帳號只能在一個地方玩':'已關閉：多處同時開只會提醒');return}
+  if(el.dataset.a2==='mercsk'){MC().auto[el.dataset.k+'_off']=!el.checked;save();return}
   if(el.dataset.a2==='skljob'){sklCfg().job=el.value;save();renderTab();return}
   if(el.dataset.a2==='sklon'){sklCfg().on=el.checked;if(el.checked)skAutoLearn();save();renderTab();return}
   if(el.dataset.a2==='skladd'&&el.value){const s=SK[el.value];sklCfg().list.push([el.value,s?s.max:1]);save();renderTab();return}
@@ -6615,7 +6693,7 @@ char(){const d=D();const L=C().look;
     `<div style="height:10px"></div>`+box('能力值',`<div class="kv"><div>ATK<b>${d.atk}</b></div><div>MATK<b>${d.matkMin}～${d.matkMax}</b></div><div>DEF<b>${d.hard} + ${d.soft}</b></div><div>HIT<b>${d.hit}</b></div><div>FLEE<b>${d.flee}</b></div><div>CRI<b>${d.crit}</b></div><div>ASPD<b>${d.aspd}（${(d.interval/1000).toFixed(2)} 秒）</b></div><div>技能後延遲<b>-${delayPct(d)}%</b></div><div>移動速度<b>${pSpeed(d)}（每格 ${(pSpeed(d)/1000).toFixed(2)} 秒）</b></div><div>Max HP<b>${d.maxHp}</b></div><div>Max SP<b>${d.maxSp}</b></div><div>MDEF<b>${d.mdef}</b></div><div>武器屬性<b>${d.wele}</b></div>${is4th()?`<div>P.ATK<b>${d.patk}</b></div><div>S.MATK<b>${d.smatk}</b></div><div>RES<b>${d.res}</b></div><div>MRES<b>${d.mres}</b></div><div>H.PLUS<b>${d.hplus}</b></div><div>C.RATE<b>${d.crate}</b></div><div>Max AP<b>${d.maxAp}</b></div>`:''}<div>負重<b>${fmt(weight())} / ${fmt(d.maxW)}</b></div></div>`)+
     `<div style="height:10px"></div>`+box('裝備',`<table><tbody>${Object.entries(SLOTS).map(([s,n])=>{const k=S.eq[s];return `<tr><td style="white-space:nowrap">${n}</td><td>${k?`${IN(k,32)}<div class="note">${itemInfo(k)}</div>`:'<span class="note">（無）</span>'}</td><td class="r">${k?`<button type="button" class="sm" data-a="uneq" data-k="${s}">卸下</button>`:''}</td></tr>`}).join('')}</tbody></table>
     ${effText(d.E)?`<div class="note"><b>裝備效果合計：</b>${effText(d.E)}</div>`:''}
-    ${needAmmo(wcls())?`<div class="note">${needAmmo(wcls())==='bullet'?'子彈':'箭矢'}：${S.ammo.id&&ITEMS[S.ammo.id]?ITEMS[S.ammo.id].n:'（無）'} ×${S.ammo.n}</div>`:''}`)+homBox()+petBox()+grafBox()
+    ${needAmmo(wcls())?`<div class="note">${needAmmo(wcls())==='bullet'?'子彈':'箭矢'}：${S.ammo.id&&ITEMS[S.ammo.id]?ITEMS[S.ammo.id].n:'（無）'} ×${S.ammo.n}</div>`:''}`)+homBox()+mercBox()+petBox()+grafBox()
 },
 job(){const j=J(),ch=chain(S.job);if(S.trans&&JOBS[S.job].tier===2)ch.push('t_'+S.job);if(S.trans&&JOBS[S.job].tier===4)ch.splice(ch.length-1,0,'t_'+JOBS[S.job].p3);
   if(!ui.jobTab||!ch.includes(ui.jobTab))ui.jobTab=S.job;
@@ -7345,6 +7423,9 @@ panel.addEventListener('click',e=>{
   case'equipL':{const it=ITEMS[k];if(!it||!(S.inv[k]>0)||!(job2(S.job)==='assassin'||S.job==='kagerou'||S.job==='oboro')||W()&&W().two){if(W()&&W().two)toast('右手是雙手武器（例如拳刃）時不能雙手拿');break}const old=S.eq.shield;S.inv[k]--;if(!S.inv[k])delete S.inv[k];if(old)S.inv[old]=(S.inv[old]||0)+1;S.eq.shield=k;log('sys',`左手裝上 ${it.n}。`)}break;
   case'petfeed':petFeed(false);break;
   case'petevo':petEvo(+k);break;
+  case'merctab':ui.mercT=k;break;
+  case'merchire':{const [ty,g]=k.split(':');mercHire(ty,+g)}break;
+  case'mercfire':if(armed==='mfire'){mercEnd('fire')}else{armed='mfire';keepArm=true}break;
   case'hommut':homMutate(k==='pick'?($('homMutTo')||{}).value:'');break;
   case'gearsave':gearSave(k);break;
   case'gearwear':gearWear(k,'手動');break;
