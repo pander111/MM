@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612091417";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612091419";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -573,7 +573,7 @@ const EN_NPC={
  EN_TY.ifsW={pos:[4,3],pool:{4:P4w,3:[...FS,...SPL,...EA].map(x=>'en'+x)},p:{4:[1,0,0],3:[1,0,0]}};
  EN_TY.ifsA={pos:[4,3],pool:{4:P4a,3:['en4795','en4796','en4797','en4870','en4871','en4800']},p:{4:[1,0,0],3:[1,0,0]}};
  EN_TY.ifsG={pos:[4,3],pool:{4:P4a,3:['en4861','en4862','en4867','en4868','en4900']},p:{4:[1,0,0],3:[1,0,0]}};
- EN_NPC.ifs={n:'神器強化師',town:'發樂斯燈塔',cost:0,rnd:['i6905',20],note:'官方：無限系列武器、次元裂縫系列防具，用破裂的魔法石在第 4、3 洞附魔（第 4 洞六圍、第 3 洞依部位是鬥志／魔力／神射手、HP／SP 或 MaxHP%），每次 20 顆，一定成功，效果隨機。這裡照官方：不用附魔石，按「隨機附魔」直接抽一個。'};
+ EN_NPC.ifs={n:'神器強化師',town:'發樂斯燈塔',cost:0,rnd:['i6905',20],resetMat:['i6905',30],rb:.3,note:'官方：無限系列武器、次元裂縫系列防具，用破裂的魔法石在第 4、3 洞附魔（第 4 洞六圍、第 3 洞依部位是鬥志／魔力／神射手、HP／SP 或 MaxHP%），每次 20 顆，一定成功，效果隨機。這裡照官方：不用附魔石，按「隨機附魔」直接抽一個。清除附魔要 30 顆，官方有 30% 機率裝備損壞消失（精煉和卡片會保留；可用保護卷）。'};
  for(const k of ['i1994','i1938','i13323','i13126','i28703','i2024','i16038','i21014','i28105','i18128'])EN_IT[k]={n:'ifs',t:'ifsW'};
  EN_IT.i15141={n:'ifs',t:'ifsA'};EN_IT.i22075={n:'ifs',t:'ifsA'};EN_IT.i20779={n:'ifs',t:'ifsG'};EN_IT.i19033={n:'ifs',t:'ifsG'};}
 const IFSX=['i1994','i1938','i13323','i13126','i28703','i2024','i16038','i21014','i28105','i18128','i15141','i22075','i20779','i19033'];
@@ -5943,13 +5943,13 @@ function enDo(k,st,prot){const err=enCheck(k,st);if(err){toast(err);return}const
   else if(x<pr.ok+pr.er+pr.ds){enSwap(k,null);log('warn',`附魔失敗……${n0} 消失了。`);toast('附魔失敗，裝備消失了')}
   else{log('warn',`附魔失敗……沒有附上，${n0} 沒事（${enName(st)} 已用掉）。`);toast('附魔失敗，裝備沒事')}
   dirty=true;save()}
-const enResetable=f=>!!(f&&(f.N.reset||f.N.resetItem||f.N.resetOpt)&&f.cur.length);
+const enResetable=f=>!!(f&&(f.N.reset||f.N.resetItem||f.N.resetOpt||f.N.resetMat)&&f.cur.length);
 const enRB=f=>f.N.resetOpt?null:(f.I.rb!=null?f.I.rb:f.N.rb||0);
 function enReset(k,opt,prot){const f=enInfo(k);if(!enResetable(f)||!(S.inv[k]>0))return;const N=f.N,ri=N.resetItem;
   let cost=N.reset||0,brk=enRB(f)||0;if(N.resetOpt){const o=N.resetOpt[opt|0];if(!o)return;cost=o[0];brk=1-o[1]}
-  if(ri){if(!(S.inv[ri]>0)){toast(`需要 ${ITEMS[ri].n}`);return}}else if(S.zeny<cost){toast('Zeny 不夠');return}
+  const rm=N.resetMat;if(rm){if(qHave(rm[0])<rm[1]){toast(`${ITEMS[rm[0]].n} 不夠（要 ${rm[1]} 顆）`);return}}else if(ri){if(!(S.inv[ri]>0)){toast(`需要 ${ITEMS[ri].n}`);return}}else if(S.zeny<cost){toast('Zeny 不夠');return}
   if(!brk)prot=false;if(prot&&!(S.inv.en_prot>0)){toast('背包沒有附魔保護卷');return}
-  if(ri){useI(ri,1);if(!S.inv[ri])delete S.inv[ri]}else{S.zeny-=cost;zOut('附魔',cost)}
+  if(rm){ROOT.stor=ROOT.stor||{};qTake(rm[0],rm[1])}else if(ri){useI(ri,1);if(!S.inv[ri])delete S.inv[ri]}else{S.zeny-=cost;zOut('附魔',cost)}
   if(prot){useI('en_prot',1);if(!S.inv.en_prot)delete S.inv.en_prot}
   const n0=ITEMS[k].n;
   if(brk&&R()<brk){if(prot){log('warn',`清除附魔失敗……保護卷保護了 ${n0}，沒有損壞（附魔還在）。`);toast('清除失敗，保護卷保住了裝備')}
@@ -5963,7 +5963,7 @@ function enResetAsk(k){const f=enInfo(k);if(!enResetable(f))return;const N=f.N,p
   o.innerHTML=`<div style="background:var(--win,#fff);color:var(--ink,#222);border-radius:10px;padding:16px 18px;max-width:420px;width:100%;max-height:85vh;overflow:auto;line-height:1.7">
     <b>清除附魔</b><div>清除 <b>${esc(ITEMS[k].n)}</b> 的全部附魔（${esc(f.cur.map(enName).join('、'))}），附魔石不會退回。</div>
     ${opts?`<div class="row"><select id="enRsO">${opts.map((x,i)=>`<option value="${i}">${fmt(x[0])}z・成功 ${Math.round(x[1]*100)}%</option>`).join('')}</select></div><div class="note bad">失敗時裝備消失。</div>`
-      :`<div class="note">費用：${N.resetItem?`${ITEMS[N.resetItem].n} 1（有 ${S.inv[N.resetItem]||0}）`:fmt(N.reset)+'z'}${enRB(f)?`・<span class="bad">${Math.round(enRB(f)*100)}% 機率裝備損壞消失</span>`:''}</div>`}
+      :`<div class="note">費用：${N.resetMat?`${ITEMS[N.resetMat[0]].n} ${N.resetMat[1]} 顆（背包＋倉庫有 ${qHave(N.resetMat[0])}）`:N.resetItem?`${ITEMS[N.resetItem].n} 1（有 ${S.inv[N.resetItem]||0}）`:fmt(N.reset)+'z'}${enRB(f)?`・<span class="bad">${Math.round(enRB(f)*100)}% 機率裝備損壞消失</span>`:''}</div>`}
     ${risk?`<label class="chk" style="display:block;margin:8px 0"><input type="checkbox" id="enProtM" ${pn?'':'disabled'}> 使用附魔保護卷（目前有 <b>${pn}</b> 張）${pn?'':'<span class="note">・身上沒有保護卷，可以到娛樂場用遊樂幣兌換</span>'}</label><div class="note">保護卷：不論結果都會用掉 1 張；失敗時裝備不會損壞（附魔也還在）。</div>`:''}
     <div class="row" style="justify-content:flex-end;gap:8px;margin-top:10px"><button type="button" id="enNo">取消</button><button type="button" class="pri" id="enYes">確認清除</button></div></div>`;
   document.body.appendChild(o);const close=()=>o.remove();o.addEventListener('click',e=>{if(e.target===o)close()});o.querySelector('#enNo').onclick=close;
@@ -5998,7 +5998,7 @@ function enchantBox(){const list=enTargets();if(!list.includes(EN_UI.item))EN_UI
     <div class="btns" style="flex-wrap:wrap">${has.length?has.map(x=>`<button type="button" class="sm" data-a="enc" data-k="${esc(k)}" data-st="${x}" ${poor?'disabled':''}>${esc(enName(x))}${N.direct?'':` ×${S.inv[x]}`}</button>`).join(''):'<span class="note">背包沒有能鑲在這一洞的附魔石（倉庫的要先領出來）。</span>'}</div>`}
     ${poor?`<div class="note bad">${N.rnd?`${ITEMS[N.rnd[0]].n} 不夠（需要 ${N.rnd[1]}）`:N.direct?`Booster 硬幣不夠（需要 ${N.coin[f.p]}）`:'Zeny 不夠'}</div>`:''}
     <details><summary class="note">這一洞可用的附魔石與效果（${f.pool.length} 種）</summary><div class="note">${f.pool.map(x=>`・<b>${esc(enName(x))}</b>（${EN_TIER[EN_ST[x].t]}${N.direct?'':S.inv[x]?`・有 ${S.inv[x]}`:''}）：${esc(enEff(x))}`).join('<br>')}</div></details>`}
-    ${enResetable(f)?`<div class="row"><button type="button" class="sm" data-a="enrs" data-k="${esc(k)}">清除全部附魔（${N.resetOpt?`${fmt(N.resetOpt[0][0])}～${fmt(N.resetOpt[N.resetOpt.length-1][0])}z`:N.resetItem?`${ITEMS[N.resetItem].n} 1，有 ${S.inv[N.resetItem]||0}`:fmt(N.reset)+'z'}）</button></div>`:''}${npcList}`)}
+    ${enResetable(f)?`<div class="row"><button type="button" class="sm" data-a="enrs" data-k="${esc(k)}">清除全部附魔（${N.resetMat?`${ITEMS[N.resetMat[0]].n} ${N.resetMat[1]} 顆`:N.resetOpt?`${fmt(N.resetOpt[0][0])}～${fmt(N.resetOpt[N.resetOpt.length-1][0])}z`:N.resetItem?`${ITEMS[N.resetItem].n} 1，有 ${S.inv[N.resetItem]||0}`:fmt(N.reset)+'z'}）</button></div>`:''}${npcList}`)}
 function enXCard(){const F=fun();const mine=Object.keys(EN_ST).filter(x=>S.inv[x]>0&&!EN_ST[x].nd);if(!mine.includes(EN_UI.xf))EN_UI.xf=mine[0]||'';const f=EN_UI.xf;
   const tg=f?Object.keys(EN_ST).filter(x=>x!==f&&!EN_ST[x].nd&&EN_ST[x].t===EN_ST[f].t):[];if(!tg.includes(EN_UI.xt))EN_UI.xt=tg[0]||'';
   return card('附魔石交換',`<div class="note">把不要的附魔石換成<b>同等級</b>的指定附魔石，每次 ${fmt(EN_XCOST)} 遊樂幣（目前有 ${fmt(F.coin)}）。等級：${EN_TIER.join(' ＜ ')}。</div>
