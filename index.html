@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612091411";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612091417";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -547,6 +547,39 @@ const EN_NPC={
  il:{n:'幻影附魔師',town:'普隆德拉',cost:100000,resetOpt:[[100000,.5],[200000,.6],[300000,.7],[400000,.8],[500000,.9]],note:'官方：Lv1～3 的幻影武器和幻影防具（Lv4 幻影武器不能附魔），用幻影之石附第 4、3 洞，不會失敗。這裡改成 10 萬 Z＋1 顆附魔石。清除附魔可以選 10～50 萬 Z，成功率 50～90%，失敗裝備消失（可用保護卷）。'},
  boost:{n:'Booster 附魔師',town:'普隆德拉',cost:0,coin:{4:80,3:180},direct:1,note:'官方：Booster 武器（三轉各職業的 Booster 系列）用 Booster 硬幣直接指定附魔，一定成功，不用附魔石。第 4 洞 80 枚，可選銳利5、命中5、攻擊延遲5、詠唱5；第 3 洞 180 枚，可選近戰專家5、神射手5、魔法專家5。官方不能清除。Booster 硬幣由 MVP 掉落（1%）。'},
  res:{n:'遺物研究員',town:'摩拉',cost:100000,reset:100000,note:'官方：烏魯、費歐茲、沙巴赫、納福、天使／惡魔羽翼套裝與Ⅱ代武器，每次 10 萬 Z 附一洞（第 4→3→2 洞，飾品只有 2 洞）。第 1 洞一定成功；第 2 洞失敗會洗掉前面的附魔；第 3 洞失敗可能洗掉附魔或裝備消失。精煉 +9 以上可以多用一種類型的附魔石。可以花 10 萬 Z 清除全部附魔（附魔石不退）。'}};
+/* v404：無限空間的無限卡片、破裂的魔法石、無限裝備兌換與附魔（rAthena InfiniteSpace_merchants：50 顆換裝備，20 顆附魔第 4、3 洞，先選類型再隨機） */
+{const add=(k,o)=>{if(!GD.items[k])GD.items[k]=o};
+ add('i6905',{n:'破裂的魔法石',w:0.2,sell:0,t:'etc',d:'散發微弱魔力的碎石。\n無限空間的守護者一定會掉。\n可以拿去換無限裝備（50 顆），或在附魔分頁替無限裝備附魔（每次 20 顆）。'});
+ const W=(n,wc,atk,matk,two,jobs,d)=>({n,w:50,sell:0,t:'eq',slot:'weapon',slots:1,wc,atk,matk:matk||0,wl:4,two:two?1:0,jobs,lv:100,j3:1,d:d||'擁有微妙力量的武器，感覺部分能力值似乎被封印了。\n可以在附魔分頁用破裂的魔法石附魔。',src:'破裂的魔法石兌換'});
+ add('i1994',W('無限鞭子','whip',150,0,0,['dancer']));add('i28703',W('無限短劍','dagger',125,100,0,['knight','wizard','hunter','smith','assassin','crusader','sage','bard','dancer','rogue','alchemist','ninja','soul_linker','super_novice']));
+ add('i28105',W('無限雙手斧','axe',265,0,1,['knight','crusader','smith','alchemist']));add('i18128',W('無限弓','bow',160,0,1,['hunter','bard','dancer','rogue']));
+ const A=(n,slot,def,w,d)=>({n,w,sell:0,t:'eq',slot,slots:1,def,lv:100,d:d+'\n可以在附魔分頁用破裂的魔法石附魔。',src:'破裂的魔法石兌換'});
+ add('i15141',A('次元裂縫古代鎧甲','armor',30,50,'MaxSP -100\nMaxHP +500，精煉 +7 以上 +900，+9 以上 +1500'));
+ add('i22075',A('次元裂縫鞋','shoes',12,25,'MaxSP -50\nMaxHP +300，精煉 +7 以上 +700，+9 以上 +1300'));
+ add('i20779',A('次元裂縫斗篷','garment',16,50,'MaxSP -50\nMaxHP +300，精煉 +7 以上 +700，+9 以上 +1300'));
+ add('i19033',A('古代次元裂縫頭飾','head',2,20,'MaxHP +1000，精煉 +7 以上再 +400，+9 以上再 +1000'));
+ const CD=[[4642,3421,'shoes','完全迴避 +2，精煉 +7 以上再 +2、+9 以上再 +3'],[4643,3422,'shoes','ATK +10，精煉 +7 以上再 +10、+9 以上再 +15'],[4644,3423,'shoes','MDEF +5，精煉 +7 以上再 +10、+9 以上再 +15'],[4645,3424,'shoes','MaxHP +300，精煉 +7 以上再 +300、+9 以上再 +400'],
+  [4646,3425,'garment','MaxHP +8%、MaxSP +4%'],[4647,3427,'acc','物理攻擊打倒怪物時回復 HP 300'],[4648,3426,'shoes','被物理攻擊時 50% 機率自動施放 Lv 10 挑釁'],[4649,3428,'weapon','CRI +100'],[4650,3429,'head','VIT +3\n魔法攻擊時 100% 讓目標暈眩'],[4651,3430,'armor','MaxHP +10000、AGI -10']];
+ for(const [c,m,ct,d] of CD){const k='card_'+c;add(k,{n:(GD.mobs[m]?GD.mobs[m].n:'無限')+'卡片',w:1,sell:10,t:'card',ctype:ct,eff:{},d:d+'\n來源：無限空間（0.01%）'});if(MON[m]&&!MON[m].drops.some(x=>x[0]===k))MON[m].drops.push([k,0.01])}
+ for(let m=3421;m<=3430;m++)if(MON[m]&&!MON[m].drops.some(x=>x[0]==='i6905'))MON[m].drops.push(['i6905',100]);
+ const nm=(id)=>{const N={47:['STR+',4700],471:['INT+',4710],472:['DEX+',4720]};return null};
+ const ES=(k,n,t,e)=>{if(!EN_ST[k])EN_ST[k]={n,t,e}};
+ [1,2,3,4].forEach((i,j)=>{ES('en'+(4699+i),'STR+'+i,i<=2?0:i-2,'STR +'+i);ES('en'+(4709+i),'INT+'+i,i<=2?0:i-2,'INT +'+i);ES('en'+(4719+i),'DEX+'+i,i<=2?0:i-2,'DEX +'+i)});
+ const FS=[4811,4810,4809,4808,4820,4821,4822,4823],SPL=[4815,4814,4813,4812,4826,4827,4828,4829],EA=[4832,4833,4834,4835,4836,4837,4838,4839],tr=i=>i<2?0:i<4?1:i<6?2:3;
+ FS.forEach((c,i)=>ES('en'+c,'鬥志'+(i+1),tr(i),`ATK +${6+3*i}、HIT +${Math.min(5,2+i)}`));SPL.forEach((c,i)=>ES('en'+c,'魔力'+(i+1),tr(i),`MATK +${6+3*i}、變動詠唱時間 -${Math.min(10,4+2*i)}%`));EA.forEach((c,i)=>ES('en'+c,'神射手'+(i+1),tr(i),`遠距離物理傷害 +${2+2*i}%`));
+ ES('en4795','HP+100',0,'MaxHP +100');ES('en4796','HP+200',0,'MaxHP +200');ES('en4797','HP+300',1,'MaxHP +300');ES('en4870','SP+25',0,'MaxSP +25');ES('en4800','SP+50',0,'MaxSP +50');ES('en4871','SP+75',1,'MaxSP +75');
+ [[4861,1,0],[4862,2,0],[4867,3,1],[4868,4,1],[4900,5,2]].forEach(([c,v,t])=>ES('en'+c,'MHP+'+v+'%',t,'MaxHP +'+v+'%'));
+ const P4w=['en4700','en4701','en4710','en4711','en4720','en4721'],P4a=[4700,4701,4702,4703,4710,4711,4712,4713,4720,4721,4722,4723].map(x=>'en'+x);
+ EN_TY.ifsW={pos:[4,3],pool:{4:P4w,3:[...FS,...SPL,...EA].map(x=>'en'+x)},p:{4:[1,0,0],3:[1,0,0]}};
+ EN_TY.ifsA={pos:[4,3],pool:{4:P4a,3:['en4795','en4796','en4797','en4870','en4871','en4800']},p:{4:[1,0,0],3:[1,0,0]}};
+ EN_TY.ifsG={pos:[4,3],pool:{4:P4a,3:['en4861','en4862','en4867','en4868','en4900']},p:{4:[1,0,0],3:[1,0,0]}};
+ EN_NPC.ifs={n:'神器強化師',town:'發樂斯燈塔',cost:0,rnd:['i6905',20],note:'官方：無限系列武器、次元裂縫系列防具，用破裂的魔法石在第 4、3 洞附魔（第 4 洞六圍、第 3 洞依部位是鬥志／魔力／神射手、HP／SP 或 MaxHP%），每次 20 顆，一定成功，效果隨機。這裡照官方：不用附魔石，按「隨機附魔」直接抽一個。'};
+ for(const k of ['i1994','i1938','i13323','i13126','i28703','i2024','i16038','i21014','i28105','i18128'])EN_IT[k]={n:'ifs',t:'ifsW'};
+ EN_IT.i15141={n:'ifs',t:'ifsA'};EN_IT.i22075={n:'ifs',t:'ifsA'};EN_IT.i20779={n:'ifs',t:'ifsG'};EN_IT.i19033={n:'ifs',t:'ifsG'};}
+const IFSX=['i1994','i1938','i13323','i13126','i28703','i2024','i16038','i21014','i28105','i18128','i15141','i22075','i20779','i19033'];
+function ifsBuy(k){if(!IFSX.includes(k)||!ITEMS[k])return;if(qHave('i6905')<50){toast('破裂的魔法石不夠（要 50 顆）');return}ROOT.stor=ROOT.stor||{};qTake('i6905',50);addItem(k,1);log('drop',`用 50 顆破裂的魔法石換到 ${ITEMS[k].n}。`);toast(`換到 ${ITEMS[k].n}`);dirty=true}
+function ifsBox(){const h=qHave('i6905');return `<div style="height:10px"></div>`+box('無限裝備兌換（神器鑑定師）',`<div class="note">官方：發樂斯燈塔的神器鑑定師，用 <b>破裂的魔法石 50 顆</b>換一件無限裝備（Lv 100、1 洞）。破裂的魔法石由無限空間的守護者掉落（每隻 1 顆）。目前有 <b>${fmt(h)}</b> 顆（背包＋倉庫）。換到的裝備可以在上面「裝備附魔」用魔法石附魔。</div>
+  <div class="tw"><table><tbody>${IFSX.filter(k=>ITEMS[k]).map(k=>{const it=ITEMS[k];return `<tr><td><b>${esc(it.n)}</b><div class="note">${it.slot==='weapon'?`ATK ${it.atk}${it.matk?`・MATK ${it.matk}`:''}`:`DEF ${it.def}`}・${esc(eqJobTxt(it))}</div></td><td class="r"><button type="button" class="sm" data-a="ifsbuy" data-k="${k}" ${h>=50?'':'disabled'}>換</button></td></tr>`}).join('')}</tbody></table></div>`)}
 function enWhere(st){const ns=new Set();for(const b in EN_IT){const I=EN_IT[b],T=EN_TY[I.t],N=EN_NPC[I.n];if(!T||!N)continue;const pools=[T.pool||{},...(T.rp||[]).map(x=>x[1])];if(I.b&&EN_TY[I.b])pools.push(EN_TY[I.b].pool);if(pools.some(p=>Object.values(p).some(l=>l.includes(st))))ns.add(N.n)}return ns.size?[...ns].join('、')+' 的裝備（詳細看各附魔師）':'—'}
 for(const k in EN_ST){const s=EN_ST[k];BASE[k]={n:`附魔石 ${s.n}`,sn:s.n,w:1,sell:0,t:'etc',en:s.t,d:`${EN_TIER[s.t]}級附魔石：${s.n}\n【效果】${s.e}\n【可鑲在】${enWhere(k)}\n${s.nd?'只能用 Booster 硬幣在 Booster 附魔師直接附上，不會掉落、也不能交換。':'可以存進倉庫給其他角色用；要附魔時須放在背包，到「附魔」分頁的附魔師鑲進裝備。娛樂場可以用遊樂幣換成同等級的其他附魔石。'}`}}
 for(const id in MON){const m=MON[id];if(m.lv>=EN_MINLV&&Array.isArray(m.drops)&&!m.drops.some(x=>x[0]==='en_rand'))m.drops.push(['en_rand',EN_DROP])}
@@ -3003,6 +3036,10 @@ const rsJS=c=>{c=_idiv(String(c).replace(/\.@(\w+)/g,'v_$1'));const vs=[...new S
 /* 轉換失敗的腳本：把機率觸發的暫時增益（autobonus）標成未實裝、修掉轉換殘留的片段，其他固定效果照常生效 */
 const rsFix=c=>String(c).replace(/autobonus\d?\s*"\{[\s\S]*?\}"\s*(?:,(?:"\{[\s\S]*?\}"|"[^"]*"|[^;"])*)?;/g,'B("bAutoBonusNA",[]);').replace(/\}"[^;]*;/g,';').replace(/\bSkill\s+"(\w+)"\s*,\s*(\d+)\s*;/g,'B(\'skill\',["$1",$2]);').replace(/\bclass\b/g,'bj').replace(/\bBaseClass\b/g,'bc');
 const RS_PRE='var eaclass=function(){return (typeof THIRD!=="undefined"&&THIRD[bj])?0x400:0},EAJL_THIRD=0x400,EAJL_2=0x100,EAJL_UPPER=0x1000,Job_Swordman="sword",Job_Mage="mage",Job_Archer="archer",Job_Acolyte="acolyte",Job_Merchant="merch",Job_Thief="thief",Job_Novice="novice";';
+/* v404：無限卡片、次元裂縫防具（照 rAthena 腳本） */
+Object.assign(CARDJS,{card_4642:'let b=0;if(r>6){b+=2;if(r>8)b+=3}B("bFlee2",[2+b]);',card_4643:'let b=0;if(r>6){b+=10;if(r>8)b+=15}B("bBaseAtk",[10+b]);',card_4644:'let b=0;if(r>6){b+=10;if(r>8)b+=15}B("bMdef",[5+b]);',card_4645:'let b=0;if(r>6){b+=300;if(r>8)b+=400}B("bMaxHP",[300+b]);',
+ card_4646:'B("bMaxHPrate",[8]);B("bMaxSPrate",[4]);',card_4647:'B("bHPGainValue",[300]);',card_4648:'B("bAutoSpellWhenHit",["SM_PROVOKE",10,500]);',card_4649:'B("bCritical",[100]);',card_4650:'B("bVit",[3]);B("bAddEffWhenHit",["Eff_Stun",10000,"ATF_MAGIC"]);',card_4651:'B("bMaxHP",[10000]);B("bAgi",[-10]);',
+ i15141:'B("bMaxHP",[r>=9?1500:r>=7?900:500]);B("bMaxSP",[-100]);',i22075:'B("bMaxHP",[r>=9?1300:r>=7?700:300]);B("bMaxSP",[-50]);',i20779:'B("bMaxHP",[r>=9?1300:r>=7?700:300]);B("bMaxSP",[-50]);',i19033:'B("bMaxHP",[1000+(r>=9?1000:r>=7?400:0)]);'});
 function cardFn(k){if(!(k in _cfn)){const A=['B','r','st','bc','bj','isEq','wv','gsl','jl','bl','up','wlv','grf','grd','ggr'];try{_cfn[k]=CARDJS[k]!=null?new Function(...A,rsJS(CARDJS[k])):null}catch(e){try{_cfn[k]=new Function(...A,RS_PRE+rsJS(rsFix(CARDJS[k])))}catch(e2){_cfn[k]=null}}}return _cfn[k]}
 const WVIEW={dagger:'W_DAGGER',sword:'W_1HSWORD',two:'W_2HSWORD',spear:'W_1HSPEAR',mace:'W_MACE',staff:'W_STAFF',bow:'W_BOW',knuckle:'W_KNUCKLE',katar:'W_KATAR',axe:'W_1HAXE',book:'W_BOOK',whip:'W_WHIP',instrument:'W_MUSICAL',gun:'W_REVOLVER',huuma:'W_HUUMA'};
 function cardCtx(ch,r,g){ch=ch||S;const c=chain(ch.job);const st={};for(const s of STN)st[s]=ch.st[s];
@@ -5887,12 +5924,14 @@ function enInfo(k){const I=EN_IT[baseOf(k)];if(!I)return null;const N=EN_NPC[I.n
 function enProb(info,st){const {TP,PP,B,p}=info;const useB=!(TP[p]||[]).includes(st)&&B&&(B.pool[p]||[]).includes(st);const a=(useB?B.p[p]:PP[p])||[1,0,0];return{ok:a[0],er:a[1],ds:a[2],no:Math.max(0,1-a[0]-a[1]-a[2])}}
 function enTargets(){return Object.keys(S.inv).filter(k=>S.inv[k]>0&&ITEMS[k]&&ITEMS[k].t==='eq'&&EN_IT[baseOf(k)])}
 function enCheck(k,st){const f=enInfo(k);if(!f)return'這件裝備不能附魔';if(!(S.inv[k]>0))return'背包裡沒有這件裝備';if(f.full)return'這件裝備的附魔洞已經滿了';
+  if(f.N.rnd){if(qHave(f.N.rnd[0])<f.N.rnd[1])return`${ITEMS[f.N.rnd[0]].n} 不夠（需要 ${f.N.rnd[1]}，背包＋倉庫有 ${qHave(f.N.rnd[0])}）`;return''}
   if(!st)return'請選擇附魔石';if(!f.pool.includes(st))return`${enName(st)} 不能鑲在這一洞`;if(f.N.direct){const c=f.N.coin[f.p];if((S.inv.en_bcoin||0)<c)return`Booster 硬幣不夠（需要 ${c}，有 ${S.inv.en_bcoin||0}；倉庫的要先領出來）`}else if(!(S.inv[st]>0))return`背包沒有 ${enName(st)}（倉庫的要先領出來）`;
   if(S.zeny<enCost(f))return'Zeny 不夠';return''}
 const enCost=f=>f.N.cost*(f.I.c||1);
 const enWipe=f=>f.N.wipe==='always'||(f.N.wipe==='first'&&!f.cur.length);
 function enSwap(k,nk){useI(k,1);if(!S.inv[k])delete S.inv[k];if(nk)S.inv[nk]=(S.inv[nk]||0)+1}
 function enDo(k,st,prot){const err=enCheck(k,st);if(err){toast(err);return}const f=enInfo(k);
+  if(f.N.rnd){st=pick(f.pool);ROOT.stor=ROOT.stor||{};qTake(f.N.rnd[0],f.N.rnd[1]);const nk=mkKey(baseOf(k),cardsOf(k),refineOf(k),[...f.cur,st],gradeOf(k),roOf(k));enSwap(k,nk);log('lvl',`用 ${f.N.rnd[1]} 顆${ITEMS[f.N.rnd[0]].n}附魔：抽到「${enName(st)}」（${enEff(st)}）！${ITEMS[nk].n}`);toast(`附魔：${enName(st)}`);return}
   const pr=enProb(f,st),n0=ITEMS[k].n,N=f.N,cz=enCost(f);if(pr.ok>=1)prot=false;
   if(prot&&!(S.inv.en_prot>0)){toast('背包沒有附魔保護卷');return}if(cz){S.zeny-=cz;zOut('附魔',cz)}const ui=N.direct?['en_bcoin',N.coin[f.p]]:[st,1];useI(ui[0],ui[1]);if(!S.inv[ui[0]])delete S.inv[ui[0]];
   if(prot){useI('en_prot',1);if(!S.inv.en_prot)delete S.inv.en_prot}
@@ -5948,16 +5987,16 @@ function enchantBox(){const list=enTargets();if(!list.includes(EN_UI.item))EN_UI
   const npcs=Object.values(EN_NPC).map(N=>`<div class="note"><b>${N.n}</b>（${N.town}）：${N.note}</div>`).join('');
   const npcList=`<details><summary class="note">附魔師與規則</summary>${npcs}</details>`;
   if(!list.length)return box('裝備附魔',`<div class="note">背包裡沒有可以附魔的裝備。附魔石由 Lv ${EN_MINLV} 以上的怪物掉落；放在倉庫的附魔石要先領到背包才能用。</div>${npcList}`);
-  const f=enInfo(k),N=f.N,cz=enCost(f),has=N.direct?f.pool:f.pool.filter(x=>S.inv[x]>0),poor=N.direct?!f.full&&(S.inv.en_bcoin||0)<N.coin[f.p]:cz&&S.zeny<cz;
+  const f=enInfo(k),N=f.N,cz=enCost(f),has=N.direct?f.pool:f.pool.filter(x=>S.inv[x]>0),poor=N.rnd?!f.full&&qHave(N.rnd[0])<N.rnd[1]:N.direct?!f.full&&(S.inv.en_bcoin||0)<N.coin[f.p]:cz&&S.zeny<cz;
   const odds=f.full?'':(()=>{const sets=new Map();for(const x of f.pool){const pr=enProb(f,x);sets.set(pr.ok+'|'+pr.er+'|'+pr.ds,pr)}return [...sets.values()].map(enOdds).join('<br>')})();
   return box('裝備附魔',`<div class="row"><select id="enItem" style="max-width:100%">${list.map(x=>`<option value="${esc(x)}" ${x===k?'selected':''}>${esc(ITEMS[x].n)}（${S.inv[x]}）</option>`).join('')}</select></div>
     <div class="note">可裝備職業：${esc(eqJobTxt(ITEMS[k]))}</div>
-    <div class="note">附魔師：<b>${N.n}</b>（${N.town}）・費用 ${N.direct?`Booster 硬幣（第 4 洞 ${N.coin[4]}、第 3 洞 ${N.coin[3]}；有 ${S.inv.en_bcoin||0}）`:`${cz?fmt(cz)+'z＋':''}附魔石 1`}・保護卷 ${S.inv.en_prot||0} 張</div>
+    <div class="note">附魔師：<b>${N.n}</b>（${N.town}）・費用 ${N.rnd?`${ITEMS[N.rnd[0]].n} ${N.rnd[1]} 顆（有 ${qHave(N.rnd[0])}）`:N.direct?`Booster 硬幣（第 4 洞 ${N.coin[4]}、第 3 洞 ${N.coin[3]}；有 ${S.inv.en_bcoin||0}）`:`${cz?fmt(cz)+'z＋':''}附魔石 1`}・保護卷 ${S.inv.en_prot||0} 張</div>
     <div class="note">附魔洞：${f.pos.map((p,i)=>`第 ${p} 洞${N.over?(f.cur[0]?`〈${enName(f.cur[0])}〉`:'（空）'):f.cur[i]?`〈${enName(f.cur[i])}〉`:i===f.idx?'（下一個）':'（空）'}`).join('・')}${f.B?'<br><span class="good">精煉 +9 以上：多開放一種類型的附魔石</span>':''}${f.T.rp?`<br><span class="note">能用的附魔石依精煉值決定${f.rup!=null?`（精煉到 +${f.rup} 會換成更好的一組）`:'（已是最高一組）'}</span>`:''}</div>
     ${f.full?`<div class="note">附魔洞已經滿了。</div>`:`<div class="note">第 ${f.p} 洞：${odds}</div>
-    <div class="note">${N.direct?'直接選要附的效果（一定成功，不用附魔石）：':'點一下背包裡的附魔石開始附魔：'}</div>
-    <div class="btns" style="flex-wrap:wrap">${has.length?has.map(x=>`<button type="button" class="sm" data-a="enc" data-k="${esc(k)}" data-st="${x}" ${poor?'disabled':''}>${esc(enName(x))}${N.direct?'':` ×${S.inv[x]}`}</button>`).join(''):'<span class="note">背包沒有能鑲在這一洞的附魔石（倉庫的要先領出來）。</span>'}</div>
-    ${poor?`<div class="note bad">${N.direct?`Booster 硬幣不夠（需要 ${N.coin[f.p]}）`:'Zeny 不夠'}</div>`:''}
+    ${N.rnd?`<div class="btns"><button type="button" class="sm pri" data-a="enc" data-k="${esc(k)}" data-st="" ${poor?'disabled':''}>隨機附魔（${N.rnd[1]} 顆${ITEMS[N.rnd[0]].n}）</button></div>`:`<div class="note">${N.direct?'直接選要附的效果（一定成功，不用附魔石）：':'點一下背包裡的附魔石開始附魔：'}</div>
+    <div class="btns" style="flex-wrap:wrap">${has.length?has.map(x=>`<button type="button" class="sm" data-a="enc" data-k="${esc(k)}" data-st="${x}" ${poor?'disabled':''}>${esc(enName(x))}${N.direct?'':` ×${S.inv[x]}`}</button>`).join(''):'<span class="note">背包沒有能鑲在這一洞的附魔石（倉庫的要先領出來）。</span>'}</div>`}
+    ${poor?`<div class="note bad">${N.rnd?`${ITEMS[N.rnd[0]].n} 不夠（需要 ${N.rnd[1]}）`:N.direct?`Booster 硬幣不夠（需要 ${N.coin[f.p]}）`:'Zeny 不夠'}</div>`:''}
     <details><summary class="note">這一洞可用的附魔石與效果（${f.pool.length} 種）</summary><div class="note">${f.pool.map(x=>`・<b>${esc(enName(x))}</b>（${EN_TIER[EN_ST[x].t]}${N.direct?'':S.inv[x]?`・有 ${S.inv[x]}`:''}）：${esc(enEff(x))}`).join('<br>')}</div></details>`}
     ${enResetable(f)?`<div class="row"><button type="button" class="sm" data-a="enrs" data-k="${esc(k)}">清除全部附魔（${N.resetOpt?`${fmt(N.resetOpt[0][0])}～${fmt(N.resetOpt[N.resetOpt.length-1][0])}z`:N.resetItem?`${ITEMS[N.resetItem].n} 1，有 ${S.inv[N.resetItem]||0}`:fmt(N.reset)+'z'}）</button></div>`:''}${npcList}`)}
 function enXCard(){const F=fun();const mine=Object.keys(EN_ST).filter(x=>S.inv[x]>0&&!EN_ST[x].nd);if(!mine.includes(EN_UI.xf))EN_UI.xf=mine[0]||'';const f=EN_UI.xf;
@@ -6788,7 +6827,7 @@ shop(){
     <div class="row"><button type="button" data-a="resetsk" ${kp?'':'disabled'}>${armed==='rsk'?'<span class="bad">再按一次確認重置技能點</span>':'重置技能點'+payNote(rc)}</button><span class="note">技能全部忘掉，退回 ${kp} 點（${S.job==='novice'?'任務技能保留':'初心者基本技能和任務技能保留'}）</span></div>
     ${C().alloc.on?'<div class="note"><span class="bad">注意：</span>目前「掛機設定 → 自動配點」是開著的，重置屬性點時會順便幫你關掉，不然升級又會被自動點掉。</div>':''}`})()))},
 craft(){return refineBox()+`<div style="height:10px"></div>`+gradeBox()+`<div style="height:10px"></div>`+npcBox()+`<div style="height:10px"></div>`+isgBox()+`<div style="height:10px"></div>`+varmBox()+`<div style="height:10px"></div>`+thBox()+`<div style="height:10px"></div>`+mocBox()+`<div style="height:10px"></div>`+einBox()+`<div style="height:10px"></div>`+yorBox()+`<div style="height:10px"></div>`+dimBox()+`<div style="height:10px"></div>`+fourBox()+`<div style="height:10px"></div>`+riteBox()+`<div style="height:10px"></div>`+roBox()+`<div style="height:10px"></div>`+godBox()+`<div style="height:10px"></div>`+qBox()},
-ench(){return enchantBox()+`<div style="height:10px"></div>`+socketBox()},
+ench(){return enchantBox()+ifsBox()+`<div style="height:10px"></div>`+socketBox()},
 stor(){const rows=Object.entries(ROOT.stor).filter(([,n])=>n>0);const inv=Object.entries(S.inv).filter(([,n])=>n>0);
   return box('倉庫的錢',`<div class="row"><span>倉庫 <b>${fmt(ROOT.storZ||0)}</b> z</span><span>身上 <b>${fmt(S.zeny)}</b> z</span></div>
    <div class="row"><input type="number" id="zAmt" inputmode="numeric" min="1" placeholder="金額" style="width:9em"><button type="button" class="sm pri" data-a="zdep">存入</button><button type="button" class="sm" data-a="zwd">取出</button></div>
@@ -7444,6 +7483,7 @@ panel.addEventListener('click',e=>{
   case'equipL':{const it=ITEMS[k];if(!it||!(S.inv[k]>0)||!(job2(S.job)==='assassin'||S.job==='kagerou'||S.job==='oboro')||W()&&W().two){if(W()&&W().two)toast('右手是雙手武器（例如拳刃）時不能雙手拿');break}const old=S.eq.shield;S.inv[k]--;if(!S.inv[k])delete S.inv[k];if(old)S.inv[old]=(S.inv[old]||0)+1;S.eq.shield=k;log('sys',`左手裝上 ${it.n}。`)}break;
   case'petfeed':petFeed(false);break;
   case'petevo':petEvo(+k);break;
+  case'ifsbuy':ifsBuy(k);break;
   case'merctab':ui.mercT=k;break;
   case'merchire':{const [ty,g]=k.split(':');mercHire(ty,+g)}break;
   case'mercfire':if(armed==='mfire'){mercEnd('fire')}else{armed='mfire';keepArm=true}break;
@@ -7483,7 +7523,7 @@ panel.addEventListener('click',e=>{
     if(risky&&armed!=='brf'+k){armed='brf'+k;keepArm=true;toast('目標超過安全值，失敗會碎掉，再按一次確認');break}batchRefine(k,cnt,to)}break;
   case'refine':{const it=ITEMS[(k.startsWith('eq:')?S.eq[k.slice(3)]:k.slice(4))];const tb=it&&refRow(k.startsWith('eq:')?S.eq[k.slice(3)]:k.slice(4));const r=it?it.refine||0:0;
     if(tb&&r<10&&tb[r][6]&&armed!=='rf'+k){armed='rf'+k;keepArm=true;break}doRefine(k)}break;
-  case'enc':rr=false;enAsk(k,b.dataset.st);break;
+  case'enc':{rr=false;const f0=enInfo(k);if(f0&&f0.N.rnd){enDo(k,'');rr=true;break}enAsk(k,b.dataset.st)}break;
   case'enrs':rr=false;enResetAsk(k);break;
   case'sock':rr=false;skAsk(k);break;
   case'enx':rr=false;enX(EN_UI.xf,EN_UI.xt);renderTab();break;
