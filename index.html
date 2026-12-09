@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612091419";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612091444";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -547,17 +547,17 @@ const EN_NPC={
  il:{n:'幻影附魔師',town:'普隆德拉',cost:100000,resetOpt:[[100000,.5],[200000,.6],[300000,.7],[400000,.8],[500000,.9]],note:'官方：Lv1～3 的幻影武器和幻影防具（Lv4 幻影武器不能附魔），用幻影之石附第 4、3 洞，不會失敗。這裡改成 10 萬 Z＋1 顆附魔石。清除附魔可以選 10～50 萬 Z，成功率 50～90%，失敗裝備消失（可用保護卷）。'},
  boost:{n:'Booster 附魔師',town:'普隆德拉',cost:0,coin:{4:80,3:180},direct:1,note:'官方：Booster 武器（三轉各職業的 Booster 系列）用 Booster 硬幣直接指定附魔，一定成功，不用附魔石。第 4 洞 80 枚，可選銳利5、命中5、攻擊延遲5、詠唱5；第 3 洞 180 枚，可選近戰專家5、神射手5、魔法專家5。官方不能清除。Booster 硬幣由 MVP 掉落（1%）。'},
  res:{n:'遺物研究員',town:'摩拉',cost:100000,reset:100000,note:'官方：烏魯、費歐茲、沙巴赫、納福、天使／惡魔羽翼套裝與Ⅱ代武器，每次 10 萬 Z 附一洞（第 4→3→2 洞，飾品只有 2 洞）。第 1 洞一定成功；第 2 洞失敗會洗掉前面的附魔；第 3 洞失敗可能洗掉附魔或裝備消失。精煉 +9 以上可以多用一種類型的附魔石。可以花 10 萬 Z 清除全部附魔（附魔石不退）。'}};
-/* v404：無限空間的無限卡片、破裂的魔法石、無限裝備兌換與附魔（rAthena InfiniteSpace_merchants：50 顆換裝備，20 顆附魔第 4、3 洞，先選類型再隨機） */
+/* v404：無限空間的無限卡片、破碎的魔法石、無限裝備兌換與附魔（rAthena InfiniteSpace_merchants：50 顆換裝備，20 顆附魔第 4、3 洞，先選類型再隨機） */
 {const add=(k,o)=>{if(!GD.items[k])GD.items[k]=o};
- add('i6905',{n:'破裂的魔法石',w:0.2,sell:0,t:'etc',d:'散發微弱魔力的碎石。\n無限空間的守護者一定會掉。\n可以拿去換無限裝備（50 顆），或在附魔分頁替無限裝備附魔（每次 20 顆）。'});
- const W=(n,wc,atk,matk,two,jobs,d)=>({n,w:50,sell:0,t:'eq',slot:'weapon',slots:1,wc,atk,matk:matk||0,wl:4,two:two?1:0,jobs,lv:100,j3:1,d:d||'擁有微妙力量的武器，感覺部分能力值似乎被封印了。\n可以在附魔分頁用破裂的魔法石附魔。',src:'破裂的魔法石兌換'});
- add('i1994',W('無限鞭子','whip',150,0,0,['dancer']));add('i28703',W('無限短劍','dagger',125,100,0,['knight','wizard','hunter','smith','assassin','crusader','sage','bard','dancer','rogue','alchemist','ninja','soul_linker','super_novice']));
- add('i28105',W('無限雙手斧','axe',265,0,1,['knight','crusader','smith','alchemist']));add('i18128',W('無限弓','bow',160,0,1,['hunter','bard','dancer','rogue']));
- const A=(n,slot,def,w,d)=>({n,w,sell:0,t:'eq',slot,slots:1,def,lv:100,d:d+'\n可以在附魔分頁用破裂的魔法石附魔。',src:'破裂的魔法石兌換'});
- add('i15141',A('次元裂縫古代鎧甲','armor',30,50,'MaxSP -100\nMaxHP +500，精煉 +7 以上 +900，+9 以上 +1500'));
- add('i22075',A('次元裂縫鞋','shoes',12,25,'MaxSP -50\nMaxHP +300，精煉 +7 以上 +700，+9 以上 +1300'));
- add('i20779',A('次元裂縫斗篷','garment',16,50,'MaxSP -50\nMaxHP +300，精煉 +7 以上 +700，+9 以上 +1300'));
- add('i19033',A('古代次元裂縫頭飾','head',2,20,'MaxHP +1000，精煉 +7 以上再 +400，+9 以上再 +1000'));
+ add('i6905',{n:'破碎的魔法石',w:0.2,sell:0,t:'etc',d:'散發微弱魔力的碎石。\n無限空間的守護者一定會掉。\n可以拿去換無限裝備（50 顆），或在附魔分頁替無限裝備附魔（每次 20 顆）。'});
+ const W=(n,wc,atk,matk,two,jobs,d)=>({n,w:50,sell:0,t:'eq',slot:'weapon',slots:1,wc,atk,matk:matk||0,wl:4,two:two?1:0,jobs,lv:100,j3:1,d:d||'擁有微妙力量的武器，感覺部分能力值似乎被封印了。\n可以在附魔分頁用破碎的魔法石附魔。',src:'破碎的魔法石兌換'});
+ add('i1994',W('無限皮鞭','whip',150,0,0,['dancer']));add('i28703',W('無限短劍','dagger',125,100,0,['knight','wizard','hunter','smith','assassin','crusader','sage','bard','dancer','rogue','alchemist','ninja','soul_linker','super_novice']));
+ add('i28105',W('無限戰斧','axe',265,0,1,['knight','crusader','smith','alchemist']));add('i18128',W('無限弓','bow',160,0,1,['hunter','bard','dancer','rogue']));
+ const A=(n,slot,def,w,d)=>({n,w,sell:0,t:'eq',slot,slots:1,def,lv:100,d:d+'\n可以在附魔分頁用破碎的魔法石附魔。',src:'破碎的魔法石兌換'});
+ add('i15141',A('龜裂的古代鎧甲','armor',30,50,'MaxSP -100\nMaxHP +500，精煉 +7 以上 +900，+9 以上 +1500'));
+ add('i22075',A('龜裂的長靴','shoes',12,25,'MaxSP -50\nMaxHP +300，精煉 +7 以上 +700，+9 以上 +1300'));
+ add('i20779',A('龜裂的斗篷','garment',16,50,'MaxSP -50\nMaxHP +300，精煉 +7 以上 +700，+9 以上 +1300'));
+ add('i19033',A('龜裂的古代飾品','head',2,20,'MaxHP +1000，精煉 +7 以上再 +400，+9 以上再 +1000'));
  const CD=[[4642,3421,'shoes','完全迴避 +2，精煉 +7 以上再 +2、+9 以上再 +3'],[4643,3422,'shoes','ATK +10，精煉 +7 以上再 +10、+9 以上再 +15'],[4644,3423,'shoes','MDEF +5，精煉 +7 以上再 +10、+9 以上再 +15'],[4645,3424,'shoes','MaxHP +300，精煉 +7 以上再 +300、+9 以上再 +400'],
   [4646,3425,'garment','MaxHP +8%、MaxSP +4%'],[4647,3427,'acc','物理攻擊打倒怪物時回復 HP 300'],[4648,3426,'shoes','被物理攻擊時 50% 機率自動施放 Lv 10 挑釁'],[4649,3428,'weapon','CRI +100'],[4650,3429,'head','VIT +3\n魔法攻擊時 100% 讓目標暈眩'],[4651,3430,'armor','MaxHP +10000、AGI -10']];
  for(const [c,m,ct,d] of CD){const k='card_'+c;add(k,{n:(GD.mobs[m]?GD.mobs[m].n:'無限')+'卡片',w:1,sell:10,t:'card',ctype:ct,eff:{},d:d+'\n來源：無限空間（0.01%）'});if(MON[m]&&!MON[m].drops.some(x=>x[0]===k))MON[m].drops.push([k,0.01])}
@@ -573,12 +573,12 @@ const EN_NPC={
  EN_TY.ifsW={pos:[4,3],pool:{4:P4w,3:[...FS,...SPL,...EA].map(x=>'en'+x)},p:{4:[1,0,0],3:[1,0,0]}};
  EN_TY.ifsA={pos:[4,3],pool:{4:P4a,3:['en4795','en4796','en4797','en4870','en4871','en4800']},p:{4:[1,0,0],3:[1,0,0]}};
  EN_TY.ifsG={pos:[4,3],pool:{4:P4a,3:['en4861','en4862','en4867','en4868','en4900']},p:{4:[1,0,0],3:[1,0,0]}};
- EN_NPC.ifs={n:'神器強化師',town:'發樂斯燈塔',cost:0,rnd:['i6905',20],resetMat:['i6905',30],rb:.3,note:'官方：無限系列武器、次元裂縫系列防具，用破裂的魔法石在第 4、3 洞附魔（第 4 洞六圍、第 3 洞依部位是鬥志／魔力／神射手、HP／SP 或 MaxHP%），每次 20 顆，一定成功，效果隨機。這裡照官方：不用附魔石，按「隨機附魔」直接抽一個。清除附魔要 30 顆，官方有 30% 機率裝備損壞消失（精煉和卡片會保留；可用保護卷）。'};
+ EN_NPC.ifs={n:'神器強化師',town:'發樂斯燈塔',cost:0,rnd:['i6905',20],resetMat:['i6905',30],rb:.3,note:'官方：無限系列武器、龜裂系列防具，用破碎的魔法石在第 4、3 洞附魔（第 4 洞六圍、第 3 洞依部位是鬥志／魔力／神射手、HP／SP 或 MaxHP%），每次 20 顆，一定成功，效果隨機。這裡照官方：不用附魔石，按「隨機附魔」直接抽一個。清除附魔要 30 顆，官方有 30% 機率裝備損壞消失（精煉和卡片會保留；可用保護卷）。'};
  for(const k of ['i1994','i1938','i13323','i13126','i28703','i2024','i16038','i21014','i28105','i18128'])EN_IT[k]={n:'ifs',t:'ifsW'};
  EN_IT.i15141={n:'ifs',t:'ifsA'};EN_IT.i22075={n:'ifs',t:'ifsA'};EN_IT.i20779={n:'ifs',t:'ifsG'};EN_IT.i19033={n:'ifs',t:'ifsG'};}
 const IFSX=['i1994','i1938','i13323','i13126','i28703','i2024','i16038','i21014','i28105','i18128','i15141','i22075','i20779','i19033'];
-function ifsBuy(k){if(!IFSX.includes(k)||!ITEMS[k])return;if(qHave('i6905')<50){toast('破裂的魔法石不夠（要 50 顆）');return}ROOT.stor=ROOT.stor||{};qTake('i6905',50);addItem(k,1);log('drop',`用 50 顆破裂的魔法石換到 ${ITEMS[k].n}。`);toast(`換到 ${ITEMS[k].n}`);dirty=true}
-function ifsBox(){const h=qHave('i6905');return `<div style="height:10px"></div>`+box('無限裝備兌換（神器鑑定師）',`<div class="note">官方：發樂斯燈塔的神器鑑定師，用 <b>破裂的魔法石 50 顆</b>換一件無限裝備（Lv 100、1 洞）。破裂的魔法石由無限空間的守護者掉落（每隻 1 顆）。目前有 <b>${fmt(h)}</b> 顆（背包＋倉庫）。換到的裝備可以在上面「裝備附魔」用魔法石附魔。</div>
+function ifsBuy(k){if(!IFSX.includes(k)||!ITEMS[k])return;if(qHave('i6905')<50){toast('破碎的魔法石不夠（要 50 顆）');return}ROOT.stor=ROOT.stor||{};qTake('i6905',50);addItem(k,1);log('drop',`用 50 顆破碎的魔法石換到 ${ITEMS[k].n}。`);toast(`換到 ${ITEMS[k].n}`);dirty=true}
+function ifsBox(){const h=qHave('i6905');return `<div style="height:10px"></div>`+box('無限裝備兌換（文物鑑定師）',`<div class="note">官方：發樂斯燈塔的文物鑑定師，用 <b>破碎的魔法石 50 顆</b>換一件無限裝備（Lv 100、1 洞）。破碎的魔法石由無限空間的守護者掉落（每隻 1 顆）。目前有 <b>${fmt(h)}</b> 顆（背包＋倉庫）。換到的裝備可以在上面「裝備附魔」用魔法石附魔。</div>
   <div class="tw"><table><tbody>${IFSX.filter(k=>ITEMS[k]).map(k=>{const it=ITEMS[k];return `<tr><td><b>${esc(it.n)}</b><div class="note">${it.slot==='weapon'?`ATK ${it.atk}${it.matk?`・MATK ${it.matk}`:''}`:`DEF ${it.def}`}・${esc(eqJobTxt(it))}</div></td><td class="r"><button type="button" class="sm" data-a="ifsbuy" data-k="${k}" ${h>=50?'':'disabled'}>換</button></td></tr>`}).join('')}</tbody></table></div>`)}
 function enWhere(st){const ns=new Set();for(const b in EN_IT){const I=EN_IT[b],T=EN_TY[I.t],N=EN_NPC[I.n];if(!T||!N)continue;const pools=[T.pool||{},...(T.rp||[]).map(x=>x[1])];if(I.b&&EN_TY[I.b])pools.push(EN_TY[I.b].pool);if(pools.some(p=>Object.values(p).some(l=>l.includes(st))))ns.add(N.n)}return ns.size?[...ns].join('、')+' 的裝備（詳細看各附魔師）':'—'}
 for(const k in EN_ST){const s=EN_ST[k];BASE[k]={n:`附魔石 ${s.n}`,sn:s.n,w:1,sell:0,t:'etc',en:s.t,d:`${EN_TIER[s.t]}級附魔石：${s.n}\n【效果】${s.e}\n【可鑲在】${enWhere(k)}\n${s.nd?'只能用 Booster 硬幣在 Booster 附魔師直接附上，不會掉落、也不能交換。':'可以存進倉庫給其他角色用；要附魔時須放在背包，到「附魔」分頁的附魔師鑲進裝備。娛樂場可以用遊樂幣換成同等級的其他附魔石。'}`}}
