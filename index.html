@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612112059";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612112103";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -693,9 +693,9 @@ const PACKF=USEFIX.PACK,BUFFI={};
  const BX=[['cbx18000','加農砲彈彈藥箱'],['cbx18003','念加農砲彈彈藥箱'],['cbx18001','聖加農砲彈彈藥箱'],['cbx18002','暗加農砲彈彈藥箱'],['cbx18004','鐵加農砲彈彈藥箱']];
  CB.forEach(([k,n,atk,ele,buy],i)=>{GD.items[k]={n,w:0.1,sell:Math.floor(buy/4),t:'cannon',atk,ele,buy,d:`使用加農砲技能的砲彈（機械工匠的加農砲、基因學者的手推車加農砲）。\n施放時消耗 1 顆，技能變成${ele}屬性，並追加砲彈攻擊力 ${atk}。\n系列：砲彈　攻擊：${atk}　屬性：${ele}\n在各城鎮武器店的魔導戰甲商人購買。`};
   const [bk,bn]=BX[i];GD.items[bk]={n:bn,w:25,t:'etc',buy:buy*500,sell:Math.floor(buy*500/4),pack:1,d:`打開後得到 ${n} ×500。`};PACKF[bk]=[[k,500]]});
- GD.items.madobox={n:'魔導戰甲應急箱(機甲兵)',w:10,t:'etc',buy:10000,sell:2500,d:'魔導戰甲沒了的時候（例如自我摧毀後）自動使用，馬上重新騎上魔導戰甲。\n冷卻時間 3 分鐘：用過後 3 分鐘內不會再用這個（身上有「應急箱改」會改用改版）。\n限機械工匠。在各城鎮武器店的魔導戰甲商人購買。'};
- GD.items.madobox2={n:'魔導戰甲應急箱改(機甲兵)',w:10,t:'etc',buy:10000,sell:2500,d:'魔導戰甲沒了的時候（例如自我摧毀後）自動使用，馬上重新騎上魔導戰甲。\n沒有冷卻時間（台版 2026 年 3 月追加；官方價錢查不到，先訂跟基本版一樣）。\n兩種都有時先用這個。\n限機械工匠。在各城鎮武器店的魔導戰甲商人購買。'};
- const L=[...CB.map(r=>r[0]),...BX.map(r=>r[0]),'madobox','madobox2'];
+ GD.items.i23277={n:'魔導戰甲應急箱(機甲兵)',w:30,lv:100,t:'etc',buy:10000,sell:2500,d:'魔導戰甲沒了的時候（例如自我摧毀後）自動使用，馬上重新騎上魔導戰甲。\n冷卻時間 3 分鐘：用過後 3 分鐘內不會再用這個（身上有「應急箱改」會改用改版）。\n要求等級 100，要學會魔導機甲執照。在各城鎮武器店的魔導戰甲商人購買。'};
+ GD.items.i106586={n:'魔導戰甲應急箱改(機甲兵)',w:30,lv:100,t:'etc',buy:10000,sell:2500,d:'魔導戰甲沒了的時候（例如自我摧毀後）自動使用，馬上重新騎上魔導戰甲。\n沒有冷卻時間（台版 2026 年 3 月追加；官方價錢查不到，先訂跟基本版一樣）。\n兩種都有時先用這個。\n要求等級 100，要學會魔導機甲執照。在各城鎮武器店的魔導戰甲商人購買。'};
+ const L=[...CB.map(r=>r[0]),...BX.map(r=>r[0]),'i23277','i106586'];
  for(const T of GD.towns){T.s.weapon=T.s.weapon||[];for(const k of L)if(!T.s.weapon.includes(k))T.s.weapon.push(k)}
  for(const k of L)if(!GD.shop.tool.includes(k))GD.shop.tool.push(k);}
 /* v347：NPC 商店照官方（rAthena 商店資料）補上漏掉的商品；水果補 SP */
@@ -2883,8 +2883,8 @@ const songRaw=c=>{for(const id of (SKBY[c]||[])){const b=S.buffs[id];if(b&&b.unt
 const SLC=c=>{const ids=SKBY[c];if(!ids)return 0;let v=0;for(let i=0;i<ids.length;i++){const x=SL(ids[i]);if(x>v)v=x}return v};
 const cartW=()=>Object.entries(S.cart||{}).reduce((s,[k,n])=>s+(ITEMS[k]?ITEMS[k].w*n:0),0);
 const shuriPick=()=>{const ok=k=>ITEMS[k]&&ITEMS[k].t==='shuri'&&(S.inv[k]||0)>0&&S.lv>=(ITEMS[k].lv||1);const pf=C().shuri;if(pf&&ok(pf))return pf;let b=null;for(const k in S.inv)if(ok(k)&&(!b||ITEMS[k].atk>ITEMS[b].atk))b=k;return b||pf||'i13250'};
-function madoBox(){const k=(S.inv.madobox2||0)>0?'madobox2':(S.inv.madobox||0)>0&&!(S.madoCd>S.clock)?'madobox':null;if(!k)return false;
-  useI(k,1);if(!S.inv[k])delete S.inv[k];if(k==='madobox')S.madoCd=S.clock+180000;S.madoOff=0;EBV++;log('sys',`使用 ${ITEMS[k].n}，重新騎上魔導戰甲${k==='madobox'?'（3 分鐘內不能再用基本版）':''}。`);return true}
+function madoBox(){if(S.lv<100)return false;const k=(S.inv.i106586||0)>0?'i106586':(S.inv.i23277||0)>0&&!(S.madoCd>S.clock)?'i23277':null;if(!k)return false;
+  useI(k,1);if(!S.inv[k])delete S.inv[k];if(k==='i23277')S.madoCd=S.clock+180000;S.madoOff=0;EBV++;log('sys',`使用 ${ITEMS[k].n}，重新騎上魔導戰甲${k==='i23277'?'（3 分鐘內不能再用基本版）':''}。`);return true}
 const cannonPick=()=>{const ok=k=>ITEMS[k]&&ITEMS[k].t==='cannon'&&(S.inv[k]||0)>0;const pf=C().cannon;if(pf&&ok(pf))return pf;let b=null;for(const k in S.inv)if(ok(k)&&(!b||ITEMS[k].atk>ITEMS[b].atk))b=k;return b||pf||'i18000'};
 {for(const c of ['NC_ARMSCANNON','GN_CARTCANNON'])for(const id of SKBY[c]||[]){const s0=SK[id];if(!s0)continue;Object.defineProperty(s0,'ele',{get:()=>(ITEMS[cannonPick()]||{}).ele,configurable:true});
   const f0=s0.flat;s0.flat=(L,d)=>(f0?f0(L,d):0)+((ITEMS[cannonPick()]||{}).atk||0);const fd0=s0.fd;if(fd0)s0.fd=L=>fd0(L)+'；消耗加農砲彈 1（砲彈的屬性、攻擊力會加進去）'}
@@ -2946,6 +2946,7 @@ function normalize(c){for(const k of ['cg_longingfreedom','cg_longingfreedom_t_d
   if(c.sk&&c.sk.sa_landprotector&&c.cfg&&c.cfg.buffs&&!c.cfg.buffs.sa_landprotector)c.cfg.buffs.sa_landprotector={on:true,lv:c.sk.sa_landprotector,early:0,spMin:0};/* 地元素領域從被動改成可施放：已學會的賢者自動加進輔助清單 */
   c.eq=Object.assign({weapon:null,shield:null,armor:null,head:null,headm:null,headl:null,garment:null,shoes:null,acc1:null,acc2:null},c.eq);for(const k in c.eq)if(c.eq[k]&&!ITEMS[c.eq[k]])c.eq[k]=null;
   if(c.eq.head){const h=hlOf(c.eq.head);if(h[0]!=='u'){const t=HSL[h[0]];if(!c.eq[t]){c.eq[t]=c.eq.head;c.eq.head=null}}}
+  for(const [o,n] of [['madobox','i23277'],['madobox2','i106586']]){for(const B of [c.inv,c.storage,c.cart])if(B&&B[o]){B[n]=(B[n]||0)+B[o];delete B[o]}if(c.cfg.restock&&c.cfg.restock[o]){c.cfg.restock[n]=c.cfg.restock[o];delete c.cfg.restock[o]}}/* v419：應急箱改用官方道具 ID */
   if(!c.cfg.ihMig){c.cfg.ihMig=1;c.cfg.ih=c.cfg.ih||{};const seen=Object.assign({},(c.stats||{}).items||{},c.inv||{});for(const k in seen){const it=ITEMS[k];if(!it||c.cfg.ih[k]||String(k).includes('|')||it.t==='box'||it.keep)continue;if(['etc','eq','hp','sp'].includes(it.t))c.cfg.ih[k]={pick:true,act:'sell'}}}
   if(!c.cfg.potMig){c.cfg.potMig=1;for(const k of ['yellow_herb','honey','white_herb','royal'])if(!c.cfg.potList.includes(k))c.cfg.potList.push(k);
   if(!c.cfg.spList.includes('blue_herb'))c.cfg.spList.splice(1,0,'blue_herb')}
