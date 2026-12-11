@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612111831";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612111948";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -555,7 +555,8 @@ const EN_NPC={
  if(GD.items.i13201)GD.items.i13201.buy=5;if(GD.items.i13202)GD.items.i13202.buy=5;
  if(!GD.items.i1773)GD.items.i1773={n:'守護精靈箭矢',w:0.1,sell:5,t:'arrow',atk:45,ele:'無',buy:150,d:'搭配小精靈弓時，遠距離物理傷害 +50%。\n在穆拉村的箭矢筒商人購買（遊戲裡放在斐揚）。'};
  if(!GD.items.i1774)GD.items.i1774={n:'終極獵殺箭矢',w:0.1,sell:1,t:'arrow',atk:35,ele:'無',buy:15,d:'搭配獵人之弓時，遠距離物理傷害 +50%。\n在穆拉村的箭矢筒商人購買（遊戲裡放在斐揚）。'};
- const ARW=['arrow','i1770','silver_arrow','fire_arrow','ice_arrow','i1755','i1756'],BUL=['i13200','i13201','i13202','i13215','i13228','i13229','i13230','i13231','i13232','i13216','i13217','i13218','i13219','i13220'];
+ for(const k of ['i1767','i1757','i1762'])if(GD.items[k])GD.items[k].buy=5;
+ const ARW=['arrow','i1770','silver_arrow','fire_arrow','ice_arrow','i1755','i1756','i1767','i1757','i1762'],BUL=['i13200','i13201','i13202','i13215','i13228','i13229','i13230','i13231','i13232','i13216','i13217','i13218','i13219','i13220'];
  const put=(t,list)=>{const T=GD.towns.find(x=>x.n===t);if(!T)return;T.s.weapon=T.s.weapon||[];for(const k of list)if(GD.items[k]&&!T.s.weapon.includes(k))T.s.weapon.push(k)};
  for(const t of ['普隆德拉','依斯魯得','吉芬','艾爾貝塔','斐揚','夢羅克','朱諾','艾音布羅克','里希塔樂鎮'])put(t,ARW);
  for(const t of ['艾音布羅克','普隆德拉','依斯魯得','吉芬','艾爾貝塔'])put(t,BUL);
@@ -678,7 +679,7 @@ const PACKF=USEFIX.PACK,BUFFI={};
  for(const k in USEFIX.BUFF){const it=GD.items[k],b=USEFIX.BUFF[k];if(!it)continue;BUFFI[k]={dur:b.d*1000,eff:b.e,n:it.n}}
  for(const k in PACKF){const it=GD.items[k];if(it)it.pack=1}}
 /* v409：箭矢筒、彈藥桶（500 支／發裝）跟商人直接買，價錢 = 500 × 單價；打開得到 500 個 */
-{const Q=[['i12004','箭矢筒','arrow'],['i12005','鐵箭矢筒','i1770'],['i12009','銀箭矢筒','silver_arrow'],['i12008','火箭矢筒','fire_arrow'],['i12012','水靈箭矢筒','ice_arrow'],['i12010','風靈箭矢筒','i1755'],['i12011','地靈箭矢筒','i1756'],
+{const Q=[['i12004','箭矢筒','arrow'],['i12005','鐵箭矢筒','i1770'],['i12009','銀箭矢筒','silver_arrow'],['i12008','火箭矢筒','fire_arrow'],['i12012','水靈箭矢筒','ice_arrow'],['i12010','風靈箭矢筒','i1755'],['i12011','地靈箭矢筒','i1756'],['i12013','影子箭矢筒','i1767'],['i12014','無形箭矢筒','i1757'],['i12015','鐵鏽箭矢筒','i1762'],
   ['i12575','守護精靈箭矢筒','i1773'],['i12576','終極獵殺箭矢筒','i1774'],
   ['i12149','子彈彈藥桶','i13200'],['i12151','銀色子彈彈藥桶','i13201'],['i12150','紅色子彈彈藥桶','i13202'],['i22744','鐵甲彈彈藥桶','i13215'],['i22745','烈火彈彈藥桶','i13216'],['i22746','冰封彈彈藥桶','i13217'],['i22747','電擊彈彈藥桶','i13218'],['i22748','魔石彈彈藥桶','i13219'],['i22749','淨化彈彈藥桶','i13220'],
   ['i23123','火焰槍彈彈藥桶','i13228'],['i23124','雷擊槍彈彈藥桶','i13229'],['i23125','冰凍槍彈彈藥桶','i13230'],['i23126','毒物槍彈彈藥桶','i13231'],['i23127','暗盲槍彈彈藥桶','i13232']];
