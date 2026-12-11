@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612112116";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612112118";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -694,7 +694,7 @@ const PACKF=USEFIX.PACK,BUFFI={};
  CB.forEach(([k,n,atk,ele,buy],i)=>{GD.items[k]={n,w:0.1,sell:Math.floor(buy/4),t:'cannon',atk,ele,buy,d:`使用加農砲技能的砲彈（機械工匠的加農砲、基因學者的手推車加農砲）。\n施放時消耗 1 顆，技能變成${ele}屬性，並追加砲彈攻擊力 ${atk}。\n系列：砲彈　攻擊：${atk}　屬性：${ele}\n在各城鎮武器店的魔導戰甲商人購買。`};
   const [bk,bn]=BX[i];GD.items[bk]={n:bn,w:25,t:'etc',buy:buy*500,sell:Math.floor(buy*500/4),pack:1,d:`打開後得到 ${n} ×500。`};PACKF[bk]=[[k,500]]});
  GD.items.i23277={n:'魔導戰甲應急箱(機甲兵)',w:30,lv:100,t:'etc',buy:10000,sell:2500,d:'魔導戰甲沒了的時候（例如自我摧毀後）自動使用，馬上重新騎上魔導戰甲。\n冷卻時間 3 分鐘：用過後 3 分鐘內不會再用這個（身上有「應急箱改」會改用改版）。\n要求等級 100，要學會魔導機甲執照。在各城鎮武器店的魔導戰甲商人購買。'};
- GD.items.i106586={n:'魔導戰甲應急箱改(機甲兵)',w:30,lv:100,t:'etc',buy:10000,sell:2500,d:'魔導戰甲沒了的時候（例如自我摧毀後）自動使用，馬上重新騎上魔導戰甲。\n沒有冷卻時間（台版 2026 年 3 月追加；官方價錢查不到，先訂跟基本版一樣）。\n兩種都有時先用這個。\n要求等級 100，要學會魔導機甲執照。在各城鎮武器店的魔導戰甲商人購買。'};
+ GD.items.i106586={n:'魔導戰甲應急箱改(機甲兵)',w:30,lv:100,t:'etc',buy:150000,sell:37500,d:'魔導戰甲沒了的時候（例如自我摧毀後）自動使用，馬上重新騎上魔導戰甲。\n沒有冷卻時間（台版 2026 年 3 月 4 日追加）。\n兩種都有時先用這個。\n要求等級 100，要學會魔導機甲執照。在各城鎮武器店的魔導戰甲商人購買。'};
  const L=[...CB.map(r=>r[0]),...BX.map(r=>r[0]),'i23277','i106586'];
  for(const T of GD.towns){T.s.weapon=T.s.weapon||[];for(const k of L)if(!T.s.weapon.includes(k))T.s.weapon.push(k)}
  for(const k of L)if(!GD.shop.tool.includes(k))GD.shop.tool.push(k);}
@@ -2914,7 +2914,7 @@ const kunaiPick=()=>{const ok=k=>ITEMS[k]&&ITEMS[k].t==='kunai'&&(S.inv[k]||0)>=
 const cannonPick=()=>{const ok=k=>ITEMS[k]&&ITEMS[k].t==='cannon'&&(S.inv[k]||0)>0;const pf=C().cannon;if(pf&&ok(pf))return pf;let b=null;for(const k in S.inv)if(ok(k)&&(!b||ITEMS[k].atk>ITEMS[b].atk))b=k;return b||pf||'i18000'};
 {for(const c of ['NC_ARMSCANNON','GN_CARTCANNON'])for(const id of SKBY[c]||[]){const s0=SK[id];if(!s0)continue;Object.defineProperty(s0,'ele',{get:()=>(ITEMS[cannonPick()]||{}).ele,configurable:true});
   const f0=s0.flat;s0.flat=(L,d)=>(f0?f0(L,d):0)+((ITEMS[cannonPick()]||{}).atk||0);const fd0=s0.fd;if(fd0)s0.fd=L=>fd0(L)+'；消耗加農砲彈 1（砲彈的屬性、攻擊力會加進去）'}
- /* 台版魔導戰甲商人價錢 */for(const [k,p] of [['x12',375],['x13',12],['x14',125],['i12392',200],['i12393',500],['i12394',1375]])if(BASE[k]){BASE[k].buy=p;BASE[k].sell=Math.floor(p/2)}}
+ /* 台版魔導戰甲商人價錢 */for(const [k,p] of [['x12',375],['x13',12],['x14',100],['i12392',200],['i12393',500],['i12394',1375]])if(BASE[k]){BASE[k].buy=p;BASE[k].sell=Math.floor(p/2)}}
 /* 深淵之中、免魔力礦石效果：只免藍／黃／紅色魔力礦石（官方），其他道具（瓶子、陷阱…）照扣 */
 const skItems=(s,L)=>s.c==='NJ_SYURIKEN'?[[shuriPick(),1]]:(s.c==='NC_ARMSCANNON'||s.c==='GN_CARTCANNON'?[[cannonPick(),1]]:s.c==='KO_HAPPOKUNAI'?[[kunaiPick(),2]]:[]).concat(s.items||[]).filter(([k,n,lv])=>(!lv||lv===L)&&!((EB().noGem||buffOnC('BD_INTOABYSS')||(buffOnC('SL_WIZARD')&&s.k==='magic'&&s.c!=='HW_GANBANTEIN'))&&['i715','i716','i717'].includes(k))).map(([k,n])=>[k,n]);
 const skItemMiss=(s,L)=>skItems(s,L).find(([k,n])=>(S.inv[k]||0)<Math.max(1,n));
