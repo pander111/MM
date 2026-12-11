@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612112114";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612112116";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -2906,7 +2906,7 @@ function madoBox(){if(S.lv<100)return false;const k=(S.inv.i106586||0)>0?'i10658
 /* v421：忍術道具商人上架（所有城鎮）、台版價錢 */
 {for(const T of GD.towns){T.s.weapon=T.s.weapon||[];for(const k of GD._ninjaShop||[])if(ITEMS[k]&&!T.s.weapon.includes(k)&&!(T.s.tool||[]).includes(k))T.s.weapon.push(k)}
  for(const k of GD._ninjaShop||[])if(ITEMS[k]&&!SHOP.tool.includes(k))SHOP.tool.push(k);
- for(const [k,p] of [['i7521',50],['i7522',50],['i7523',50],['i7524',200],['x1',50],['x2',50],['x3',50],['x4',50],['x6',100]])if(BASE[k]){BASE[k].buy=p;BASE[k].sell=Math.floor(p/2)}}
+ for(const [k,p] of [['i7521',50],['i7522',50],['i7523',50],['i7524',200],['x1',50],['x2',50],['x3',50],['x4',50],['x6',100],['i13250',2],['i13251',4],['i13252',6],['i13253',12],['i13254',20]])if(BASE[k]){BASE[k].buy=p;BASE[k].sell=Math.floor(p/2)}}
 const kunaiPick=()=>{const ok=k=>ITEMS[k]&&ITEMS[k].t==='kunai'&&(S.inv[k]||0)>=2;const pf=C().kunai;if(pf&&ok(pf))return pf;let b=null;for(const k in S.inv)if(ok(k))b=b||k;return b||pf||'i1220001'};
 {for(const id of SKBY.KO_HAPPOKUNAI||[]){const s0=SK[id];if(!s0)continue;Object.defineProperty(s0,'ele',{get:()=>(ITEMS[kunaiPick()]||{}).ele,configurable:true});
   const f0=s0.flat;s0.flat=(L,d)=>(f0?f0(L,d):0)+((ITEMS[kunaiPick()]||{}).atk||0);const fd0=s0.fd;if(fd0)s0.fd=L=>fd0(L)+'；消耗飛刀 2 支（飛刀的屬性、攻擊力會加進去）';
