@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612110058";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612111652";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1587,7 +1587,7 @@ const SKI={
  LG_PINPOINTATTACK:{k:'atk',need:['spear'],rng:()=>5,mul:L=>LVM(100*L+5*D().st.agi,120),after:(t,L)=>{const d=D();if(L===1&&R()*100<35+(d.st.agi+S.lv)/10)monSt(t,'bleeding');if(L>=2&&R()*100<35+(d.st.agi+S.lv)/10){t.def=Math.floor(t.def*.85)}},sp:xsp('LG_PINPOINTATTACK'),cast:xct('LG_PINPOINTATTACK'),fd:L=>`精準攻擊：長矛 ATK (${100*L} + AGI×5)% × Base Lv/120；Lv1 機率出血、Lv2 以上機率破壞防具`},
  LG_FORCEOFVANGUARD:{k:'buff',sp:()=>30,dur:()=>3600,eff:L=>({hpP:3*L}),fd:L=>`先鋒部隊：Max HP +${3*L}%；被打時 ${8+12*L}% 機率累積憤怒球（最多 ${5+2*L} 顆）`},
  LG_RAGEBURST:{k:'atk',rng:()=>2,vs:()=>(S.rage||0)>0,mul:()=>LVM(200*(S.rage||0)+(D().maxHp-S.hp)/100),after:()=>{S.rage=0},sp:()=>150,fd:()=>'憤怒突擊：用掉所有憤怒球，ATK (200 × 球數 + 損失的 HP/100)% × Base Lv/100'},
- LG_SHIELDSPELL:{k:'buff',need:['shield'],sp:xsp('LG_SHIELDSPELL'),cast:xct('LG_SHIELDSPELL'),dur:()=>90,eff:()=>({atk:150}),fd:()=>'盾咒：要盾牌，ATK +150；持續 90 秒（官方依盾牌的防禦／魔防／精煉有三種效果，本遊戲簡化成 ATK +150）'},
+ LG_SHIELDSPELL:{k:'buff',need:['shield'],sp:xsp('LG_SHIELDSPELL'),cast:xct('LG_SHIELDSPELL'),dur:()=>90,eff:L=>L>=3?{atk:150,matk:150}:{},tick:(L,ms)=>{const d=D();if(L===1){S.ssH=(S.ssH||0)+ms;while(S.ssH>=3000){S.ssH-=3000;S.hp=Math.min(d.maxHp,S.hp+Math.floor(d.maxHp*.05))}}else if(L===2){S.ssS=(S.ssS||0)+ms;while(S.ssS>=5000){S.ssS-=5000;S.sp=Math.min(d.maxSp,S.sp+Math.floor(d.maxSp*.03))}}},fd:L=>`盾咒（要盾牌，90 秒，效果看施放的等級；可在輔助技能設定 Lv）：Lv1 每 3 秒恢復 5% HP｜Lv2 每 5 秒恢復 3% SP｜Lv3 ATK、MATK +150${L?`（目前 Lv${L}）`:''}`},
  LG_EXEEDBREAK:{k:'buff',sp:xsp('LG_EXEEDBREAK'),cast:xct('LG_EXEEDBREAK'),dur:()=>300,onCast:L=>{const w=W()||{};S.exeed=150*L+15*S.jlv+Math.floor((w.w||0)/10*(w.wl||1)*S.lv/100)},fd:L=>`強化衝擊：下一次普通攻擊傷害 +(${150*L} + Job Lv×15 + 武器重量/10 × 武器等級 × Base Lv/100)%`},
  LG_OVERBRAND:{k:'atk',aoe:1,need:['spear'],rng:()=>2,hits:()=>3,mul:L=>LVM((S.obR>S.clock?500:350)*L+50*SLC('CR_SPEARQUICKEN'))/3,after:()=>{S.obR=0},sp:xsp('LG_OVERBRAND'),cast:xct('LG_OVERBRAND'),fd:L=>`支配烙印：長矛前方 ATK (${350*L} + 長矛加速×50)% × Base Lv/100；半月斬之後使用改成 ${500*L}%`},
  LG_PRESTIGE:{k:'buff',sp:xsp('LG_PRESTIGE'),cast:xct('LG_PRESTIGE'),dur:xdu('LG_PRESTIGE'),eff:L=>({def:Math.floor((15*L+10*SLC('CR_DEFENDER'))*S.lv/100)}),fd:L=>`威信：DEF +${'(15×Lv + 防禦姿態×10) × Base Lv/100'}、${'(INT+LUK)×Lv/20 × Base Lv/200 + Lv'}% 機率閃開魔法`},
@@ -2643,8 +2643,8 @@ Object.assign(H4,{
  TR_KVASIR_SONATA:{k:'buff',sup:1,fd:()=>'克瓦希爾奏鳴曲：沒有搭檔也能演奏合奏'},
  TR_GEF_NOCTURN:{k:'debuff',st:'gef4',sc4:'SC_GEF_NOCTURN',aoeD:1,chance:()=>100,dur:L=>d4a((DB4.TR_GEF_NOCTURN||{}).d1,L)||30000,fd:L=>`葛帔尼亞夜曲：目標 MRES −${10*L}；消耗喉糖 1`},
  TR_AIN_RHAPSODY:{k:'debuff',st:'ain4',sc4:'SC_AIN_RHAPSODY',aoeD:1,chance:()=>100,dur:L=>d4a((DB4.TR_AIN_RHAPSODY||{}).d1,L)||30000,fd:L=>`礦工狂想曲：目標 RES −${10*L}；消耗喉糖 1`},
- TR_ROKI_CAPRICCIO:{k:'debuff',st:'roki4',aoeD:1,ms4:L=>[['confusion',4*L],['curse',5*L]],chance:()=>100,dur:()=>10000,fd:L=>`洛基奏鳴曲：周圍敵人 ${4*L}% 混亂、${5*L}% 陷入不幸（以詛咒計算）；消耗喉糖 1`},
- TR_NIPELHEIM_REQUIEM:{k:'debuff',st:'nip4',aoeD:1,ms4:L=>[['curse',4*L],['blind',5*L]],chance:()=>100,dur:()=>10000,fd:L=>`亡靈鎮魂歌：周圍敵人 ${4*L}% 詛咒、${5*L}% 陷入憂鬱（以黑暗計算）；消耗喉糖 1`},
+ TR_ROKI_CAPRICCIO:{k:'debuff',st:'roki4',aoeD:1,ms4:L=>[['confusion',4*L],['curse',5*L]],chance:()=>100,dur:()=>20000,fd:L=>`洛基奏鳴曲：周圍敵人 ${4*L}% 混亂、${5*L}% 陷入不幸（以詛咒計算）；消耗喉糖 1`},
+ TR_NIPELHEIM_REQUIEM:{k:'debuff',st:'nip4',aoeD:1,ms4:L=>[['curse',4*L],['blind',5*L]],chance:()=>100,dur:()=>20000,fd:L=>`亡靈鎮魂歌：周圍敵人 ${4*L}% 詛咒、${5*L}% 陷入憂鬱（以黑暗計算）；消耗喉糖 1`},
  CD_REPARATIO:{k:'passive',heal4:1,fd:L=>'聖光治癒：隊伍裡有人 HP 低於 50% 時，把他的 HP 一次補滿（用「回復技能」的設定）'},
  CD_DILECTIO_HEAL:{k:'passive',heal4:1,fd:L=>'博愛治癒：隊伍裡有人 HP 低於「回復技能」設定時，全隊恢復 [(Base Lv + INT)/5] × 30 HP'},
  CD_MEDIALE_VOTUM:{k:'buff',pw:1,eff:L=>({healP:2*L}),tick:(L,ms)=>{S.med4=(S.med4||0)+ms;while(S.med4>=2000){S.med4-=2000;const d=D();S.hp=Math.min(d.maxHp,S.hp+heal4V('CD_MEDIALE_VOTUM',L,d))}},fd:L=>`治癒誓言：全隊每 2 秒恢復 [(Base Lv + INT)/5] × 30 HP，受到的治癒量 +${2*L}%`},
@@ -2655,10 +2655,10 @@ Object.assign(H4,{
  NW_GRENADE_FRAGMENT:{k:'buff',fd:L=>L>=7?'榴彈碎片 Lv7：取消屬性':`榴彈碎片：手榴彈類技能變成${HYUN4[L-1]}屬性`},
  NW_INTENSIVE_AIM:{k:'buff',eff:()=>({hit:250,crit:30}),fd:()=>'專注瞄準：每次普通攻擊累積 1 層瞄準（最多 10 層），獨一槍彈、螺旋射擊、梅格競直擊、曠野之火依層數強化，用完歸零'},
  SS_FOUR_CHARM:{k:'buff',fd:()=>'四色符：依身上的符屬性，強化火焰砲、冷焰砲、雷電砲、金龍砲'},
- SS_SHINKIROU:{k:'buff',eff:()=>({flee:100,pd:20}),fd:()=>'海市蜃樓：召喚蜃氣樓分身吸引攻擊，持續期間 FLEE +100、完全迴避 +20（官方分身會代替你被打）'},
+ SS_SHINKIROU:{k:'buff',fd:()=>'海市蜃樓：召喚蜃氣樓分身 20 秒；期間施放飛刀 - 扭曲、詭影舞動、暗戰砲、詭影閃光時，分身會跟著放一次（傷害 2 倍）'},
  SHC_ENCHANTING_SHADOW:{k:'buff',fd:L=>`迷惑魅影：攻擊時 ${L}% 機率在目標身上留下 1 道影之傷痕，每道讓目標受到的傷害 +3%`},
  ABC_FROM_THE_ABYSS:{k:'buff',force:1,onCast:()=>{S.abb=5;S.abbT=0},tick:(L,ms)=>{const iv=d4a((DB4.ABC_FROM_THE_ABYSS||{}).d2,L)||2500;S.abbT=(S.abbT||0)+ms;while(S.abbT>=iv){S.abbT-=iv;S.abb=Math.min(5,(S.abb||0)+1)}},fd:L=>`來自深淵：召喚 5 顆深淵球，普通攻擊時 25% 機率消耗 1 顆追加「來自深淵攻擊」（MATK ${150+650*L}% + SPL×5，× Base Lv/100）`},
- ABC_STRIP_SHADOW:{k:'debuff',st:'sstrip4',sc4:'SC_SHADOW_STRIP',chance:()=>100,dur:L=>d4a((DB4.ABC_STRIP_SHADOW||{}).d1,L)||10000,fd:()=>'卸除影子：目標 RES、MRES −25%'},
+ ABC_STRIP_SHADOW:{k:'debuff',st:'sstrip4',sc4:'SC_SHADOW_STRIP',chance:L=>5*(L+3),dur:L=>d4a((DB4.ABC_STRIP_SHADOW||{}).d1,L)||10000,fd:L=>`卸除影子：${5*(L+3)}% 機率讓目標 RES、MRES −25%（失敗會再試，最多 3 次）`},
  MT_M_MACHINE:{k:'passive',fd:()=>'製造裝置：可以使用裝置類技能；身上要有裝置製作書'},
  BO_BIONIC_PHARMACY:{k:'passive',fd:()=>'仿生配藥：官方是製作生命締造者的瓶子；本遊戲的瓶子在道具商人買'},
  BO_THE_WHOLE_PROTECTION:{k:'buff',pw:1,eff:()=>({noBreak:1}),fd:()=>'全體化學保護：全隊裝備不會被破壞；消耗高級護貝藥 3'},
@@ -2667,6 +2667,7 @@ Object.assign(H4,{
 });
 for(const c in SUM4){const s=SUM4[c];H4[c]={k:'buff',sum4:1,eff:()=>s.boost?{skAtk:s.boost}:{},tick:(L,ms)=>sumTick(c,L,ms),fd:L=>`召喚 ${s.n}：${s.heal?'每 5 秒替全隊恢復 Max HP 10%、Max SP 3%':`每 ${(s.ad*2/1000).toFixed(2)} 秒攻擊目標一次（ATK = 2×你的素質攻擊 + ${s.bio?'':'200 + '}600×${s.bio?'仿生':'ABR'}精熟${s.inf?' + 2000':''}）${s.sk?`，每 5 秒施放 ${s.sk}% 技能`:''}`}${s.boost?'；召喚中強化：'+Object.keys(s.boost).map(k=>(SK[(SKBY[k]||[])[0]]||{}).n||k).join('、')+' ×2':''}`}}
 
+/* v412：海市蜃樓分身跟著施放，四個技能傷害 2 倍 */{for(const c of ['SS_KUNAIWAIKYOKU','SS_KAGENOMAI','SS_ANTENPOU','SS_KAGEGISSEN'])if(R4[c]){const f=R4[c];R4[c]=(L,t,d,ALT)=>f(L,t,d,ALT)*(buffOnC('SS_SHINKIROU')?2:1)}}
 function usRev4(){const id=(SKBY.IG_ULTIMATE_SACRIFICE||[]).find(buffOn);if(!id)return false;delete S.buffs[id];EBV++;const d=D();S.hp=d.maxHp;S.sp=d.maxSp;S.sts={};log('skill','終極犧牲發動！HP、SP 全滿復活。');return true}
 
 /* 魔力巔峰 Lv4：這幾招不造成傷害，改成給狀態 */
