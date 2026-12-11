@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612111652";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612111653";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1506,8 +1506,8 @@ const SKI={
  WM_SOUND_OF_DESTRUCTION:{k:'passive',fd:()=>'毀滅之聲：打斷別人的演奏（本遊戲沒有效果）'},
  WM_SATURDAY_NIGHT_FEVER:{k:'passive',fd:()=>'狂歡週末夜：讓周圍的人失控（本遊戲沒有效果）'},
  WM_LERADS_DEW:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('WM_LERADS_DEW'),cast:xct('WM_LERADS_DEW'),dur:()=>120,eff:L=>({hpP:2+3*L}),fd:L=>`雷拉多露水：全隊 Max HP +${2+3*L}%`},
- WM_MELODYOFSINK:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('WM_MELODYOFSINK'),cast:xct('WM_MELODYOFSINK'),dur:xdu('WM_MELODYOFSINK'),eff:L=>({matkP:2+2*L}),fd:L=>`消沈旋律：全隊魔法傷害 +${2+2*L}%（官方是降低敵人的魔防，本遊戲簡化）`},
- WM_BEYOND_OF_WARCRY:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('WM_BEYOND_OF_WARCRY'),cast:xct('WM_BEYOND_OF_WARCRY'),dur:xdu('WM_BEYOND_OF_WARCRY'),eff:L=>({atkP:4*L}),fd:L=>`戰嚎的彼端：全隊物理傷害 +${4*L}%（官方是降低敵人的防禦，本遊戲簡化）`},
+ WM_MELODYOFSINK:{k:'passive',fd:()=>'消沈旋律：降低周圍敵方玩家的魔法防禦（官方只對玩家有效，打怪沒有效果）'},
+ WM_BEYOND_OF_WARCRY:{k:'passive',fd:()=>'戰嚎的彼端：降低周圍敵方玩家的防禦（官方只對玩家有效，打怪沒有效果）'},
  WM_UNLIMITED_HUMMING_VOICE:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('WM_UNLIMITED_HUMMING_VOICE'),cast:xct('WM_UNLIMITED_HUMMING_VOICE'),dur:xdu('WM_UNLIMITED_HUMMING_VOICE'),eff:L=>({matkP:4*L,spCostP:15}),fd:L=>`無限哼唱聲：全隊魔法傷害 +${4*L}%，技能 SP 消耗 +15%`},
  WM_FRIGG_SONG:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('WM_FRIGG_SONG'),cast:xct('WM_FRIGG_SONG'),dur:()=>60,eff:L=>({hpP:5*L}),tick:(L,ms)=>{const d=D();S.hp=Math.min(d.maxHp,S.hp+(80+20*L)*ms/1000)},fd:L=>`豐年頌：全隊 Max HP +${5*L}%，每秒恢復 ${80+20*L} HP`},
  MI_RUSH_WINDMILL:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('MI_RUSH_WINDMILL'),cast:xct('MI_RUSH_WINDMILL'),dur:()=>180,eff:L=>({atk:6*L+Math.floor(S.jlv/4)}),fd:L=>`朝風車突擊：全隊 ATK +(${6*L} + Job Lv/4)`},
