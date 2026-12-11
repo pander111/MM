@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612112118";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612112215";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -8968,7 +8968,7 @@ function offlineRun(gap){
         for(const [it,r] of m.drops){if(!ITEMS[it]||ITEMS[it].t!=='card'||!ih(it).pick)continue;const c=binom(kn,Math.min(1,r*luk*db/100));if(c>0){addItem(it,c);if(FF.hl.length<40)FF.hl.push(`${partyOn()&&inParty(CUR)?`[${S.name}] `:''}撿取物品：${ITEMS[it].n} ×${c}（推算）`)}}}
       const dz=S.zeny-b.zeny;S.zeny=Math.max(0,S.zeny+Math.round(dz*k));const dsz=(S.stats.zeny||0)-b.sz;if(dsz>0)S.stats.zeny=(S.stats.zeny||0)+Math.round(dsz*k);
       S.stats.play+=skip;
-      if(acc&&(acc.be||acc.je))gainExp(Math.round(acc.be*k),Math.round(acc.je*k))});
+      if(acc&&(acc.be||acc.je)){gainExp(Math.round(acc.be*k),Math.round(acc.je*k));if(acc.be>0&&typeof homOut==='function'&&homOut())homGain(Math.max(1,Math.round(acc.be*k*.1)))}});/* v424：離線推算的經驗也分 10% 給生命體 */
     for(const e of FF.q)e.at+=skip;FF.now+=skip;FF.sampled=(FF.sampled||0)+skip};
   if(SAMP)snapB();
   runners.forEach(i=>withChar(i,()=>{target=null;sitting=false;if(mode==='idle'||mode==='lock'||mode==='fight')mode=S.vend.on?'vend':'search';schedule(step,200)}));
