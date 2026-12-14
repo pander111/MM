@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141541";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141548";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -2400,11 +2400,11 @@ const H4={
  IG_HOLY_SHIELD:{k:'buff',sup:1,eff:L=>({resEle:{暗:5+2*L,不死:5+2*L},mEle:{聖:5+2*L}}),fd:L=>`抗性聖盾：受到暗、不死屬性傷害 −${5+2*L}%，聖屬性魔法傷害 +${5+2*L}%`},
  AG_TWOHANDSTAFF:{k:'passive',peff:L=>{const w=W();return w&&w.wc==='staff'&&w.two?{smatk:2*L}:{}},fd:L=>`雙手杖使用熟練度：拿雙手杖時 S.MATK +${2*L}`},
  AG_CLIMAX:{k:'buff',fd:L=>`魔力巔峰：依技能等級改變部分禁咒魔導士技能的效果（官方 Lv1～5 各有不同加成）`},
- AG_ENERGY_CONVERSION:{k:'buff',fd:L=>`能量轉化：消耗 SP 換取 AP`},
+ AG_ENERGY_CONVERSION:{k:'buff',when:d=>S.sp<d.maxSp*.3,sp:()=>10,ap:L=>[13,11,9,7,5][Math.min(5,L)-1],dur:()=>.001,cast:()=>0,cd:L=>[15,12,9,6,3][Math.min(5,L)-1]*1000,onCast:L=>{const d=D(),g=L*(L+1)/2*80;S.sp=Math.min(d.maxSp,S.sp+g);log('skill',`能量轉化：消耗 AP，恢復 ${g} SP。`)},fd:L=>`能量轉化：SP 低於 30% 時自動施放，消耗 AP ${[13,11,9,7,5][Math.min(5,L)-1]}、恢復 ${L*(L+1)/2*80} SP；冷卻 ${[15,12,9,6,3][Math.min(5,L)-1]} 秒`},
  EM_MAGIC_BOOK_M:{k:'passive',peff:L=>wcls()==='book'?{mEle:{水:L,地:L,火:L,風:L,毒:L}}:{},fd:L=>`魔法書精熟：拿書時水、地、火、風、毒屬性魔法傷害 +${L}%`},
  EM_SPELL_ENCHANTING:{k:'buff',sup:1,eff:L=>({smatk:4*L}),fd:L=>`咒力賦予：S.MATK +${4*L}`},
  EM_ACTIVITY_BURN:{k:'passive',fd:()=>'能量燃燼：燒掉對手的 AP（怪物沒有 AP，本遊戲沒有效果）'},
- EM_INCREASING_ACTIVITY:{k:'buff',sup:1,fd:()=>'能量轉換：補充 AP'},
+ EM_INCREASING_ACTIVITY:{k:'buff',sp:L=>20+10*L,ap:()=>50,dur:()=>.001,cast:()=>0,cd:()=>2500,when:()=>!!iaMate(),onCast:L=>{const j=iaMate();if(j==null)return;const o=ROOT.chars[j],mx=withChar(j,()=>D().maxAp||0);o.ap=Math.min(mx,(o.ap||0)+10*L);log('skill',`能量轉換：給 ${o.name} ${10*L} AP。`)},fd:L=>`能量轉換：給同地圖 AP 最少的隊友 ${10*L} AP（不能對自己）；消耗 AP 50；隊友 AP 低於一半時自動施放`},
  EM_ELEMENTAL_SPIRIT_M:{k:'passive',fd:L=>`元素鬥志精熟：強化召喚出來的元素（召喚元素效果已計入）`},
  EM_SUMMON_ELEMENTAL_ARDOR:{k:'buff',elem:1,eff:()=>({mEle:{火:10}}),fd:()=>'召喚元素:阿爾多雷：火屬性魔法傷害 +10%（同時只能有一個元素）'},
  EM_SUMMON_ELEMENTAL_DILUVIO:{k:'buff',elem:1,eff:()=>({mEle:{水:10}}),fd:()=>'召喚元素:迪盧比奧：水屬性魔法傷害 +10%，鑽石風暴大幅強化（同時只能有一個元素）'},
@@ -2660,10 +2660,10 @@ Object.assign(H4,{
  DK_SERVANTWEAPON:{k:'buff',force:1,onCast:()=>{S.svb=5;S.svbT=0},tick:svbTick,fd:L=>`死侍武器：召喚 5 把死侍武器（每 ${(d4a((DB4.DK_SERVANTWEAPON||{}).d2,L)||2500)/1000} 秒補 1 把），普通攻擊時 ${5*L}% 機率消耗 1 把追加「死侍武器攻擊」（ATK ${600+850*L}% + POW×5，× Base Lv/100）`},
  DK_SERVANT_W_SIGN:{k:'debuff',st:'svsign4',sc4:'SC_SERVANT_SIGN',chance:()=>100,dur:L=>d4a((DB4.DK_SERVANT_W_SIGN||{}).d1,L)||10000,vs:()=>(S.svb||0)>=1,fd:L=>`死侍武器-標記：消耗 1 把死侍武器標記目標；只有被標記的目標能用死侍武器-瞬幻、破滅打`},
  IG_GUARDIAN_SHIELD:{k:'buff',pw:1,fd:L=>`守護神盾：全隊得到護盾，吸收 Max HP 30% × ${25*L}% + STA×15 的傷害；要在防禦架式中`},
- IG_REBOUND_SHIELD:{k:'buff',pw:1,fd:L=>`回彈神盾：替隊友承受傷害（犧牲）時，承受的傷害減少 ${Math.min(99,10*L)}%；要在防禦架式中`},
+ IG_REBOUND_SHIELD:{k:'buff',pw:1,fd:L=>`回彈神盾：官方是替隊友承受傷害（犧牲）時減傷 ${Math.min(99,10*L)}%；本遊戲還沒有替隊友承受傷害的機制，目前沒有效果；要在防禦架式中`},
  IG_ULTIMATE_SACRIFICE:{k:'buff',pw:1,onCast:()=>{S.hp=1;log('skill','終極犧牲：自己的 HP 變成 1。')},fd:L=>`終極犧牲：自己的 HP 變成 1，全隊得到「終極犧牲」狀態，期間被打倒時立刻以 HP、SP 全滿復活一次；要在防禦架式中`},
  AG_CLIMAX:{k:'buff',eff:L=>({skAtk:CLIMAX4(L)}),fd:L=>`魔力巔峰 Lv ${L}：${{1:'毀滅颶風追加一擊、劇烈地震 −50%',2:'（強化碎石滾落、冰刃斬擊、風暴加農砲）',3:'毀滅颶風 +150%、劇烈地震 +200%、繁花綻放 +300%、水晶衝擊 +50%',4:'水晶衝擊 −50%、水晶衝擊餘震 +150%',5:'毀滅颶風 −20%'}[L]||''}；碎石滾落、冰刃斬擊、風暴加農砲另有加成`},
- AG_ENERGY_CONVERSION:{k:'buff',fd:L=>'能量轉化：消耗 SP 換取 AP'},
+ AG_ENERGY_CONVERSION:{k:'buff',when:d=>S.sp<d.maxSp*.3,sp:()=>10,ap:L=>[13,11,9,7,5][Math.min(5,L)-1],dur:()=>.001,cast:()=>0,cd:L=>[15,12,9,6,3][Math.min(5,L)-1]*1000,onCast:L=>{const d=D(),g=L*(L+1)/2*80;S.sp=Math.min(d.maxSp,S.sp+g);log('skill',`能量轉化：消耗 AP，恢復 ${g} SP。`)},fd:L=>`能量轉化：SP 低於 30% 時自動施放，消耗 AP ${[13,11,9,7,5][Math.min(5,L)-1]}、恢復 ${L*(L+1)/2*80} SP；冷卻 ${[15,12,9,6,3][Math.min(5,L)-1]} 秒`},
  EM_ELEMENTAL_VEIL:{k:'buff',fd:()=>'元素天幕：召喚出來的元素不會被攻擊（本遊戲的元素本來就不會被打）'},
  EM_ACTIVITY_BURN:{k:'passive',fd:()=>'能量燃燼：燒掉對手的 AP（官方只對玩家有效，怪物沒有 AP）'},
  WH_HAWK_M:{k:'passive',fd:()=>'獵鷹精熟：可以使用獵鷹技能；身上要有獵鷹笛'},
@@ -2678,7 +2678,7 @@ Object.assign(H4,{
  CD_MEDIALE_VOTUM:{k:'buff',pw:1,eff:L=>({healP:2*L}),tick:(L,ms)=>{S.med4=(S.med4||0)+ms;while(S.med4>=2000){S.med4-=2000;const d=D();S.hp=Math.min(d.maxHp,S.hp+heal4V('CD_MEDIALE_VOTUM',L,d))}},fd:L=>`治癒誓言：全隊每 2 秒恢復 [(Base Lv + INT)/5] × 30 HP，受到的治癒量 +${2*L}%`},
  SOA_TALISMAN_OF_PROTECTION:{k:'buff',sup:1,tick:(L,ms)=>{S.top4=(S.top4||0)+ms;while(S.top4>=3000){S.top4-=3000;const d=D();S.hp=Math.min(d.maxHp,S.hp+heal4V('SOA_TALISMAN_OF_PROTECTION',L,d))}},fd:L=>`護身符：每 3 秒恢復 (500 + 符咒研究×50) × ${L} × Base Lv/100 + [(Base Lv+INT)/5]×30 × CRT% HP；消耗符紙 1`},
  SH_KI_SUL_WATER_SPRAYING:{k:'passive',heal4:1,fd:L=>`神龜噴水砲：隊伍裡有人 HP 低於「回復技能」設定時，全隊恢復 (${500*L} + INT×5 + 靈物互動×100) × (100+CRT)% × Base Lv/100 HP`},
- SH_KI_SUL_RAMPAGE:{k:'buff',pw:1,tick:(L,ms)=>{S.ksr4=(S.ksr4||0)+ms;while(S.ksr4>=1000){S.ksr4-=1000;const cm=SLC('SH_COMMUNE_WITH_KI_SUL')>0||buffOnC('SH_TEMPORARY_COMMUNION');S.ap=Math.min(D().maxAp||0,(S.ap||0)+(cm?6:2))}},fd:L=>'神龜劇烈震盪：持續期間全隊每秒恢復 2 AP（有靈物交流:神龜時 6 AP）'},
+ SH_KI_SUL_RAMPAGE:{k:'buff',pw:1,cx:()=>({cm:SLC('SH_COMMUNE_WITH_KI_SUL')>0||buffOnC('SH_TEMPORARY_COMMUNION')}),tick:(L,ms)=>{S.ksr4=(S.ksr4||0)+ms;while(S.ksr4>=1000){S.ksr4-=1000;const bx=(SKBY.SH_KI_SUL_RAMPAGE||[]).map(x=>S.buffs[x]).find(x=>x&&x.cx);const cm=bx?bx.cx.cm:(SLC('SH_COMMUNE_WITH_KI_SUL')>0||buffOnC('SH_TEMPORARY_COMMUNION'));S.ap=Math.min(D().maxAp||0,(S.ap||0)+(cm?6:2))}},fd:L=>'神龜劇烈震盪：持續期間全隊每秒恢復 2 AP（有靈物交流:神龜時 6 AP）'},
  SH_COLORS_OF_HYUN_ROK:{k:'buff',eff:L=>(SLC('SH_COMMUNE_WITH_HYUN_ROK')||buffOnC('SH_TEMPORARY_COMMUNION'))&&L<7?{skAtk:{SU_CN_METEOR:50}}:{},fd:L=>L>=7?'玄鹿五色角 Lv7：取消屬性':`玄鹿五色角：玄鹿葉風、玄鹿砲、玄鹿靈力釋放變成${HYUN4[L-1]}屬性（有靈物交流:玄鹿時貓薄荷隕石 +50%）`},
  NW_GRENADE_FRAGMENT:{k:'buff',fd:L=>L>=7?'榴彈碎片 Lv7：取消屬性':`榴彈碎片：手榴彈類技能變成${HYUN4[L-1]}屬性`},
  NW_INTENSIVE_AIM:{k:'buff',eff:()=>({hit:250,crit:30}),fd:()=>'專注瞄準：每次普通攻擊累積 1 層瞄準（最多 10 層），獨一槍彈、螺旋射擊、梅格競直擊、曠野之火依層數強化，用完歸零'},
@@ -3573,8 +3573,11 @@ const statCost=x=>x>=100?16+4*Math.floor((x-100)/5):Math.floor((x-1)/10)+2;
 const nextBase=lv=>{const tb=J().four?B4:J().bexp?SUB:J().tier===4?RE3B:S.trans?TEXP.tbase:GD.exp.base;return tb[lv-1]||tb[tb.length-1]};
 const nextJob=(j,job)=>{const jj=JOBS[job||S.job],t=jj.tier,tb=jj.four?J4JE:t===4?RE3J:jj.jexp?TKJE[jj.jexp]:jj.ext?GD.exp.ext:S.trans?(t===0?TEXP.hnovice:t===1?TEXP.hfirst:TEXP.trans):t===0?GD.exp.novice:t===1?GD.exp.first:GD.exp.second;return tb[j-1]||tb[tb.length-1]};
 const jobBonus=k=>{const b=J().bonus[k]||0;return Math.floor(b*S.jlv/J().max)};
-const buffOn=id=>S.buffs[id]&&S.buffs[id].until>S.clock;
-const buffLv=id=>buffOn(id)?S.buffs[id].lv:0;
+const buffOn0=id=>S.buffs[id]&&S.buffs[id].until>S.clock;
+/* v428：同一招有多個職業版本（例：超級初學者的天使之賜福）時，任何一個版本在身上都算 */
+const bVar=id=>{const c=typeof SKC!=='undefined'&&SKC[id];const a=c&&SKBY[c];return a&&a.length>1?a:null};
+const buffOn=buffOn0;const buffOnV=id=>{if(buffOn0(id))return true;const a=bVar(id);return !!a&&a.some(buffOn0)};
+const buffLv=id=>{if(buffOn0(id))return S.buffs[id].lv;const a=bVar(id);if(!a)return 0;let v=0;for(const x of a)if(buffOn0(x)&&S.buffs[x].lv>v)v=S.buffs[x].lv;return v};
 const W=()=>S.eq.weapon?ITEMS[S.eq.weapon]:null;
 const wcls=()=>W()?W().wc:'fist';
 const ASPDB0={"novice":{"fist":500,"dagger":650,"sword":700,"axe":800,"mace":700,"mace2":700,"staff":650,"staff2":650},"sword":{"fist":400,"dagger":500,"sword":550,"two":600,"spear":650,"spear2":700,"axe":700,"axe2":750,"mace":650,"mace2":700},"mage":{"fist":500,"dagger":600,"staff":700,"staff2":700},"archer":{"fist":400,"dagger":600,"bow":700},"acolyte":{"fist":400,"mace":600,"mace2":600,"staff":600,"staff2":600},"merch":{"fist":400,"dagger":600,"sword":700,"axe":700,"axe2":750,"mace":700,"mace2":700},"thief":{"fist":400,"dagger":500,"sword":650,"axe":800,"bow":800},"knight":{"fist":400,"dagger":500,"sword":500,"two":550,"spear":600,"spear2":600,"axe":700,"axe2":700,"mace":650,"mace2":700},"priest":{"fist":400,"mace":600,"mace2":600,"staff":600,"book":600,"staff2":600},"wizard":{"fist":500,"dagger":575,"staff":625,"staff2":625},"smith":{"fist":400,"dagger":600,"sword":650,"axe":650,"axe2":650,"mace":675,"mace2":675},"hunter":{"fist":400,"dagger":600,"bow":600},"assassin":{"fist":400,"dagger":500,"sword":650,"axe":800,"katar":500},"crusader":{"fist":400,"dagger":500,"sword":500,"two":550,"spear":600,"spear2":600,"axe":700,"axe2":700,"mace":650,"mace2":700},"monk":{"fist":400,"mace":575,"mace2":575,"staff":575,"knuckle":475,"staff2":575},"sage":{"fist":450,"dagger":525,"staff":625,"book":550,"staff2":625},"rogue":{"fist":400,"dagger":500,"sword":550,"bow":650},"alchemist":{"fist":400,"dagger":550,"sword":575,"axe":675,"axe2":700,"mace":650,"mace2":650},"bard":{"fist":400,"dagger":550,"bow":650,"instrument":575},"dancer":{"fist":400,"dagger":550,"bow":650,"whip":575},"gunslinger":{"fist":500,"gun":700,"gun2":750,"gun3":700,"gun4":1500,"gun5":1500},"ninja":{"fist":400,"dagger":500,"huuma":750}};
@@ -3612,7 +3615,7 @@ function PE(){const e={};
   {const id=(SKBY.SC_BLOODYLUST||[]).find(buffOn);if(id&&S.buffs[id].by!==CUR)addEff(e,{atkP:200,aspdBz:1,bzk:1})}
   if(S.pet&&S.pet.int>=910&&PETS[S.pet.mob])addEff(e,PETS[S.pet.mob].e);
   for(const id in S.buffs)if(id.startsWith('food_')&&buffOn(id))e[id.slice(5)]=(e[id.slice(5)]||0)+S.buffs[id].lv;
-  for(const id in S.buffs){const s=SK[id];/* v427：別人放給我的 buff（歌、全隊增益）不看我自己的武器，武器條件只在施放者身上檢查 */if(s&&s.eff&&buffOn(id)&&(needOk(s)||(S.buffs[id].by!=null&&S.buffs[id].by!==CUR)))addEff(e,s.eff(S.buffs[id].lv));if(S.buffs[id].eff&&buffOn(id))addEff(e,S.buffs[id].eff)}
+  for(const id in S.buffs){const s=SK[id];/* v427：別人放給我的 buff（歌、全隊增益）不看我自己的武器，武器條件只在施放者身上檢查 */if(s&&s.eff&&buffOn0(id)&&(needOk(s)||(S.buffs[id].by!=null&&S.buffs[id].by!==CUR)))addEff(e,S.buffs[id].effC||s.eff(S.buffs[id].lv));if(S.buffs[id].eff&&buffOn(id))addEff(e,S.buffs[id].eff)}
   {const ae=eleOf(e.armorEle||'無');let L;/* 官方：領域的能力加成只給穿對應屬性鎧甲的人 */
    if(L=buffLvC('SA_VOLCANO'))addEff(e,{atk:5+5*L,matk:5+5*L});
    if(L=buffLvC('SA_DELUGE'))addEff(e,{hpP:[5,9,12,14,15][Math.min(5,L)-1]});
@@ -3649,8 +3652,8 @@ function D0(){
   STN.forEach(k=>st[k]=S.st[k]+jobBonus(k)+(E[k]||0));
   if(hasS('curse'))st.luk=0;if(hasS('decagi'))st.agi=Math.max(1,st.agi-(2+(S.decagiL||1)));
   const bl=buffLv('bless');st.str+=bl;st.int+=bl;st.dex+=bl;
-  if(buffOn('agiup'))st.agi+=2+buffLv('agiup');
-  if(buffOn('conc')){const p=(2+buffLv('conc'))/100;st.agi+=Math.floor(st.agi*p);st.dex+=Math.floor(st.dex*p)}
+  if(buffOnV('agiup'))st.agi+=2+buffLv('agiup');
+  if(buffOnV('conc')){const p=(2+buffLv('conc'))/100;st.agi+=Math.floor(st.agi*p);st.dex+=Math.floor(st.dex*p)}
   st.dex+=SL('owl');
   const w=W(),wc=wcls(),bow=RANGED.has(wc);
   let watk=w?w.atk:0; if(ammoOk())watk+=ITEMS[S.ammo.id].atk;
@@ -3688,7 +3691,7 @@ function D0(){
   if(wc==='gun'&&SL('single'))aval+=Math.floor((SL('single')+1)/2);
   if(SLC('RK_DRAGONTRAINING'))aval-=25-5*SLC('RK_DRAGONTRAINING');else if(SLC('KN_RIDING'))aval-=50-10*SLC('KN_CAVALIERMASTERY');
   let av=Math.floor(Math.sqrt(st.dex*st.dex/(arng?7:5)+st.agi*st.agi/2)*.25+196+(afx+aval)*st.agi/200)-Math.min(abase,200);
-  let apc=(E.aspdP||0)+SL('mlesson')+SLC('RG_PLAGIARISM')+(buffOn('agiup')?buffLv('agiup'):0)+(buffOnC('SG_STAR_COMFORT')?3*buffLvC('SG_STAR_COMFORT'):0);
+  let apc=(E.aspdP||0)+SL('mlesson')+SLC('RG_PLAGIARISM')+(buffOnV('agiup')?buffLv('agiup'):0)+(buffOnC('SG_STAR_COMFORT')?3*buffLvC('SG_STAR_COMFORT'):0);
   if(buffOnC('CR_DEFENDER'))apc-=25-5*buffLvC('CR_DEFENDER');
   av+=Math.floor(Math.max(195-av,2)*apc/100);
   const acap=(JOBS[S.job]&&JOBS[S.job].tier===4)||EXPJOB.has(S.job)?193:190;
@@ -4029,6 +4032,7 @@ function careRes(d){
   if(SLC('MO_ABSORBSPIRITS')&&(S.spheres||0)>0&&S.sp<d.maxSp*.2){const g=7*S.spheres;S.sp=Math.min(d.maxSp,S.sp+g);log('skill',`吸氣，吸收 ${S.spheres} 顆氣彈回復 ${g} SP。`);S.spheres=0;return true}
   const gL=SLC('GS_GLITTERING');if(gL&&(S.coins||0)<10&&S.sp>=2){S.sp-=2;if(R()*100<50+5*gL){S.coins=(S.coins||0)+1;log('skill',`裝滿硬幣（硬幣 ${S.coins} 枚）。`)}return true}
   return false}
+const iaMate=()=>{if(!partyOn()||!inParty(CUR))return null;const c=C();let best=null,bv=1e9;for(const j of P().members){if(j===CUR)continue;const o=ROOT.chars[j];if(!o||o.hp<=0||o.cfg.map!==c.map)continue;const mx=withChar(j,()=>D().maxAp||0);if(!mx||(o.ap||0)>=mx/2)continue;if((o.ap||0)<bv){bv=o.ap||0;best=j}}return best};
 function maintainBuffs(d){
   const c=C();if(hasS('silence')||incap())return false;if(runeStep(d)||bookStep(d))return true;
   for(const id in c.buffs){const b=c.buffs[id];if(!b.on||!SL(id))continue;const sk=SK[id],lv=Math.min(b.lv||SL(id),SL(id));
@@ -4045,7 +4049,7 @@ function maintainBuffs(d){
     if(sk.basil){const ms=[CUR,...(partyOn()&&inParty(CUR)?P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].hp>0&&ROOT.chars[j].cfg.map===c.map):[])];if(!ms.some(j=>(j===CUR?S.hp:ROOT.chars[j].hp)<withChar(j,()=>D().maxHp)*.3))continue}
     /* 官方：賢者的火／水／風元素領域同時只能有一個 */
     if(sk.zone&&Object.keys(S.buffs).some(x=>x!==id&&SK[x]&&SK[x].zone&&buffOn(x)&&(S.buffs[x].by==null||S.buffs[x].by===CUR)))continue;
-    if(!ensOk(sk))continue;if(sk.ens&&(SKBY[sk.c]||[]).some(x=>x!==id&&buffOn(x)))continue;/* 同一首合奏詩人和舞孃只要一人放 */if(sk.spheres&&(S.spheres||0)<sk.spheres)continue;if(sk.coin&&(S.coins||0)<1)continue;
+    if(!ensOk(sk))continue;if(sk.ens&&(SKBY[sk.c]||[]).some(x=>x!==id&&buffOn0(x)))continue;/* 同一首合奏詩人和舞孃只要一人放 */if(sk.spheres&&(S.spheres||0)<sk.spheres)continue;if(sk.coin&&(S.coins||0)<1)continue;
     {const mi=skItemMiss(sk,lv);if(mi){skItemWarn(sk,mi[0]);continue}}skItemUse(sk,lv);if(sk.spheres)S.spheres-=sk.spheres;if(sk.coin)S.coins--;if(sk.c==='MO_EXPLOSIONSPIRITS'){if((S.spheres||0)<5)continue;S.spheres-=5}
     if(sk.cnt)S.cnt=Object.assign(S.cnt||{},{[sk.c]:sk.cnt(lv)});
     if(sk.ap&&(S.ap||0)<sk.ap(lv))continue;S.sp-=cost;apUse(sk,lv);end4(sk.c);S.buffs[id]={lv,until:S.clock+sk.dur(lv)*1000,by:CUR};if(sk.onCast)sk.onCast(lv,d);if(sk.cd){S.cdU=S.cdU||{};S.cdU[sk.c]=S.clock+cdT(sk,lv)}if(sk.souls)S.souls-=sk.souls;if(sk.ammoN){S.ammo.n-=sk.ammoN;useC(S.ammo.id,sk.ammoN)}
@@ -4054,7 +4058,7 @@ function maintainBuffs(d){
     if(sk.song){const st=d.st;S.buffs[id].ps={agi:st.agi,dex:st.dex,luk:st.luk,int:st.int,vit:st.vit,les:(sk.c||'').startsWith('DC_')||bjob(S.job)==='dancer'?SLC('DC_DANCINGLESSON'):SLC('BA_MUSICALLESSON')}}
     if(sk.rnd){const G=[{atkP:100},{def:25},{hit:50,flee:50},{str:20,agi:20,vit:20,int:20,dex:20,luk:20},{hpP:100}];S.buffs[id].eff=pick(G);log('skill',`聖歌的祝福：${effText(S.buffs[id].eff)}。`)}
     if((sk.song||sk.ens||(sk.pw&&b.party!==false))&&partyOn()&&inParty(CUR)){const ms=P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].hp>0&&ROOT.chars[j].cfg.map===c.map);
-      ms.forEach(j=>{const o=ROOT.chars[j];o.buffs[id]={lv,until:o.clock+sk.dur(lv)*1000,by:CUR,eff:S.buffs[id].eff,ps:S.buffs[id].ps}});log('skill',`${sk.song&&sk.j!=='t_crusader'?(sk.j==='dancer'||sk.j==='t_dancer'?'跳起':'演奏'):'施放'} ${sk.n} Lv ${lv}${ms.length?`（全隊 ${ms.length+1} 人）`:''}。`)}
+      const effC=sk.eff&&!sk.song?sk.eff(lv):undefined;/* v428：效果用施放者的數值算（例：朝風車突擊的 Job Lv） */ms.forEach(j=>{const o=ROOT.chars[j];o.buffs[id]={lv,until:o.clock+sk.dur(lv)*1000,by:CUR,eff:S.buffs[id].eff,ps:S.buffs[id].ps,effC,cx:sk.cx?sk.cx(lv):undefined}});log('skill',`${sk.song&&sk.j!=='t_crusader'?(sk.j==='dancer'||sk.j==='t_dancer'?'跳起':'演奏'):'施放'} ${sk.n} Lv ${lv}${ms.length?`（全隊 ${ms.length+1} 人）`:''}。`)}
     else log('skill',`施放 ${sk.n} Lv ${lv}。`);return true}
   return false
 }
@@ -4512,7 +4516,7 @@ function fight(d){
         if(t.cur>0)onHitEff(d,t);
         if(LW&&t.cur>0&&i===0){const rw=W()?W().atk:1;const lv=Math.max(1,Math.round(dmg*(LW.atk/Math.max(1,rw))*(job2(S.job)==='ninja'?50+10*SLC('KO_LEFT'):30+10*SLC('AS_LEFT'))/100));hitT(t,lv);log('battle',`左手追擊 ${t.n}，造成 ${lv} 點傷害。`)}
         if(SL('snatcher')&&!t.stolen&&R()*100<SL('snatcher')&&R()<.5){const it=pick(t.drops.filter(x=>!x[0].startsWith('card_')))[0];t.stolen=1;addItem(it,1);log('drop',`強奪成功！獲得 ${ITEMS[it].n} ×1。`)}
-        if(buffOn('autospell')&&t.cur>0&&!sil)autoSpell(d,t);if(t.cur>0&&is4th())proc4(d,t);}}
+        if(buffOnV('autospell')&&t.cur>0&&!sil)autoSpell(d,t);if(t.cur>0&&is4th())proc4(d,t);}}
     if(t.cur>0&&anyHit){const kr=tkKick(d,t);if(kr)el=Math.max(el,kr)}
     if(anyHit){t.byMag=false;exOnHit(d,t)}
     if(buffOnC('SG_FUSION')){S.hp=Math.max(1,S.hp-Math.floor(d.maxHp*.02));if(S.hp<d.maxHp*.2){for(const id of SKBY.SG_FUSION||[])delete S.buffs[id];log('warn','HP 低於 20%，自動解除融合（官方這時攻擊會死亡）。')}}
@@ -4570,7 +4574,7 @@ function fight(d){
     if(ms){if(monSkill(t,ms[0],ms[1],d))return die(t);if(t.cur<=0)return win(d);continue}
     if(homAggroHit(t)){homHurt(t);continue}
     if(mercAggroHit(t)){mercHurt(t);continue}
-    if(buffOn('autoguard')&&S.eq.shield&&R()*100<AG[buffLv('autoguard')-1]){log('skill','自動防禦擋下了攻擊！');if(SLC('CR_SHRINK')&&!(t.boss||t.mvp)&&R()<.5){t.dist+=2;log('skill',`退縮：把 ${t.n} 推開了。`)}continue}
+    if(buffOnV('autoguard')&&S.eq.shield&&R()*100<AG[buffLv('autoguard')-1]){log('skill','自動防禦擋下了攻擊！');if(SLC('CR_SHRINK')&&!(t.boss||t.mvp)&&R()<.5){t.dist+=2;log('skill',`退縮：把 ${t.n} 推開了。`)}continue}
     if(t.rng<=3&&buffOnC('LK_PARRYING')&&wcls()==='two'&&R()*100<20+3*buffLvC('LK_PARRYING')){log('skill',`雙劍挌擋擋下了 ${t.n} 的攻擊。`);continue}
     if(t.counter&&t.rng<=3){t.counter=0;const v=Math.max(1,Math.round(d.atk*2.8*sizeMul(d,t)*eMul(d.wele,t.ele)*modMul(d,t)));hitT(t,v);log('skill',`反擊！擋下 ${t.n} 的攻擊並造成 ${v} 點傷害。`);if(t.cur<=0)return win(d);continue}
     if(S.cnt&&S.cnt.NJ_UTSUSEMI>0&&buffOnC('NJ_UTSUSEMI')&&t.rng<=3){S.cnt.NJ_UTSUSEMI--;log('skill',`金蟬脫殼閃開了 ${t.n} 的攻擊。`);continue}
@@ -4637,7 +4641,7 @@ function sgWarm(d,t){if(t.rng>3)return 0;const id=Object.keys(S.buffs).find(x=>S
   S.sp-=2;const r=physDmg(d,t,1);if(!r.miss)hitT(t,r.dmg);if(!(t.boss||t.mvp)){t.dist=Math.min(14,(t.dist||1)+2+Math.floor(R()*4));t.arrived=0}
   log('skill',`${SK[id].n}：${t.n} 被打了 ${r.miss?0:fmt(r.dmg)} 點${t.boss||t.mvp?'':'並被彈開'}。`);return 1}
 
-function shieldAbs(dmg){dmg=mercDevote(dmg);if(dmg<=0)return 0;if(dmg>0&&homPainV())dmg=Math.max(1,dmg-homPainV());if(S.mshield>0){const a=Math.min(dmg,S.mshield);S.mshield-=a;dmg-=a;if(S.mshield<=0)log('skill','千年神盾被打破了。');if(dmg<=0)return 0}for(const c of ['AB_PRAEFATIO','RL_P_ALTER','SU_TUNAPARTY','IG_GUARDIAN_SHIELD']){const id=(SKBY[c]||[]).find(buffOn);if(!id)continue;const b=S.buffs[id];if(c==='IG_GUARDIAN_SHIELD'&&b.shield==null){const d=D();b.shield=Math.floor(d.maxHp*.3*25*b.lv/100+15*traitTot(d.E).sta)}if(!(b.shield>0))continue;const a=Math.min(dmg,b.shield);b.shield-=a;dmg-=a;if(b.shield<=0){delete S.buffs[id];EBV++;log('skill',`${SK[id].n} 的護盾被打破了。`)}if(dmg<=0)return 0}
+function shieldAbs(dmg){dmg=mercDevote(dmg);if(dmg<=0)return 0;if(dmg>0&&homPainV())dmg=Math.max(1,dmg-homPainV());if(S.mshield>0){const a=Math.min(dmg,S.mshield);S.mshield-=a;dmg-=a;if(S.mshield<=0)log('skill','千年神盾被打破了。');if(dmg<=0)return 0}for(const c of ['AB_PRAEFATIO','RL_P_ALTER','SU_TUNAPARTY','IG_GUARDIAN_SHIELD']){const id=(SKBY[c]||[]).find(buffOn);if(!id)continue;const b=S.buffs[id];/* v428：感恩歌給隊友時，護盾用隊友自己的 Max HP 算 */if(c==='AB_PRAEFATIO'&&b.shield==null)b.shield=Math.floor(D().maxHp*(18+2*b.lv)/100);if(c==='IG_GUARDIAN_SHIELD'&&b.shield==null){const d=D();b.shield=Math.floor(d.maxHp*.3*25*b.lv/100+15*traitTot(d.E).sta)}if(!(b.shield>0))continue;const a=Math.min(dmg,b.shield);b.shield-=a;dmg-=a;if(b.shield<=0){delete S.buffs[id];EBV++;log('skill',`${SK[id].n} 的護盾被打破了。`)}if(dmg<=0)return 0}
   {const id=(SKBY.KG_KAGEMUSYA||[]).find(buffOn);if(id&&dmg>0){const b=S.buffs[id];b.n=(b.n||1)-1;if(b.n<=0){delete S.buffs[id];EBV++;log('skill','影子武士消失了。')}}}return dmg}
 
 /* 擴充職業：普通攻擊打中後的效果 */
@@ -4828,7 +4832,7 @@ function supportMates(d){
       log('skill',`傀儡師的把戲：把能力分給 ${o.name}（${ks.map(k=>k.toUpperCase()+'+'+give[k]).join(' ')}），自己的能力少一半。`);return true}
     for(const j of mates){const o=ROOT.chars[j],cb=o.buffs[id];if(!buffTo(b,o)||!supFit(sk,o))continue;if(cb&&cb.until-o.clock>(b.early||0)*1000)continue;
       {const mi=skItemMiss(sk,lv);if(mi){skItemWarn(sk,mi[0]);break}}skItemUse(sk,lv);
-      S.sp-=cost;if(sk.souls)S.souls-=sk.souls;if(sk.spirit||sk.soul)for(const x in o.buffs)if(SK[x]&&(SK[x].spirit||SK[x].soul))delete o.buffs[x];o.buffs[id]={lv,until:o.clock+sk.dur(lv)*1000,by:CUR};if(sk.c==='SL_HIGH'){const cap=Math.min(50,o.lv-10),g={};for(const k of ['str','agi','vit','int','dex','luk'])g[k]=Math.max(0,cap-((o.st&&o.st[k])||0));o.buffs[id].eff=g}EBV++;if(sk.onCast)withChar(j,()=>sk.onCast(lv,D()));log('skill',`對 ${o.name} 施放 ${sk.n} Lv ${lv}。`);return true}}
+      S.sp-=cost;if(sk.souls)S.souls-=sk.souls;if(sk.spirit||sk.soul)for(const x in o.buffs)if(SK[x]&&(SK[x].spirit||SK[x].soul))delete o.buffs[x];o.buffs[id]={lv,until:o.clock+sk.dur(lv)*1000,by:CUR,effC:sk.eff&&!sk.spirit?sk.eff(lv):undefined};if(sk.c==='SL_HIGH'){const cap=Math.min(50,o.lv-10),g={};for(const k of ['str','agi','vit','int','dex','luk'])g[k]=Math.max(0,cap-((o.st&&o.st[k])||0));o.buffs[id].eff=g}EBV++;if(sk.onCast)withChar(j,()=>sk.onCast(lv,D()));log('skill',`對 ${o.name} 施放 ${sk.n} Lv ${lv}。`);return true}}
   return false}
 function win(d){
   mercKill(target);
