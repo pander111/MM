@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141601";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141612";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -4363,9 +4363,15 @@ function monSkill(t,code,L,d){const m=MSK[code],nm=msn(code);let dmg=0;if(m.fx){
   if(m.mag){const kid=(SKBY.SL_KAITE||[]).find(buffOn);if(kid&&t.lv<=80&&(S.buffs[kid].n||1)>0){const mm0=t.lv+t.int+Math.pow(Math.floor(t.int/5),2);const v=Math.max(1,Math.round(mm0*m.mag(L)*eMul(m.ele,t.ele)));hitT(t,v);S.buffs[kid].n=(S.buffs[kid].n||1)-1;if(S.buffs[kid].n<=0){delete S.buffs[kid];EBV++}log('skill',`凱易特把 ${t.n} 的 ${nm} 反彈回去，造成 ${fmt(v)} 點傷害。`);return false}
     const mm=t.lv+t.int+(t.matk||0)*(.7+R()*.6);dmg=Math.max(1,(mm*m.mag(L)*(100-d.mdef)/100-d.smdef))*resMulE(d,t,m.ele)*(1-resRed(d.mres||0))}
   else if(m.mul!=null){
+    /* v431：官方（rAthena battle_status_block_damage）自動防禦、雙劍格擋、金蟬脫殼／幻影分身對怪物的物理技能也有效 */
+    if(buffOnV('autoguard')&&S.eq.shield&&R()*100<AG[buffLv('autoguard')-1]){log('skill',`自動防禦擋下了 ${t.n} 的 ${nm}！`);return false}
+    if(buffOnC('LK_PARRYING')&&wcls()==='two'&&R()*100<20+3*buffLvC('LK_PARRYING')){log('skill',`雙劍挌擋擋下了 ${t.n} 的 ${nm}。`);return false}
+    if(S.cnt&&S.cnt.NJ_UTSUSEMI>0&&buffOnC('NJ_UTSUSEMI')){S.cnt.NJ_UTSUSEMI--;log('skill',`金蟬脫殼閃開了 ${t.n} 的 ${nm}。`);return false}
+    if(S.cnt&&S.cnt.NJ_BUNSINJYUTSU>0&&buffOnC('NJ_BUNSINJYUTSU')){S.cnt.NJ_BUNSINJYUTSU--;log('skill',`分身替你擋下了 ${t.n} 的 ${nm}。`);return false}
     if(!m.crit&&!m.sure&&!incap()&&R()*100>=clamp(80+t.hit-d.flee,5,95)){log('battle',`${t.n} 使用 ${nm}，被你閃過了。`);return false}
     const hits=m.hits?m.hits(L):1,mul=typeof m.mul==='function'?m.mul(L):m.mul;
     for(let x=0;x<hits;x++)dmg+=Math.max(1,((t.atk*(.8+R()*.4)+(t.batk||0))*mul*(m.crit||m.nodef?1:(100-d.hard)/100)-(m.crit||m.nodef?0:d.soft))*resMulE(d,t,m.ele||eleOf(t.ele))*(1-resRed(d.res||0)))}
+  if(m.mul!=null&&!m.mag&&dmg>0&&buffOnC('MG_ENERGYCOAT')&&S.sp>0){const pc=S.sp/d.maxSp;const red=pc>=.8?30:pc>=.6?24:pc>=.4?18:pc>=.2?12:6;dmg=Math.max(1,dmg*(100-red)/100);S.sp=Math.max(0,S.sp-d.maxSp*(.005+.005*Math.floor(pc*5)))}
   dmg=Math.round(dmg);
   if(dmg>0&&m.mag&&d.E.mreflect){const rf=Math.max(1,Math.floor(dmg*d.E.mreflect/100));hitT(t,rf);log('skill',`卡片效果：把 ${rf} 點魔法傷害反彈給 ${t.n}。`)}
   if(dmg>0&&buffOnC('SU_STOOP'))dmg=Math.max(1,Math.round(dmg*.1));if(dmg>0)dmg=shieldAbs(dmg);
