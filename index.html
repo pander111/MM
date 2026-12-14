@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141356";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141357";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -706,9 +706,9 @@ const PACKF=USEFIX.PACK,BUFFI={};
  const G=[['i716',1200,'2 個藍色魔力礦石換 1 個'],['i715',2400,'2 個紅色魔力礦石換 1 個（等於 4 個藍色）']];
  for(const [k,p,t] of G){const it=GD.items[k];if(!it)continue;it.buy=p;it.d=(it.d?it.d+'\n':'')+`官方商店不賣，在斐揚的傑依德${t}；本遊戲直接用藍色魔力礦石的價錢換算（${p}z），可以在斐揚道具店買或設定回城補給。`;const T=GD.towns.find(x=>x.n==='斐揚');if(T&&!T.s.tool.includes(k))T.s.tool.push(k);if(!GD.shop.tool.includes(k))GD.shop.tool.push(k)}
  for(const [k] of RO)if(!GD.shop.tool.includes(k))GD.shop.tool.push(k);}
-GD.items.i25238={n:'新式普通潤滑油',w:0,t:'etc',buy:0,sell:0,d:'拆卡用。在「精煉」分頁的拆卡師理查德使用，拆一般卡片成功率 10%（頭中裝備要 2 瓶）。\n不能拆 MVP 卡片。失敗只會用掉潤滑油，卡片和裝備都沒事。\n在拆卡師理查德用 800,000z 或商城幣 5 枚購買。'};
-GD.items.i25239={n:'新式高級潤滑油',w:0,t:'etc',buy:0,sell:0,d:'拆卡用。在「精煉」分頁的拆卡師理查德使用，拆一般卡片成功率 20%（頭中裝備要 2 瓶）。\n不能拆 MVP 卡片。失敗只會用掉潤滑油，卡片和裝備都沒事。\n在拆卡師理查德用 1,800,000z 或商城幣 10 枚購買。'};
-GD.items.i6443={n:'王水瓶',w:0,t:'etc',buy:0,sell:0,d:'拆卡用。在「精煉」分頁的拆卡師理查德使用，任何卡片（包含 MVP 卡片）100% 拆下來（頭中裝備要 2 瓶）。\n只能用商城幣 60 枚購買。'};
+GD.items.i25238={n:'新式普通潤滑油',w:0,t:'etc',buy:0,sell:0,d:'拆卡用。在「工匠」分頁的拆卡師理查德使用，拆一般卡片成功率 10%（頭中裝備要 2 瓶）。\n不能拆 MVP 卡片。失敗只會用掉潤滑油，卡片和裝備都沒事。\n在拆卡師理查德用 800,000z 或商城幣 5 枚購買。'};
+GD.items.i25239={n:'新式高級潤滑油',w:0,t:'etc',buy:0,sell:0,d:'拆卡用。在「工匠」分頁的拆卡師理查德使用，拆一般卡片成功率 20%（頭中裝備要 2 瓶）。\n不能拆 MVP 卡片。失敗只會用掉潤滑油，卡片和裝備都沒事。\n在拆卡師理查德用 1,800,000z 或商城幣 10 枚購買。'};
+GD.items.i6443={n:'王水瓶',w:0,t:'etc',buy:0,sell:0,d:'拆卡用。在「工匠」分頁的拆卡師理查德使用，任何卡片（包含 MVP 卡片）100% 拆下來（頭中裝備要 2 瓶）。\n只能用商城幣 60 枚購買。'};
 const RUNEORE={i12737:4,i12734:8,i12738:15,i12735:30,i12736:60};
 /* v421：台版 2021 銷售物品內容更新「忍術道具商人」（各城鎮）——飛刀系列、法忍觸媒、符咒、飛鏢；八方飛刀每次消耗 2 支飛刀，飛刀的屬性、攻擊力加進技能 */
 {const KN=[['i1220001','飛刀','無','一般型的飛刀，裝備後身為忍者會感到自豪。'],['i13255','垂冰飛刀','水','蘊含著寒氣的飛刀，猶如寒風刺骨。'],['i13256','黑土飛刀','地','蘊含著大地氣息的飛刀，會留下深深的傷痛。'],['i13257','強風飛刀','風','能感受到鋒利風勢的飛刀，砍劈的手感比其他飛刀好好幾倍。'],['i13258','火焰飛刀','火','蘊含著火焰氣息的飛刀。'],['i13259','劇毒飛刀','毒','在飛刀末端塗毒來滅敵，可以說是對人殺傷最有效的武器。\n投擲時 5% 機率讓目標中毒。']];
