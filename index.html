@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141554";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141601";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6813,6 +6813,14 @@ function petEvoBox(){const p=S.pet;if(!p)return'';const L=PEVO.map((v,i)=>[v,i])
 for(const id in SK){const s=SK[id];
  if(s.c==='WZ_FROSTNOVA'){s.mul=L=>(100+10*L)*2/3/100;const od=s.d;s.d=function(L){return String(od.call(this,L)).replace(/MATK \d+%/,'MATK '+Math.round((100+10*L)*2/3)+'%')}}
  if(s.c==='SL_STIN'){s.mul=L=>.1*L;const od=s.d;s.d=function(L){return String(od.call(this,L)).replace(/MATK \d+%（中、大型只有 1%/,'MATK '+(10*L)+'%（中、大型沒有傷害、只擊退')}}}
+/* v430：攻擊技能倍率對照 rAthena（新版）修正 */
+for(const id in SK){const s=SK[id];const rf=(f,a,b)=>{if(!f)return f;return function(L){return String(f.call(this,L)).split(String(a(L))).join(String(b(L)))}};
+ if(s.c==='KN_CHARGEATK'){delete s.mulD;s.mul=()=>7;s.fd=()=>'衝向最遠 14 格的怪物，ATK 700%（新版官方固定倍率）；SP 40';s.d=s.fd}
+ if(s.c==='NC_ARMSCANNON'){s.mul=L=>LVM(400+350*L);s.fd=rf(s.fd,L=>300+350*L,L=>400+350*L);if(s.d)s.d=rf(s.d,L=>300+350*L,L=>400+350*L)}
+ if(s.c==='NC_POWERSWING'){s.mul=L=>{const st=D().st;return LVM(300+100*L+(st.str+st.dex)/2)};s.fd=rf(s.fd,L=>400+100*L,L=>300+100*L);if(s.d)s.d=rf(s.d,L=>400+100*L,L=>300+100*L)}
+ if(s.c==='WS_CARTTERMINATION'){s.mulD=(L)=>{const w=cartW();return w>0?w/(100*(16-L)):1}}
+ if(s.c==='GN_CART_TORNADO'){s.mul=L=>{const w=cartW();return 2*L+(w>0?w/(150-Math.min(D().st.str,120))/100+.5*SLC('GN_REMODELING_CART'):0)}}
+ if(s.c==='SU_SVG_SPIRIT'){s.mul=L=>(2.5+1.5*L)*(SLC('SU_SPIRITOFLIFE')?1+S.hp/D().maxHp:1);s.fd=rf(s.fd,L=>300+150*L,L=>250+150*L);if(s.d)s.d=rf(s.d,L=>300+150*L,L=>250+150*L)}}
 const VIEWS={
 main(){const d=D(),c=C();const notes=[];
   if(S.pts>=statCost(2))notes.push(`尚有 <b>${S.pts}</b> 屬性點（人物）`);
