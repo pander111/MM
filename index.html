@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141357";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141539";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -2867,7 +2867,7 @@ function applyDebuff(t,s,L){const st=s.st;t.deb=t.deb||{};mst4();
   t.deb[st]=1;return true}
 const DEBN={venomI:'毒耐性下降',oratio:'聖屬性抗性下降',imprison:'被關進白色監獄',kyomu:'虛無之影',cmark:'血色烙印',scurse:'邪惡靈魂詛咒',nyang:'防禦減半',ske:'攻擊×4、防禦減半',ska:'金剛不壞',helmdown:'頭盔被卸除',confine:'被緊緊抓住',mdefdown:'魔防下降',web:'被蜘蛛網黏住',fullstrip:'裝備全被卸除',crucis:'天使之光',venom:'中毒',fling:'防禦下降',eleW:'水屬性',eleE:'地屬性',eleF:'火屬性',eleA:'風屬性',confuse:'混亂',stone:'石化',slow:'緩速',lex:'天使之怒',provoke:'挑釁',silence:'沉默',blind:'黑暗',atkdown:'武器被卸除',vitdown:'鎧甲被卸除',defdown:'盾牌被卸除',freeze:'冰凍',stun:'暈眩'};
 const SUPC=new Set(['PR_SUFFRAGIUM','PR_BENEDICTIO','CR_PROVIDENCE','AL_BLESSING','AL_INCAGI','PR_IMPOSITIO','PR_KYRIE','PR_ASPERSIO','SA_FLAMELAUNCHER','SA_FROSTWEAPON','SA_LIGHTNINGLOADER','SA_SEISMICWEAPON']),PWC=new Set(['PR_GLORIA','PR_MAGNIFICAT','AL_ANGELUS','PR_SANCTUARY']);
-for(const id in SK){const s=SK[id];if(SUPC.has(s.c))s.sup=1;if(PWC.has(s.c))s.pw=1}
+for(const id in SK){const s=SK[id];if(SUPC.has(s.c))s.sup=1;if(PWC.has(s.c))s.pw=1;/* v427：四轉頌者／舞靈的全隊歌曲 */if(['TR_MUSICAL_INTERLUDE','TR_JAWAII_SERENADE','TR_PRON_MARCH','TR_KVASIR_SONATA'].includes(s.c))s.pw=1}
 const SPHC=new Set(['MO_INVESTIGATE','MO_FINGEROFFENSIVE','MO_EXTREMITYFIST','MO_EXPLOSIONSPIRITS']);
 const SIZEMOD={fist:[100,100,100],dagger:[100,75,50],sword:[75,100,75],two:[75,75,100],spear:[75,75,100],mace:[75,100,100],axe:[50,75,100],staff:[100,100,100],bow:[100,100,75],knuckle:[100,75,50],katar:[75,100,75],book:[100,100,50],whip:[75,100,50],instrument:[75,100,75],gun:[100,100,100],huuma:[75,75,100],other:[100,100,100]};
 const sizeMul=(d,t)=>{if(buffOnC('BS_WEAPONPERFECT')||(d&&d.E&&d.E.noSize))return 1;const w=wcls();const row=SIZEMOD[w]||SIZEMOD.other;let i={小:0,中:1,大:2}[t.size];if(i==null)i=1;let v=row[i];if(w==='spear'&&i===1&&SLC('KN_RIDING'))v=100;return v/100};
@@ -3612,7 +3612,7 @@ function PE(){const e={};
   {const id=(SKBY.SC_BLOODYLUST||[]).find(buffOn);if(id&&S.buffs[id].by!==CUR)addEff(e,{atkP:200,aspdBz:1,bzk:1})}
   if(S.pet&&S.pet.int>=910&&PETS[S.pet.mob])addEff(e,PETS[S.pet.mob].e);
   for(const id in S.buffs)if(id.startsWith('food_')&&buffOn(id))e[id.slice(5)]=(e[id.slice(5)]||0)+S.buffs[id].lv;
-  for(const id in S.buffs){const s=SK[id];if(s&&s.eff&&buffOn(id)&&needOk(s))addEff(e,s.eff(S.buffs[id].lv));if(S.buffs[id].eff&&buffOn(id))addEff(e,S.buffs[id].eff)}
+  for(const id in S.buffs){const s=SK[id];/* v427：別人放給我的 buff（歌、全隊增益）不看我自己的武器，武器條件只在施放者身上檢查 */if(s&&s.eff&&buffOn(id)&&(needOk(s)||(S.buffs[id].by!=null&&S.buffs[id].by!==CUR)))addEff(e,s.eff(S.buffs[id].lv));if(S.buffs[id].eff&&buffOn(id))addEff(e,S.buffs[id].eff)}
   {const ae=eleOf(e.armorEle||'無');let L;/* 官方：領域的能力加成只給穿對應屬性鎧甲的人 */
    if(L=buffLvC('SA_VOLCANO'))addEff(e,{atk:5+5*L,matk:5+5*L});
    if(L=buffLvC('SA_DELUGE'))addEff(e,{hpP:[5,9,12,14,15][Math.min(5,L)-1]});
