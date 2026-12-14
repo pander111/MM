@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141548";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141554";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -706,6 +706,7 @@ const PACKF=USEFIX.PACK,BUFFI={};
  const G=[['i716',1200,'2 個藍色魔力礦石換 1 個'],['i715',2400,'2 個紅色魔力礦石換 1 個（等於 4 個藍色）']];
  for(const [k,p,t] of G){const it=GD.items[k];if(!it)continue;it.buy=p;it.d=(it.d?it.d+'\n':'')+`官方商店不賣，在斐揚的傑依德${t}；本遊戲直接用藍色魔力礦石的價錢換算（${p}z），可以在斐揚道具店買或設定回城補給。`;const T=GD.towns.find(x=>x.n==='斐揚');if(T&&!T.s.tool.includes(k))T.s.tool.push(k);if(!GD.shop.tool.includes(k))GD.shop.tool.push(k)}
  for(const [k] of RO)if(!GD.shop.tool.includes(k))GD.shop.tool.push(k);}
+GD.items.i6120={n:'臉部塗料',w:2,t:'etc',buy:150,sell:75,d:'魅影追蹤者「假面」系列技能（虛弱、憂鬱、無知、懶惰、不幸、軟弱假面）每次消耗 1 個。\n在城鎮的道具商人購買。'};
 GD.items.i25238={n:'新式普通潤滑油',w:0,t:'etc',buy:0,sell:0,d:'拆卡用。在「工匠」分頁的拆卡師理查德使用，拆一般卡片成功率 10%（頭中裝備要 2 瓶）。\n不能拆 MVP 卡片。失敗只會用掉潤滑油，卡片和裝備都沒事。\n在拆卡師理查德用 800,000z 或商城幣 5 枚購買。'};
 GD.items.i25239={n:'新式高級潤滑油',w:0,t:'etc',buy:0,sell:0,d:'拆卡用。在「工匠」分頁的拆卡師理查德使用，拆一般卡片成功率 20%（頭中裝備要 2 瓶）。\n不能拆 MVP 卡片。失敗只會用掉潤滑油，卡片和裝備都沒事。\n在拆卡師理查德用 1,800,000z 或商城幣 10 枚購買。'};
 GD.items.i6443={n:'王水瓶',w:0,t:'etc',buy:0,sell:0,d:'拆卡用。在「工匠」分頁的拆卡師理查德使用，任何卡片（包含 MVP 卡片）100% 拆下來（頭中裝備要 2 瓶）。\n只能用商城幣 60 枚購買。'};
@@ -2865,9 +2866,21 @@ function applyDebuff(t,s,L){const st=s.st;t.deb=t.deb||{};mst4();
   else if(st==='ska'){if(t.deb.ska)return false;t.def=90;t.mdef=90}
   else if(st.startsWith('ele')){if(t.boss||t.mvp)return false;t.ele={eleW:'水',eleE:'地',eleF:'火',eleA:'風'}[st]+'1'}
   t.deb[st]=1;return true}
-const DEBN={venomI:'毒耐性下降',oratio:'聖屬性抗性下降',imprison:'被關進白色監獄',kyomu:'虛無之影',cmark:'血色烙印',scurse:'邪惡靈魂詛咒',nyang:'防禦減半',ske:'攻擊×4、防禦減半',ska:'金剛不壞',helmdown:'頭盔被卸除',confine:'被緊緊抓住',mdefdown:'魔防下降',web:'被蜘蛛網黏住',fullstrip:'裝備全被卸除',crucis:'天使之光',venom:'中毒',fling:'防禦下降',eleW:'水屬性',eleE:'地屬性',eleF:'火屬性',eleA:'風屬性',confuse:'混亂',stone:'石化',slow:'緩速',lex:'天使之怒',provoke:'挑釁',silence:'沉默',blind:'黑暗',atkdown:'武器被卸除',vitdown:'鎧甲被卸除',defdown:'盾牌被卸除',freeze:'冰凍',stun:'暈眩'};
+const DEBN={sleep:'深度睡眠',svsign4:'死侍標記',gef4:'葛帔尼亞夜曲（MRES 下降）',roki4:'洛基奏鳴曲',ain4:'礦工狂想曲（RES 下降）',nip4:'亡靈鎮魂歌',sstrip4:'影子裝備被卸除',venomI:'毒耐性下降',oratio:'聖屬性抗性下降',imprison:'被關進白色監獄',kyomu:'虛無之影',cmark:'血色烙印',scurse:'邪惡靈魂詛咒',nyang:'防禦減半',ske:'攻擊×4、防禦減半',ska:'金剛不壞',helmdown:'頭盔被卸除',confine:'被緊緊抓住',mdefdown:'魔防下降',web:'被蜘蛛網黏住',fullstrip:'裝備全被卸除',crucis:'天使之光',venom:'中毒',fling:'防禦下降',eleW:'水屬性',eleE:'地屬性',eleF:'火屬性',eleA:'風屬性',confuse:'混亂',stone:'石化',slow:'緩速',lex:'天使之怒',provoke:'挑釁',silence:'沉默',blind:'黑暗',atkdown:'武器被卸除',vitdown:'鎧甲被卸除',defdown:'盾牌被卸除',freeze:'冰凍',stun:'暈眩'};
 const SUPC=new Set(['PR_SUFFRAGIUM','PR_BENEDICTIO','CR_PROVIDENCE','AL_BLESSING','AL_INCAGI','PR_IMPOSITIO','PR_KYRIE','PR_ASPERSIO','SA_FLAMELAUNCHER','SA_FROSTWEAPON','SA_LIGHTNINGLOADER','SA_SEISMICWEAPON']),PWC=new Set(['PR_GLORIA','PR_MAGNIFICAT','AL_ANGELUS','PR_SANCTUARY']);
 for(const id in SK){const s=SK[id];if(SUPC.has(s.c))s.sup=1;if(PWC.has(s.c))s.pw=1;/* v427：四轉頌者／舞靈的全隊歌曲 */if(['TR_MUSICAL_INTERLUDE','TR_JAWAII_SERENADE','TR_PRON_MARCH'].includes(s.c))s.pw=1}
+/* v429：技能消耗品照官方（rAthena 技能資料 ItemCost／AmmoAmount） */
+{for(const T of GD.towns){const w=T.s.tool;if(w&&w.includes('i6123')&&!w.includes('i6120'))w.push('i6120')}if(!SHOP.tool.includes('i6120'))SHOP.tool.push('i6120');
+ const MASQ=[['i6120',1]],WMC=n=>[['i11513',n]];
+ const FIX={HT_BLASTMINE:[['i1065',2]],HT_FLASHER:[['i1065',2]],HT_FREEZINGTRAP:[['i1065',2]],
+  RA_COBALTTRAP:[['x8',1],['i6361',1]],RA_MAGENTATRAP:[['x8',1],['i6360',1]],RA_MAIZETRAP:[['x8',1],['i6363',1]],RA_VERDURETRAP:[['x8',1],['i6362',1]],
+  SA_DELUGE:[['i717',1]],SA_VIOLENTGALE:[['i717',1]],SA_VOLCANO:[['i717',1]],
+  SA_FLAMELAUNCHER:[['i6360',1]],SA_FROSTWEAPON:[['i6361',1]],SA_LIGHTNINGLOADER:[['i6362',1]],SA_SEISMICWEAPON:[['i6363',1]],
+  SC_ENERVATION:MASQ,SC_GROOMY:MASQ,SC_IGNORANCE:MASQ,SC_LAZINESS:MASQ,SC_UNLUCKY:MASQ,SC_WEAKNESS:MASQ,
+  SC_CHAOSPANIC:[['i6123',2],['i6122',0]],SC_FEINTBOMB:[['i6123',1],['i6122',0]],
+  WM_DANCE_WITH_WUG:WMC(1),WM_LERADS_DEW:WMC(1),WM_SONG_OF_MANA:WMC(1),WM_UNLIMITED_HUMMING_VOICE:WMC(5),WM_GREAT_ECHO:WMC(2),WM_LULLABY_DEEPSLEEP:WMC(2),WM_POEMOFNETHERWORLD:WMC(2),WM_FRIGG_SONG:[['i6144',1]]};
+ const AMMO={AC_DOUBLE:1,AC_SHOWER:1,AC_CHARGEARROW:1,BA_MUSICALSTRIKE:1,DC_THROWARROW:1,SN_SHARPSHOOTING:1,CG_ARROWVULCAN:1,HT_POWER:1,GS_TRIPLEACTION:1,GS_BULLSEYE:1,GS_CRACKER:1,GS_TRACKING:1,GS_DISARM:1,GS_PIERCINGSHOT:1,GS_RAPIDSHOWER:1,GS_DESPERADO:10,GS_DUST:1,GS_FULLBUSTER:2,GS_SPREADATTACK:5,GS_GROUNDDRIFT:1,RA_ARROWSTORM:5,RA_AIMEDBOLT:3,SC_TRIANGLESHOT:3,WM_REVERBERATION:5,WM_SEVERE_RAINSTORM:10,RL_MASS_SPIRAL:1,RL_BANISHING_BUSTER:1,RL_S_STORM:1,RL_QD_SHOT:1,ABC_CHAIN_REACTION_SHOT:7,ABC_FRENZY_SHOT:3,WH_GALESTORM:5,WH_CRESCIVE_BOLT:1,TR_ROSEBLOSSOM:1,TR_RHYTHMSHOOTING:1,TR_METALIC_FURY:1,TR_RHYTHMICAL_WAVE:1,NW_THE_VIGILANTE_AT_NIGHT:10,NW_ONLY_ONE_BULLET:1,NW_SPIRAL_SHOOTING:6,NW_MAGAZINE_FOR_ONE:6,NW_WILD_FIRE:5,NW_WILD_SHOT:5,NW_MIDNIGHT_FALLEN:5};
+ for(const id in SK){const s=SK[id];if(FIX[s.c])s.items=FIX[s.c];if(AMMO[s.c]&&!s.ammoN)s.ammoN=AMMO[s.c]}}
 const SPHC=new Set(['MO_INVESTIGATE','MO_FINGEROFFENSIVE','MO_EXTREMITYFIST','MO_EXPLOSIONSPIRITS']);
 const SIZEMOD={fist:[100,100,100],dagger:[100,75,50],sword:[75,100,75],two:[75,75,100],spear:[75,75,100],mace:[75,100,100],axe:[50,75,100],staff:[100,100,100],bow:[100,100,75],knuckle:[100,75,50],katar:[75,100,75],book:[100,100,50],whip:[75,100,50],instrument:[75,100,75],gun:[100,100,100],huuma:[75,75,100],other:[100,100,100]};
 const sizeMul=(d,t)=>{if(buffOnC('BS_WEAPONPERFECT')||(d&&d.E&&d.E.noSize))return 1;const w=wcls();const row=SIZEMOD[w]||SIZEMOD.other;let i={小:0,中:1,大:2}[t.size];if(i==null)i=1;let v=row[i];if(w==='spear'&&i===1&&SLC('KN_RIDING'))v=100;return v/100};
@@ -2951,7 +2964,7 @@ const cannonPick=()=>{const ok=k=>ITEMS[k]&&ITEMS[k].t==='cannon'&&(S.inv[k]||0)
   const f0=s0.flat;s0.flat=(L,d)=>(f0?f0(L,d):0)+((ITEMS[cannonPick()]||{}).atk||0);const fd0=s0.fd;if(fd0)s0.fd=L=>fd0(L)+'；消耗加農砲彈 1（砲彈的屬性、攻擊力會加進去）'}
  /* 台版魔導戰甲商人價錢 */for(const [k,p] of [['x12',375],['x13',12],['x14',100],['i12392',200],['i12393',500],['i12394',1375]])if(BASE[k]){BASE[k].buy=p;BASE[k].sell=Math.floor(p/2)}}
 /* 深淵之中、免魔力礦石效果：只免藍／黃／紅色魔力礦石（官方），其他道具（瓶子、陷阱…）照扣 */
-const skItems=(s,L)=>s.c==='NJ_SYURIKEN'?[[shuriPick(),1]]:(s.c==='NC_ARMSCANNON'||s.c==='GN_CARTCANNON'?[[cannonPick(),1]]:s.c==='KO_HAPPOKUNAI'?[[kunaiPick(),2]]:[]).concat(s.items||[]).filter(([k,n,lv])=>(!lv||lv===L)&&!((EB().noGem||buffOnC('BD_INTOABYSS')||(buffOnC('SL_WIZARD')&&s.k==='magic'&&s.c!=='HW_GANBANTEIN'))&&['i715','i716','i717'].includes(k))).map(([k,n])=>[k,n]);
+const skItems=(s,L)=>s.c==='NJ_SYURIKEN'?[[shuriPick(),1]]:(s.c==='NC_ARMSCANNON'||s.c==='GN_CARTCANNON'?[[cannonPick(),1]]:s.c==='KO_HAPPOKUNAI'||s.c==='SS_KUNAIWAIKYOKU'?[[kunaiPick(),2]]:s.c==='NJ_KUNAI'?[[kunaiPick(),1]]:s.c==='SS_KUNAIKAITEN'||s.c==='SS_KUNAIKUSSETSU'?[[kunaiPick(),5]]:[]).concat(s.items||[]).filter(([k,n,lv])=>(!lv||lv===L)&&!((EB().noGem||buffOnC('BD_INTOABYSS')||(buffOnC('SL_WIZARD')&&s.k==='magic'&&s.c!=='HW_GANBANTEIN'))&&['i715','i716','i717'].includes(k))).map(([k,n])=>[k,n]);
 const skItemMiss=(s,L)=>skItems(s,L).find(([k,n])=>(S.inv[k]||0)<Math.max(1,n));
 const skItemUse=(s,L)=>{for(const [k,n] of skItems(s,L)){if(!n)continue;useI(k,n);if(!S.inv[k])delete S.inv[k]}};
 function skItemWarn(s,k){if(!(S.itemWarnAt>S.clock)){S.itemWarnAt=S.clock+60000;log('warn',`缺少 ${ITEMS[k]?ITEMS[k].n:k}，${s.n} 放不出來（可在「掛機設定 → 藥水與補給 → 其他補給」設定回城自動買）。`)}}
