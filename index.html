@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141617";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141618";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -4046,8 +4046,14 @@ function careRes(d){
   const gL=SLC('GS_GLITTERING');if(gL&&(S.coins||0)<10&&S.sp>=2){S.sp-=2;if(R()*100<50+5*gL){S.coins=(S.coins||0)+1;log('skill',`裝滿硬幣（硬幣 ${S.coins} 枚）。`)}return true}
   return false}
 const iaMate=()=>{if(!partyOn()||!inParty(CUR))return null;const c=C();let best=null,bv=1e9;for(const j of P().members){if(j===CUR)continue;const o=ROOT.chars[j];if(!o||o.hp<=0||o.cfg.map!==c.map)continue;const mx=withChar(j,()=>D().maxAp||0);if(!mx||(o.ap||0)>=mx/2)continue;if((o.ap||0)<bv){bv=o.ap||0;best=j}}return best};
+/* v433：二轉歌曲／合奏是地面演奏（官方 rAthena：站在範圍內持續套用），隊友被驅散後只要演奏者還在唱，就會重新吃到 */
+function songAura(){if(!partyOn()||!inParty(CUR))return;const c=C();let ms=null,g=0;
+  for(const id in S.buffs){const sk=SK[id],b=S.buffs[id];if(!sk||!(sk.song||sk.ens)||b.by!==CUR||!(b.until>S.clock))continue;
+    if(!ms){ms=P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].hp>0&&ROOT.chars[j].cfg.map===c.map);if(!ms.length)return}
+    const left=b.until-S.clock;for(const j of ms){const o=ROOT.chars[j],ob=o.buffs[id];if(ob&&ob.until>o.clock)continue;o.buffs[id]={lv:b.lv,until:o.clock+left,by:CUR,eff:b.eff,ps:b.ps};g++}}
+  if(g)EBV++}
 function maintainBuffs(d){
-  const c=C();if(hasS('silence')||incap())return false;if(runeStep(d)||bookStep(d))return true;
+  songAura();const c=C();if(hasS('silence')||incap())return false;if(runeStep(d)||bookStep(d))return true;
   for(const id in c.buffs){const b=c.buffs[id];if(!b.on||!SL(id))continue;const sk=SK[id],lv=Math.min(b.lv||SL(id),SL(id));
     if(!needOk(sk)||sk.c==='PR_SUFFRAGIUM'||sk.spirit||sk.react||sk.kitrans||sk.mario||sk.pvel)continue;
     if(sk.warm!=null&&!sgOnFeel(sk.warm))continue;if(sk.comfort!=null&&!(sgOnFeel(sk.comfort)&&sgDay(sk.comfort)))continue;if(sk.c==='SG_FUSION'&&!buffOnC('SL_STAR'))continue;if(sk.when&&!sk.when(d))continue;if(sk.vs&&sk.k==='buff'&&sk.vs.length===0&&!sk.vs())continue;if(sk.cd&&S.cdU&&S.cdU[sk.c]>S.clock)continue;if(sk.souls&&(S.souls||0)<sk.souls)continue;if(sk.ammoN&&!(ammoOk()&&S.ammo.n>=sk.ammoN))continue;
