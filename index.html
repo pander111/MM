@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612112215";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141218";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1240,7 +1240,7 @@ for(const g in REREF)if(REFINE[g])REREF[g].forEach(([lv,b,rb])=>{const row=REFIN
 GD.exp.base=REEXP.base;TEXP.tbase=REEXP.tbase;GD.exp.novice=REEXP.novice;TEXP.hnovice=REEXP.hnovice;GD.exp.first=REEXP.first;TEXP.hfirst=REEXP.hfirst;GD.exp.second=REEXP.second;TEXP.trans=REEXP.trans;GD.exp.ext=REEXP.ext;
 /* 新版等級差經驗：怪物等級 − 自己等級 */
 const _PRM=new WeakMap();const penRate=(tab,diff)=>{let m=_PRM.get(tab);if(!m)_PRM.set(tab,m=new Map());let v=m.get(diff);if(v===undefined){v=penRate0(tab,diff);m.set(diff,v)}return v};
-const penRate0=(tab,diff)=>{if(tab[diff]!=null)return tab[diff];const ks=Object.keys(tab).map(Number).sort((a,b)=>a-b);if(diff>0){let v=100;for(const k of ks)if(k>0&&k<=diff)v=tab[k];return v}let v=100;for(const k of ks.slice().reverse())if(k<0&&k>=diff)v=tab[k];return ks.filter(k=>k<0&&k>=diff).length?tab[Math.min(...ks.filter(k=>k<0&&k>=diff))]:tab[ks[0]]};
+const penRate0=(tab,diff)=>{if(tab[diff]!=null)return tab[diff];const ks=Object.keys(tab).map(Number).sort((a,b)=>a-b);if(diff>0){let v=100;for(const k of ks)if(k>0&&k<=diff)v=tab[k];return v}let v=100;for(const k of ks.slice().reverse())if(k<0&&k>=diff)v=tab[k];return ks.filter(k=>k<0&&k>=diff).length?tab[Math.min(...ks.filter(k=>k<0&&k>=diff))]:100};/* v425：低 0～5 等原本誤落到最低檔 10%，改回 100% */
 const madoOn=()=>SLC('NC_MADOLICENCE')>0&&(!S.madoOff||madoBox());
 const SGN=['太陽','月亮','星星'];
 const doy=()=>{const n=new Date(),s0=new Date(n.getFullYear(),0,0);return Math.floor((n-s0)/864e5)};
