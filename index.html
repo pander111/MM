@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612141618";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612150930";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -4054,9 +4054,9 @@ function songAura(){if(!partyOn()||!inParty(CUR))return;const c=C();let ms=null,
   if(g)EBV++}
 function maintainBuffs(d){
   songAura();const c=C();if(hasS('silence')||incap())return false;if(runeStep(d)||bookStep(d))return true;
-  for(const id in c.buffs){const b=c.buffs[id];if(!b.on||!SL(id))continue;const sk=SK[id],lv=Math.min(b.lv||SL(id),SL(id));
-    if(!needOk(sk)||sk.c==='PR_SUFFRAGIUM'||sk.spirit||sk.react||sk.kitrans||sk.mario||sk.pvel)continue;
-    if(sk.warm!=null&&!sgOnFeel(sk.warm))continue;if(sk.comfort!=null&&!(sgOnFeel(sk.comfort)&&sgDay(sk.comfort)))continue;if(sk.c==='SG_FUSION'&&!buffOnC('SL_STAR'))continue;if(sk.when&&!sk.when(d))continue;if(sk.vs&&sk.k==='buff'&&sk.vs.length===0&&!sk.vs())continue;if(sk.cd&&S.cdU&&S.cdU[sk.c]>S.clock)continue;if(sk.souls&&(S.souls||0)<sk.souls)continue;if(sk.ammoN&&!(ammoOk()&&S.ammo.n>=sk.ammoN))continue;
+  for(const id in c.buffs){const b=c.buffs[id];if(!b.on||!SL(id))continue;const sk=SK[id],lv=Math.min(b.lv||SL(id),SL(id));const W=m=>{(S.whyB=S.whyB||{})[id]=[m,S.clock]};
+    if(!needOk(sk)){W(sk.spReq?'需要靈魂連結狀態':'目前武器不能用（需要：'+(sk.need||[]).map(x=>x==='shield'?'盾牌':x==='cart'?'手推車':WCLS[x]||x).join('／')+'）');continue}if(sk.c==='PR_SUFFRAGIUM'||sk.spirit||sk.react||sk.kitrans||sk.mario||sk.pvel)continue;
+    if(sk.warm!=null&&!sgOnFeel(sk.warm))continue;if(sk.comfort!=null&&!(sgOnFeel(sk.comfort)&&sgDay(sk.comfort)))continue;if(sk.c==='SG_FUSION'&&!buffOnC('SL_STAR'))continue;if(sk.when&&!sk.when(d))continue;if(sk.vs&&sk.k==='buff'&&sk.vs.length===0&&!sk.vs())continue;if(sk.cd&&S.cdU&&S.cdU[sk.c]>S.clock)continue;if(sk.souls&&(S.souls||0)<sk.souls){W('靈魂不足');continue}if(sk.ammoN&&!(ammoOk()&&S.ammo.n>=sk.ammoN)){W(`箭矢／子彈不足（每次要 ${sk.ammoN} 發）`);continue}
     if(sk.stance&&STANCE.some(x=>x!==sk.c&&buffOnC(x)))continue;
     if(sk.charm&&S.charm&&S.charm.ele===CHARME[sk.c]&&S.charm.n>=10)continue;if(sk.wlb&&(S.wlb||[]).length>=5)continue;if(sk.elem&&Object.keys(S.buffs).some(x=>x!==id&&SK[x]&&SK[x].elem&&buffOn(x)))continue;
     if(sk.cult){if(S.cultQ||S.sp<10)continue;const it=lv>=2?'i905':'i921';if(!(S.inv[it]>0)){skItemWarn(sk,it);continue}useI(it,1);if(!S.inv[it])delete S.inv[it];S.sp-=10;
@@ -4064,21 +4064,22 @@ function maintainBuffs(d){
     const left=S.buffs[id]?S.buffs[id].until-S.clock:0;
     if(left>(b.early||0)*1000)continue;
     let cost=spc(sk,lv);if((sk.song||sk.ens)&&SLC('BD_ENCORE')&&S.buffs[id]&&S.buffs[id].by===CUR)cost=Math.ceil(cost/2);/* 安可：重演同一首 SP 減半 */
-    if(S.sp<cost||S.sp<d.maxSp*(b.spMin||0)/100)continue;
+    if(S.sp<cost||S.sp<d.maxSp*(b.spMin||0)/100){W(S.sp<cost?`SP 不足（需要 ${cost}）`:`SP 低於設定的 ${b.spMin}%`);continue}
     if(sk.basil){const ms=[CUR,...(partyOn()&&inParty(CUR)?P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].hp>0&&ROOT.chars[j].cfg.map===c.map):[])];if(!ms.some(j=>(j===CUR?S.hp:ROOT.chars[j].hp)<withChar(j,()=>D().maxHp)*.3))continue}
     /* 官方：賢者的火／水／風元素領域同時只能有一個 */
     if(sk.zone&&Object.keys(S.buffs).some(x=>x!==id&&SK[x]&&SK[x].zone&&buffOn(x)&&(S.buffs[x].by==null||S.buffs[x].by===CUR)))continue;
-    if(!ensOk(sk))continue;if(sk.ens&&(SKBY[sk.c]||[]).some(x=>x!==id&&buffOn0(x)))continue;/* 同一首合奏詩人和舞孃只要一人放 */if(sk.spheres&&(S.spheres||0)<sk.spheres)continue;if(sk.coin&&(S.coins||0)<1)continue;
-    {const mi=skItemMiss(sk,lv);if(mi){skItemWarn(sk,mi[0]);continue}}skItemUse(sk,lv);if(sk.spheres)S.spheres-=sk.spheres;if(sk.coin)S.coins--;if(sk.c==='MO_EXPLOSIONSPIRITS'){if((S.spheres||0)<5)continue;S.spheres-=5}
+    if(!ensOk(sk)){W('合奏需要同地圖的詩人／舞孃搭檔（或克瓦希爾奏鳴曲）');continue}if(sk.ens&&(SKBY[sk.c]||[]).some(x=>x!==id&&buffOn0(x)))continue;/* 同一首合奏詩人和舞孃只要一人放 */if(sk.spheres&&(S.spheres||0)<sk.spheres)continue;if(sk.coin&&(S.coins||0)<1)continue;
+    if(sk.ap&&(S.ap||0)<sk.ap(lv)){W(`AP 不足（需要 ${sk.ap(lv)}，目前 ${S.ap||0}）`);continue}if(sk.c==='MO_EXPLOSIONSPIRITS'&&(S.spheres||0)<5)continue;
+    {const mi=skItemMiss(sk,lv);if(mi){skItemWarn(sk,mi[0]);W('缺少 '+(ITEMS[mi[0]]?ITEMS[mi[0]].n:mi[0])+' ×'+mi[1]);continue}}skItemUse(sk,lv);if(sk.spheres)S.spheres-=sk.spheres;if(sk.coin)S.coins--;if(sk.c==='MO_EXPLOSIONSPIRITS'){if((S.spheres||0)<5)continue;S.spheres-=5}
     if(sk.cnt)S.cnt=Object.assign(S.cnt||{},{[sk.c]:sk.cnt(lv)});
-    if(sk.ap&&(S.ap||0)<sk.ap(lv))continue;S.sp-=cost;apUse(sk,lv);end4(sk.c);S.buffs[id]={lv,until:S.clock+sk.dur(lv)*1000,by:CUR};if(sk.onCast)sk.onCast(lv,d);if(sk.cd){S.cdU=S.cdU||{};S.cdU[sk.c]=S.clock+cdT(sk,lv)}if(sk.souls)S.souls-=sk.souls;if(sk.ammoN){S.ammo.n-=sk.ammoN;useC(S.ammo.id,sk.ammoN)}
+    if(sk.ap&&(S.ap||0)<sk.ap(lv))continue;S.sp-=cost;apUse(sk,lv);end4(sk.c);if(S.whyB)delete S.whyB[id];S.buffs[id]={lv,until:S.clock+sk.dur(lv)*1000,by:CUR};if(sk.onCast)sk.onCast(lv,d);if(sk.cd){S.cdU=S.cdU||{};S.cdU[sk.c]=S.clock+cdT(sk,lv)}if(sk.souls)S.souls-=sk.souls;if(sk.ammoN){S.ammo.n-=sk.ammoN;useC(S.ammo.id,sk.ammoN)}
     if(sk.wlb){S.wlb=S.wlb||[];if(S.wlb.length<5)S.wlb.push(sk.wlb);log('skill',`${sk.n}：元素球 ${S.wlb.length} 顆。`);if(S.wlb.length<5)S.buffs[id].until=S.clock+1;return true}
     if(sk.charm){const e=CHARME[sk.c];if(!S.charm||S.charm.ele!==e)S.charm={ele:e,n:0};S.charm.n=Math.min(10,S.charm.n+1);log('skill',`${sk.n}：${e}符 ${S.charm.n} 張${S.charm.n>=10?'（武器變成'+e+'屬性）':''}。`);if(S.charm.n<10)S.buffs[id].until=S.clock+1;EBV++;return true}
     if(sk.song){const st=d.st;S.buffs[id].ps={agi:st.agi,dex:st.dex,luk:st.luk,int:st.int,vit:st.vit,les:(sk.c||'').startsWith('DC_')||bjob(S.job)==='dancer'?SLC('DC_DANCINGLESSON'):SLC('BA_MUSICALLESSON')}}
     if(sk.rnd){const G=[{atkP:100},{def:25},{hit:50,flee:50},{str:20,agi:20,vit:20,int:20,dex:20,luk:20},{hpP:100}];S.buffs[id].eff=pick(G);log('skill',`聖歌的祝福：${effText(S.buffs[id].eff)}。`)}
-    if((sk.song||sk.ens||(sk.pw&&b.party!==false))&&partyOn()&&inParty(CUR)){const ms=P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].hp>0&&ROOT.chars[j].cfg.map===c.map);
+    if((sk.song||sk.ens||(sk.pw&&b.party!==false))&&partyOn()&&inParty(CUR)){const ms=P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].hp>0&&ROOT.chars[j].cfg.map===c.map);(S.gaveB=S.gaveB||{})[id]=[ms.length,P().members.length-1,S.clock];
       const effC=sk.eff&&!sk.song?sk.eff(lv):undefined;/* v428：效果用施放者的數值算（例：朝風車突擊的 Job Lv） */ms.forEach(j=>{const o=ROOT.chars[j];o.buffs[id]={lv,until:o.clock+sk.dur(lv)*1000,by:CUR,eff:S.buffs[id].eff,ps:S.buffs[id].ps,effC,cx:sk.cx?sk.cx(lv):undefined}});log('skill',`${sk.song&&sk.j!=='t_crusader'?(sk.j==='dancer'||sk.j==='t_dancer'?'跳起':'演奏'):'施放'} ${sk.n} Lv ${lv}${ms.length?`（全隊 ${ms.length+1} 人）`:''}。`)}
-    else log('skill',`施放 ${sk.n} Lv ${lv}。`);return true}
+    else{if(sk.song||sk.ens||(sk.pw&&b.party!==false))(S.gaveB=S.gaveB||{})[id]=[0,partyOn()?P().members.length-1:0,S.clock];log('skill',`施放 ${sk.n} Lv ${lv}。`)}return true}
   return false
 }
 const canUseBP=k=>{const it=ITEMS[k];return !!it&&(!it.lv||S.lv>=it.lv)&&(!it.jobs||it.jobs.includes(S.job)||it.jobs.includes(job2(S.job))||(J().four&&it.jobs.includes(PARENT[S.job])))};
@@ -4432,24 +4433,24 @@ function fight(d){
   if(!acted&&t.dist<=9){const tr=tryTame(d,t);if(tr==='ok')return schedule(step,800);if(tr){acted=true;el=1000}}
   let rangeWant=0,waitMob=0;
   if(!acted&&!sil&&!t.plant){for(const r of c.atk.rules){
-    const sk=SK[r.sk],L=Math.min(r.lv||1,SL(r.sk));if(!sk||!L||typeof sk.sp!=='function')continue;
+    const sk=SK[r.sk],L=Math.min(r.lv||1,SL(r.sk));const W=m=>{(S.why=S.why||{})[r.sk]=[m,S.clock]};if(!sk||!L||typeof sk.sp!=='function'){W(!L?'還沒學這個技能（或等級 0）':'這個技能不能放');continue}
     if(r.mon&&!(r.mon==='@boss'?(t.boss||t.mvp):r.mon==='@mob'?!(t.boss||t.mvp):r.mon===t.n))continue; if(r.once&&t.used[r.sk])continue; if(sk.c&&isGroundSk(sk.c)&&lpOn())continue; if(r.minMob>1&&pileOf(t).length<r.minMob){if(SL(r.sk)&&S.sp>=spc(SK[r.sk],L))waitMob=Math.max(waitMob,r.minMob);continue} if(r.ele&&eleOf(t.ele)!==r.ele)continue; if(r.cond&&!condOk(r.cond,t))continue;
-    if(!needOk(sk))continue;
+    if(!needOk(sk)){W(sk.spReq?'需要靈魂連結狀態':'目前武器不能用（需要：'+(sk.need||[]).map(x=>x==='shield'?'盾牌':x==='cart'?'手推車':WCLS[x]||x).join('／')+'）');continue}
     if(t.bsLock&&S.bsUntil>S.clock&&!BSOK(S.bsLv||1).includes(sk.c))continue;/* 真劍百破道鎖住時只能用特定技能 */
-    if(sk.vs&&!sk.vs(t))continue;
-    if((t.dist||0)>skRange(sk,L)+.01){if(S.sp>=spc(sk,L)&&!(sk.k==='field'&&!fieldWanted(sk,t)))rangeWant=Math.max(rangeWant,skRange(sk,L));continue}
+    if(sk.vs&&!sk.vs(t)){W('對這隻怪物不能用');continue}
+    if((t.dist||0)>skRange(sk,L)+.01){if(S.sp>=spc(sk,L)&&!(sk.k==='field'&&!fieldWanted(sk,t)))rangeWant=Math.max(rangeWant,skRange(sk,L));W('距離太遠（射程 '+skRange(sk,L)+' 格）');continue}
     if(sk.k==='field'&&!fieldWanted(sk,t))continue;
-    if(sk.sc4&&t.deb[sk.st]&&!tscV(t,sk.sc4))delete t.deb[sk.st];if(sk.k==='debuff'&&(t.deb[sk.st]||(t.tries[r.sk]||0)>=3))continue;
-    const cost=spc(sk,L);if(S.sp<cost||S.sp<d.maxSp*(r.spPct||0)/100){if(!(S.spWarnAt>S.clock)){S.spWarnAt=S.clock+60000;log('warn',S.sp<cost?`SP 不足（${S.sp} / 需要 ${cost}），${sk.n} 放不出來${c.atk.onlySkill?'':'，先用普通攻擊'}。`:`SP 低於 ${r.spPct}%，暫停施放 ${sk.n}。`)}continue}
+    if(sk.sc4&&t.deb[sk.st]&&!tscV(t,sk.sc4))delete t.deb[sk.st];if(sk.k==='debuff'&&(t.deb[sk.st]||(t.tries[r.sk]||0)>=3)){W('怪物已經有這個狀態，或已試 3 次');continue}
+    const cost=spc(sk,L);if(S.sp<cost||S.sp<d.maxSp*(r.spPct||0)/100){if(!(S.spWarnAt>S.clock)){S.spWarnAt=S.clock+60000;log('warn',S.sp<cost?`SP 不足（${S.sp} / 需要 ${cost}），${sk.n} 放不出來${c.atk.onlySkill?'':'，先用普通攻擊'}。`:`SP 低於 ${r.spPct}%，暫停施放 ${sk.n}。`)}W(S.sp<cost?`SP 不足（需要 ${cost}）`:`SP 低於設定的 ${r.spPct}%`);continue}
     if(sk.zeny&&S.zeny<sk.zeny(L))continue;
     {const rs=swRes(t);if(rs&&S.sp-cost<rs)continue}
     if(sk.zg&&S.zeny<500*L)continue;/* 投擲金錢：身上要有 500×Lv Zeny */
-    {const mi=skItemMiss(sk,L);if(mi){skItemWarn(sk,mi[0]);continue}}
+    {const mi=skItemMiss(sk,L);if(mi){skItemWarn(sk,mi[0]);W('缺少 '+(ITEMS[mi[0]]?ITEMS[mi[0]].n:mi[0])+' ×'+mi[1]);continue}}
     if(SPHC.has(sk.c)){const need=sk.c==='MO_EXTREMITYFIST'?5:1;if((S.spheres||0)<need)continue;if(sk.c==='MO_EXTREMITYFIST'&&!buffOnC('MO_EXPLOSIONSPIRITS'))continue}
-    if(sk.coin&&(S.coins||0)<1)continue;if(sk.cd&&S.cdU&&S.cdU[sk.c]>S.clock)continue;if(sk.ap&&(S.ap||0)<sk.ap(L))continue;
-    {const sn=sk.soulsL?sk.soulsL(L):sk.souls||0;if(sn&&(S.souls||0)<sn)continue}if(sk.ammoN&&!(ammoOk()&&S.ammo.n>=sk.ammoN))continue;
+    if(sk.coin&&(S.coins||0)<1)continue;if(sk.cd&&S.cdU&&S.cdU[sk.c]>S.clock){W('冷卻中');continue}if(sk.ap&&(S.ap||0)<sk.ap(L)){W(`AP 不足（需要 ${sk.ap(L)}，目前 ${S.ap||0}）`);continue}
+    {const sn=sk.soulsL?sk.soulsL(L):sk.souls||0;if(sn&&(S.souls||0)<sn)continue}if(sk.ammoN&&!(ammoOk()&&S.ammo.n>=sk.ammoN)){W(`箭矢／子彈不足（每次要 ${sk.ammoN} 發，目前 ${ammoOk()?S.ammo.n:0}）`);continue}
     if(sk.k==='counter'&&(t.counter||t.rng>3||t.dist>t.rng+.01))continue;
-    acted=true;t.used[r.sk]=1;t.byMag=sk.k==='magic';landHook(sk.c);S.sp-=cost;apUse(sk,L);skItemUse(sk,L);if(sk.coin)S.coins--;if(sk.cd){S.cdU=S.cdU||{};S.cdU[sk.c]=S.clock+cdT(sk,L)}{const sn=sk.soulsL?sk.soulsL(L):sk.souls||0;if(sn)S.souls-=sn}if(sk.ammoN){S.ammo.n-=sk.ammoN;useC(S.ammo.id,sk.ammoN)}
+    acted=true;t.used[r.sk]=1;if(S.why)delete S.why[r.sk];t.byMag=sk.k==='magic';landHook(sk.c);S.sp-=cost;apUse(sk,L);skItemUse(sk,L);if(sk.coin)S.coins--;if(sk.cd){S.cdU=S.cdU||{};S.cdU[sk.c]=S.clock+cdT(sk,L)}{const sn=sk.soulsL?sk.soulsL(L):sk.souls||0;if(sn)S.souls-=sn}if(sk.ammoN){S.ammo.n-=sk.ammoN;useC(S.ammo.id,sk.ammoN)}
     if(SPHC.has(sk.c)){const u=sk.c==='MO_EXTREMITYFIST'?5:sk.c==='MO_FINGEROFFENSIVE'?Math.min(S.spheres,L):1;S.spheres-=u;t.sphUsed=u}
     if(sk.custom){el=sk.custom(d,t,L)}else
     if(sk.k==='atk'&&sk.hamm){const n=S.coins||0;S.coins=0;const tg=[t,...pileOf(t).filter(o=>o!==t)];let tot=0,kill=0;for(const o of tg){const m=LVM(100*L+(o.deb&&o.deb.cmark?400:150)*n);const r2=physDmg(d,o,m);if(!r2.miss){hitT(o,r2.dmg);tot+=r2.dmg}if(o!==t&&o.cur<=0){kill++;winExtra(d,o)}}log('skill',`天神憤怒（硬幣 ${n} 枚）！共 ${fmt(tot)} 點傷害${kill?`，擊倒 ${kill} 隻`:''}。`);el=1500}else
@@ -7401,10 +7402,12 @@ function autoView(){
   // 技能
   const learned=Object.keys(SK).filter(k=>SL(k));
   const atkSk=learned.filter(k=>SK[k].f!=='sw'&&['atk','magic','steal','asura','field','debuff','counter','random','stealz','tarot'].includes(SK[k].k));
+  const gaveTag=g=>!g?'':g[0]?`<span class="good" style="font-size:12px">上次給了 ${g[0]} 位隊友</span>`:`<span class="bad" style="font-size:12px">⚠ 上次沒給任何隊友${g[1]?`（隊伍其他 ${g[1]} 人都不在同一張地圖或已陣亡）`:'（沒有組隊）'}</span>`;
+  const whyTag=w=>w&&S.clock-w[1]<120000?`<span class="bad" style="font-size:12px">⚠ 最近沒放出來：${esc(w[0])}</span>`:'';
   const buffSk=learned.filter(k=>SK[k].k==='buff');
-  const rules=c.atk.rules.map((r,i)=>`<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:6px"><b>${i+1}. ${SK[r.sk]?.n||r.sk}</b><span>Lv ${r.lv}</span><span>對 ${r.mon==='@boss'?'BOSS／MVP（全部）':r.mon==='@mob'?'一般怪物（不含 BOSS／MVP）':r.mon||'所有怪物'}</span><span>${r.once?'每隻一次':'持續施放'}</span>${r.spPct?`<span>SP ≥ ${r.spPct}%</span>`:''}${r.cond?`<span class="good">${RCN[r.cond]||r.cond}</span>`:''}<label class="chk">只打 ${cS(`atk.rules.${i}.ele`,RELE)}</label><label class="chk">怪物 ≥ ${cS(`atk.rules.${i}.minMob`,[[0,'不限'],[2,2],[3,3],[4,4],[5,5],[6,6],[8,8],[10,10],[12,12],[15,15]],true)} 隻才用</label>${SL(r.sk)?'':'<span class="bad">尚未學會</span>'}<span class="btns"><button type="button" class="sm" data-a="rmv" data-k="${i}" data-n="-1">▲</button><button type="button" class="sm" data-a="rmv" data-k="${i}" data-n="1">▼</button><button type="button" class="sm" data-a="rdel" data-k="${i}">✕</button></span></div>`).join('');
+  const rules=c.atk.rules.map((r,i)=>`<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:6px"><b>${i+1}. ${SK[r.sk]?.n||r.sk}</b><span>Lv ${r.lv}</span><span>對 ${r.mon==='@boss'?'BOSS／MVP（全部）':r.mon==='@mob'?'一般怪物（不含 BOSS／MVP）':r.mon||'所有怪物'}</span><span>${r.once?'每隻一次':'持續施放'}</span>${r.spPct?`<span>SP ≥ ${r.spPct}%</span>`:''}${r.cond?`<span class="good">${RCN[r.cond]||r.cond}</span>`:''}<label class="chk">只打 ${cS(`atk.rules.${i}.ele`,RELE)}</label><label class="chk">怪物 ≥ ${cS(`atk.rules.${i}.minMob`,[[0,'不限'],[2,2],[3,3],[4,4],[5,5],[6,6],[8,8],[10,10],[12,12],[15,15]],true)} 隻才用</label>${SL(r.sk)?'':'<span class="bad">尚未學會</span>'}${whyTag((S.why||{})[r.sk])}<span class="btns"><button type="button" class="sm" data-a="rmv" data-k="${i}" data-n="-1">▲</button><button type="button" class="sm" data-a="rmv" data-k="${i}" data-n="1">▼</button><button type="button" class="sm" data-a="rdel" data-k="${i}">✕</button></span></div>`).join('');
   const mons=[...new Set(MAPS.flatMap(m=>mapMonsX(m).map(x=>x.n)))];
-  const buffs=buffSk.map(k=>{const b=c.buffs[k]||(c.buffs[k]={on:false,lv:SL(k),early:0,spMin:0});if((SK[k].sup||SK[k].pw)&&b.party===undefined)b.party=true;const ensNo=SK[k].ens&&ensWhy(SK[k]);return `<div class="row">${ensNo?cC(`buffs.${k}.on`,SK[k].n).replace('<input','<input disabled')+`<span class="bad">合奏：${ensNo}才能放</span>`:cC(`buffs.${k}.on`,SK[k].n)}${SK[k].sup?cC(`buffs.${k}.party`,'也幫隊友放')+(partyOn()&&inParty(CUR)?btoUI(k,b):''):SK[k].pw?cC(`buffs.${k}.party`,'全隊一起（官方效果）'):''}${SK[k].c==='SA_AUTOSPELL'?(()=>{const o=ASLIST.filter(([c2])=>asMax(c2,Math.min(b.lv||SL(k),SL(k)))&&SLC(c2));return o.length?`<label class="chk">自動施放 ${cS(`buffs.${k}.as`,o)}</label>`:'<span class="note">（Lv2 以上、學會箭術系才有單體魔法可選）</span>'})():''}<label class="chk">Lv ${cN(`buffs.${k}.lv`,50)}</label>${SK[k].react||SK[k].cult||SK[k].mario||SK[k].kitrans?'':`<label class="chk">提前 ${cN(`buffs.${k}.early`,50)} 秒補放</label>`}<label class="chk">SP ≥ ${cN(`buffs.${k}.spMin`,50)}%</label></div>`}).join('');
+  const buffs=buffSk.map(k=>{const b=c.buffs[k]||(c.buffs[k]={on:false,lv:SL(k),early:0,spMin:0});if((SK[k].sup||SK[k].pw)&&b.party===undefined)b.party=true;const ensNo=SK[k].ens&&ensWhy(SK[k]);return `<div class="row">${ensNo?cC(`buffs.${k}.on`,SK[k].n).replace('<input','<input disabled')+`<span class="bad">合奏：${ensNo}才能放</span>`:cC(`buffs.${k}.on`,SK[k].n)}${SK[k].sup?cC(`buffs.${k}.party`,'也幫隊友放')+(partyOn()&&inParty(CUR)?btoUI(k,b):''):SK[k].pw?cC(`buffs.${k}.party`,'全隊一起（官方效果）'):''}${SK[k].c==='SA_AUTOSPELL'?(()=>{const o=ASLIST.filter(([c2])=>asMax(c2,Math.min(b.lv||SL(k),SL(k)))&&SLC(c2));return o.length?`<label class="chk">自動施放 ${cS(`buffs.${k}.as`,o)}</label>`:'<span class="note">（Lv2 以上、學會箭術系才有單體魔法可選）</span>'})():''}<label class="chk">Lv ${cN(`buffs.${k}.lv`,50)}</label>${SK[k].react||SK[k].cult||SK[k].mario||SK[k].kitrans?'':`<label class="chk">提前 ${cN(`buffs.${k}.early`,50)} 秒補放</label>`}<label class="chk">SP ≥ ${cN(`buffs.${k}.spMin`,50)}%</label>${b.on?whyTag((S.whyB||{})[k]):''}${b.on&&(SK[k].song||SK[k].ens||SK[k].pw)?gaveTag((S.gaveB||{})[k]):''}</div>`}).join('');
   // 藥水
   const canRs=k=>SHOP.tool.includes(k);
   const rsCtl=k=>{const r=c.restock[k];return canRs(k)?`<label class="chk"><input type="checkbox" data-a2="rs" data-k="${k}" ${r&&r.on?'checked':''}> 回城補</label>${r&&r.on?`<label class="chk">少於 ${cN(`restock.${k}.min`,56)} 個就買到 ${cN(`restock.${k}.to`,56)} 個</label>`:''}`:'<span class="note">（商店不賣）</span>'};
