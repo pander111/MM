@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612151114";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612151124";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3581,7 +3581,7 @@ const SL=id=>{let m=_slS===S?_slM:(_slS=S,_slM=_slc.get(S));if(!m||m.ev!==EBV||m
 const BDPAIR={DC_HUMMING:'BA_WHISTLE',BA_WHISTLE:'DC_HUMMING',DC_DONTFORGETME:'BA_ASSASSINCROSS',BA_ASSASSINCROSS:'DC_DONTFORGETME',DC_FORTUNEKISS:'BA_POEMBRAGI',BA_POEMBRAGI:'DC_FORTUNEKISS',DC_SERVICEFORYOU:'BA_APPLEIDUN',BA_APPLEIDUN:'DC_SERVICEFORYOU'};
 const bdLinked=()=>(SKBY.SL_BARDDANCER||[]).some(buffOn);
 const SL0=id=>{let v=S.sk[id]||0;const c=SKC[id];if(c)for(const x of SKBY[c])if(S.sk[x]>v)v=S.sk[x];if(S.copy&&c&&S.copy.c===c&&S.copy.lv>v)v=S.copy.lv;if(S.copy2&&c&&S.copy2.c===c&&S.copy2.lv>v)v=S.copy2.lv;if(c&&BDPAIR[c]&&S.buffs&&bdLinked())for(const x of SKBY[BDPAIR[c]]||[])if(S.sk[x]>v)v=S.sk[x];return Math.max(v,((EB().skill)||{})[id]||0)};
-const spc=(sk,L)=>Math.max(1,Math.round((sk.sp(L)-((EB().spSkA||{})[sk.c]||0))*(1-((EB().spSkP||{})[sk.c]||0)/100)*(1+((EB().spCostP||0)+(PE().spCostP||0))/100)*(sk.c==='SJ_NOVAEXPLOSING'&&buffOnC('SJ_BOOKOFDIMENSION')?0:1)*(sk.c==='AL_HOLYLIGHT'&&buffOnC('SL_PRIEST')?5:1)*(sk.es&&SLC('SL_KAINA')&&S.lv>=70?1-(S.lv>=90?7:S.lv>=80?5:3)*SLC('SL_KAINA')/100:1)*((sk.song||sk.ens)&&SLC('TR_RETROSPECTION')?.7:1)));
+const spc=(sk,L)=>Math.max(1,Math.round(((typeof sk.sp==='function'?sk.sp(L):0)-((EB().spSkA||{})[sk.c]||0))*(1-((EB().spSkP||{})[sk.c]||0)/100)*(1+((EB().spCostP||0)+(PE().spCostP||0))/100)*(sk.c==='SJ_NOVAEXPLOSING'&&buffOnC('SJ_BOOKOFDIMENSION')?0:1)*(sk.c==='AL_HOLYLIGHT'&&buffOnC('SL_PRIEST')?5:1)*(sk.es&&SLC('SL_KAINA')&&S.lv>=70?1-(S.lv>=90?7:S.lv>=80?5:3)*SLC('SL_KAINA')/100:1)*((sk.song||sk.ens)&&SLC('TR_RETROSPECTION')?.7:1)));
 const statCost=x=>x>=100?16+4*Math.floor((x-100)/5):Math.floor((x-1)/10)+2;
 const nextBase=lv=>{const tb=J().four?B4:J().bexp?SUB:J().tier===4?RE3B:S.trans?TEXP.tbase:GD.exp.base;return tb[lv-1]||tb[tb.length-1]};
 const nextJob=(j,job)=>{const jj=JOBS[job||S.job],t=jj.tier,tb=jj.four?J4JE:t===4?RE3J:jj.jexp?TKJE[jj.jexp]:jj.ext?GD.exp.ext:S.trans?(t===0?TEXP.hnovice:t===1?TEXP.hfirst:TEXP.trans):t===0?GD.exp.novice:t===1?GD.exp.first:GD.exp.second;return tb[j-1]||tb[tb.length-1]};
@@ -4058,7 +4058,7 @@ function songAura(){if(!partyOn()||!inParty(CUR))return;const c=C();let ms=null,
   if(g)EBV++}
 function maintainBuffs(d){
   songAura();const c=C();if(hasS('silence')||incap())return false;if(runeStep(d)||bookStep(d))return true;
-  for(const id in c.buffs){const b=c.buffs[id];if(!b.on||!SL(id))continue;const sk=SK[id],lv=Math.min(b.lv||SL(id),SL(id));const W=m=>{(S.whyB=S.whyB||{})[id]=[m,S.clock]};
+  for(const id in c.buffs){const b=c.buffs[id];if(!b||!b.on||!SL(id)||!SK[id]||typeof SK[id].sp!=='function'||SK[id].k!=='buff'||typeof SK[id].dur!=='function')continue;/* v437：舊存檔勾過、後來改成被動的技能（例：沉沒的旋律、戰爭吶喊）跳過 */const sk=SK[id],lv=Math.min(b.lv||SL(id),SL(id));const W=m=>{(S.whyB=S.whyB||{})[id]=[m,S.clock]};
     if(!needOk(sk)){W(sk.spReq?'需要靈魂連結狀態':'目前武器不能用（需要：'+(sk.need||[]).map(x=>x==='shield'?'盾牌':x==='cart'?'手推車':WCLS[x]||x).join('／')+'）');continue}if(sk.c==='PR_SUFFRAGIUM'||sk.spirit||sk.react||sk.kitrans||sk.mario||sk.pvel)continue;
     if(sk.warm!=null&&!sgOnFeel(sk.warm))continue;if(sk.comfort!=null&&!(sgOnFeel(sk.comfort)&&sgDay(sk.comfort)))continue;if(sk.c==='SG_FUSION'&&!buffOnC('SL_STAR'))continue;if(sk.when&&!sk.when(d))continue;if(sk.vs&&sk.k==='buff'&&sk.vs.length===0&&!sk.vs())continue;if(sk.cd&&S.cdU&&S.cdU[sk.c]>S.clock)continue;if(sk.souls&&(S.souls||0)<sk.souls){W('靈魂不足');continue}if(sk.ammoN&&!(ammoOk()&&S.ammo.n>=sk.ammoN)){W(`箭矢／子彈不足（每次要 ${sk.ammoN} 發）`);continue}
     if(sk.stance&&STANCE.some(x=>x!==sk.c&&buffOnC(x)))continue;
@@ -4850,7 +4850,7 @@ function supportMates(d){
   if(c.healSk.on&&SL('heal')){const L=SL('heal'),cost=spc(SK.heal,L);
     if(S.sp>=cost)for(const j of mates){const o=ROOT.chars[j],mx=withChar(j,()=>D().maxHp);
       if(o.hp<mx*c.healSk.pct/100){S.sp-=cost;const v=Math.floor((S.lv+d.st.int)/8)*(4+8*L);o.hp=Math.min(mx,o.hp+v);log('skill',`對 ${o.name} 施放 治癒術，恢復 ${v} HP。`);return true}}}
-  for(const id of Object.keys(c.buffs)){const b=c.buffs[id];if(!b||!b.on||!SK[id]||!SK[id].sup||b.party===false||!SL(id)||!needOk(SK[id]))continue;
+  for(const id of Object.keys(c.buffs)){const b=c.buffs[id];if(!b||!b.on||!SK[id]||!SK[id].sup||typeof SK[id].sp!=='function'||b.party===false||!SL(id)||!needOk(SK[id]))continue;
     const sk=SK[id],lv=Math.min(b.lv||SL(id),SL(id)),cost=spc(sk,lv);if(S.sp<cost||S.sp<d.maxSp*(b.spMin||0)/100)continue;
     if(sk.pvel){const j=mates.find(j=>buffTo(b,ROOT.chars[j])&&['monk','sura'].includes(bjobO(ROOT.chars[j]))&&(ROOT.chars[j].spheres||0)<5);if(j==null)continue;const o=ROOT.chars[j];S.sp-=cost;const had=S.spheres||0;S.spheres=0;o.spheres=5;log('skill',`全氣注入：把氣彈灌給 ${o.name}（他現在 5 顆${had?`，自己的 ${had} 顆用掉了`:''}）。`);return true}
     if(sk.kitrans){if((S.spheres||0)<1)continue;const j=mates.find(j=>buffTo(b,ROOT.chars[j])&&(ROOT.chars[j].spheres||0)<5);if(j==null)continue;const o=ROOT.chars[j];S.sp-=cost;S.spheres--;o.spheres=(o.spheres||0)+1;log('skill',`振氣注入：把 1 顆氣彈送給 ${o.name}（他現在 ${o.spheres} 顆）。`);return true}
