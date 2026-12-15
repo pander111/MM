@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612160649";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612160654";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -8294,7 +8294,16 @@ function arChar(g,me,face,now,moving,wele){{const L0=me.look||C().look,jc=jobCom
     const hcol=(HAIRTINT[(L0&&L0.hc)|0]||['#8a5a2b'])[0],hgs=['head','headm','headl'].map(k=>S.eq&&S.eq[k]&&hgLook(S.eq[k])).filter(Boolean),
       hat=(f,wv)=>{if(!hgs.length)return;g.save();g.translate((jc.hcx-jc.bw/2)*kk,(jc.htop+jc.hr-jc.bh)*kk);const hs2=jc.hr*kk*1.12/9;g.scale(hs2,hs2);HGV=me.back?'back':'front';
         for(const hl of hgs){if((hl.t==='wings'||hl.t==='veil')!==wv)continue;HGHAT=!HG_NOHAT.has(hl.t);try{hgDraw(g,hl,-7,hcol,now,false);if(!me.back&&!wv)hgDraw(g,hl,-7,hcol,now,true)}catch(e){}}g.restore()};
-    hat(false,true);g.drawImage(jc.cv,-(jc.ax+jc.bw/2)*kk,-(jc.ay+jc.bh)*kk,jc.cv.width*kk,jc.cv.height*kk);hat(false,false);g.imageSmoothingEnabled=sm;g.restore();
+    /* 裝備疊圖（v455）：照錨點把武器、盾牌、披肩疊到光頭身體圖上；錨點是身體圖外框的比例座標 */
+    const bk2=!!me.back,A=eqAnch(S.job,bk2),P=a=>[(a[0]-.5)*jc.bw*kk,(a[1]-1)*jc.bh*kk],es=jc.hr*kk/9,wc=wcls(),wi=W(),lp=me.lunge||0,cst=me.cast||0,sitq=me.sit!=null?me.sit:sitting&&!target;
+    const gk=S.eq&&S.eq.garment,gn=gk&&ITEMS[baseOf(gk)]?ITEMS[baseOf(gk)].n:null,sk=S.eq&&S.eq.shield,shOk=sk&&ITEMS[baseOf(sk)]&&wc!=='bow'&&!(wi&&wi.two)&&!sitq;
+    const cape=fr=>{if(!gn||sitq)return;const [x,y]=P(A.n);g.save();g.translate(x,y);g.scale(es*A.cw*1.15,es);try{(fr?garmFront:garmBack)(g,gn,29,bk2?'back':'front',moving?Math.sin(me.walk||0)*1.5:0,icoTint(gk))}catch(e){}g.restore()};
+    const shield=()=>{if(!shOk)return;const [x,y]=P(A.s);g.save();g.translate(x+(bk2?-2:2)*es,y);g.scale(es,es);if(!sIcoDraw(g,sk,0,0,16,bk2)){const sn=ITEMS[baseOf(sk)].n,sc=hgCol(sn,/盾/.test(sn)&&/金屬|鋼|鐵|騎士|聖/.test(sn)?'#c6cad4':'#9a6a3a');g.fillStyle=shade(sc,-30);g.beginPath();g.ellipse(0,0,5.6,7,0,0,7);g.fill();g.fillStyle=sc;g.beginPath();g.ellipse(0,0,4.6,6,0,0,7);g.fill()}g.restore()};
+    const weapon=()=>{if(!wi)return;const [x,y]=P(A.w),pz=arArmPose(wc,lp,cst),ang=(lp>0||cst>0)?pz[2]:(wc==='bow'||wc==='gun'?-.05:-.61);g.save();g.translate(x+(wc==='bow'?(bk2?6:-6)*es:0),y);g.scale(bk2?es:-es,es);try{arWeapon2(g,wc,wi,[0,0],ang,lp,cst,pz[4],[-1,0],wele,now)}catch(e){}g.restore()};
+    if(bk2){weapon();shield()}else cape(false);
+    hat(false,true);g.drawImage(jc.cv,-(jc.ax+jc.bw/2)*kk,-(jc.ay+jc.bh)*kk,jc.cv.width*kk,jc.cv.height*kk);
+    if(bk2)cape(false);else{cape(true);shield();weapon()}
+    hat(false,false);g.imageSmoothingEnabled=sm;g.restore();
     if(me.cast>0){g.globalAlpha=me.cast*.35;g.fillStyle=me.castCol||'#b8f0ff';g.beginPath();g.ellipse(me.x,me.y-H*.5,W2*.45,H*.55,0,0,7);g.fill();g.globalAlpha=1}return}}const L=me.look||C().look,J0=J(),hcs=['#f0a0a0','#3b2a20','#e6c35a','#8a5a2b','#c9c9d6','#6a8fd8','#7fbf6a','#d26aa8','#2a2a2a'];
   const hair=hcs[L.hc]||hcs[0],skin='#f6d2ad',cloth=J0.col||'#4a7a3a',pants='#3a3a4a',boot=S.eq&&S.eq.shoes&&ITEMS[baseOf(S.eq.shoes)]?(icoTint(S.eq.shoes)||'#5a3a24'):'#5a3a24',dk='rgba(0,0,0,.35)';
   const wc=wcls(),w=W(),p=me.lunge||0,cast=me.cast||0,sit=me.sit!=null?me.sit:sitting&&!target;
@@ -8519,6 +8528,10 @@ const HAIRTINT=[['#f0a0a0',.45,0],['#5a3a28',0,.35],['#e6c35a',.55,0],null,['#c9
 const JIMGC={},JCOMP={};
 function jimgLoad(src){const im=JIMGC[src]||(JIMGC[src]=Object.assign(new Image(),{src}));return im.complete&&im.naturalWidth?im:null}
 function jobBodyKey(job,g,bk){const b=bk?'|b':'';return JBODY[job+'|'+g+b]?job+'|'+g+b:job==='super_novice_e'&&JBODY['super_novice|'+g+b]?'super_novice|'+g+b:JOB1G[job]&&JBODY[job+'|'+JOB1G[job]+b]?job+'|'+JOB1G[job]+b:null}
+/* 裝備錨點（群友提供）：正面武器在畫面左手、盾牌在右手；背面左右對調。部分體型另外調整手的位置 */
+const EQA={F:{w:[.18,.58],s:[.82,.58],n:[.5,.36],cw:.95},B:{w:[.82,.58],s:[.18,.58],n:[.5,.36],cw:1.05}},EQX={bulky:[[.14,.6],[.86,.6]],robe:[[.2,.62],[.8,.62]],dance:[[.16,.52],[.84,.52]],fist:[[.15,.5],[.85,.55]]},
+  EQJ=Object.fromEntries([...'knight t_knight rune_knight dragon_knight crusader t_crusader royal_guard imperial_guard mechanic meister'.split(' ').map(k=>[k,'bulky']),...'mage wizard t_wizard warlock arch_mage sage t_sage sorcerer elemental_master acolyte priest t_priest arch_bishop cardinal'.split(' ').map(k=>[k,'robe']),...'dancer t_dancer wanderer trouvere'.split(' ').map(k=>[k,'dance']),...'sura star_emperor t_monk'.split(' ').map(k=>[k,'fist'])]);
+function eqAnch(job,back){const A=back?EQA.B:EQA.F,x=!back&&EQJ[job];if(!x)return A;const [w,s2]=EQX[x];return{...A,w,s:s2}}
 function jobImgOf(job,g){return !!jobBodyKey(job,g)}
 function jobCompOf(job,L,back){const g=(L&&L.g)||'m',bk=jobBodyKey(job,g,back);if(!bk)return null;const b=JBODY[bk],bi=jimgLoad('img/jb'+b[0]+'.webp');if(!bi)return null;
   const nh=false,cat=JCAT[job],ear=Math.max(1,Math.min(8,(L&&L.ear)|0||(g==='f'?2:1))),hn=Math.max(1,Math.min(12,(L&&L.hair)|0||1)),hk=(bk.split('|')[1]==='f'?'f':'m')+(hn<10?'0':'')+hn,hc=(L&&L.hc)|0,key=bk+'|'+hk+'|'+hc+(cat?'|e'+ear:'')+(back?'|b':'');
