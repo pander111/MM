@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612151745";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗">
+<meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
+<meta property="og:title" content="放置小黑窗">
+<meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612151817";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -150,7 +154,7 @@ canvas{image-rendering:pixelated}
 
 <div class="wrap">
   <div class="win">
-    <div class="tbar"><span class="dia">◆</span><span class="grow" id="title">RO放置仙境</span></div>
+    <div class="tbar"><span class="dia">◆</span><span class="grow" id="title">放置小黑窗</span></div>
     <div class="body btns" id="tabs"></div>
   </div>
 
@@ -8964,7 +8968,7 @@ function drawSprite(id){
 function setBar(id,v,max,txt){const f=$(id+'f');if(!f)return;f.style.width=clamp(v/max*100,0,100)+'%';$(id+'t').textContent=txt}
 function refresh(){if(FF)return;
   const d=D(),j=J();
-  $('title').textContent=`RO放置仙境 – [${S.name}] ${j.n} Lv.${S.lv} / Job ${S.jlv}`;
+  $('title').textContent=`放置小黑窗 – [${S.name}] ${j.n} Lv.${S.lv} / Job ${S.jlv}`;
   setBar('hp',S.hp,d.maxHp,`${Math.floor(S.hp)} / ${d.maxHp}`);setBar('sp',S.sp,d.maxSp,`${Math.floor(S.sp)} / ${d.maxSp}`);
   setBar('bx',S.exp,nextBase(S.lv),S.lv>=maxBase()?'MAX':`Lv ${S.lv}　${(S.exp/nextBase(S.lv)*100).toFixed(2)}%`);
   setBar('jx',S.jexp,nextJob(S.jlv),S.jlv>=j.max?'MAX':`Job ${S.jlv}　${(S.jexp/nextJob(S.jlv)*100).toFixed(2)}%`);
@@ -9100,7 +9104,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){AR.gAt=0;
 /* 啟動 */
 (function boot(){const d=D();if(!S.hp)S.hp=d.maxHp;if(!S.sp)S.sp=d.maxSp;if(S.auto==null)S.auto=true;
   chatEl.innerHTML=`<div class="ts">（這裡只顯示真人玩家的對話。）</div>`;
-  log('sys',`歡迎來到 RO放置仙境，${S.name}！目前地圖：${MAPS[C().map].n}。`);
+  log('sys',`歡迎來到 放置小黑窗，${S.name}！目前地圖：${MAPS[C().map].n}。`);
   if(S.pts>=2){autoAlloc();if(S.pts>=2)log('sys',`你有 ${S.pts} 點屬性點，到「人物」分配。`)}
   if(S.lv===1&&S.exp===0)log('sys','新角色：先在普隆德拉原野 08 打波利、瘋兔。Job 10 學滿基本技能就能轉職。');
   renderTab();
