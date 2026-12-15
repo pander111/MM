@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612160434";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612160441";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -5498,11 +5498,11 @@ function wswCard(c){c.wsw=c.wsw||{};const w=c.wsw;const ks=new Set();for(const k
     <div class="note">「建議」是用遊戲的屬性傷害表算出對 Lv1 屬性怪傷害 125% 以上的攻擊屬性（百分比是傷害倍率）。怪物屬性等級越高，相剋和抗性越明顯；無屬性武器打幽靈屬性怪會被減傷。</div>`)}
 function autoAmmo(quiet,t){const need=needAmmo(wcls());if(!need)return;const a=C().arrows||{},m=a.mob||{};
   if(S.ammo&&S.ammo.id&&ITEMS[S.ammo.id]&&ITEMS[S.ammo.id].t===need&&(S.inv[S.ammo.id]||0)>0){const n=S.inv[S.ammo.id];S.ammo.n+=n;delete S.inv[S.ammo.id];if(!quiet)log('sys',`把背包的 ${ITEMS[S.ammo.id].n} ×${n} 裝上（共 ${S.ammo.n}）。`);dirty=true}
-  const cur=ammoOk()?S.ammo.id:null,mk=t&&m[t.n]&&ITEMS[m[t.n]]&&ITEMS[m[t.n]].t===need?m[t.n]:null;
+  const cur=ammoOk()?S.ammo.id:null,ae=a.ele||{},ek0=t?ae[eleBase(t.ele)]:null,byMob=t&&m[t.n]&&ITEMS[m[t.n]]&&ITEMS[m[t.n]].t===need,mk=byMob?m[t.n]:(ek0&&ITEMS[ek0]&&ITEMS[ek0].t===need?ek0:null);
   if(mk&&cur!==mk&&!ammoAvail(mk))ammoBuy(mk);
-  if(mk&&(cur===mk||ammoAvail(mk))){if(cur!==mk)ammoTake(mk,`對 ${t.n} 換用指定箭矢：`);return}
+  if(mk&&(cur===mk||ammoAvail(mk))){if(cur!==mk)ammoTake(mk,byMob?`對 ${t.n} 換用指定箭矢：`:`對${eleBase(t.ele)}屬性的 ${t.n} 換用屬性箭矢：`);return}
   const pref=ammoPref(null);
-  if(cur&&Object.values(m).includes(cur)&&!pref.includes(cur)){const k=pref.find(ammoAvail);if(k){ammoTake(k,quiet?false:'換回預設箭矢：');return}}
+  if(cur&&(Object.values(m).includes(cur)||Object.values(a.ele||{}).includes(cur))&&!pref.includes(cur)){const k=pref.find(ammoAvail);if(k){ammoTake(k,quiet?false:'換回預設箭矢：');return}}
   if(!ammoOk()){const k=ammoPref(t).find(ammoAvail)||ammoPref(t).find(ammoBuy);if(k){ammoTake(k,quiet?false:'');return}
     if(a.anyInv){const k2=Object.keys(S.inv).filter(x=>S.inv[x]>0&&ITEMS[x]&&ITEMS[x].t===need).sort((x,y)=>(ITEMS[y].atk||0)-(ITEMS[x].atk||0)||S.inv[y]-S.inv[x])[0];if(k2)ammoTake(k2,quiet?false:'')}}}
 function townStep(){
@@ -7485,16 +7485,20 @@ function autoView(){
     <div class="tw"><table><thead><tr><th>道具</th><th class="c">撿</th><th>回城處理</th><th>保留</th></tr></thead><tbody>${ihRows}</tbody></table></div><div class="note">「保留」是回城賣東西時留下幾個不賣，例如回血用的蘋果預設留 30 個，多的才賣。有開自動補給的道具，至少會留到補給的數量。</div>
     <div class="note">列出背包裡的道具和這張地圖會掉的道具。設為回城補給的藥水、翅膀不會被賣掉。</div>`)+
   wswCard(c)+gearCard(c)+(J().w.some(w=>needAmmo(w))?card('箭矢與子彈',syncBtn('箭矢與子彈')+(()=>{const nd=needAmmo(wcls())||(J().w.includes('gun')?'bullet':'arrow');const opts=SHOP.tool.filter(k=>ITEMS[k]&&ITEMS[k].t===nd).map(k=>[k,`${ITEMS[k].n}（${ITEMS[k].ele}屬性・${priceBuy(k)}z）`]);
-    const nm=nd==='bullet'?'子彈':'箭矢';const all=Object.keys(ITEMS).filter(k=>ITEMS[k].t===nd&&(SHOP.tool.includes(k)||S.inv[k]>0||ROOT.stor[k]>0||(S.ammo&&S.ammo.id===k)||Object.values(c.arrows.mob||{}).includes(k)||c.arrows.type===k));
+    const nm=nd==='bullet'?'子彈':'箭矢';const all=Object.keys(ITEMS).filter(k=>ITEMS[k].t===nd&&(SHOP.tool.includes(k)||S.inv[k]>0||ROOT.stor[k]>0||(S.ammo&&S.ammo.id===k)||Object.values(c.arrows.mob||{}).includes(k)||Object.values(c.arrows.ele||{}).includes(k)||c.arrows.type===k));
     const aop=all.map(k=>[k,`${ITEMS[k].n}（${ITEMS[k].ele}・身上 ${fmt((S.inv[k]||0)+(S.ammo&&S.ammo.id===k?S.ammo.n:0))}／倉庫 ${fmt(ROOT.stor[k]||0)}）`]);
+    c.arrows.ele=c.arrows.ele||{};
+    const erows=WSW_ELES.map(e=>{const b=wswBest(e);return `<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:4px"><b style="min-width:4.5em">${e}屬性怪</b>${cS('arrows.ele.'+e,[['','（不換）'],...aop])}<span class="note">建議：${b.length?b.join('、'):'沒有特別剋制的屬性'}</span></div>`}).join('');
     const mob=c.arrows.mob||{};const mons=[...new Set(((MAPS[c.map]||{}).mons||[]).map(x=>x.n))].filter(n=>!mob[n]);
     const rows=Object.keys(mob).map(n=>`<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:6px"><b style="min-width:6em">${esc(n)}</b>${cS('arrows.mob.'+n,aop)}<button type="button" class="sm" data-a="amobdel" data-k="${esc(n)}">✕</button></div>`).join('');
     return `<div class="row"><b>預設${nm}</b> ${cS('arrows.type',aop)}</div>
       <div class="row">${cC('arrows.on',nm+'用完時一次購買')} ${cN('arrows.n',70)} 發並裝上（預設${nm}不是商店賣的時，改買商店的普通${nm}）</div>
       ${cC('arrows.anyInv','找不到指定和預設的'+nm+'時，可以改裝背包裡其他種類的'+nm)}
+      <b style="display:block;margin-top:8px">依怪物屬性換${nm}</b>${erows}
+      <div class="row"><button type="button" class="sm" data-a="aeleauto">依建議自動填入</button><span class="note">每種屬性挑倍率最高、而且身上／倉庫有或商店買得到的${nm}；已經選好的不會被蓋掉</span></div>
       <b style="display:block;margin-top:8px">指定怪物用${nm}</b>${rows||`<div class="note">還沒有指定。</div>`}
       <select data-a2="amobadd"><option value="">＋ 指定這張地圖的怪物用哪種${nm}…</option>${mons.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select>
-      <div class="note">遇到指定的怪物會自動換上指定的${nm}（先從背包拿，沒有再從倉庫拿）；打其他怪時換回預設${nm}。用完時的順序：指定 → 預設 → 回城補給的${nm} →（有勾才用）背包其他${nm} → 一次購買 → 有開「回城補」就回城補給 → 都沒有才停止掛機。</div>`})()):'')+
+      <div class="note">遇到指定的怪物、或設定了屬性的怪物，會自動換上對應的${nm}（先從背包拿，沒有再從倉庫拿，再沒有就照「一次購買」設定去買）；指定怪物比屬性優先。打其他怪時換回預設${nm}。用完時的順序：指定 → 預設 → 回城補給的${nm} →（有勾才用）背包其他${nm} → 一次購買 → 有開「回城補」就回城補給 → 都沒有才停止掛機。</div>`})()):'')+
   card('自動配點',syncBtn('自動配點')+`${cC('alloc.on','升級後依序把屬性點加到目標值')}<div class="tw"><table><thead><tr><th>#</th><th>屬性</th><th>目標值</th><th></th></tr></thead><tbody>${allocRows}</tbody></table></div><div class="row"><button type="button" class="sm" data-a="aadd">＋ 新增</button><button type="button" class="sm" data-a="arun">現在套用一次</button></div>`)+
   card('匯入 / 匯出',`<div class="note">匯出目前的掛機設定（不含角色與道具），可以貼到別的裝置匯入。</div><textarea id="cfgTx" placeholder="按「匯出」產生設定文字，或貼上別人的設定後按「匯入」"></textarea>
     <div class="row"><button type="button" class="sm" data-a="exp">匯出</button><button type="button" class="sm" data-a="cpy">複製</button><button type="button" class="sm" data-a="imp">匯入</button><span class="note" id="cfgMsg"></span></div>`,false)
@@ -7632,6 +7636,10 @@ panel.addEventListener('click',e=>{
   case'stab':ui.shopTab=k;break;
   case'shopgo':{const i=k.lastIndexOf('|');ui.town=k.slice(0,i);ROOT.ui.town=ui.town;ui.shopTab=k.slice(i+1);break}
   case'amobdel':{const m=C().arrows.mob||{};delete m[k]}break;
+  case'aeleauto':{const c=C(),nd=needAmmo(wcls())||(J().w.includes('gun')?'bullet':'arrow'),T=ELT['1']||{};c.arrows.ele=c.arrows.ele||{};const own=k=>(S.inv[k]||0)+(ROOT.stor[k]||0)+(S.ammo&&S.ammo.id===k?S.ammo.n:0);
+    const pool=Object.keys(ITEMS).filter(k=>ITEMS[k].t===nd&&(own(k)>0||SHOP.tool.includes(k)));let n=0;
+    for(const e of WSW_ELES){if(c.arrows.ele[e])continue;let best=null,bv=124;for(const k of pool){const v=(T[ITEMS[k].ele]||{})[e]||100;if(v>bv||(v===bv&&best&&(own(k)>own(best)||(own(k)===own(best)&&(ITEMS[k].atk||0)>(ITEMS[best].atk||0))))){bv=v;best=k}}if(best){c.arrows.ele[e]=best;n++}}
+    toast(n?`已填入 ${n} 種屬性`:'沒有可以再填的（身上、倉庫、商店都沒有更好的）')}break;
   case'wmobdel':{const m=(C().wsw||{}).mob||{};delete m[k]}break;
   case'xpnew':case'xpjoin':xpAct(a,k);break;
   case'xpleave':if(armed==='xpl'){xpAct('xpleave')}else{armed='xpl';keepArm=true}break;
