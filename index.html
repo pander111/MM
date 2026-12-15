@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612151036";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#79a75a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="小黑窗"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612151114";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>仙境放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3805,7 +3805,11 @@ let FF=null,lastLive=Date.now();
 function halt(){if(timer&&timer.ff)timer.dead=true;else clearTimeout(timer);timer=null}
 function schedule(fn,gameMs){if(timer&&timer.ff)timer.dead=true;else clearTimeout(timer);const ch=S;
   if(FF){const ev={ff:1,at:FF.now+gameMs,ch,fn,ms:gameMs};FF.q.push(ev);timer=ev;return}
-  timer=setTimeout(()=>{if(hiddenAt||KICKED)return;const now=Date.now();if(!FF&&now-lastLive>60000){hiddenAt=lastLive;resumeAll();return}lastLive=now;const i=ROOT.chars.indexOf(ch);if(i<0)return;withChar(i,()=>{timer=null;tick(gameMs);fn()});refresh()},Math.max(60,gameMs*speed))}
+  timer=setTimeout(()=>{if(hiddenAt||KICKED)return;const now=Date.now();if(!FF&&now-lastLive>60000){hiddenAt=lastLive;resumeAll();return}lastLive=now;const i=ROOT.chars.indexOf(ch);if(i<0)return;withChar(i,()=>{timer=null;try{tick(gameMs);fn()}catch(err){stepErr(err)}});refresh()},Math.max(60,gameMs*speed))}
+/* v436：掛機流程出錯時不要整個停掉：記下錯誤、顯示在日誌和隊伍頁，2 秒後從找怪重新開始 */
+function stepErr(err){try{console.error(err);const fns=String(err&&err.stack||'').split('\n').slice(1,4).map(x=>(x.match(/at (\S+)/)||[])[1]).filter(Boolean).join(' ← ');const msg=`${err&&err.message||err}${fns?'｜'+fns:''}`;
+  S.lastStep=['程式錯誤：'+msg,S.clock];if(!(S.errLogAt>S.clock)){S.errLogAt=S.clock+60000;log('warn',`⚠ 掛機流程出錯，已自動重新開始（請截圖給作者）：${esc(msg)}`)}
+  if(S.auto&&!timer){if(mode!=='dead'&&mode!=='town'){mode='search';target=null}schedule(step,2000)}}catch(e2){console.error(e2)}}
 function hitT(t,x){if(t.plant&&x>0)x=1;if(x>0&&t.dt)x=Math.max(1,Math.round(x*t.dt));if(x>0&&t.mb){if(mbOn(t,'guard')&&R()*100<AG[Math.min(10,t.mb.guard.L)-1]){log('battle',`${t.n} 的自動防禦擋下了攻擊。`);return}if(mbOn(t,'assum'))x=Math.max(1,Math.round(x/2));if(mbOn(t,'defender')&&['bow','gun','instrument','whip'].includes(wcls()))x=Math.max(1,Math.round(x/8))}if(t.lex&&x>0){t.lex=0;x*=2;log('skill',`天使之怒發動，這一擊傷害加倍，實際造成 ${x} 點！`)}t.cur-=x;t.dmgBy[CUR]=(t.dmgBy[CUR]||0)+x;if(globalThis.__dm)globalThis.__dm[CUR]=(globalThis.__dm[CUR]||0)+Math.max(0,x);t.chase=true;if(t.stopK==='sleep'){t.stop=0;t.stopK=null}}
 function tick(ms){S.clock+=ms;S.stats.play+=ms;petTick(ms);rgnTick();mercTick(ms);homTick(ms);
   if(S.hp>0&&mode!=='dead'){const E=EB();if(E.hpRegen||E.spRegen||E.hpLoss){const d=D();for(const [v,iv] of E.hpRegen||[])S.hp=Math.min(d.maxHp,S.hp+v*ms/iv);for(const [v,iv] of E.spRegen||[])S.sp=Math.min(d.maxSp,S.sp+v*ms/iv);for(const [v,iv] of E.hpLoss||[])S.hp=Math.max(1,S.hp-v*ms/iv)}}
@@ -9060,7 +9064,7 @@ function offlineRun(gap){
       if(bi<0||ba>g||++guard>3e6){finish();return}
       if(SAMP&&ba>=blk+SM&&g-blk>SM){extra(Math.min(BL,g-blk)-SM);blk+=BL;snapB();continue}
       const ev=FF.q.splice(bi,1)[0];FF.now=ev.at;const idx=ROOT.chars.indexOf(ev.ch);if(idx<0)continue;
-      try{withChar(idx,()=>{timer=null;tick(ev.ms);ev.fn()})}catch(err){console.error(err)}}
+      withChar(idx,()=>{timer=null;try{tick(ev.ms);ev.fn()}catch(err){stepErr(err)}})}
     const pg=$('ovlP');if(pg)pg.style.width=Math.min(100,FF.now/g*100)+'%';setTimeout(slice,0)};
   const finish=()=>{const hl=FF.hl,smp=FF.sampled||0;FF=null;lastLive=Date.now();
     runners.forEach(i=>withChar(i,()=>{timer=null;if(S.auto){if(mode==='idle')mode='search';schedule(S.vend.on?step:(mode==='fight'?step2:step),500)}}));
