@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612160525";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612160528";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -9064,7 +9064,7 @@ function drawSprite(id){
   const dir=id?0:ui.dir,sit=id?sitting:!!ui.lookSit;
   /* 和戰鬥畫面同一套 Q 版造型（頭飾、披肩、盾牌、武器） */
   const k=cv.height/96,off=stkCanvas('spr'+(id||''),cv.width,cv.height),og=off.getContext('2d');og.setTransform(1,0,0,1,0,0);og.clearRect(0,0,off.width,off.height);og.save();og.scale(k,k);
-  try{if(!id&&(dir===0||dir===2))drawDoll(og,cv.width/2/k,(cv.height-5)/k,L,sit,dir===2,performance.now());else arChar(og,{x:cv.width/2/k,y:(cv.height-5)/k,walk:0,lunge:0,cast:0,hurt:0,look:L,sit,back:dir===2},dir===3?-1:1,performance.now(),false,D().wele)}catch(e){console.warn(e)}
+  try{if(!id&&(dir===2||(dir===0&&!jobImgOf(S.job,(L&&L.g)||'m'))))drawDoll(og,cv.width/2/k,(cv.height-5)/k,L,sit,dir===2,performance.now());else arChar(og,{x:cv.width/2/k,y:(cv.height-5)/k,walk:0,lunge:0,cast:0,hurt:0,look:L,sit,back:dir===2},dir===3?-1:1,performance.now(),false,D().wele)}catch(e){console.warn(e)}
   og.restore();stkShade(off);stkOutline(g,off,0,0,cv.width,cv.height,Math.max(1,k*.75));g.drawImage(off,0,0);
   g.save();g.scale(k,k);try{if(S.pet&&dir!==2){const pf=dir===3?-1:1;arPet(g,cv.width/2/k-pf*21,(cv.height-5)/k,pf,performance.now(),false,20)}}catch(e){console.warn(e)}
   g.restore()}
