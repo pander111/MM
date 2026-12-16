@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612161136";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612161413";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -8538,6 +8538,8 @@ const EARN=['灰','橘','白','黑','棕','粉紅','藍灰','奶油'];
 const HAIRTINT=[['#f0a0a0',.45,0],['#5a3a28',0,.35],['#e6c35a',.55,0],null,['#c9c9d6',.6,0],['#5a86e0',.2,0],['#6fbf5a',.25,0],['#d0589e',.2,0],['#3a3a3a',0,.6]];
 const JIMGC={},JCOMP={};
 function jimgLoad(src){const im=JIMGC[src]||(JIMGC[src]=Object.assign(new Image(),{src}));return im.complete&&im.naturalWidth?im:null}
+/* 只有單一性別的職業：另一個性別沒有身體圖時改用這個性別的 */
+const JOB1G={bard:'m',dancer:'f',t_bard:'m',t_dancer:'f',minstrel:'m',wanderer:'f',troubadour:'m',trouvere:'f',kagerou:'m',oboro:'f',shinkiro:'m',shiranui:'f'};
 function jobBodyKey(job,g,bk){const b=bk?'|b':'';return JBODY[job+'|'+g+b]?job+'|'+g+b:job==='super_novice_e'&&JBODY['super_novice|'+g+b]?'super_novice|'+g+b:JOB1G[job]&&JBODY[job+'|'+JOB1G[job]+b]?job+'|'+JOB1G[job]+b:null}
 /* 裝備錨點（群友提供）：正面武器在畫面左手、盾牌在右手；背面左右對調。部分體型另外調整手的位置 */
 const EQA={F:{w:[.18,.58],s:[.82,.58],n:[.5,.36],cw:.95},B:{w:[.82,.58],s:[.18,.58],n:[.5,.36],cw:1.05}},EQX={bulky:[[.14,.6],[.86,.6]],robe:[[.2,.62],[.8,.62]],dance:[[.16,.52],[.84,.52]],fist:[[.15,.5],[.85,.55]]},
@@ -8745,7 +8747,7 @@ function arMonAv(g,t,x,y,a,big,atk){const src=avOf(t.id);if(!src)return 0;const 
   if(t.mvp||t.boss){g.globalAlpha=a;g.fillStyle=t.mvp?'#ffd84a':'#ff9a3a';g.beginPath();const c2=cy-r-6;g.moveTo(x-6,c2+5);g.lineTo(x-6,c2);g.lineTo(x-3,c2+3);g.lineTo(x,c2-2);g.lineTo(x+3,c2+3);g.lineTo(x+6,c2);g.lineTo(x+6,c2+5);g.fill()}
   g.globalAlpha=1;return r*1.4}
 function arMonImg(g,t,x,y,a,big,atk){const src=MONIMG[t.id]||PETIMG[petMobId(t.id)];/* 有寵物 Q 版圖的怪物，平常在野外也用同一張 */if(!src)return arMonAv(g,t,x,y,a,big,atk);const at=Array.isArray(src),ik=at?'a'+src[0]:t.id,im=MONIMGC[ik]||(MONIMGC[ik]=Object.assign(new Image(),{src:at?'img/ma'+src[0]+'.webp':src}));if(!(im.complete&&im.naturalWidth))return 0;const iw=at?src[3]:im.naturalWidth,ih=at?src[4]:im.naturalHeight;/* 怪物圖打包成圖集 img/maN.webp：[圖集,x,y,寬,高] */
-  const sz=(t.size==='大'?20:t.size==='中'?16:12)*(big?1:.8),hh=sz*(MONIMGT[t.id]?4.6:3.4),ww=hh*iw/ih,face=t._face||1,bob=Math.sin(performance.now()/420+x)*1.2;
+  const sz=(t.size==='大'?20:t.size==='中'?16:12)*(big?1:.8),hh0=sz*(MONIMGT[t.id]?4.6:2.8),hh=iw/ih>1.25?hh0*1.25*ih/iw:hh0,ww=hh*iw/ih,/* v458：新怪物圖縮小（中型約 45px，主角 64px）；很寬的圖限制寬度不超過 1.25 倍高 */face=t._face||1,bob=Math.sin(performance.now()/420+x)*1.2;
   g.save();g.globalAlpha=a*.35;g.fillStyle='#000';g.beginPath();g.ellipse(x,y+1,ww*.38,4,0,0,7);g.fill();g.globalAlpha=a;g.translate(x+(atk||0)*face*6,y+bob);if(face<0)g.scale(-1,1);const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';if(at)g.drawImage(im,src[1],src[2],iw,ih,-ww/2,-hh+3,ww,hh);else g.drawImage(im,-ww/2,-hh+3,ww,hh);g.imageSmoothingEnabled=sm;g.restore();
   if(t.mvp||t.boss){g.globalAlpha=a;g.fillStyle=t.mvp?'#ffd84a':'#ff9a3a';g.beginPath();const cy=y-hh-6;g.moveTo(x-6,cy+5);g.lineTo(x-6,cy);g.lineTo(x-3,cy+3);g.lineTo(x,cy-2);g.lineTo(x+3,cy+3);g.lineTo(x+6,cy);g.lineTo(x+6,cy+5);g.fill()}
   g.globalAlpha=1;return hh*.62}
