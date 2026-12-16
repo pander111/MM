@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612162229";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612162232";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3324,7 +3324,15 @@ function icoSVG(k){k=baseOf(k);if(typeof TOPICON!=='undefined'&&TOPICON[k])retur
 const ICO_DEFS='<defs><radialGradient id="bg" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#4a3e34"/><stop offset="1" stop-color="#211b17"/></radialGradient><filter id="q" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1.7" result="d"/><feFlood flood-color="#120c0a"/><feComposite in2="d" operator="in" result="ol"/><feOffset in="d" dx="1.6" dy="2.6" result="so"/><feGaussianBlur in="so" stdDeviation="1.6" result="sb"/><feFlood flood-color="#000" flood-opacity=".45"/><feComposite in2="sb" operator="in" result="sh"/><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="b"/><feSpecularLighting in="b" surfaceScale="3.2" specularConstant=".75" specularExponent="16" lighting-color="#ffffff" result="sp"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComponentTransfer in="sp2" result="sp3"><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode in="sh"/><feMergeNode in="ol"/><feMergeNode in="SourceGraphic"/><feMergeNode in="sp3"/></feMerge></filter></defs>';
 const ICO_FR2='<rect x="2" y="2" width="96" height="96" rx="12" fill="url(#bg)"/><rect x="2" y="2" width="96" height="96" rx="12" fill="none" stroke="#7a6a56" stroke-width="2"/><rect x="5" y="5" width="90" height="90" rx="10" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1.5"/>';
 const icoURL=k=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(icoSVG(k));
-const ICO_URLS=new Map();const icoSrc=k=>{k=baseOf(k);let u=ICO_URLS.get(k);if(!u){u=icoURL(k);ICO_URLS.set(k,u)}return u};
+/* v467：有頭飾圖的頭飾，道具圖示改用頭飾圖（圖集還沒載入時先用舊圖示，載入後重畫） */
+const HGICO=new Map();let HGPRE=0;
+function hgIcoURL(k){try{HGIMG;JIMGC}catch(_){return null}const e=HGIMG[k]&&(HGIMG[k][0]||HGIMG[k][1]);if(!e)return null;
+  if(!HGPRE){HGPRE=1;const ns=new Set();for(const x in HGIMG)for(const f of HGIMG[x])if(f)ns.add(f[0]);for(const n of ns){jimgLoad('img/hg'+n+'.webp');const im=JIMGC['img/hg'+n+'.webp'];if(im&&!im.complete)im.addEventListener('load',()=>{try{if(typeof renderTab==='function')renderTab()}catch(_){}} ,{once:true})}}
+  const im=jimgLoad('img/hg'+e[0]+'.webp');if(!im)return null;
+  try{const S2=96,cv=document.createElement('canvas');cv.width=cv.height=S2;const g=cv.getContext('2d');const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+    const gr=g.createRadialGradient(48,40,4,48,40,60);gr.addColorStop(0,'#4a3e34');gr.addColorStop(1,'#211b17');rr(2,2,92,92,12);g.fillStyle=gr;g.fill();g.lineWidth=2;g.strokeStyle='#7a6a56';g.stroke();
+    const sc=Math.min(80/e[3],80/e[4]),w=e[3]*sc,h=e[4]*sc;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,e[1],e[2],e[3],e[4],(S2-w)/2,(S2-h)/2,w,h);return cv.toDataURL('image/png')}catch(_){return null}}
+const ICO_URLS=new Map();const icoSrc=k=>{k=baseOf(k);if((()=>{try{return !!HGIMG[k]}catch(_){return false}})()){let h=HGICO.get(k);if(!h){h=hgIcoURL(k);if(h)HGICO.set(k,h)}if(h)return h}let u=ICO_URLS.get(k);if(!u){u=icoURL(k);ICO_URLS.set(k,u)}return u};
 const icoImg=(k,px)=>`<img class="ico" src="${icoSrc(k)}" width="${px||22}" height="${px||22}" alt="">`;
 
 /* ===== 道具圖示第二批：更多造型（依名稱關鍵字）＋MVP 卡片專屬圖案 ===== */
