@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612161427";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612161655";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -2513,7 +2513,7 @@ const IT4={Device_M_Book:['i1000352','裝置製作書',1,20],Device_Capsule:['i1
  High_Coating_Bottle:['i1000280','高級護貝藥',0.1,20],Icicle_Acid_Bottle:['i1000279','水屬性強酸瓶',0.1,20],Earth_Acid_Bottle:['i1000277','地屬性強酸瓶',0.1,20],Gale_Acid_Bottle:['i1000278','風屬性強酸瓶',0.1,20],Flame_Acid_Bottle:['i1000276','火屬性強酸瓶',0.1,20],High_Plant_Bottle:['i1000281','高級植物瓶',0.1,20],
  Protect_Neck_Candy:['i11513','喉糖',0.1,250],Flame_Stone_4th:['i1000293','高級火屬性精靈石',0.1,1000],Ice_Stone_4th:['i1000295','高級水屬性精靈石',0.1,1000],Wind_Stone_4th:['i1000291','高級風屬性精靈石',0.1,1000],Earth_Stone_4th:['i1000292','高級地屬性精靈石',0.1,1000],Poison_Stone_4th:['i1000294','高級毒屬性精靈石',0.1,1000],
  Nw_Grenade:['i1000564','手榴彈',0.1,30],Soa_Charm:['i1000563','符紙',0.1,30],SS_Charm_F:['i1000566','火之符咒',0.1,30],SS_Charm_W:['i1000567','水之符咒',0.1,30],SS_Charm_L:['i1000569','風之符咒',0.1,30],SS_Charm_G:['i1000568','地之符咒',0.1,30],SS_Charm:['i1000565','暗之符咒',0.1,30]};
-{for(const a in IT4){const [k,n,w,buy]=IT4[a];if(!BASE[k])BASE[k]={n,w,sell:Math.floor(buy/2),t:'etc',buy,d:'四轉技能消耗品（道具商人販賣）'};if(!SHOP.tool.includes(k))SHOP.tool.push(k)}}
+{for(const a in IT4){const [k,n,w,buy]=IT4[a];if(!BASE[k])BASE[k]={n,w,sell:Math.floor(buy/2),t:'etc',buy,d:'四轉技能消耗品（道具商人販賣）'};if(!SHOP.tool.includes(k))SHOP.tool.push(k);/* v460：放進各城鎮道具店 */for(const T of GD.towns){const w=T.s.tool;if(w&&!w.includes(k))w.push(k)}}}
 
 /* ----- 四轉狀態：技能施放後在自己身上或目標身上留下的狀態（照 rAthena 技能程式） ----- */
 const ST4S={DK_DRAGONIC_AURA:'SC_DRAGONIC_AURA',IG_GRAND_JUDGEMENT:'SC_SPEAR_SCAR',IG_SHIELD_SHOOTING:'SC_SHIELD_POWER',WH_CRESCIVE_BOLT:['SC_CRESCIVEBOLT',3],WH_WILD_WALK:'SC_WILD_WALK',IQ_MASSIVE_F_BLASTER:'SC_MASSIVE_F_BLASTER',
