@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612162232";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612170129";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6925,6 +6925,7 @@ char(){const d=D();const L=C().look;
     ${needAmmo(wcls())?`<div class="note">${needAmmo(wcls())==='bullet'?'子彈':'箭矢'}：${S.ammo.id&&ITEMS[S.ammo.id]?ITEMS[S.ammo.id].n:'（無）'} ×${S.ammo.n}</div>`:''}`)+homBox()+mercBox()+petBox()+grafBox()
 },
 job(){const j=J(),ch=chain(S.job);if(S.trans&&JOBS[S.job].tier===2)ch.push('t_'+S.job);if(S.trans&&JOBS[S.job].tier===4)ch.splice(ch.length-1,0,'t_'+JOBS[S.job].p3);
+  /* v468：沒有進階版的職業（拳聖、忍者系等）轉生後不要加不存在的 t_ 分頁，不然整個職業頁畫不出來 */for(let i=ch.length-1;i>=0;i--)if(!JOBS[ch[i]])ch.splice(i,1);
   if(!ui.jobTab||!ch.includes(ui.jobTab))ui.jobTab=S.job;
   const bon=Object.entries(j.bonus).map(([k,v])=>`${k.toUpperCase()} +${v}`).join('、')||'（無）';
   let h=box('目前職業',`<div style="font-size:20px;font-weight:700">${j.n}</div><div>Job Lv ${S.jlv} / ${j.max}　技能點：<b>${S.skp}</b></div>
