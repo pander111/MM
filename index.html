@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612161413";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612161427";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -85,6 +85,7 @@ section.card > h3{display:flex;align-items:center;justify-content:space-between;
 .card.cc > .cb{padding:0;gap:0}
 .card.cc > .cb > section.card{margin:8px 10px}
 .statbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:7px}
+@media (max-width:760px){#statusBar{position:fixed;left:0;right:0;bottom:0;z-index:55;margin:0;border-radius:0;box-shadow:0 -2px 10px rgba(0,0,0,.3);padding-bottom:calc(7px + env(safe-area-inset-bottom))}body{padding-bottom:calc(var(--sbH,96px) + 6px)}#toTop{bottom:calc(var(--sbH,96px) + 12px)!important}}/* 手機：底部狀態列（換角色等）固定在畫面底部 */
 .statbar .pill{display:block;width:100%;min-width:0;height:34px;line-height:24px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
 .pill{background:var(--sub);border:1.5px solid var(--btn-edge);border-radius:5px;padding:4px 10px;font-size:14px;font-variant-numeric:tabular-nums}
 button.pill{padding:4px 10px}
@@ -7360,7 +7361,7 @@ function traitBox(d){if(!is4th())return '';const tr=traitTot(d.E),b=S.tr||{},tp=
   const TD={pow:'P.ATK +1／3 點，物理攻擊力 +1%',sta:'RES +1（每 3 點再 +5），減少受到的物理傷害',wis:'MRES +1（每 3 點再 +5），減少受到的魔法傷害',spl:'S.MATK +1／3 點，魔法攻擊力 +1%',con:'HIT、FLEE 各 +2；每 5 點 P.ATK、S.MATK +1',crt:'H.PLUS +1（治療量 +1%）；每 3 點 C.RATE +1（暴擊傷害 +1%）'};
   const rows=TRAITS.map(k=>`<div class="stat"><b>${TRN[k]}</b><span>${b[k]||0} <span class="plus">+${tr[k]-(b[k]||0)}</span></span><button type="button" class="sm" data-a="tr" data-k="${k}" ${!tp||(b[k]||0)>=mx?'disabled':''}>＋</button><button type="button" class="sm" data-a="tr" data-k="${k}" data-n="10" ${!tp||(b[k]||0)>=mx?'disabled':''}>＋10</button><span class="note">${TD[k]}</span></div>`).join('');
   return `<div style="height:10px"></div>`+box('特性素質（四轉）',`<div style="display:grid;gap:6px">${rows}</div><div class="row" style="justify-content:space-between"><span>剩餘特性點：<b>${tp}</b></span><span>AP：<b>${Math.floor(S.ap||0)} / ${d.maxAp}</b></span></div><div class="note">照官方：Base Lv 201～275 每升一級得到特性點（共 285 點），每點花 1，單項上限 ${mx}。四轉 Job 等級越高，職業附加的特性素質越多。「重置屬性點」時一起退回。</div>`)}
-function transNext(j){if(j.four)return [];if(FOURTH[S.job])return S.lv>=200?FOURTH[S.job]:[];if(EXN[S.job]&&!S.trans)return S.lv>=99?EXN[S.job]:[];if(j.tier===2&&THIRD[S.job])return S.lv>=99?THIRD[S.job]:[];if(!S.trans)return j.next;const tj=S.transJob;if(!tj)return j.next;if(j.tier===4)return [];const ch=chain(tj),ix=ch.indexOf(S.job);if(ix<0)return [];const want=ch[ix+1];return want?[want]:[]}
+function transNext(j){if(j.four)return [];if(FOURTH[S.job])return S.lv>=200?FOURTH[S.job]:[];if(EXN[S.job]&&!S.trans)return S.lv>=99?EXN[S.job]:[];if(j.tier===2&&THIRD[S.job])return S.lv>=99?THIRD[S.job]:[];if(!S.trans)return j.next;const tj=S.transJob;if(!tj)return j.next;if(j.tier===4)return [];const ch=chain(tj),ix=ch.indexOf(S.job);if(ix<0)return j.next||[];/* 轉生後用「無痛互轉」換到別系：不在原本路線上，就照這個職業一般的下一轉 */const want=ch[ix+1];return want?[want]:[]}
 /* 無痛互轉：一轉、二轉、三轉、四轉都可以，只能換同一階（不含轉生前後、擴充職業） */
 const jobRoot=k=>chain(k)[1]||k;
 const swapOkJob=k=>!!JOBS[k]&&!k.startsWith('t_')&&k!=='summoner'&&!chain(k).some(x=>JOBS[x]&&JOBS[x].ext)&&(JOBS[k].tier<=1||PARENT[k]!=null);
@@ -9163,6 +9164,7 @@ function refresh(){if(FF)return;
   if(dirty&&Date.now()-lastTouch>1800&&!panel.contains(document.activeElement)&&['main','bag','stats','job','char','stor','rank','cart','party'].includes(tab))renderTab();
 }
 $('statusBar').innerHTML=`<span class="pill" id="sbMap"></span><span class="pill" id="sbSt"></span><button type="button" class="pill" id="sbChat">南門聊天室</button><button type="button" class="pill" id="sbUi"></button><span class="pill" id="sbOn"></span><button type="button" class="pill" id="sbChar">換角色</button>`;
+{const sb=$('statusBar'),upd=()=>document.documentElement.style.setProperty('--sbH',sb.offsetHeight+'px');upd();try{new ResizeObserver(upd).observe(sb)}catch(e){addEventListener('resize',upd)}}
 $('statusBar').addEventListener('click',e=>{const id=e.target.id;
   if(id==='sbChat'){$('chatWin').classList.toggle('min')}
   if(id==='sbUi'){ROOT.ui.newui=!ROOT.ui.newui;document.documentElement.classList.toggle('newui',!!ROOT.ui.newui);save();refresh()}
