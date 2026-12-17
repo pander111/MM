@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612170129";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612171508";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -9251,7 +9251,7 @@ function offlineRun(gap){
       /* 一般道具：依抽樣期間的淨增減放大（含消耗、自動賣出） */
       const keys=new Set([...Object.keys(S.inv),...Object.keys(b.inv)]);
       for(const it of keys){if(!ITEMS[it]||ITEMS[it].t==='card')continue;const d=(S.inv[it]||0)-(b.inv[it]||0);if(!d)continue;
-        if(d>0){const n=sr(d*k);if(n>0)S.inv[it]=(S.inv[it]||0)+n}else{const n=Math.min(S.inv[it]||0,sr(-d*k));if(n>0){S.inv[it]-=n;if(!S.inv[it])delete S.inv[it]}}}
+        if(d>0){const n=sr(d*k);if(n>0)S.inv[it]=(S.inv[it]||0)+n}else if(!(S.cfg.restock&&S.cfg.restock[it]&&S.cfg.restock[it].on)){/* v469：有開回城補給的東西不放大消耗（推算期間當作有照常補貨，花的 Zeny 已經一起推算） */const n=Math.min(S.inv[it]||0,sr(-d*k));if(n>0){S.inv[it]-=n;if(!S.inv[it])delete S.inv[it]}}}
       for(const it in S.stats.items){if(!ITEMS[it]||ITEMS[it].t==='card')continue;const d=S.stats.items[it]-(b.items[it]||0);if(d>0)S.stats.items[it]+=sr(d*k)}
       S.stats.used=S.stats.used||{};for(const it in S.stats.used){const d=S.stats.used[it]-(b.used[it]||0);if(d>0)S.stats.used[it]+=sr(d*k)}
       S.stats.zout=S.stats.zout||{};for(const z in S.stats.zout){const d=S.stats.zout[z]-(b.zout[z]||0);if(d>0)S.stats.zout[z]+=Math.round(d*k)}
