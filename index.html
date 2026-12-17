@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612171934";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612172030";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1093,6 +1093,13 @@ function instView(){const I=ROOT.inst,mem=instMembers(),day=todayTW();
 const ALLMON=[];MAPS.forEach((m,i)=>mapMonsX(m).forEach(x=>{let a=ALLMON.find(y=>y.id===x.id);if(!a){a={...x,maps:[]};ALLMON.push(a)}a.maps.push(i)}));
 const POP=MAPS.map(m=>{let h=0;for(const ch of m.c)h=(h*31+ch.charCodeAt(0))%9973;const t=30+h%2400;return[t,Math.max(1,Math.round(t/(7+h%6)))]});
 const EQUIPS=Object.keys(BASE).filter(k=>BASE[k].t==='eq'&&BASE[k].wc!=='other'),CARDLIST=Object.keys(BASE).filter(k=>BASE[k].t==='card');
+/* v471：卡冊分池（台版 2019/07/26 公告）：老舊收集冊、古老的卡片相簿＝一般怪物卡；具有魔力的卡片冊子＝BOSS 卡（不含 MVP 卡） */
+let ALBUMP=null;
+function albumPool(rare){if(!ALBUMP){const src={};for(const id in MON){const m=MON[id];for(const [it] of (m.drops||[]))if(BASE[it]&&BASE[it].t==='card'){const r=m.mvp?2:m.boss?1:0;src[it]=Math.max(src[it]||0,r)}}
+    const N=[],B=[],EXTRA=new Set(['惡魔波利卡片','狂暴蟻后卡片','艾琳大長老卡片','監護人怪物卡片']);
+    for(const k of CARDLIST){const r=src[k];if(r===2)continue;if(r===1||(r===undefined&&EXTRA.has(BASE[k].n))||EXTRA.has(BASE[k].n))B.push(k);else if(r===0)N.push(k)}
+    ALBUMP=[N.length?N:CARDLIST,B.length?B:CARDLIST]}
+  return ALBUMP[rare?1:0]}
 /* 神器（雷神腰帶、布理辛加梅、雷神之錘、斯雷普尼爾）和神器材料：箱子開不到 */
 const GODITEMS=new Set(['i2629','i2630','i1530','i2410','i2541','i2383','i7058','i12674','gbox',...Array.from({length:20},(_,i)=>'i'+(7073+i)),...Array.from({length:9},(_,i)=>'i'+(7830+i))]);
 /* 箱子能開到的裝備：排除只有 BOSS／MVP 會掉的裝備、神器與神器材料 */
@@ -7646,7 +7653,7 @@ panel.addEventListener('click',e=>{
     if(k==='i12103'&&S.inv[k]>0){const qi=document.getElementById('sq_'+k);const q=Math.max(1,Math.min(S.inv[k],qi?Math.floor(Number(qi.value)||1):1));bbUse(q);break}
     if(k==='i604'&&S.inv[k]>0){S.inv[k]--;if(!S.inv[k])delete S.inv[k];S.summonQ=(S.summonQ||0)+1;log('warn','折斷了枯樹枝……附近好像有什麼東西被召喚出來了！');if(S.auto&&mode==='search'){}break}if(PACKF[k]&&S.inv[k]>0){S.inv[k]--;if(!S.inv[k])delete S.inv[k];for(const [x,q] of PACKF[k])addItem(x,q);log('drop',`打開 ${it.n}，得到 ${PACKF[k].map(([x,q])=>ITEMS[x].n+'×'+q).join('、')}`);break}
     if(BUFFI[k]&&S.inv[k]>0){const b=BUFFI[k];S.inv[k]--;if(!S.inv[k])delete S.inv[k];S.buffs['it_'+k]={lv:1,until:S.clock+b.dur,eff:b.eff,n:b.n};EBV++;log('skill',`使用 ${it.n}（${Math.round(b.dur/1000)} 秒）`);break}
-    if(it&&it.t==='box'&&S.inv[k]>0){S.inv[k]--;const g=BOXP[k]&&BOXP[k].length?wpick(BOXP[k]):pick(it===ITEMS.album||k==='i616'||k==='i12246'?CARDLIST:boxEquips());if(!S.inv[k])delete S.inv[k];addItem(g,1);log(ITEMS[g].t==='card'?'lvl':'drop',`打開 ${it.n}，得到 ${ITEMS[g].n}！`);toast(`得到 ${ITEMS[g].n}！`);break}
+    if(it&&it.t==='box'&&S.inv[k]>0){S.inv[k]--;const g=BOXP[k]&&BOXP[k].length?wpick(BOXP[k]):pick(it===ITEMS.album||k==='i616'?albumPool(0):k==='i12246'?albumPool(1):boxEquips());if(!S.inv[k])delete S.inv[k];addItem(g,1);log(ITEMS[g].t==='card'?'lvl':'drop',`打開 ${it.n}，得到 ${ITEMS[g].n}！`);toast(`得到 ${ITEMS[g].n}！`);break}
     if(S.inv[k]>0){S.inv[k]--;if(!S.inv[k])delete S.inv[k];const g=potGain(k,d);log('skill',`使用 ${it.n}，恢復 ${g}。`)}}break;
   case'sell':if(S.inv[k]>0){const qi=b.dataset.q?document.getElementById('sq_'+k):null,qv=qi?Math.floor(Number(qi.value)||0):1;if(b.dataset.q&&qv<1){toast('請輸入要賣的數量');rr=false;break}const q=b.dataset.all?S.inv[k]:Math.min(b.dataset.q?qv:n,S.inv[k]),p=priceSell(k)*q;S.inv[k]-=q;if(!S.inv[k])delete S.inv[k];S.zeny+=p;zIn('手動賣出',p);log('sys',`賣出 ${ITEMS[k].n} ×${q}（+${ocZ(ITEMS[k].sell*q,p)}）。`);if(ocPct())toast(`${fmt(ITEMS[k].sell*q)}z ⇒ ${fmt(p)}z（高價賣出 +${ocPct()}%）`)}break;
   case'sellall':{let t=0,m=0,tb=0;for(const x of Object.keys(S.inv))if(S.inv[x]>0&&ih(x).act==='sell'&&!protectedItem(x)&&ITEMS[x].t!=='eq'){t+=priceSell(x)*S.inv[x];tb+=ITEMS[x].sell*S.inv[x];m+=S.inv[x];S.inv[x]=0}S.zeny+=t;zIn('手動賣出',t);log('sys',`賣出 ${m} 件，獲得 ${ocZ(tb,t)}。`);if(ocPct()&&t)toast(`${fmt(tb)}z ⇒ ${fmt(t)}z（高價賣出 +${ocPct()}%）`)}break;
