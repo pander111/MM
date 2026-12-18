@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612182211";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612182242";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6925,7 +6925,7 @@ main(){const d=D(),c=C();const notes=[];
    <div class="note" id="homLine" ${S.hom?'':'hidden'}></div>${grafNote()}
    ${notes.length?`<div class="note">${notes.join('　')}</div>`:''}`)+
   `<div style="height:10px"></div>`+box('觀戰畫面',`<label class="chk"><input type="checkbox" data-a2="arena" ${ROOT.ui.arena!==false?'checked':''}> 顯示即時戰鬥畫面</label>${ROOT.ui.arena!==false?`<div id="arenaSlot"></div><div class="note">畫面是用原創的簡易圖案把目前的掛機戰鬥畫出來（怪物照名稱畫成對應的動物或生物，腳下圓環顏色＝屬性，皇冠＝BOSS／MVP）。戰鬥結果跟文字紀錄完全一樣，關掉這個畫面也不影響掛機。</div>`:''}`)+
-  (partyOn()?`<div style="height:10px"></div>`+fbox('party',`隊伍（${P().members.length} 人）`,`<div style="display:grid;gap:6px">${P().members.map(j=>{const o=ROOT.chars[j];return `<div style="display:grid;grid-template-columns:minmax(0,9em) 1fr 6.5em;gap:8px;align-items:center;height:22px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${j===P().members[0]?'★':''}${esc(o.name)} <small class="note">${jobName(o)} ${o.lv}</small></span><div class="bar"><i id="pb${j}f" style="background:var(--hp)"></i><span id="pb${j}t"></span></div><span class="note" id="ps${j}" style="text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:22px"></span></div>`}).join('')}</div>`):'')
+  (partyOn()?`<div style="height:10px"></div>`+fbox('party',`隊伍（${P().members.length} 人）`,`<div class="note" style="margin-bottom:4px">點名字可以切換到那個角色。</div><div style="display:grid;gap:6px">${P().members.map(j=>{const o=ROOT.chars[j];return `<div style="display:grid;grid-template-columns:minmax(0,9em) 1fr 6.5em;gap:8px;align-items:center;height:22px"><button type="button" data-a="pickchar" data-k="${j}" title="${j===CUR?'目前角色':'切換到這個角色'}" style="all:unset;box-sizing:border-box;min-width:0;cursor:${j===CUR?'default':'pointer'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap${j===CUR?';font-weight:700':''}">${j===P().members[0]?'★':''}<span style="${j===CUR?'':'text-decoration:underline dotted;text-underline-offset:3px'}">${esc(o.name)}</span> <small class="note">${jobName(o)} ${o.lv}</small></button><div class="bar"><i id="pb${j}f" style="background:var(--hp)"></i><span id="pb${j}t"></span></div><span class="note" id="ps${j}" style="text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:22px"></span></div>`}).join('')}</div>`):'')
 },
 pet(){const p=S.pet,c=C();let out='';
   if(p&&PETS[p.mob]){const P=PETS[p.mob],[ln,lc]=petLv(p.int),eff=(effText(P.e)||'').split('、').filter(Boolean),on=p.int>=910;
