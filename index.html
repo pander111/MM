@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612181338";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612181410";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6355,7 +6355,9 @@ function renderTab(){EBV++;
   const fv=tab===ui.lastTab&&!ui.formClear?[...panel.querySelectorAll('input[id],select[id]')].filter(FX).map(el=>[el.id,el.value]):[];ui.formClear=false;
   /* 記住框內小捲軸（交易會、倉庫等清單）的捲動位置，重畫後放回去，不會一按按鈕就跳回清單最上面 */
   const scl=[];if(tab===ui.lastTab){const all=panel.getElementsByTagName('*');for(let i=0;i<all.length;i++){const e=all[i];if(e.scrollTop>0&&e.scrollHeight>e.clientHeight+2){const tg=e.tagName,same=panel.getElementsByTagName(tg);scl.push([tg,Array.prototype.indexOf.call(same,e),e.scrollTop,e.className])}}}
+  const anc=[];if(tab===ui.lastTab){for(let e=panel.parentElement;e;e=e.parentElement)if(e.scrollTop>0)anc.push([e,e.scrollTop]);const se=document.scrollingElement;if(se&&se.scrollTop>0&&!anc.some(x=>x[0]===se))anc.push([se,se.scrollTop])}
   panel.innerHTML=fn();
+  for(const [e,st] of anc)e.scrollTop=st;
   for(const [tg,ix,st,cl] of scl){const e=panel.getElementsByTagName(tg)[ix];if(e&&e.className===cl)e.scrollTop=st}
   for(const [id,v] of fv){const el=document.getElementById(id);if(!el||!panel.contains(el))continue;if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===v))continue;el.value=v}
   if(tab===ui.lastTab){panel.querySelectorAll('details.card').forEach((x,i)=>{if(keep[i]!=null)x.open=keep[i]})}
@@ -6363,6 +6365,9 @@ function renderTab(){EBV++;
   lockH();
   if(tab==='stor')storFilter();if(tab==='trade'){mkFilter();fairFilter()}
   for(const [tg,ix,st,cl] of scl){const e=panel.getElementsByTagName(tg)[ix];if(e&&e.className===cl&&e.scrollTop!==st)e.scrollTop=st}
+  for(const [e,st] of anc)if(e.scrollTop!==st)e.scrollTop=st;
+  /* 按下的按鈕重畫後還留在畫面同一個位置（清單排版變了也不會跳走） */
+  if(ui.anchor){const A=ui.anchor;ui.anchor=null;try{const el=A.tab===tab&&panel.querySelector(A.sel);if(el){const d=el.getBoundingClientRect().top-A.top;if(Math.abs(d)>2){let sc=el.parentElement;while(sc&&sc!==panel&&!(sc.scrollHeight>sc.clientHeight+2&&/auto|scroll/.test(getComputedStyle(sc).overflowY)))sc=sc.parentElement;if(sc&&sc!==panel)sc.scrollTop+=d;const d2=el.getBoundingClientRect().top-A.top;if(Math.abs(d2)>2){let o=panel.parentElement;while(o&&!(o.scrollHeight>o.clientHeight+2&&/auto|scroll/.test(getComputedStyle(o).overflowY)))o=o.parentElement;(o||document.scrollingElement).scrollTop+=d2}}}}catch(_){}}
   if(tab==='char')drawSprite();if(tab==='pet')petLive();
   if(tab==='main'){drawSprite('sprMain');arenaStart()}
   refresh();
@@ -6493,9 +6498,9 @@ function fairView(){const F=fairGen(),m=ui.fairM||'buy',end=new Date(Date.parse(
   let rows='';const fc=ui.fairC||'all',L0=m==='buy'?F.sell.filter(x=>ITEMS[x.k]&&fairLeftS(x)>0):F.buy.filter(x=>ITEMS[x.k]&&fairLeftB(x)>0),fcn={};for(const x of L0){const c=storCat(x.k);fcn[c]=(fcn[c]||0)+1}
   const fcOk=x=>fc==='all'||storCat(x.k)===fc,fcBar=`<div class="btns" style="margin:6px 0">${STORCAT.map(([v,n])=>`<button type="button" class="sm ${fc===v?'on':''}" data-a="fairc" data-k="${v}">${n} ${v==='all'?L0.length:(fcn[v]||0)}</button>`).join('')}</div>`;
   if(m==='buy')rows=F.sell.filter(x=>ITEMS[x.k]&&fairLeftS(x)>0&&fcOk(x)).sort((a,b)=>ITEMS[a.k].n.localeCompare(ITEMS[b.k].n,'zh-Hant')).map(x=>{const left=fairLeftS(x);
-    return `<tr data-fq="${esc(ITEMS[x.k].n+' '+x.who)}" data-have="1"><td>${IN(x.k)}${x.cheap?' <span class="good">便宜賣</span>':''}<div class="note">${esc(x.who)} 的攤位・剩 ${fmt(left)} 個</div></td><td class="r"><b>${fmt(x.pr)}</b>z<div class="note">每個</div></td><td class="r" style="white-space:nowrap">${left>1?`<input type="number" id="fn_${x.id}" value="1" min="1" max="${left}" inputmode="numeric" style="width:3.6em"> `:''}<button type="button" class="sm pri" data-a="fairbuy" data-k="${x.id}" ${S.zeny<x.pr?'disabled':''}>${armed==='fb'+x.id?'再按一次確認':'購買'}</button></td></tr>`}).join('');
+    return `<tr data-fq="${esc(ITEMS[x.k].n+' '+x.who)}" data-have="1"><td>${IN(x.k)}${x.cheap?' <span class="good">便宜賣</span>':''}<div class="note">${esc(x.who)} 的攤位・剩 ${fmt(left)} 個</div></td><td class="r"><b>${fmt(x.pr)}</b>z<div class="note">每個</div></td><td class="r" style="white-space:nowrap">${left>1?`<input type="number" id="fn_${x.id}" value="1" min="1" max="${left}" inputmode="numeric" style="width:3.6em"> `:''}<button type="button" class="sm pri" data-a="fairbuy" data-k="${x.id}" ${S.zeny<x.pr?'disabled':''} style="min-width:7.2em">${armed==='fb'+x.id?'再按一次確認':'購買'}</button></td></tr>`}).join('');
   else rows=F.buy.filter(x=>ITEMS[x.k]&&fairLeftB(x)>0&&fcOk(x)&&(!ui.fairHave||((S.inv[x.k]||0)+(ROOT.stor[x.k]||0))>0)).sort((a,b)=>ITEMS[a.k].n.localeCompare(ITEMS[b.k].n,'zh-Hant')).map(x=>{const left=fairLeftB(x),hb=S.inv[x.k]||0,hs=ROOT.stor[x.k]||0,have=hb+hs;
-    return `<tr data-fq="${esc(ITEMS[x.k].n+' '+x.who)}" data-have="${have?1:0}"><td>${IN(x.k)}<div class="note">${esc(x.who)} 收購・還收 ${fmt(left)} 個・背包 ${fmt(hb)}・倉庫 ${fmt(hs)}</div></td><td class="r"><b>${fmt(x.pr)}</b>z<div class="note">每個</div></td><td class="r" style="white-space:nowrap">${have&&Math.min(left,have)>1?`<input type="number" id="fn_${x.id}" value="${Math.min(left,have)}" min="1" max="${Math.min(left,have)}" inputmode="numeric" style="width:3.6em"> `:''}<button type="button" class="sm pri" data-a="fairsell" data-k="${x.id}" ${have?'':'disabled'}>${armed==='fs'+x.id?'再按一次確認':'賣出'}</button></td></tr>`}).join('');
+    return `<tr data-fq="${esc(ITEMS[x.k].n+' '+x.who)}" data-have="${have?1:0}"><td>${IN(x.k)}<div class="note">${esc(x.who)} 收購・還收 ${fmt(left)} 個・背包 ${fmt(hb)}・倉庫 ${fmt(hs)}</div></td><td class="r"><b>${fmt(x.pr)}</b>z<div class="note">每個</div></td><td class="r" style="white-space:nowrap">${have&&Math.min(left,have)>1?`<input type="number" id="fn_${x.id}" value="${Math.min(left,have)}" min="1" max="${Math.min(left,have)}" inputmode="numeric" style="width:3.6em"> `:''}<button type="button" class="sm pri" data-a="fairsell" data-k="${x.id}" ${have?'':'disabled'} style="min-width:7.2em">${armed==='fs'+x.id?'再按一次確認':'賣出'}</button></td></tr>`}).join('');
   return box('交易會',`<div class="note">AI 玩家每天（台灣時間 0 點）換一批攤位，${hrs} 小時後換貨。可以跟他們買東西，或把背包裡的東西賣給收購的人。有人擺攤、收購時會在聊天頻道喊。不賣 MVP 卡、神器和神器材料、轉蛋裝備、附魔石。收購只收沒精煉、沒插卡的道具。用的是目前角色「${esc(S.name)}」的 Zeny 和背包；賣給收購的人時也會用倉庫裡的（先用背包，不夠再從倉庫拿）。</div>
     <div class="btns" style="margin:6px 0">${tb('buy','購買（AI 擺攤）')}${tb('sell','販售（AI 收購）')}${m==='sell'?`<label class="chk" style="margin-left:6px"><input type="checkbox" data-a="fairhave" ${ui.fairHave?'checked':''}> 只看我有的</label>`:''}</div>
     <div class="row"><input type="search" id="fairQ" placeholder="搜尋道具名稱或攤主" value="${esc(ui.fairQ||'')}" autocapitalize="off" autocorrect="off" style="flex:1;min-width:8em"></div>
@@ -7662,6 +7667,7 @@ async function cloudPush(force){
   CLOUD.busy=false}
 panel.addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k,n=Number(b.dataset.n)||1;const c=C();
+  try{ui.anchor={sel:'button[data-a="'+CSS.escape(a)+'"]'+(k!=null?'[data-k="'+CSS.escape(k)+'"]':''),top:b.getBoundingClientRect().top,tab}}catch(_){ui.anchor=null}
   if(/add$|^newchar$/.test(b.dataset.a||''))ui.formClear=true;
   let keepArm=false,rr=true;
   switch(a){
