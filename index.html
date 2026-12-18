@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612182113";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612182211";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3613,7 +3613,7 @@ const SL0=id=>{let v=S.sk[id]||0;const c=SKC[id];if(c)for(const x of SKBY[c])if(
 const spc=(sk,L)=>Math.max(1,Math.round(((typeof sk.sp==='function'?sk.sp(L):0)-((EB().spSkA||{})[sk.c]||0))*(1-((EB().spSkP||{})[sk.c]||0)/100)*(1+((EB().spCostP||0)+(PE().spCostP||0))/100)*(sk.c==='SJ_NOVAEXPLOSING'&&buffOnC('SJ_BOOKOFDIMENSION')?0:1)*(sk.c==='AL_HOLYLIGHT'&&buffOnC('SL_PRIEST')?5:1)*(sk.es&&SLC('SL_KAINA')&&S.lv>=70?1-(S.lv>=90?7:S.lv>=80?5:3)*SLC('SL_KAINA')/100:1)*((sk.song||sk.ens)&&SLC('TR_RETROSPECTION')?.7:1)));
 const statCost=x=>x>=100?16+4*Math.floor((x-100)/5):Math.floor((x-1)/10)+2;
 const nextBase=lv=>{const tb=J().four?B4:J().bexp?SUB:J().tier===4?RE3B:S.trans?TEXP.tbase:GD.exp.base;return tb[lv-1]||tb[tb.length-1]};
-const nextJob=(j,job)=>{const jj=JOBS[job||S.job],t=jj.tier,tb=jj.four?J4JE:t===4?RE3J:jj.jexp?TKJE[jj.jexp]:jj.ext?GD.exp.ext:S.trans?(t===0?TEXP.hnovice:t===1?TEXP.hfirst:TEXP.trans):t===0?GD.exp.novice:t===1?GD.exp.first:GD.exp.second;return tb[j-1]||tb[tb.length-1]};
+const nextJob=(j,job)=>{const jj=JOBS[job||S.job],t=jj.tier,tb=jj.four?J4JE:jj.jexp?TKJE[jj.jexp]:t===4?RE3J:jj.ext?GD.exp.ext:S.trans?(t===0?TEXP.hnovice:t===1?TEXP.hfirst:TEXP.trans):t===0?GD.exp.novice:t===1?GD.exp.first:GD.exp.second;return tb[j-1]||tb[tb.length-1]};
 const jobBonus=k=>{const b=J().bonus[k]||0;return Math.floor(b*S.jlv/J().max)};
 const buffOn0=id=>S.buffs[id]&&S.buffs[id].until>S.clock;
 /* v428：同一招有多個職業版本（例：超級初學者的天使之賜福）時，任何一個版本在身上都算 */
@@ -6345,7 +6345,9 @@ addEventListener('scroll',()=>{clearTimeout(fixStuck.t);fixStuck.t=setTimeout(fi
 /* 右下角的「回到最上面」按鈕：往下捲超過一個畫面才出現 */
 (()=>{const b=document.createElement('button');b.type='button';b.id='toTop';b.textContent='⬆';b.title='回到最上面';b.setAttribute('aria-label','回到最上面');b.style.cssText='position:fixed;right:12px;bottom:72px;z-index:60;width:44px;height:44px;border-radius:50%;font-size:20px;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.35);display:none';b.className='pri';b.onclick=()=>goTop();document.body.appendChild(b);
   addEventListener('scroll',()=>{b.style.display=window.scrollY>innerHeight*.8?'block':'none'},{passive:true})})();
-function renderTab(){EBV++;
+/* v488：召喚師 Job 經驗表修正（原本誤用三轉的表）；已經練的 Job 經驗照新表重算，補上多的技能點 */
+function suFix(){if(ROOT.su488)return;for(const c of ROOT.chars){if(!c||c.job!=='summoner')continue;let tot=c.jexp||0;for(let i=0;i<(c.jlv||1)-1;i++)tot+=RE3J[i]||0;let j=1;while(j<60&&tot>=SUJ[j-1]){tot-=SUJ[j-1];j++}if(j===60)tot=0;const old=c.jlv||1;if(j>old){c.skp=(c.skp||0)+(j-old);c.jlv=j;c.jexp=tot}}ROOT.su488=1}
+function renderTab(){try{suFix()}catch(_){}EBV++;
   dirty=false;
   [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
   const solo=tab!=='main';$('logWin').hidden=solo;$('chatWin').hidden=solo;
