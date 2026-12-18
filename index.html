@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612181008";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612181226";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -9254,7 +9254,7 @@ document.documentElement.classList.toggle('newui',!!ROOT.ui.newui);
 setInterval(save,10000);
 /* GitHub 版：偵測新版本。切回遊戲（算離線掛機）時有新版就自動存檔並重新載入；開著的時候則顯示「立即更新」 */
 if(GHM&&window.RO_BUILD)try{let newV=null;
-  const chk=async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j&&j.v&&j.v!==window.RO_BUILD){newV=j.v;return true}}catch(e){}return false};
+  const chk=async()=>{try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j&&j.v&&String(j.v)!==String(window.RO_BUILD)){newV=j.v;return true}}catch(e){}return false};
   const go=()=>{try{save()}catch(e){}let tried='';try{tried=sessionStorage.getItem('ro-upd')||''}catch(e){}if(tried===newV&&new URLSearchParams(location.search).get('v')===newV){showUpd(true);return}
     try{sessionStorage.setItem('ro-upd',newV)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(newV))};
   const showUpd=stuck=>{let el=document.getElementById('updBar');if(!el){el=document.createElement('div');el.id='updBar';el.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;background:#2b4a8b;color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.35);font-size:15px;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px)';document.body.appendChild(el)}
