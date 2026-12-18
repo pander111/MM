@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612181649";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612182020";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -7408,21 +7408,27 @@ const netOffTxt=()=>NET.ro?'<div class="note"><span class="bad">你目前的權�
 const netOff=t=>box(t,NET.ro?'<div class="note"><span class="bad">你目前的權限只能看。</span>請分享這個遊戲的人把你改成「參與者（Contributor）」以上，重新整理後就能使用連線功能。</div>':'<div class="note">連線中…（需要用 Claude 帳號登入打開這個遊戲頁面）</div>');
 function offline(t,why){return box(t,`<div class="note" style="font-size:14px">${why}。這個版本是單機版，資料只存在你自己的瀏覽器，所以沒有開放「${t}」。<br>群友那個網站有自己的伺服器才做得到。如果之後想做線上版，需要另外架伺服器和帳號系統。</div>`)}
 const REBIRTH_Z=1285000;
-function rebirthBox(){const j=JOBS[S.job];if(S.trans||j.tier!==2||!TNAME[S.job])return '';const why=[];
+function rebirthBox(){const j=JOBS[S.job];
+  if(!S.trans&&(j.tier===4||j.four)&&transLine2()){const t2=transLine2();return `<div style="height:10px"></div>`+box('重新轉生（免費補償）',`<div class="note">本遊戲規定一般二轉（${JOBS[t2].n}）要先轉生才能三轉。這隻角色是之前沒轉生就三轉的，可以<b>免費</b>重新走一次轉生：<br>・變回「進階初學者」Base 1 / Job 1，屬性全部回到 1，有 <b>100</b> 點屬性點；技能全部重學。<br>・之後照路線轉 進階${JOBS[chain(t2)[1]].n} → <b>${TNAME[t2]}</b> → 三轉，HP／SP 多 25%，可以學轉生技能。<br>・背包、倉庫、Zeny 保留；穿不了的裝備會卸到背包。<b>不收費、不限等級</b>，但目前的等級和技能會全部重來，按下去不能復原。<br>・不想重練也可以不按，角色可以繼續用，只是之後要轉四轉必須先轉生。</div>
+    <button type="button" class="pri" data-a="rebirth3">${armed==='rebirth3'?'<span>再按一次：確定重新轉生（等級會回到 1）</span>':'免費重新轉生（'+TNAME[t2]+' 路線）'}</button>`)}
+  if(S.trans||j.tier!==2||!TNAME[S.job])return '';const why=[];
   if(S.lv<99)why.push(`需要 Base Lv 99（目前 ${S.lv}）`);if(S.jlv<50)why.push(`需要 Job Lv 50（目前 ${S.jlv}）`);if(S.zeny<REBIRTH_Z)why.push(`需要 ${fmt(REBIRTH_Z)} Zeny（目前 ${fmt(S.zeny)}）`);
-  return `<div style="height:10px"></div>`+box('轉生（朱諾・女武神）',`<div class="note">二轉職業 Base 99、Job 50 時可以轉生，照官方：<br>・變回「進階初學者」Base 1 / Job 1，屬性全部回到 1，但有 <b>100</b> 點屬性點（一般是 48）。<br>・技能全部重學；之後只能照原本的路線轉回 進階${JOBS[chain(S.job)[1]].n} → <b>${TNAME[S.job]}</b>，轉生二轉的 Job 上限是 70，可以學轉生技能。<br>・轉生後 Max HP、Max SP 多 25%，升級需要的經驗比較多。<br>・背包、倉庫、Zeny 保留；等級不夠的裝備會卸下。費用 ${fmt(REBIRTH_Z)} Zeny。</div>
+  return `<div style="height:10px"></div>`+box('轉生（朱諾・女武神）',`<div class="note">二轉職業 Base 99、Job 50 時可以轉生，照官方：<br>・<b>本遊戲規定要先轉生才能三轉</b>（${THIRD[S.job]?THIRD[S.job].map(x=>JOBS[x]?JOBS[x].n:x).join('、'):'三轉'}）。<br>・變回「進階初學者」Base 1 / Job 1，屬性全部回到 1，但有 <b>100</b> 點屬性點（一般是 48）。<br>・技能全部重學；之後只能照原本的路線轉回 進階${JOBS[chain(S.job)[1]].n} → <b>${TNAME[S.job]}</b>，轉生二轉的 Job 上限是 70，可以學轉生技能。<br>・轉生後 Max HP、Max SP 多 25%，升級需要的經驗比較多。<br>・背包、倉庫、Zeny 保留；等級不夠的裝備會卸下。費用 ${fmt(REBIRTH_Z)} Zeny。</div>
     ${why.length?why.map(w=>`<div class="bad">✕ ${w}</div>`).join(''):`<button type="button" class="pri" data-a="rebirth">${armed==='rebirth'?'<span>再按一次：確定轉生</span>':'轉生為 '+TNAME[S.job]+' 的路線'}</button>`}`)}
-function doRebirth(){const old=S.job;S.zeny-=REBIRTH_Z;S.trans=1;S.transJob=old;S.job='novice';S.lv=1;S.jlv=1;S.exp=0;S.jexp=0;
+function doRebirth(free){const old=free?transLine2():S.job;if(!free)S.zeny-=REBIRTH_Z;S.trans=1;S.transJob=old;S.tr={};S.tpts=0;S.job='novice';S.lv=1;S.jlv=1;S.exp=0;S.jexp=0;
   for(const k in S.st)S.st[k]=1;S.pts=100;S.skp=0;S.sk={};SKV++;S.buffs={};S.spheres=0;S.coins=0;S.copy=null;
   for(const sl in S.eq){const k=S.eq[sl];if(k&&ITEMS[k]&&!canWield(ITEMS[k])){S.inv[k]=(S.inv[k]||0)+1;S.eq[sl]=null}}
   C().alloc.on=false;C().atk.rules=[];
   const d=D();S.hp=d.maxHp;S.sp=d.maxSp;ui.jobTab=null;
-  log('lvl',`★ ${S.name} 轉生了！成為進階初學者，目標是${TNAME[old]}。`);toast('轉生成功！');dirty=true}
+  log('lvl',`★ ${S.name} ${free?'重新':''}轉生了！成為進階初學者，目標是${TNAME[old]}。`);toast('轉生成功！');dirty=true}
 function traitBox(d){if(!is4th())return '';const tr=traitTot(d.E),b=S.tr||{},tp=S.tpts||0,mx=TRAITMAX();
   const TD={pow:'P.ATK +1／3 點，物理攻擊力 +1%',sta:'RES +1（每 3 點再 +5），減少受到的物理傷害',wis:'MRES +1（每 3 點再 +5），減少受到的魔法傷害',spl:'S.MATK +1／3 點，魔法攻擊力 +1%',con:'HIT、FLEE 各 +2；每 5 點 P.ATK、S.MATK +1',crt:'H.PLUS +1（治療量 +1%）；每 3 點 C.RATE +1（暴擊傷害 +1%）'};
   const rows=TRAITS.map(k=>`<div class="stat"><b>${TRN[k]}</b><span>${b[k]||0} <span class="plus">+${tr[k]-(b[k]||0)}</span></span><button type="button" class="sm" data-a="tr" data-k="${k}" ${!tp||(b[k]||0)>=mx?'disabled':''}>＋</button><button type="button" class="sm" data-a="tr" data-k="${k}" data-n="10" ${!tp||(b[k]||0)>=mx?'disabled':''}>＋10</button><span class="note">${TD[k]}</span></div>`).join('');
   return `<div style="height:10px"></div>`+box('特性素質（四轉）',`<div style="display:grid;gap:6px">${rows}</div><div class="row" style="justify-content:space-between"><span>剩餘特性點：<b>${tp}</b></span><span>AP：<b>${Math.floor(S.ap||0)} / ${d.maxAp}</b></span></div><div class="note">照官方：Base Lv 201～275 每升一級得到特性點（共 285 點），每點花 1，單項上限 ${mx}。四轉 Job 等級越高，職業附加的特性素質越多。「重置屬性點」時一起退回。</div>`)}
-function transNext(j){if(j.four)return [];if(FOURTH[S.job])return S.lv>=200?FOURTH[S.job]:[];if(EXN[S.job]&&!S.trans)return S.lv>=99?EXN[S.job]:[];if(j.tier===2&&THIRD[S.job])return S.lv>=99?THIRD[S.job]:[];if(!S.trans)return j.next;const tj=S.transJob;if(!tj)return j.next;if(j.tier===4)return [];const ch=chain(tj),ix=ch.indexOf(S.job);if(ix<0)return j.next||[];/* 轉生後用「無痛互轉」換到別系：不在原本路線上，就照這個職業一般的下一轉 */const want=ch[ix+1];return want?[want]:[]}
+/* v485：一般二轉系（有轉生路線的）要先轉生才能三轉、四轉 */
+const needTrans=()=>!S.trans&&chain(S.job).some(x=>TNAME[x]);
+const transLine2=()=>chain(S.job).find(x=>TNAME[x]);
+function transNext(j){if(j.four)return [];if(FOURTH[S.job])return S.lv>=200&&!needTrans()?FOURTH[S.job]:[];if(EXN[S.job]&&!S.trans)return S.lv>=99?EXN[S.job]:[];if(j.tier===2&&THIRD[S.job])return S.lv>=99&&!needTrans()?THIRD[S.job]:[];if(!S.trans)return j.next;const tj=S.transJob;if(!tj)return j.next;if(j.tier===4)return [];const ch=chain(tj),ix=ch.indexOf(S.job);if(ix<0)return j.next||[];/* 轉生後用「無痛互轉」換到別系：不在原本路線上，就照這個職業一般的下一轉 */const want=ch[ix+1];return want?[want]:[]}
 /* 無痛互轉：一轉、二轉、三轉、四轉都可以，只能換同一階（不含轉生前後、擴充職業） */
 const jobRoot=k=>chain(k)[1]||k;
 const swapOkJob=k=>!!JOBS[k]&&!k.startsWith('t_')&&k!=='summoner'&&!chain(k).some(x=>JOBS[x]&&JOBS[x].ext)&&(JOBS[k].tier<=1||PARENT[k]!=null);
@@ -7728,6 +7734,7 @@ panel.addEventListener('click',e=>{
   case'npcmk':{const r=NPCBY[k];if(r)npcDo(r,n)}break;
   case'npcmkq':{const r=NPCBY[k],el=$('npq_'+k);const q=Math.max(1,Math.floor(Number(el&&el.value)||1));ui['npq_'+k]=q;if(r)npcDo(r,q)}break;
   case'crsk':ui.craftSk=k;break;
+  case'rebirth3':if(armed==='rebirth3'&&!S.trans&&(JOBS[S.job].tier===4||JOBS[S.job].four)&&transLine2()){armed='';doRebirth(true);tab='job'}else{armed='rebirth3';keepArm=true}break;
   case'rebirth':if(armed==='rebirth'&&!S.trans&&S.lv>=99&&S.jlv>=50&&S.zeny>=REBIRTH_Z&&TNAME[S.job]){doRebirth();tab='job'}else{armed='rebirth';keepArm=true}break;
   case'equipL':{const it=ITEMS[k];if(!it||!(S.inv[k]>0)||!(job2(S.job)==='assassin'||S.job==='kagerou'||S.job==='oboro')||W()&&W().two){if(W()&&W().two)toast('右手是雙手武器（例如拳刃）時不能雙手拿');break}const old=S.eq.shield;S.inv[k]--;if(!S.inv[k])delete S.inv[k];if(old)S.inv[old]=(S.inv[old]||0)+1;S.eq.shield=k;log('sys',`左手裝上 ${it.n}。`)}break;
   case'petfeed':petFeed(false);break;
