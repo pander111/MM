@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612182032";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612182113";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -4969,7 +4969,8 @@ function skAutoLearn(force){const a=C().skl;if(!a||(!a.on&&!force)||!a.list.leng
     if(plan.length&&SL(plan[plan.length-1])<Math.min(lv,SK[plan[plan.length-1]].max)&&S.skp<=0)break}
   if(n){EBV++;log('sys',`自動學技能：${Object.entries(got).map(([k,l])=>`${SK[k].n} Lv ${l}`).join('、')}（用了 ${n} 點，剩 ${S.skp} 點）。`);dirty=true}return n}
 function sklBox(){const a=sklCfg(),pj=sklJob(),own=sklOwn(pj),ch=effChain(pj),other=pj!==S.job;
-  const jobOpts=[1,2,3,4].map(t=>{const L=Object.keys(JOBS).filter(k=>!k.startsWith('t_')&&JOBS[k].tier===t);return L.length?`<optgroup label="${['','一轉','二轉','三轉','四轉'][t]}">${L.map(k=>`<option value="${k}" ${k===pj?'selected':''}>${esc(JOBS[k].n)}${k===S.job?'（目前）':''}</option>`).join('')}</optgroup>`:''}).join('');
+  const JG=[['初心者',j=>j.tier===0],['一轉',j=>j.tier===1],['二轉',j=>j.tier===2],['三轉',j=>j.tier===4&&!j.four&&j!==JOBS.summoner],['四轉',j=>!!j.four&&j!==JOBS.spirit_handler],['召喚師（喵族）',j=>j===JOBS.summoner||j===JOBS.spirit_handler]];
+  const jobOpts=JG.map(([gn,f])=>{const L=Object.keys(JOBS).filter(k=>!k.startsWith('t_')&&f(JOBS[k]));return L.length?`<optgroup label="${gn}">${L.map(k=>`<option value="${k}" ${k===pj?'selected':''}>${esc(JOBS[k].n)}${k===S.job?'（目前）':''}</option>`).join('')}</optgroup>`:''}).join('');
   const opts=ch.map(j=>{const L=Object.entries(SK).filter(([,s])=>s.j===j&&!s.quest).sort((x,y)=>(x[1].ord??99)-(y[1].ord??99));return L.length?`<optgroup label="${esc(JOBS[j]?JOBS[j].n:j)}">${L.map(([id,s])=>`<option value="${id}">${esc(s.n)}（最高 ${s.max}）</option>`).join('')}</optgroup>`:''}).join('');
   const cost=sklCost();
   const rows=a.list.map(([id,lv],i)=>{const s=SK[id];const done=!other&&s&&SL(id)>=Math.min(lv,s.max);const r=cost.rows[i]||{};
