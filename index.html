@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612182243";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612190017";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6996,7 +6996,7 @@ job(){const j=J(),ch=chain(S.job);if(S.trans&&JOBS[S.job].tier===2)ch.push('t_'+
   h+=sklBox();h+=rebirthBox();
   {const sib=swapJobs();if(sib.length){const blocks=sib.map(k=>{const n=jobOf({job:k,trans:S.trans});const bad=JOBS[k].sex&&C().look.g!==JOBS[k].sex?(JOBS[k].sex==='m'?'詩人限男性角色（在「人物 → 形象」設定性別）':'舞孃限女性角色（在「人物 → 形象」設定性別）'):'';
       return `<div class="jobc"><b style="font-size:16px">${n.n}</b> <span class="note">${sameLine(k)?'同系':'跨系（'+JOBS[jobRoot(k)].n+'系）'}</span><ul class="note" style="margin:4px 0;padding-left:20px"><li>可用武器：${n.w.map(w=>WCLS[w]).join('、')}</li></ul>${bad?`<div class="bad">✕ ${bad}</div>`:`<button type="button" class="pri" data-a="jobswap" data-k="${k}">${armed==='swap'+k?'再按一次確認互轉':'互轉為 '+n.n}${payNote(swapCost())}</button>`}</div>`}).join('');
-    h+=`<div style="height:10px"></div>`+box('無痛互轉',`<div class="note">${GHM?(swapCost()?`二轉以後互轉要收費：每隻角色分開算，第 1 次 1,000,000z、第 2 次 2,000,000z，依此類推。這隻角色已付費互轉 ${S.swapN||0} 次，下一次 <b>${fmt(swapCost())}z</b>。`:'一轉免費、隨時可轉。'):'免費、隨時可轉。'}保留 Base／Job 等級、經驗、屬性、背包與 Zeny。<br>・只能換同一階：一轉↔一轉、二轉↔二轉、三轉↔三轉、四轉↔四轉（轉生過的角色換完還是轉生）。<br>・<b>同系</b>（同一個一轉，例如盧恩騎士↔皇家禁衛隊）：一轉技能保留，其他不同的職業技能退回。<br>・<b>跨系</b>（例如盧恩騎士↔大主教）：除了初心者技能，全部技能點退回，前面的職業也一起換。<br>新職業不能用的武器、防具會自動卸下；離開商人系時手推車裡的東西會自動存進倉庫。</div><div class="joblist">${blocks}</div>`)}}
+    h+=`<div style="height:10px"></div>`+box('無痛互轉',`<div class="note">${GHM?(swapCost()?`二轉以後互轉要收費：每隻角色分開算，第 1 次 1,000,000z、第 2 次 2,000,000z，依此類推。這隻角色已付費互轉 ${S.swapN||0} 次，下一次 <b>${fmt(swapCost())}z</b>。`:'一轉免費、隨時可轉。'):'免費、隨時可轉。'}保留 Base／Job 等級、經驗、屬性、背包與 Zeny。<br>・只能換同一階：一轉↔一轉、二轉↔二轉、三轉↔三轉、四轉↔四轉（轉生過的角色換完還是轉生）。<br>・<b>擴充職業</b>：只有<b>轉生過</b>的三轉可以和日影忍者、月影忍者、反叛者、進階超級初學者互轉（換過去還是算轉生，也能換回來）；沒轉生的角色不能換進、換出擴充職業。<br>・<b>同系</b>（同一個一轉，例如盧恩騎士↔皇家禁衛隊）：一轉技能保留，其他不同的職業技能退回。<br>・<b>跨系</b>（例如盧恩騎士↔大主教）：除了初心者技能，全部技能點退回，前面的職業也一起換。<br>新職業不能用的武器、防具會自動卸下；離開商人系時手推車裡的東西會自動存進倉庫。</div><div class="joblist">${blocks}</div>`)}}
   if(transNext(j).length){
     const reqLv=jReq(j);
     const blocks=transNext(j).map(k=>{const n=jobOf({job:k,trans:S.trans});const reasons=[];
@@ -7435,10 +7435,13 @@ const transLine2=()=>chain(S.job).find(x=>TNAME[x]);
 function rbMigrate(){if(ROOT.rb485)return;for(const c of ROOT.chars){if(!c||c.trans)continue;const j=JOBS[c.job];if(j&&(j.tier===4||j.four)&&chain(c.job).some(x=>TNAME[x]))c.rbFree=1}ROOT.rb485=1}
 const rbFreeOk=()=>{rbMigrate();const j=JOBS[S.job];return !!(S.rbFree&&!S.trans&&j&&(j.tier===4||j.four)&&transLine2())};
 function transNext(j){if(j.four)return [];if(FOURTH[S.job])return S.lv>=200&&!needTrans()?FOURTH[S.job]:[];if(EXN[S.job]&&!S.trans)return S.lv>=99?EXN[S.job]:[];if(j.tier===2&&THIRD[S.job])return S.lv>=99&&!needTrans()?THIRD[S.job]:[];if(!S.trans)return j.next;const tj=S.transJob;if(!tj)return j.next;if(j.tier===4)return [];const ch=chain(tj),ix=ch.indexOf(S.job);if(ix<0)return j.next||[];/* 轉生後用「無痛互轉」換到別系：不在原本路線上，就照這個職業一般的下一轉 */const want=ch[ix+1];return want?[want]:[]}
-/* 無痛互轉：一轉、二轉、三轉、四轉都可以，只能換同一階（不含轉生前後、擴充職業） */
+/* 無痛互轉：一轉、二轉、三轉、四轉都可以，只能換同一階（不含轉生前後；擴充職業只有轉生過的三轉能互換） */
 const jobRoot=k=>chain(k)[1]||k;
-const swapOkJob=k=>!!JOBS[k]&&!k.startsWith('t_')&&k!=='summoner'&&!chain(k).some(x=>JOBS[x]&&JOBS[x].ext)&&(JOBS[k].tier<=1||PARENT[k]!=null);
-const effChain=k=>{const ch=chain(k);if(S.trans&&JOBS[k].tier===2)ch.push('t_'+k);if(S.trans&&JOBS[k].tier===4&&JOBS[k].p3)ch.splice(ch.length-1,0,'t_'+JOBS[k].p3);return ch};
+/* v491：轉生過的角色，三轉可以和擴充職業的三轉（日影、月影、反叛者、進階超級初學者）互轉 */
+const EXT3=['kagerou','oboro','rebellion','super_novice_e'];
+const extSwapOk=k=>!!S.trans&&EXT3.includes(k);
+const swapOkJob=k=>!!JOBS[k]&&!k.startsWith('t_')&&k!=='summoner'&&(extSwapOk(k)||(!chain(k).some(x=>JOBS[x]&&JOBS[x].ext)&&(JOBS[k].tier<=1||PARENT[k]!=null)));
+const effChain=k=>{const ch=chain(k);if(S.trans&&JOBS[k].tier===2)ch.push('t_'+k);if(S.trans&&JOBS[k].tier===4&&JOBS[k].p3&&JOBS['t_'+JOBS[k].p3])ch.splice(ch.length-1,0,'t_'+JOBS[k].p3);return ch};
 function swapJobs(){const j=JOBS[S.job];if(!j||![1,2,4].includes(j.tier)||!swapOkJob(S.job))return[];const rt=jobRoot(S.job);
   const all=Object.keys(JOBS).filter(k=>k!==S.job&&JOBS[k].tier===j.tier&&!!JOBS[k].four===!!j.four&&swapOkJob(k)&&!(!S.trans&&(j.tier===4||j.four)&&chain(k).some(x=>TNAME[x])&&!chain(S.job).some(x=>TNAME[x])));
   return all.sort((a,b)=>(jobRoot(b)===rt)-(jobRoot(a)===rt))}
