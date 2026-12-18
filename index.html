@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612181320";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612181338";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6104,6 +6104,7 @@ panel.addEventListener('click',e=>{const mb=e.target.closest('[data-mj]');if(mb)
   else if(a==='auto'){FUN.auto=+k-1;funSpin(false)}else if(a==='autostop'){FUN.auto=0;renderTab()}else if(a==='dice')funDice(k==='big');else if(a==='e8')funE8();else if(a==='x'){const x=FUNX.find(q=>q[0]===k);if(x)funBuyX(k,x[1])}});
 panel.addEventListener('change',e=>{const el=e.target;const a=el.dataset&&el.dataset.fun;if(!a)return;if(a==='fast'){fun().fast=el.checked;dirty=true}else if(a==='dskip'){fun().diceSkip=el.checked;dirty=true}else if(a==='ba'){const c=C();c.boostAuto=c.boostAuto||{};c.boostAuto[el.dataset.k]=el.checked;dirty=true}});
 
+panel.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.a==='fairhave'){ui.fairHave=el.checked;renderTab()}});
 panel.addEventListener('pointerdown',()=>lastTouch=Date.now());
 panel.addEventListener('focusin',()=>lastTouch=Date.now());
 
