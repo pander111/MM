@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612181226";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612181240";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6489,15 +6489,16 @@ function fairSell(id,n){const x=fairGen().buy.find(o=>o.id===id);if(!x)return;co
 function fairFilter(){const q=(ui.fairQ||'').trim().toLowerCase();panel.querySelectorAll('tr[data-fq]').forEach(tr=>{tr.hidden=(!!q&&!tr.dataset.fq.toLowerCase().includes(q))||(ui.fairHave&&tr.dataset.have==='0')})}
 function fairView(){const F=fairGen(),m=ui.fairM||'buy',end=new Date(Date.parse(todayTW()+'T00:00:00+08:00')+864e5),hrs=Math.max(0,Math.ceil((end-Date.now())/36e5));
   const tb=(v,n)=>`<button type="button" class="sm ${m===v?'on':''}" data-a="fairm" data-k="${v}">${n}</button>`;
-  let rows='';
-  if(m==='buy')rows=F.sell.filter(x=>ITEMS[x.k]&&fairLeftS(x)>0).sort((a,b)=>ITEMS[a.k].n.localeCompare(ITEMS[b.k].n,'zh-Hant')).map(x=>{const left=fairLeftS(x);
+  let rows='';const fc=ui.fairC||'all',L0=m==='buy'?F.sell.filter(x=>ITEMS[x.k]&&fairLeftS(x)>0):F.buy.filter(x=>ITEMS[x.k]&&fairLeftB(x)>0),fcn={};for(const x of L0){const c=storCat(x.k);fcn[c]=(fcn[c]||0)+1}
+  const fcOk=x=>fc==='all'||storCat(x.k)===fc,fcBar=`<div class="btns" style="margin:6px 0">${STORCAT.map(([v,n])=>`<button type="button" class="sm ${fc===v?'on':''}" data-a="fairc" data-k="${v}">${n} ${v==='all'?L0.length:(fcn[v]||0)}</button>`).join('')}</div>`;
+  if(m==='buy')rows=F.sell.filter(x=>ITEMS[x.k]&&fairLeftS(x)>0&&fcOk(x)).sort((a,b)=>ITEMS[a.k].n.localeCompare(ITEMS[b.k].n,'zh-Hant')).map(x=>{const left=fairLeftS(x);
     return `<tr data-fq="${esc(ITEMS[x.k].n+' '+x.who)}" data-have="1"><td>${IN(x.k)}${x.cheap?' <span class="good">便宜賣</span>':''}<div class="note">${esc(x.who)} 的攤位・剩 ${fmt(left)} 個</div></td><td class="r"><b>${fmt(x.pr)}</b>z<div class="note">每個</div></td><td class="r" style="white-space:nowrap">${left>1?`<input type="number" id="fn_${x.id}" value="1" min="1" max="${left}" inputmode="numeric" style="width:3.6em"> `:''}<button type="button" class="sm pri" data-a="fairbuy" data-k="${x.id}" ${S.zeny<x.pr?'disabled':''}>${armed==='fb'+x.id?'再按一次確認':'購買'}</button></td></tr>`}).join('');
-  else rows=F.buy.filter(x=>ITEMS[x.k]&&fairLeftB(x)>0).sort((a,b)=>ITEMS[a.k].n.localeCompare(ITEMS[b.k].n,'zh-Hant')).map(x=>{const left=fairLeftB(x),have=S.inv[x.k]||0;
+  else rows=F.buy.filter(x=>ITEMS[x.k]&&fairLeftB(x)>0&&fcOk(x)).sort((a,b)=>ITEMS[a.k].n.localeCompare(ITEMS[b.k].n,'zh-Hant')).map(x=>{const left=fairLeftB(x),have=S.inv[x.k]||0;
     return `<tr data-fq="${esc(ITEMS[x.k].n+' '+x.who)}" data-have="${have?1:0}"><td>${IN(x.k)}<div class="note">${esc(x.who)} 收購・還收 ${fmt(left)} 個・你背包有 ${fmt(have)}</div></td><td class="r"><b>${fmt(x.pr)}</b>z<div class="note">每個</div></td><td class="r" style="white-space:nowrap">${have&&Math.min(left,have)>1?`<input type="number" id="fn_${x.id}" value="${Math.min(left,have)}" min="1" max="${Math.min(left,have)}" inputmode="numeric" style="width:3.6em"> `:''}<button type="button" class="sm pri" data-a="fairsell" data-k="${x.id}" ${have?'':'disabled'}>${armed==='fs'+x.id?'再按一次確認':'賣出'}</button></td></tr>`}).join('');
   return box('交易會',`<div class="note">AI 玩家每天（台灣時間 0 點）換一批攤位，${hrs} 小時後換貨。可以跟他們買東西，或把背包裡的東西賣給收購的人。有人擺攤、收購時會在聊天頻道喊。不賣 MVP 卡、神器和神器材料、轉蛋裝備、附魔石。收購只收沒精煉、沒插卡的道具。用的是目前角色「${esc(S.name)}」的 Zeny 和背包。</div>
     <div class="btns" style="margin:6px 0">${tb('buy','購買（AI 擺攤）')}${tb('sell','販售（AI 收購）')}${m==='sell'?`<label class="chk" style="margin-left:6px"><input type="checkbox" data-a="fairhave" ${ui.fairHave?'checked':''}> 只看我有的</label>`:''}</div>
     <div class="row"><input type="search" id="fairQ" placeholder="搜尋道具名稱或攤主" value="${esc(ui.fairQ||'')}" autocapitalize="off" autocorrect="off" style="flex:1;min-width:8em"></div>
-    ${rows?`<div class="tw" style="max-height:480px;overflow:auto"><table><tbody>${rows}</tbody></table></div>`:`<div class="note">${m==='buy'?'今天的攤位都賣完了。':'今天的收購都收滿了。'}</div>`}`)}
+    ${fcBar}${rows?`<div class="tw" style="max-height:480px;overflow:auto"><table><tbody>${rows}</tbody></table></div>`:`<div class="note">${fc!=='all'&&L0.length?'這一類沒有東西。':m==='buy'?'今天的攤位都賣完了。':'今天的收購都收滿了。'}</div>`}`)}
 function fairShout(){if(FF||document.hidden)return;const F=fairGen();if(Math.random()<.6){const L=F.sell.filter(x=>fairLeftS(x)>0&&ITEMS[x.k]);if(!L.length)return;const x=L[Math.floor(Math.random()*L.length)];
     chat(x.who,`【擺攤】賣 ${ITEMS[x.k].n}${fairLeftS(x)>1?` ×${fairLeftS(x)}`:''}，每個 ${fmt(x.pr)}z${x.cheap?'，便宜賣！':''}　要的到交易會找我～`,'#ffd27a')}
   else{const L=F.buy.filter(x=>fairLeftB(x)>0&&ITEMS[x.k]);if(!L.length)return;const x=L[Math.floor(Math.random()*L.length)];
@@ -7698,6 +7699,7 @@ panel.addEventListener('click',e=>{
   case'sellall':{let t=0,m=0,tb=0;for(const x of Object.keys(S.inv))if(S.inv[x]>0&&ih(x).act==='sell'&&!protectedItem(x)&&ITEMS[x].t!=='eq'){t+=priceSell(x)*S.inv[x];tb+=ITEMS[x].sell*S.inv[x];m+=S.inv[x];S.inv[x]=0}S.zeny+=t;zIn('手動賣出',t);log('sys',`賣出 ${m} 件，獲得 ${ocZ(tb,t)}。`);if(ocPct()&&t)toast(`${fmt(tb)}z ⇒ ${fmt(t)}z（高價賣出 +${ocPct()}%）`)}break;
   case'stab':ui.shopTab=k;break;
   case'storf':ui.storF=k;break;
+  case'fairc':ui.fairC=k;break;
   case'cmdraw':{if(!cmOpen()){toast('卡片販賣機只在週日開放');break}const c=S.inv.i6379||0;const n=Math.min(k==='all'?Math.floor(c/5):+k,Math.floor(c/5));if(n<1){toast('卡片硬幣不夠');break}S.inv.i6379=c-n*5;const r=cmDraw(n);const top=Object.entries(r.got).sort((a,b)=>b[1]-a[1]);log('sys',`卡片販賣機抽了 ${n} 次：${top.slice(0,12).map(([x,q])=>ITEMS[x].n+(q>1?'×'+q:'')).join('、')}${top.length>12?' 等':''}`);if(r.mv){const ms=top.filter(([x])=>CM_MVP.includes(x)).map(([x])=>ITEMS[x].n).join('、');log('lvl',`<b class="good">卡片販賣機抽到 MVP 卡片：${ms}！</b>`);toast('抽到 MVP 卡片：'+ms)}else toast(`抽了 ${n} 次，結果在紀錄`);break}
   case'cmcut':case'cmcutall':{if(!cmOpen()){toast('卡片販賣機只在週日開放');break}if(!CM_RX3.has(k)||!(S.inv[k]>0))break;if(a==='cmcutall'&&armed!=='cma'+k){armed='cma'+k;keepArm=true;break}armed='';const n=a==='cmcut'?1:S.inv[k];let g=0,u=0;for(let i=0;i<n;i++){const add=Math.random()<CM_X5?5:1;if((S.inv.i6379||0)+g+add>CM_CAP)break;g+=add;u++}if(!u){toast('卡片硬幣已達上限 30,000 枚');break}S.inv[k]-=u;S.inv.i6379=(S.inv.i6379||0)+g;log('sys',`${ITEMS[k].n} ×${u} 換成卡片硬幣 ${g} 枚。`);toast(`得到卡片硬幣 ${g} 枚`);break}
   case'gcabuy':{if(!cmOpen()){toast('卡片販賣機只在週日開放');break}if(ROOT.gcaM===gcaMonth()){toast('這個月已經換過黃金卡冊了');break}if((S.inv.i6379||0)<GCA_COST){toast(`卡片硬幣不夠（要 ${GCA_COST} 枚）`);break}if(armed!=='gca'){armed='gca';keepArm=true;break}armed='';S.inv.i6379-=GCA_COST;if(!S.inv.i6379)delete S.inv.i6379;ROOT.gcaM=gcaMonth();addItem('gcalbum',1);log('lvl',`用卡片硬幣 ${GCA_COST} 枚換了一本黃金卡冊（放在背包，使用就能打開）。`);toast('得到黃金卡冊！');break}
