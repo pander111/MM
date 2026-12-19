@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612192249";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612192250";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -7485,7 +7485,7 @@ function transNext(j){if(j.four)return [];if(FOURTH[S.job])return S.lv>=200&&!ne
 const jobRoot=k=>chain(k)[1]||k;
 /* v491：轉生過的角色，三轉可以和擴充職業的三轉（日影、月影、反叛者、進階超級初學者）互轉 */
 const EXT3=['kagerou','oboro','rebellion','super_novice_e','shinkiro','shiranui','night_watch','hyper_novice'];/* v492：四轉也一樣（流浪忍者、疾風忍者、夜行使、終極初學者） */
-/* v496：擴充職業（忍者、神槍手、超級初學者系）練到三轉後也能互轉出去；沒有轉生的職業轉成一般三轉／四轉時視同轉生 */ const extSwapOk=k=>EXT3.includes(k); const noRebirthLine=k=>!chain(k).some(x=>TNAME[x]); const swapMakesTrans=(from,to)=>!S.trans&&noRebirthLine(from)&&!noRebirthLine(to)&&(JOBS[to].tier===4||!!JOBS[to].four);
+/* v496：擴充職業（忍者、神槍手、超級初學者系）練到三轉後也能互轉出去；沒有轉生的職業轉成一般三轉／四轉時視同轉生 */ const extSwapOk=k=>EXT3.includes(k)&&(!!S.trans||noRebirthLine(S.job));/* v497：沒轉生的一般三轉（舊角色）不能換進擴充職業再換回來免費變轉生 */ const noRebirthLine=k=>!chain(k).some(x=>TNAME[x]); const swapMakesTrans=(from,to)=>!S.trans&&noRebirthLine(from)&&!noRebirthLine(to)&&(JOBS[to].tier===4||!!JOBS[to].four);
 const swapOkJob=k=>!!JOBS[k]&&!k.startsWith('t_')&&k!=='summoner'&&(extSwapOk(k)||(!chain(k).some(x=>JOBS[x]&&JOBS[x].ext)&&(JOBS[k].tier<=1||PARENT[k]!=null)));
 const effChain=k=>{const ch=chain(k);if(S.trans&&JOBS[k].tier===2)ch.push('t_'+k);if(S.trans&&JOBS[k].tier===4&&JOBS[k].p3&&JOBS['t_'+JOBS[k].p3])ch.splice(ch.length-1,0,'t_'+JOBS[k].p3);return ch};
 function swapJobs(){const j=JOBS[S.job];if(!j||![1,2,4].includes(j.tier)||!swapOkJob(S.job))return[];const rt=jobRoot(S.job);
