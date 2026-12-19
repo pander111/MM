@@ -156,7 +156,7 @@ function itemDetail(k){const it=F(k);if(!it)return'<p class="empty">找不到這
  if(src.length){any=1;h+=src.map(l=>`<p style="margin:4px 0">${esc(l.replace(/^來源：/,''))}</p>`).join('')}
  if(sh){any=1;h+=`<p style="margin:4px 0">影子裝備的拿法、精煉和套裝整理在 <a href="#/guide">影子與附魔說明</a>。</p>`}
  if(shops.length){any=1;h+=`<p style="margin:4px 0">商店：${shops.map(esc).join('、')}</p>`}
- if(dr.length){any=1;h+=`<ul class="eff">${dr.map(([id,r])=>{const m=DB.mobs[id];const mp=MOBMAP[id]||[];return `<li>${mLink(id)}${m?` Lv${m.lv}${btag(m.b)}`:''} · 掉落率 ${pct(r)}${mp.length?'':' <span class="mut">（沒有出沒地圖，可能是副本或召喚）</span>'}</li>`}).join('')}</ul>${dr.length>=25?'<p class="mut" style="font-size:13px">只列掉落率最高的 25 隻</p>':''}`}
+ if(dr.length){any=1;const seen=new Set();const dd=dr.filter(([id,r])=>{const m=DB.mobs[id];const key=(m?m.n+'|'+m.lv:id)+'|'+r;if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>(MOBMAP[b[0]]?1:0)-(MOBMAP[a[0]]?1:0)||b[1]-a[1]);h+=`<ul class="eff">${dd.map(([id,r])=>{const m=DB.mobs[id];const mp=MOBMAP[id]||[];return `<li>${mLink(id)}${m?` Lv${m.lv}${btag(m.b)}`:''} · 掉落率 ${pct(r)}${mp.length?'':' <span class="mut">（沒有出沒地圖，可能是副本或召喚）</span>'}</li>`}).join('')}</ul>${dr.length>=25?'<p class="mut" style="font-size:13px">只列掉落率最高的 25 隻</p>':''}`}
  if(!any)h+='<p class="mut">沒有怪物掉落或商店販售，可能來自轉蛋、箱子、任務、製作或副本獎勵。</p>';
  return h}
 const SLOTSEL=(ks)=>`<select data-k="f" aria-label="部位"><option value="">全部部位</option>${ks.map(s=>`<option value="${s}">${SLOT[s]}</option>`).join('')}</select>`;
