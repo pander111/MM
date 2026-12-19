@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612192250";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612192254";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -5589,8 +5589,8 @@ function townStep(){
   let fail=false;
   for(const [k,r] of Object.entries(c.restock)){if(!r.on)continue;let need=r.to-craftHave(k);if(need<=0)continue;
     if(ROOT.stor[k]>0){const n=Math.min(need,ROOT.stor[k]);ROOT.stor[k]-=n;S.inv[k]=(S.inv[k]||0)+n;need-=n;log('sys',`從倉庫補給 ${ITEMS[k].n} ×${n}。`)}
-    if(need>0&&ITEMS[k].buy){const p=priceBuy(k);const can=Math.max(0,Math.min(need,Math.floor((S.zeny-c.keepZeny)/p)));
-      if(can>0){S.zeny-=can*p;zOut(ITEMS[k].t==='arrow'||ITEMS[k].t==='bullet'||ITEMS[k].t==='shuri'?'箭矢／子彈／飛鏢':'回城補給：'+ITEMS[k].n,can*p);S.inv[k]=(S.inv[k]||0)+can;log('sys',`購買 ${ITEMS[k].n} ×${can}（-${dcZ(ITEMS[k].buy*can,can*p)}）。`)}
+    if(need>0&&(ITEMS[k].buy||edenPr(k))){const ep=edenPr(k),p=ep||priceBuy(k);const can=Math.max(0,Math.min(need,Math.floor((S.zeny-c.keepZeny)/p)));
+      if(can>0){S.zeny-=can*p;zOut(ITEMS[k].t==='arrow'||ITEMS[k].t==='bullet'||ITEMS[k].t==='shuri'?'箭矢／子彈／飛鏢':'回城補給：'+ITEMS[k].n,can*p);S.inv[k]=(S.inv[k]||0)+can;log('sys',ep?`在伊甸園市集購買 ${ITEMS[k].n} ×${can}（-${fmt(can*p)}z）。`:`購買 ${ITEMS[k].n} ×${can}（-${dcZ(ITEMS[k].buy*can,can*p)}）。`)}
       if(craftHave(k)<r.min)fail=true}}
   autoCraft();autoAmmo();
   if(fail){S.restockCD=S.clock+600000;log('warn','Zeny 不夠，補給沒有補滿，10 分鐘後再試。')}else S.restockCD=0;
@@ -6110,8 +6110,8 @@ const cmOpen=()=>new Date(Date.now()+8*36e5).getUTCDay()===0;
 const cmIsMvp=k=>{if(CM_MVP.includes(k))return true;for(const id in MON){const m=MON[id];if(m.mvp&&(m.drops||[]).some(x=>x[0]===k))return true}return false};
 function cmDraw(n){const got={};let mv=0;for(let i=0;i<n;i++){let k;if(Math.random()<CM_MVPP){k=CM_MVP[Math.floor(Math.random()*CM_MVP.length)];mv++}else{let r=Math.random()*CM_TOT;for(const [c,w] of CM_RX10){r-=w;if(r<0){k=c;break}}k=k||CM_RX10[0][0]}got[k]=(got[k]||0)+1;addItem(k,1)}return {got,mv}}
 /* v493：伊甸園市集・藥劑師主任：毒藥瓶固定 150,000z（台版價格），不吃商人「低價買進」折扣 */
-const EDEN_SHOP=[['i678',150000]];
-function edenBox(){return box('伊甸園市集（藥劑師主任）',`<div class="note">固定價格，<b>不適用商人「低價買進」折扣</b>。</div><div class="tw"><table><tbody>${EDEN_SHOP.filter(([k])=>ITEMS[k]).map(([k,pr])=>`<tr><td>${IN(k)}<div class="note">背包有 ${fmt(S.inv[k]||0)}</div></td><td style="text-align:right;white-space:nowrap"><b>${fmt(pr)}z</b></td><td style="white-space:nowrap"><input type="number" id="edq_${k}" value="1" min="1" max="999" style="width:5em" inputmode="numeric"> <button type="button" data-a="edenbuy" data-k="${k}" style="min-width:7.2em" ${S.zeny<pr?'disabled':''}>${armed==='eden'+k?'<span class="bad">再按一次確認</span>':'購買'}</button></td></tr>`).join('')}</tbody></table></div>`)}
+const EDEN_SHOP=[['i678',150000]];const edenPr=k=>{const e=EDEN_SHOP.find(x=>x[0]===k);return e?e[1]:0};
+function edenBox(){return box('伊甸園市集（藥劑師主任）',`<div class="note">固定價格，<b>不適用商人「低價買進」折扣</b>。也可以在「掛機設定 → 藥水與補給」勾「回城補」自動購買（照這裡的價格，會保留設定的 Zeny）。</div><div class="tw"><table><tbody>${EDEN_SHOP.filter(([k])=>ITEMS[k]).map(([k,pr])=>`<tr><td>${IN(k)}<div class="note">背包有 ${fmt(S.inv[k]||0)}</div></td><td style="text-align:right;white-space:nowrap"><b>${fmt(pr)}z</b></td><td style="white-space:nowrap"><input type="number" id="edq_${k}" value="1" min="1" max="999" style="width:5em" inputmode="numeric"> <button type="button" data-a="edenbuy" data-k="${k}" style="min-width:7.2em" ${S.zeny<pr?'disabled':''}>${armed==='eden'+k?'<span class="bad">再按一次確認</span>':'購買'}</button></td></tr>`).join('')}</tbody></table></div>`)}
 function cmBox(){const op=cmOpen(),coin=S.inv.i6379||0;
   const nm=Object.keys(S.inv).filter(k=>S.inv[k]>0&&CM_RX3.has(k)).sort((a,b)=>ITEMS[a].n.localeCompare(ITEMS[b].n,'zh-Hant'));
   const mv=Object.keys(S.inv).filter(k=>S.inv[k]>0&&ITEMS[k]&&ITEMS[k].t==='card'&&cmIsMvp(k));
@@ -7548,7 +7548,7 @@ function autoView(){
   const mons=[...new Set(MAPS.flatMap(m=>mapMonsX(m).map(x=>x.n)))];
   const buffs=buffSk.map(k=>{const b=c.buffs[k]||(c.buffs[k]={on:false,lv:SL(k),early:0,spMin:0});if((SK[k].sup||SK[k].pw)&&b.party===undefined)b.party=true;const ensNo=SK[k].ens&&ensWhy(SK[k]);return `<div class="row">${ensNo?cC(`buffs.${k}.on`,SK[k].n).replace('<input','<input disabled')+`<span class="bad">合奏：${ensNo}才能放</span>`:cC(`buffs.${k}.on`,SK[k].n)}${SK[k].sup?cC(`buffs.${k}.party`,'也幫隊友放')+(partyOn()&&inParty(CUR)?btoUI(k,b):''):SK[k].pw?cC(`buffs.${k}.party`,'全隊一起（官方效果）'):''}${SK[k].c==='SA_AUTOSPELL'?(()=>{const o=ASLIST.filter(([c2])=>asMax(c2,Math.min(b.lv||SL(k),SL(k)))&&SLC(c2));return o.length?`<label class="chk">自動施放 ${cS(`buffs.${k}.as`,o)}</label>`:'<span class="note">（Lv2 以上、學會箭術系才有單體魔法可選）</span>'})():''}<label class="chk">Lv ${cN(`buffs.${k}.lv`,50)}</label>${SK[k].react||SK[k].cult||SK[k].mario||SK[k].kitrans?'':`<label class="chk">提前 ${cN(`buffs.${k}.early`,50)} 秒補放</label>`}<label class="chk">SP ≥ ${cN(`buffs.${k}.spMin`,50)}%</label>${b.on?whyTag((S.whyB||{})[k]):''}${b.on&&(SK[k].song||SK[k].ens||SK[k].pw)?gaveTag((S.gaveB||{})[k]):''}</div>`}).join('');
   // 藥水
-  const canRs=k=>SHOP.tool.includes(k);
+  const canRs=k=>SHOP.tool.includes(k)||!!edenPr(k);
   const rsCtl=k=>{const r=c.restock[k];return canRs(k)?`<label class="chk"><input type="checkbox" data-a2="rs" data-k="${k}" ${r&&r.on?'checked':''}> 回城補</label>${r&&r.on?`<label class="chk">少於 ${cN(`restock.${k}.min`,56)} 個就買到 ${cN(`restock.${k}.to`,56)} 個</label>`:''}`:'<span class="note">（商店不賣）</span>'};
   const potRow=(list,k,i)=>`<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:6px"><b style="min-width:6em">${ITEMS[k].n}</b><span class="note">恢復 ${healTxt(ITEMS[k])}・身上 ${S.inv[k]||0}</span>${rsCtl(k)}
     <span class="btns"><button type="button" class="sm" data-a="pmv" data-p="${list}" data-k="${i}" data-n="-1" aria-label="上移">▲</button><button type="button" class="sm" data-a="pmv" data-p="${list}" data-k="${i}" data-n="1" aria-label="下移">▼</button><button type="button" class="sm" data-a="pdel" data-p="${list}" data-k="${i}" aria-label="移除">✕</button></span></div>`;
@@ -7557,7 +7557,7 @@ function autoView(){
     return opts.length?`<select data-a2="padd" data-p="${list}"><option value="">＋ 加入${t==='hp'?' HP':' SP'} 回復道具…</option>${opts.map(k=>`<option value="${k}">${BASE[k].n}（${potAmt(k,t)}）${canRs(k)?'・商店有賣':''}</option>`).join('')}</select>`:''};
   const potRows=`<b>HP 回復道具（依順序使用）</b>${c.potList.map((k,i)=>potRow('potList',k,i)).join('')||'<div class="note">（沒有）</div>'}${addSel('potList','hp')}
     <b>SP 回復道具（依順序使用）</b>${c.spList.map((k,i)=>potRow('spList',k,i)).join('')||'<div class="note">（沒有）</div>'}${addSel('spList','sp')}`;
-  const bpots=SHOP.tool.filter(k=>ITEMS[k]&&ITEMS[k].t==='bpot');
+  const bpots=[...new Set([...SHOP.tool,...EDEN_SHOP.map(x=>x[0])])].filter(k=>ITEMS[k]&&ITEMS[k].t==='bpot');
   const bpRows=bpots.map(k=>{const it=ITEMS[k],ok=canUseBP(k);const why=ok?'':it.lv&&S.lv<it.lv?`需要 Base Lv ${it.lv}`:'目前職業不能喝';
     return `<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:6px">${cC(`bpot.${k}.on`,`<b>${it.n}</b>`)}<span class="note">攻速固定 +${potAF(it.aspd)}・${Math.round(it.dur/60)} 分鐘・${fmt(priceBuy(k))}z・身上 ${S.inv[k]||0}${why?`・<span class="bad">${why}</span>`:''}</span>${rsCtl(k)}</div>`}).join('');
   const escOpts=[['none','不處理'],['fly','蒼蠅翅膀（瞬移）'],['bwing','蝴蝶翅膀（回城）']];
