@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612191342";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612191530";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -5513,11 +5513,17 @@ function grafBox(){if(!['RG_GRAFFITI','RG_FLAGGRAFFITI','RG_CLEANER'].some(c=>SL
 
 function goTown(reason){if(S.madoOff){S.madoOff=0;log('sys','重新租了魔導機甲。')}if(target)bossStash(target,'整理脫離');target=null;sitting=false;mode='town';setState('整理中');log('sys',`就地整理（${reason}）：直接賣東西、存倉、補給，不用回城。`);townQ=reason;schedule(step,600)}
 function ammoPref(t){const c=C(),a=c.arrows||{},m=a.mob||{},need=needAmmo(wcls());const ok=k=>k&&ITEMS[k]&&ITEMS[k].t===need;const r=[];
-  if(t&&ok(m[t.n]))r.push(m[t.n]);if(ok(a.type))r.push(a.type);for(const k in c.restock)if(c.restock[k].on&&ok(k))r.push(k);return[...new Set(r)]}
-const ammoAvail=k=>(S.inv[k]||0)+(ROOT.stor[k]||0)>0;
+  if(t&&ok(m[t.n]))r.push(m[t.n]);if(ok(a.type))r.push(a.type);for(const k in c.restock)if(c.restock[k].on){if(ok(k))r.push(k);else if(PACKF[k]&&PACKF[k].length===1&&ok(PACKF[k][0][0]))r.push(PACKF[k][0][0])}return[...new Set(r)]}
+/* v495：箭矢筒、彈藥桶當作身上／倉庫的箭矢：要用時自動打開 1 筒（先開背包的，沒有再從倉庫拿 1 筒） */
+let QUIV0=null;const quivOf=a=>{if(!QUIV0){QUIV0={};for(const q in PACKF){const P=PACKF[q];if(P.length===1&&ITEMS[P[0][0]]&&['arrow','bullet','shuri','kunai','cannon'].includes(ITEMS[P[0][0]].t)&&!QUIV0[P[0][0]])QUIV0[P[0][0]]=q}}return QUIV0[a]||null};
+const qOpenOn=()=>((C().arrows||{}).openQ!==false);
+const quivHave=k=>{const q=qOpenOn()&&quivOf(k);return !!q&&((S.inv[q]||0)+(ROOT.stor[q]||0)>0)};
+function quivOpen(k){const q=quivOf(k);if(!q)return false;let from='';if(S.inv[q]>0){S.inv[q]--;if(!S.inv[q])delete S.inv[q]}else if(ROOT.stor[q]>0){ROOT.stor[q]--;if(!ROOT.stor[q])delete ROOT.stor[q];from='從倉庫拿 1 筒並'}else return false;
+  const n=PACKF[q][0][1];S.inv[k]=(S.inv[k]||0)+n;log('sys',`${from}打開 ${ITEMS[q].n}，得到 ${ITEMS[k].n} ×${fmt(n)}。`);dirty=true;return true}
+const ammoAvail=k=>(S.inv[k]||0)+(ROOT.stor[k]||0)>0||quivHave(k);
 function ammoBuy(k){const a=C().arrows||{};if(!a.on||!SHOP.tool.includes(k)||!ITEMS[k])return false;const n=Math.max(1,a.n||500),cost=priceBuy(k)*n;if(S.zeny<cost)return false;
   S.zeny-=cost;zOut('箭矢／子彈',cost);S.inv[k]=(S.inv[k]||0)+n;log('sys',`購買 ${ITEMS[k].n} ×${fmt(n)}（${dcZ(ITEMS[k].buy*n,cost)}）。`);dirty=true;return true}
-function ammoTake(k,why){const fromS=!(S.inv[k]>0);if(S.ammo&&S.ammo.id&&S.ammo.id!==k&&S.ammo.n>0)S.inv[S.ammo.id]=(S.inv[S.ammo.id]||0)+S.ammo.n;
+function ammoTake(k,why){if(!(S.inv[k]>0)&&!(ROOT.stor[k]>0)&&qOpenOn())quivOpen(k);const fromS=!(S.inv[k]>0);if(S.ammo&&S.ammo.id&&S.ammo.id!==k&&S.ammo.n>0)S.inv[S.ammo.id]=(S.inv[S.ammo.id]||0)+S.ammo.n;
   const base=S.ammo&&S.ammo.id===k?S.ammo.n:0;let n;if(fromS){n=ROOT.stor[k];delete ROOT.stor[k]}else{n=S.inv[k];delete S.inv[k]}
   S.ammo={id:k,n:base+n};if(why!==false)log('sys',`${why||''}${fromS?'從倉庫取出並':''}裝上 ${ITEMS[k].n} ×${fmt(S.ammo.n)}。`);dirty=true}
 /* 屬性武器切換：依怪物屬性（或指定怪物）自動換上設定的武器，打其他怪時換回 */
@@ -5572,7 +5578,7 @@ function autoAmmo(quiet,t){const need=needAmmo(wcls());if(!need)return;const a=C
   const pref=ammoPref(null);
   if(cur&&(Object.values(m).includes(cur)||Object.values(a.ele||{}).includes(cur))&&!pref.includes(cur)){const k=pref.find(ammoAvail);if(k){ammoTake(k,quiet?false:'換回預設箭矢：');return}}
   if(!ammoOk()){const k=ammoPref(t).find(ammoAvail)||ammoPref(t).find(ammoBuy);if(k){ammoTake(k,quiet?false:'');return}
-    if(a.anyInv){const k2=Object.keys(S.inv).filter(x=>S.inv[x]>0&&ITEMS[x]&&ITEMS[x].t===need).sort((x,y)=>(ITEMS[y].atk||0)-(ITEMS[x].atk||0)||S.inv[y]-S.inv[x])[0];if(k2)ammoTake(k2,quiet?false:'')}}}
+    if(a.anyInv){let k2=Object.keys(S.inv).filter(x=>S.inv[x]>0&&ITEMS[x]&&ITEMS[x].t===need).sort((x,y)=>(ITEMS[y].atk||0)-(ITEMS[x].atk||0)||S.inv[y]-S.inv[x])[0];if(!k2&&qOpenOn()){const qs=Object.keys(S.inv).filter(x=>S.inv[x]>0&&PACKF[x]&&PACKF[x].length===1&&ITEMS[PACKF[x][0][0]]&&ITEMS[PACKF[x][0][0]].t===need).map(x=>PACKF[x][0][0]).sort((x,y)=>(ITEMS[y].atk||0)-(ITEMS[x].atk||0));k2=qs[0]}if(k2)ammoTake(k2,quiet?false:'')}}}
 function townStep(){
   const c=C();let sold=0,sn=0;autoCraft();
   let soldB=0;for(const k of Object.keys(S.inv)){const q=sellQty(k);if(q>0){const p=priceSell(k)*q;sold+=p;soldB+=ITEMS[k].sell*q;sn+=q;S.inv[k]-=q}}
@@ -7607,7 +7613,7 @@ function autoView(){
     <div class="tw"><table><thead><tr><th>道具</th><th class="c">撿</th><th>回城處理</th><th>保留</th></tr></thead><tbody>${ihRows}</tbody></table></div><div class="note">「保留」是回城賣東西時留下幾個不賣，例如回血用的蘋果預設留 30 個，多的才賣。有開自動補給的道具，至少會留到補給的數量。</div>
     <div class="note">列出背包裡的道具和這張地圖會掉的道具。設為回城補給的藥水、翅膀不會被賣掉。</div>`)+
   wswCard(c)+gearCard(c)+(J().w.some(w=>needAmmo(w))?card('箭矢與子彈',syncBtn('箭矢與子彈')+(()=>{const nd=needAmmo(wcls())||(J().w.includes('gun')?'bullet':'arrow');const opts=SHOP.tool.filter(k=>ITEMS[k]&&ITEMS[k].t===nd).map(k=>[k,`${ITEMS[k].n}（${ITEMS[k].ele}屬性・${priceBuy(k)}z）`]);
-    const nm=nd==='bullet'?'子彈':'箭矢';const all=Object.keys(ITEMS).filter(k=>ITEMS[k].t===nd&&(SHOP.tool.includes(k)||S.inv[k]>0||ROOT.stor[k]>0||(S.ammo&&S.ammo.id===k)||Object.values(c.arrows.mob||{}).includes(k)||Object.values(c.arrows.ele||{}).includes(k)||c.arrows.type===k));
+    const nm=nd==='bullet'?'子彈':'箭矢';const all=Object.keys(ITEMS).filter(k=>ITEMS[k].t===nd&&(SHOP.tool.includes(k)||S.inv[k]>0||ROOT.stor[k]>0||quivHave(k)||(S.ammo&&S.ammo.id===k)||Object.values(c.arrows.mob||{}).includes(k)||Object.values(c.arrows.ele||{}).includes(k)||c.arrows.type===k));
     const aop=all.map(k=>[k,`${ITEMS[k].n}（${ITEMS[k].ele}・身上 ${fmt((S.inv[k]||0)+(S.ammo&&S.ammo.id===k?S.ammo.n:0))}／倉庫 ${fmt(ROOT.stor[k]||0)}）`]);
     c.arrows.ele=c.arrows.ele||{};
     const erows=WSW_ELES.map(e=>{const b=wswBest(e);return `<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:4px"><b style="min-width:4.5em">${e}屬性怪</b>${cS('arrows.ele.'+e,[['','（不換）'],...aop])}<span class="note">建議：${b.length?b.join('、'):'沒有特別剋制的屬性'}</span></div>`}).join('');
@@ -7616,6 +7622,7 @@ function autoView(){
     return `<div class="row"><b>預設${nm}</b> ${cS('arrows.type',aop)}</div>
       <div class="row">${cC('arrows.on',nm+'用完時一次購買')} ${cN('arrows.n',70)} 發並裝上（預設${nm}不是商店賣的時，改買商店的普通${nm}）</div>
       ${cC('arrows.anyInv','找不到指定和預設的'+nm+'時，可以改裝背包裡其他種類的'+nm)}
+       <label class="chk"><input type="checkbox" data-c="arrows.openQ" ${(C().arrows||{}).openQ===false?'':'checked'}> ${nm}用完時自動打開背包或倉庫裡的${nm==='箭矢'?'箭矢筒':nm==='子彈'?'彈藥桶':nm+'箱'}（一次開 1 筒，先開背包的）</label>
       <b style="display:block;margin-top:8px">依怪物屬性換${nm}</b>${erows}
       <div class="row"><button type="button" class="sm" data-a="aeleauto">依建議自動填入</button><span class="note">每種屬性挑倍率最高、而且身上／倉庫有或商店買得到的${nm}；已經選好的不會被蓋掉</span></div>
       <b style="display:block;margin-top:8px">指定怪物用${nm}</b>${rows||`<div class="note">還沒有指定。</div>`}
