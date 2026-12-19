@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小百科｜放置小黑窗</title>
+<meta name="description" content="放置小黑窗的小百科：道具、裝備、卡片、影子裝備、怪物、地圖查詢，掉落與出沒地圖，影子裝備取得方式與附魔說明。">
+<meta name="theme-color" content="#15131c">
+<link rel="icon" href="../icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#15131c;--pn:#1f1c29;--pn2:#262236;--ln:#34304a;--ink:#ece8f4;--mut:#a9a3bd;--ac:#7fd1c3;--warn:#ff9a8b;--gold:#e8cf7a;--blue:#8fb6ff}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f4fa;--pn:#ffffff;--pn2:#f0edf7;--ln:#dcd7ea;--ink:#1b1826;--mut:#5d5873;--ac:#16877a;--warn:#c2412d;--gold:#8a6a10;--blue:#2457c5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:var(--ac)}.mut{color:var(--mut)}.warn{color:var(--warn)}.gold{color:var(--gold)}
+input,select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-radius:10px;min-height:42px;padding:0 12px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:700}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--ln)}
+header.top .w{max-width:1280px;margin:0 auto;padding:8px 16px;display:flex;gap:14px;align-items:center}
+header.top .brand{font-weight:900;font-size:18px;text-decoration:none;color:var(--ink);white-space:nowrap}
+header.top nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+header.top nav a{text-decoration:none;color:var(--mut);padding:6px 10px;border-radius:8px;white-space:nowrap;font-weight:500}
+header.top nav a[aria-current=page]{color:var(--ink);background:var(--pn2)}
+header.top .r{display:flex;gap:8px;align-items:center}
+header.top .r a{white-space:nowrap}
+main{max-width:1280px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:34px;line-height:1.15;margin:10px 0}
+h2{font-size:24px;line-height:1.2;margin:28px 0 10px}
+h3{font-size:19px;margin:16px 0 6px}
+.hero{padding:26px 0 8px}
+.hero p{color:var(--mut);max-width:70ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:16px 0}
+.tile{display:block;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink)}
+.tile b{display:block;font-size:18px}.tile span{color:var(--mut);font-size:14px}
+.tile:hover{border-color:var(--ac)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.tools input[type=search]{flex:1 1 240px}
+.db{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.db{grid-template-columns:minmax(0,1fr)}}
+.list{background:var(--pn);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.list .cnt{padding:8px 12px;color:var(--mut);font-size:14px;border-bottom:1px solid var(--ln)}
+.list a.row{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--ln);text-decoration:none;color:var(--ink)}
+.list a.row:hover{background:var(--pn2)}
+.list a.row[aria-current=true]{background:var(--pn2);box-shadow:inset 3px 0 var(--ac)}
+.list a.row small{color:var(--mut);white-space:nowrap}
+.pager{display:flex;gap:6px;align-items:center;justify-content:center;padding:8px}
+.pager button{min-height:36px;padding:0 10px}
+.detail{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:18px;position:sticky;top:66px;max-height:calc(100vh - 80px);overflow:auto}
+@media(max-width:860px){.detail{position:static;max-height:none}}
+.detail .crumb{color:var(--mut);font-size:14px;margin:0}
+.detail h3{font-size:24px;margin:2px 0 6px}
+.detail h4{margin:16px 0 6px;font-size:16px;color:var(--ac)}
+.meta{color:var(--mut);margin:2px 0}
+.desc{white-space:pre-wrap;margin:6px 0}
+.eff{margin:0;padding-inline-start:20px}.eff li{margin:2px 0}
+.cond li{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;border:1px solid var(--ln);border-radius:999px;padding:2px 10px;font-size:14px;background:var(--bg);text-decoration:none;color:var(--ink)}
+a.chip:hover{border-color:var(--ac)}
+.chip small{color:var(--mut);margin-inline-start:4px}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:13px;font-weight:700;color:#15131c;background:var(--mut);vertical-align:2px}
+.tag.boss{background:#8fb6ff}.tag.mvp{background:#e8cf7a}.tag.sh{background:#7fd1c3}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--ln);vertical-align:top}th{color:var(--mut);font-weight:500;font-size:14px}
+.scroll{overflow-x:auto}
+.empty{color:var(--mut);padding:30px 10px;text-align:center}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.big{font-size:30px;font-weight:900;color:var(--ac);line-height:1.1}
+.bars{display:grid;gap:6px;max-width:720px}.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.4em;gap:10px;align-items:center}
+.bar i{display:block;height:18px;border-radius:6px;background:var(--ac)}.bar i.r{background:var(--warn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.cards .card h3{margin:0 0 6px}
+.more{display:block;margin:14px auto 0}
+.tier{display:inline-block;border-radius:6px;padding:0 8px;font-size:13px;font-weight:700;color:#15131c}
+.t0{background:#c9c4d9}.t1{background:#7fd1c3}.t2{background:#8fb6ff}.t3{background:#e8cf7a}
+details.npc summary{cursor:pointer;font-weight:700;font-size:17px}details.npc{margin-bottom:10px}
+.subnav{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 4px;font-weight:500}
+.res h3{margin-top:18px}
+footer{max-width:1280px;margin:0 auto;padding:20px 16px 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--ln)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+ <a class="brand" href="#/">放置小黑窗・小百科</a>
+ <nav id="nav" aria-label="分類">
+  <a href="#/items">道具</a><a href="#/equip">裝備</a><a href="#/cards">卡片</a><a href="#/shadow">影子裝備</a><a href="#/mobs">怪物</a><a href="#/maps">地圖</a><a href="#/guide">影子與附魔說明</a>
+ </nav>
+ <div class="r"><button type="button" id="theme" aria-label="切換日間／夜間">☀️</button><a href="../">回遊戲 ↗</a></div>
+</div></header>
+<main id="app"><p class="empty">資料載入中…</p></main>
+<footer>資料直接從遊戲目前版本整理，數字以遊戲內為準。每一筆資料的網址都可以直接複製分享。</footer>
+
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('app');
+/* 主題 */
+const th=()=>{let t='dark';try{t=localStorage.getItem('wikiTheme')||'dark'}catch(e){}document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'☀️':'🌙'};
+$('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('wikiTheme',t)}catch(e){}th()};th();
+
+let DB=null,SH=null;
+const SLOT={weapon:'武器',shield:'盾牌',head:'頭飾',armor:'鎧甲',shoes:'鞋子',garment:'披肩',acc:'飾品',sw:'影子手套',ss:'影子神盾',sa:'影子鎧甲',sf:'影子戰靴',se:'影子耳環',sn:'影子墜飾'};
+const WC={sword:'劍',two:'雙手武器',dagger:'短劍',spear:'矛',axe:'斧',mace:'鈍器',staff:'法杖',bow:'弓',book:'書',katar:'拳刃',knuckle:'拳套',whip:'鞭子',instrument:'樂器',gun:'槍',huuma:'風魔飛鏢'};
+const TYP={hp:'HP 回復',sp:'SP 回復',cure:'解除異常',tool:'工具',food:'料理',bpot:'增益藥水',boost:'增益道具',xpel:'驅除道具',box:'箱子',arrow:'箭矢',bullet:'子彈',shuri:'手裡劍',cannon:'砲彈',kunai:'苦無',etc:'材料／其他',egg:'寵物蛋',card:'卡片',eq:'裝備'};
+const ICAT={use:['hp','sp','cure','tool','food','bpot','boost','xpel','box'],ammo:['arrow','bullet','shuri','cannon','kunai'],etc:['etc'],egg:['egg']};
+const SHS=new Set(['sw','ss','sa','sf','se','sn']);
+const F=k=>DB.items[k];
+const idTxt=k=>{const m=/^(?:i|card_)(\d+)$/.exec(k);return m?'#'+m[1]:''};
+const catOf=k=>{const it=F(k);if(!it)return'items';if(it[1]==='card')return'cards';if(it[1]==='eq')return SHS.has(it[2])?'shadow':'equip';return'items'};
+const iLink=k=>F(k)?`<a href="#/${catOf(k)}/${encodeURIComponent(k)}">${esc(F(k)[0])}</a>`:esc(k);
+const mLink=id=>DB.mobs[id]?`<a href="#/mobs/${id}">${esc(DB.mobs[id].n)}</a>`:'#'+id;
+const MAPBY={};let MOBMAP={};
+const pct=r=>{const v=+r;return(v>=1?+v.toFixed(2):+v.toPrecision(2))+'%'};
+const btag=b=>b===2?' <span class="tag mvp">MVP</span>':b===1?' <span class="tag boss">BOSS</span>':'';
+
+/* ===== 清單＋詳細的共用版面 ===== */
+const ST={};const PAGE=50;
+function dbView(key,opts){
+ const s=ST[key]=ST[key]||{q:'',f:'',g:'',p:0};
+ app.innerHTML=`<h1>${opts.title}</h1>${opts.intro?`<p class="mut">${opts.intro}</p>`:''}
+ <div class="tools"><input type="search" id="q" placeholder="${esc(opts.ph)}" aria-label="搜尋" value="${esc(s.q)}">${opts.filters||''}</div>
+ <div class="db"><div class="list" id="lst"></div><article class="detail" id="det" aria-live="polite"></article></div>`;
+ for(const el of app.querySelectorAll('.tools select')){el.value=s[el.dataset.k]||'';el.onchange=()=>{s[el.dataset.k]=el.value;s.p=0;draw()}}
+ $('q').oninput=()=>{s.q=$('q').value;s.p=0;draw()};
+ const draw=()=>{const q=s.q.trim().toLowerCase();const L=opts.rows(s).filter(r=>!q||r.t.includes(q));
+  const pages=Math.max(1,Math.ceil(L.length/PAGE));if(s.p>=pages)s.p=pages-1;const cur=decodeURIComponent((location.hash.split('/')[2]||''));
+  $('lst').innerHTML=`<div class="cnt">${L.length} 筆結果</div>`+(L.slice(s.p*PAGE,s.p*PAGE+PAGE).map(r=>`<a class="row" href="#/${key}/${encodeURIComponent(r.id)}" ${String(r.id)===cur?'aria-current="true"':''}><span>${r.h}</span><small>${r.s||''}</small></a>`).join('')||'<p class="empty">沒有符合的資料</p>')+
+  (pages>1?`<div class="pager"><button type="button" data-p="0" ${s.p?'':'disabled'} aria-label="第一頁">«</button><button type="button" data-p="${s.p-1}" ${s.p?'':'disabled'} aria-label="上一頁">‹</button><span>${s.p+1} / ${pages}</span><button type="button" data-p="${s.p+1}" ${s.p<pages-1?'':'disabled'} aria-label="下一頁">›</button><button type="button" data-p="${pages-1}" ${s.p<pages-1?'':'disabled'} aria-label="最後一頁">»</button></div>`:'');
+  for(const b of $('lst').querySelectorAll('.pager button'))b.onclick=()=>{s.p=+b.dataset.p;draw();$('lst').scrollIntoView({block:'nearest'})}};
+ draw();
+ return draw;
+}
+function showDetail(html){const d=$('det');if(d){d.innerHTML=html;d.scrollTop=0;if(innerWidth<=860)d.scrollIntoView({block:'start'})}}
+
+/* ===== 道具／裝備／卡片／影子 ===== */
+const itemRows=(pred,sub)=>Object.keys(DB.items).filter(k=>pred(F(k))).map(k=>{const it=F(k);return{id:k,h:`${esc(it[0])} <small>${idTxt(k)}</small>`,s:sub(it,k),t:(it[0]+' '+idTxt(k)+' '+it[6]+' '+it[7]).toLowerCase()}});
+const comboOf={};
+function itemDetail(k){const it=F(k);if(!it)return'<p class="empty">找不到這筆資料</p>';
+ const [n,t,sl,slots,lv,jobs,d,e,dr,shops,buy,sh,wc,atk,matk,def,wl,w,heal,sell]=it;
+ const kind=t==='eq'?(SLOT[sl]||'裝備')+(wc?`・${WC[wc]||wc}`:''):t==='card'?`卡片・插在${SLOT[sl]||sl}`:(TYP[t]||t);
+ const meta=[kind];if(w)meta.push('重量 '+w);if(buy)meta.push('買價 '+buy.toLocaleString()+' Z');if(sell)meta.push('賣價 '+sell.toLocaleString()+' Z');
+ const st=[];if(atk)st.push('ATK '+atk);if(matk)st.push('MATK '+matk);if(def)st.push('DEF '+def);if(wl)st.push('武器等級 '+wl);if(t==='eq'&&!sh)st.push('洞數 '+slots);if(lv)st.push('需求等級 '+lv);if(heal)st.push((t==='sp'?'SP':'HP')+' 回復約 '+heal);
+ const lines=String(d||'').split('\n').filter(Boolean);const src=lines.filter(l=>/^來源：/.test(l)),body=lines.filter(l=>!/^來源：/.test(l));
+ let h=`<p class="crumb">${({items:'道具',equip:'裝備',cards:'卡片',shadow:'影子裝備'})[catOf(k)]}${idTxt(k)?' / '+idTxt(k):''}</p><h3>${esc(n)}${sh?' <span class="tag sh">影子</span>':''}</h3><p class="meta">${meta.map(esc).join(' · ')}</p>`;
+ if(st.length)h+=`<p class="meta">${st.map(esc).join(' · ')}</p>`;
+ if(jobs)h+=`<p class="meta">可裝備：${esc(jobs)}</p>`;
+ if(body.length)h+=`<h4>說明</h4><p class="desc">${esc(body.join('\n'))}</p>`;
+ if(e)h+=`<h4>遊戲中的實際效果</h4><ul class="eff">${e.split('、').map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="mut" style="font-size:13px">精煉 +0 時的數值；有精煉、職業等條件的加成看上面說明。</p>`;
+ const cs=comboOf[k]||[];
+ if(cs.length)h+=`<h4>套裝（${cs.length} 組）</h4>`+cs.slice(0,30).map(ci=>{const [ids,cd,ct]=DB.combos[ci];return `<div class="card" style="margin:8px 0;padding:12px"><div class="chips" style="margin-bottom:6px">${ids.map(x=>x===k?`<span class="chip"><b>${esc(F(x)?F(x)[0]:x)}</b></span>`:`<a class="chip" href="#/${catOf(x)}/${encodeURIComponent(x)}">${esc(F(x)?F(x)[0]:x)}</a>`).join('')}</div><ul class="eff">${(cd.length?cd:ct?ct.split('、'):[]).map(x=>`<li>${esc(x)}</li>`).join('')||'<li class="mut">遊戲資料沒有寫這組的效果</li>'}</ul></div>`}).join('')+(cs.length>30?`<p class="mut">還有 ${cs.length-30} 組沒列出</p>`:'');
+ h+='<h4>取得途徑</h4>';let any=0;
+ if(src.length){any=1;h+=src.map(l=>`<p style="margin:4px 0">${esc(l.replace(/^來源：/,''))}</p>`).join('')}
+ if(sh){any=1;h+=`<p style="margin:4px 0">影子裝備的拿法、精煉和套裝整理在 <a href="#/guide">影子與附魔說明</a>。</p>`}
+ if(shops.length){any=1;h+=`<p style="margin:4px 0">商店：${shops.map(esc).join('、')}</p>`}
+ if(dr.length){any=1;h+=`<ul class="eff">${dr.map(([id,r])=>{const m=DB.mobs[id];const mp=MOBMAP[id]||[];return `<li>${mLink(id)}${m?` Lv${m.lv}${btag(m.b)}`:''} · 掉落率 ${pct(r)}${mp.length?'':' <span class="mut">（沒有出沒地圖，可能是副本或召喚）</span>'}</li>`}).join('')}</ul>${dr.length>=25?'<p class="mut" style="font-size:13px">只列掉落率最高的 25 隻</p>':''}`}
+ if(!any)h+='<p class="mut">沒有怪物掉落或商店販售，可能來自轉蛋、箱子、任務、製作或副本獎勵。</p>';
+ return h}
+const SLOTSEL=(ks)=>`<select data-k="f" aria-label="部位"><option value="">全部部位</option>${ks.map(s=>`<option value="${s}">${SLOT[s]}</option>`).join('')}</select>`;
+function vItems(){return dbView('items',{title:'道具',ph:'搜尋道具名稱、編號或說明',filters:`<select data-k="f" aria-label="種類"><option value="">全部道具</option><option value="use">消耗品</option><option value="ammo">箭矢與彈藥</option><option value="etc">材料／其他</option><option value="egg">寵物蛋</option></select>`,
+ rows:s=>itemRows(it=>it[1]!=='eq'&&it[1]!=='card'&&(!s.f||ICAT[s.f].includes(it[1])),it=>TYP[it[1]]||'')})}
+function vEquip(){return dbView('equip',{title:'裝備',ph:'搜尋裝備名稱、編號、職業或效果',filters:SLOTSEL(['weapon','shield','head','armor','garment','shoes','acc']),
+ rows:s=>itemRows(it=>it[1]==='eq'&&!SHS.has(it[2])&&(!s.f||it[2]===s.f),it=>SLOT[it[2]]+(it[12]?'・'+(WC[it[12]]||''):''))})}
+function vCards(){return dbView('cards',{title:'卡片',ph:'搜尋卡片名稱或效果，例如：波利、HP',filters:`<select data-k="f" aria-label="插在"><option value="">全部卡片</option>${['weapon','shield','armor','garment','shoes','head','acc'].map(s=>`<option value="${s}">插在${SLOT[s]}</option>`).join('')}</select>`,
+ rows:s=>itemRows(it=>it[1]==='card'&&(!s.f||it[2]===s.f),it=>'插在'+(SLOT[it[2]]||''))})}
+function vShadow(){return dbView('shadow',{title:'影子裝備',intro:'影子裝備穿在 6 個影子欄位，不能插卡、不能附魔，最高精煉 +10。拿法、精煉和全部套裝看 <a href="#/guide">影子與附魔說明</a>。',ph:'搜尋影子裝備名稱或效果',filters:SLOTSEL(['sw','ss','sa','sf','se','sn']),
+ rows:s=>itemRows(it=>it[1]==='eq'&&SHS.has(it[2])&&(!s.f||it[2]===s.f),it=>SLOT[it[2]])})}
+
+/* ===== 怪物 ===== */
+function mobDetail(id){const m=DB.mobs[id];if(!m)return'<p class="empty">找不到這隻怪物</p>';
+ let h=`<p class="crumb">怪物 / #${esc(id)}</p><h3>${esc(m.n)}${btag(m.b)}</h3>
+ <p class="meta">Lv ${m.lv} · ${esc(m.race)} · ${esc(m.size)}型 · ${esc(m.ele)} 屬性 · ${esc(m.beh)}</p>
+ <p class="meta">HP ${m.hp.toLocaleString()} · ATK ${m.atk.toLocaleString()} · MATK ${m.matk.toLocaleString()} · DEF ${m.def} · MDEF ${m.mdef}</p>
+ <p class="meta">命中 ${m.hit} · 迴避 ${m.flee} · 攻擊距離 ${m.rng} 格</p>
+ <p class="meta">Base EXP ${m.exp.toLocaleString()} · Job EXP ${m.jexp.toLocaleString()}</p>`;
+ const mp=MOBMAP[id]||[];
+ h+=`<h4>出沒地圖</h4>`+(mp.length?`<div class="chips">${mp.map(([mk,c])=>`<a class="chip" href="#/maps/${encodeURIComponent(mk)}">${esc(DB.maps[mk].n)}<small>${c}</small></a>`).join('')}</div><p class="mut" style="font-size:13px">數字是遭遇權重，越大越常遇到。</p>`:'<p class="mut">沒有一般出沒地圖（副本、召喚或活動怪物）。</p>');
+ h+=`<h4>掉落</h4>`+(m.dr.length?`<ul class="eff">${m.dr.slice().sort((a,b)=>b[1]-a[1]).map(([k,r])=>`<li>${iLink(k)} · ${pct(r)}</li>`).join('')}</ul>`:'<p class="mut">沒有掉落</p>');
+ if(m.sk.length)h+=`<h4>怪物技能</h4><ul class="eff">${m.sk.map(([n,l,r])=>`<li>${esc(n)} Lv${l} · ${pct(r)}</li>`).join('')}</ul>`;
+ return h}
+function vMobs(){return dbView('mobs',{title:'怪物',ph:'搜尋怪物名稱、編號、種族或屬性',filters:`<select data-k="f" aria-label="類型"><option value="">全部怪物</option><option value="0">一般怪物</option><option value="1">BOSS</option><option value="2">MVP</option></select><select data-k="g" aria-label="出沒"><option value="">全部</option><option value="1">有出沒地圖的</option></select>`,
+ rows:s=>Object.keys(DB.mobs).filter(id=>(s.f===''||String(DB.mobs[id].b)===s.f)&&(!s.g||MOBMAP[id])).sort((a,b)=>DB.mobs[a].lv-DB.mobs[b].lv||a-b).map(id=>{const m=DB.mobs[id];return{id,h:`${esc(m.n)}${btag(m.b)}`,s:'Lv'+m.lv,t:(m.n+' #'+id+' '+m.race+' '+m.ele).toLowerCase()}})})}
+
+/* ===== 地圖 ===== */
+function mapDetail(mk){const m=DB.maps[mk];if(!m)return'<p class="empty">找不到這張地圖</p>';
+ const L=m.m.slice().sort((a,b)=>b[1]-a[1]);const tot=L.reduce((s,x)=>s+x[1],0)||1;
+ return `<p class="crumb">地圖 / ${esc(m.c)}</p><h3>${esc(m.n)}</h3><p class="meta">區域：${esc(m.r)}</p>
+ <h4>出沒怪物</h4><div class="scroll"><table><thead><tr><th>怪物</th><th>Lv</th><th>遭遇機率</th></tr></thead><tbody>${L.map(([id,c])=>{const mo=DB.mobs[id];return `<tr><td>${mLink(id)}${mo?btag(mo.b):''}</td><td>${mo?mo.lv:''}</td><td>${(c*100/tot).toFixed(1)}%</td></tr>`}).join('')}</tbody></table></div>`}
+function vMaps(){const regions=[...new Set(Object.values(DB.maps).map(m=>m.r))];
+ return dbView('maps',{title:'地圖',ph:'搜尋地圖名稱或代碼',filters:`<select data-k="f" aria-label="區域"><option value="">全部區域</option>${regions.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('')}</select>`,
+ rows:s=>Object.keys(DB.maps).filter(k=>!s.f||DB.maps[k].r===s.f).map(k=>{const m=DB.maps[k];const lv=m.m.map(([id])=>DB.mobs[id]?DB.mobs[id].lv:0).filter(Boolean);return{id:k,h:esc(m.n),s:lv.length?`Lv${Math.min(...lv)}～${Math.max(...lv)}`:'',t:(m.n+' '+m.c+' '+m.r).toLowerCase()}})})}
+
+/* ===== 首頁 ===== */
+function vHome(){const c=f=>Object.values(DB.items).filter(f).length;
+ app.innerHTML=`<section class="hero"><h1>放置小黑窗 小百科</h1><p>想查掉落、出沒地圖、裝備效果、影子裝備怎麼拿？在下面搜尋，或從分類找。每一筆資料都能直接複製網址分享。</p>
+ <div class="tools"><input type="search" id="gq" placeholder="輸入道具、裝備、卡片、怪物或地圖名稱" aria-label="全站搜尋"></div></section>
+ <div id="gres" class="res"></div>
+ <div class="tiles">
+  <a class="tile" href="#/items"><b>道具</b><span>${c(it=>it[1]!=='eq'&&it[1]!=='card')} 筆</span></a>
+  <a class="tile" href="#/equip"><b>裝備</b><span>${c(it=>it[1]==='eq'&&!SHS.has(it[2]))} 筆</span></a>
+  <a class="tile" href="#/cards"><b>卡片</b><span>${c(it=>it[1]==='card')} 筆</span></a>
+  <a class="tile" href="#/shadow"><b>影子裝備</b><span>${c(it=>it[1]==='eq'&&SHS.has(it[2]))} 筆</span></a>
+  <a class="tile" href="#/mobs"><b>怪物</b><span>${Object.keys(DB.mobs).length} 隻</span></a>
+  <a class="tile" href="#/maps"><b>地圖</b><span>${Object.keys(DB.maps).length} 張</span></a>
+  <a class="tile" href="#/guide"><b>影子與附魔說明</b><span>取得方式、精煉、套裝、附魔、打洞</span></a>
+ </div>`;
+ const run=()=>{const q=$('gq').value.trim().toLowerCase();if(!q){$('gres').innerHTML='';return}
+  const it=Object.keys(DB.items).filter(k=>(F(k)[0]+' '+idTxt(k)).toLowerCase().includes(q)).slice(0,40);
+  const mo=Object.keys(DB.mobs).filter(id=>DB.mobs[id].n.toLowerCase().includes(q)).slice(0,20);
+  const mp=Object.keys(DB.maps).filter(k=>(DB.maps[k].n+' '+DB.maps[k].c).toLowerCase().includes(q)).slice(0,20);
+  $('gres').innerHTML=(it.length?`<h3>道具・裝備・卡片</h3><div class="chips">${it.map(k=>`<a class="chip" href="#/${catOf(k)}/${encodeURIComponent(k)}">${esc(F(k)[0])}</a>`).join('')}</div>`:'')+
+   (mo.length?`<h3>怪物</h3><div class="chips">${mo.map(id=>`<a class="chip" href="#/mobs/${id}">${esc(DB.mobs[id].n)}<small>Lv${DB.mobs[id].lv}</small></a>`).join('')}</div>`:'')+
+   (mp.length?`<h3>地圖</h3><div class="chips">${mp.map(k=>`<a class="chip" href="#/maps/${encodeURIComponent(k)}">${esc(DB.maps[k].n)}</a>`).join('')}</div>`:'')||'<p class="mut">找不到符合的資料</p>'};
+ $('gq').oninput=run;$('gq').focus()}
+
+/* ===== 影子與附魔說明 ===== */
+function vGuide(){
+ const SL={sw:'手套',ss:'神盾',sa:'鎧甲',sf:'戰靴',se:'耳環',sn:'墜飾'},TN=['普通','稀有','罕見','傳說'],P=40;
+ const nItems=Object.keys(SH.items).length,nSets=SH.sets.length;
+ app.innerHTML=`<h1>影子裝備與附魔說明</h1>
+ <p>影子裝備穿在另外 6 個影子欄位（手套、神盾、鎧甲、戰靴、耳環、墜飾），不佔一般裝備、不能插卡，最高精煉 +10。湊齊同一套會觸發套裝效果，套裝越完整、精煉越高越強。附魔則是打 Lv100 以上的怪撿附魔石，再到各附魔師鑲進裝備；影子裝備本身不能附魔。</p>
+ <nav class="subnav"><a href="#/guide/get">取得方式</a><a href="#/guide/refine">精煉</a><a href="#/guide/sets">套裝一覽</a><a href="#/guide/enchant">附魔</a><a href="#/guide/socket">打洞</a></nav>
+ <section id="g-get"><h2>四條路拿影子裝備</h2><p class="mut">全部 ${nItems} 件影子裝備：一般影子 648 件、四轉影子 30 件（影子威力手套這類）。</p>
+ <div class="grid">
+  <div class="card"><h3>轉蛋・影子裝備</h3><div class="big">0.25%</div><p>每期 14 天輪替 <b>8 件</b>一般影子裝備，每件每抽 0.25%。抽 1 次 20 枚商城幣、11 次 200 枚，獎勵直接進倉庫，沒有保底。</p><p class="mut">商城幣：轉生地圖每隻 MVP 20% 掉 1 枚；無限塔、道館寶箱也會開到。</p></div>
+  <div class="card"><h3>四轉裝備兌換員</h3><div class="big">100 張</div><p>648 件一般影子裝備都能用 <b>四轉裝備兌換券 100 張</b>指定換一件。</p><p class="mut">兌換券：Lv175 以上魔物 1%、BOSS 5%、MVP 必掉。四轉影子 30 件不能用兌換券換。</p></div>
+  <div class="card"><h3>轉蛋・四轉裝備</h3><div class="big">0.2%</div><p>四轉影子裝備 30 件只在四轉裝備池，每期 14 天從四轉裝備裡輪替 <b>6 件</b>，每件 0.2%。</p></div>
+  <div class="card"><h3>副本 BOSS 掉落</h3><div class="big">5～60%</div><p>在副本打倒該層要打的 BOSS 時，有機會掉一件隨機影子裝備。</p>
+   <div class="scroll"><table><thead><tr><th></th><th>初級</th><th>中級</th><th>高級</th></tr></thead><tbody><tr><td>MVP／最後一層 BOSS</td><td>25%</td><td>40%</td><td>60%</td></tr><tr><td>其他層 BOSS</td><td>5%</td><td>10%</td><td>15%</td></tr></tbody></table></div>
+   <p class="mut" style="font-size:13px">只限副本，無限塔、道館不掉。交易會的 AI 攤位偶爾也會擺，但非常少見。</p></div>
+ </div>
+ <details class="card" style="margin-top:14px"><summary><b>有 BOSS 層的副本清單</b>（點開）</summary><div class="mut" style="margin-top:8px">${SH.dun.map(x=>`<p style="margin:4px 0"><b>${esc(x.n)}</b>（Lv${x.lv}，${x.fl} 層）：${x.boss.map(esc).join('、')}</p>`).join('')}</div></details></section>
+ <section id="g-refine"><h2>精煉：+5 起失敗會碎</h2><p>在「工匠 → 精煉師」精煉。影子手套（影子武器）用 <b>影子神秘金屬</b>，其他 5 個部位用 <b>鍺金石</b>，每次 1 萬 Z。兩種礦石都從無限塔、道館的寶箱開。+1～+4 一定成功，<span class="warn">+5 起失敗裝備直接消失</span>，沒有保護。</p>
+ <div class="bars">${SH.rf.map(([n,r])=>`<div class="bar"><span>+${n}</span><i class="${n>=5?'r':''}" style="width:${r}%"></i><span>${r}%</span></div>`).join('')}</div></section>
+ <section id="g-sets"><h2>影子套裝一覽（${nSets} 組）</h2><p class="mut">同時穿上同一組的全部裝備才生效。黃色是要看精煉值或條件的加成；「影子武器精煉值」指影子手套的精煉值，以此類推。單件效果到 <a href="#/shadow">影子裝備</a> 查。</p>
+ <div class="tools"><input id="sq" type="search" placeholder="搜尋裝備名稱或效果，例如：騎士、MATK" aria-label="搜尋套裝">
+ ${[0,6,4,3,2].map(n=>`<button type="button" data-n="${n}" aria-pressed="${n?'false':'true'}">${n?n+' 件':'全部'}</button>`).join('')}</div>
+ <div class="mut" id="sc"></div><div class="cards" id="sl"></div><button type="button" class="more" id="sm">顯示更多</button></section>
+ <section id="g-enchant"><h2>附魔：打怪撿石頭，再找附魔師鑲</h2>
+ <div class="grid">
+  <div class="card"><h3>附魔石怎麼拿</h3><p>Lv100 以上的怪都可能掉（機率和卡片一樣），撿到時隨機變成一顆：</p><p><span class="tier t0">普通</span> 60%　<span class="tier t1">稀有</span> 28%　<span class="tier t2">罕見</span> 10%　<span class="tier t3">傳說</span> 2%</p><p class="mut">轉蛋不出附魔石，只能掛機打。可以存倉庫給其他角色，要附魔時放在背包。</p></div>
+  <div class="card"><h3>娛樂場兌換</h3><p>不要的附魔石：<b>1000 遊樂幣</b>換成同等級的指定附魔石。</p><p><b>附魔保護卷</b>：1000 遊樂幣一張。附魔前可選用，失敗時裝備不會壞、原本的附魔不會洗掉，但不能保護精煉值。</p><p><b>木天蓼果實</b>：瑪朗島 Mayomayo 清除附魔用。</p></div>
+  <div class="card"><h3>要注意</h3><p>每個附魔師能附的裝備、洞位、石頭種類照官方。有幾個附魔師<span class="warn">第一次附魔會清空精煉和卡片</span>，失敗還可能讓裝備消失，下面各附魔師有寫。</p><p>影子裝備不能附魔、不能插卡。</p></div>
+ </div>
+ <h3>各附魔師</h3>${SH.npc.map(n=>`<details class="npc card"><summary>${esc(n.n)} <span class="mut" style="font-weight:400;font-size:14px">${esc(n.t)}</span></summary><p>${esc(n.note)}</p>${n.it.length?`<p class="mut" style="font-size:14px">可附魔的裝備（${n.it.length} 件）：${n.it.map(esc).join('、')}</p>`:''}</details>`).join('')}
+ <h3>附魔石一覽（${SH.stones.length} 種）</h3>
+ <div class="tools"><input id="eq" type="search" placeholder="搜尋效果或附魔師，例如：STR、Mayomayo" aria-label="搜尋附魔石"><select id="et" aria-label="等級"><option value="">全部等級</option>${TN.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select></div>
+ <div class="scroll"><table><thead><tr><th>附魔石</th><th>等級</th><th>效果</th><th>可以在哪裡鑲</th></tr></thead><tbody id="eb"></tbody></table></div></section>
+ <section id="g-socket"><h2>打洞（加卡片洞）</h2><p>「附魔」分頁的打洞照官方 Seiyablem／Leablem：替指定裝備多加一個卡片洞，要 Zeny 加材料。<span class="warn">失敗裝備消失</span>，可用附魔保護卷保住。</p>
+ <div class="scroll"><table><thead><tr><th>原裝備</th><th>打洞後</th><th>成功率</th><th>Zeny</th><th>材料</th></tr></thead><tbody>${SH.sock.map(s=>`<tr><td>${esc(s.a)}</td><td>${esc(s.b)}</td><td>${Math.round(s.r*100)}%</td><td>${s.z.toLocaleString()}</td><td>${esc(s.m)}</td></tr>`).join('')}</tbody></table></div></section>`;
+ let sN=0,sLim=P;
+ const nm=k=>SH.items[k]?SH.items[k].n:(F(k)?F(k)[0]:k);
+ const setTxt=s=>(s.i.map(nm).join(' ')+' '+s.e.join(' ')+' '+s.c.join(' ')).toLowerCase();
+ const drawSets=()=>{const q=$('sq').value.trim().toLowerCase();const L=SH.sets.filter(s=>(!sN||s.i.length===sN)&&(!q||setTxt(s).includes(q)));
+  $('sc').textContent=`符合 ${L.length} 組`;
+  $('sl').innerHTML=L.slice(0,sLim).map(s=>`<div class="card"><div class="chips" style="margin-bottom:8px">${s.i.map(k=>`<a class="chip" href="#/${catOf(k)}/${encodeURIComponent(k)}">${esc(nm(k))}<small>${SH.items[k]?SL[SH.items[k].s]:''}</small></a>`).join('')}</div><ul class="eff">${s.e.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${s.c.length?`<ul class="eff cond">${s.c.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${!s.e.length&&!s.c.length?'<p class="mut">遊戲資料沒有寫這組的效果</p>':''}</div>`).join('');
+  $('sm').hidden=L.length<=sLim};
+ for(const b of app.querySelectorAll('#g-sets .tools button'))b.onclick=()=>{sN=+b.dataset.n;sLim=P;for(const x of app.querySelectorAll('#g-sets .tools button'))x.setAttribute('aria-pressed',x===b);drawSets()};
+ $('sq').oninput=()=>{sLim=P;drawSets()};$('sm').onclick=()=>{sLim+=P*2;drawSets()};
+ const drawStones=()=>{const q=$('eq').value.trim().toLowerCase(),t=$('et').value;
+  $('eb').innerHTML=SH.stones.filter(s=>(t===''||String(s.t)===t)&&(!q||(s.n+' '+s.e+' '+s.w).toLowerCase().includes(q))).map(s=>`<tr><td>${esc(s.n)}</td><td><span class="tier t${s.t}">${TN[s.t]}</span></td><td>${esc(s.e)}</td><td>${s.nd?'只能用 Booster 硬幣在 Booster 附魔師直接附上':esc(s.w||'—')}</td></tr>`).join('')};
+ $('eq').oninput=drawStones;$('et').onchange=drawStones;drawSets();drawStones()}
+
+/* ===== 路由 ===== */
+const VIEWS={items:[vItems,itemDetail],equip:[vEquip,itemDetail],cards:[vCards,itemDetail],shadow:[vShadow,itemDetail],mobs:[vMobs,mobDetail],maps:[vMaps,mapDetail]};
+let curView='',redraw=null;
+function route(){const parts=location.hash.replace(/^#\/?/,'').split('/');const v=parts[0]||'',id=decodeURIComponent(parts[1]||'');
+ for(const a of $('nav').querySelectorAll('a'))a.setAttribute('aria-current',a.getAttribute('href')==='#/'+v?'page':'false');
+ if(v==='guide'){if(!SH){app.innerHTML='<p class="empty">說明資料載入中…</p>';curView='';loadSH().then(route);return}if(curView!=='guide'){curView='guide';vGuide()}if(id){const el=$('g-'+id);if(el)el.scrollIntoView({block:'start'})}else scrollTo(0,0);return}
+ const V=VIEWS[v];
+ if(!V){curView='';vHome();scrollTo(0,0);return}
+ if(curView!==v){curView=v;redraw=V[0]();scrollTo(0,0)}else redraw();
+ const tag={items:'道具',equip:'裝備',cards:'卡片',shadow:'影子裝備',mobs:'怪物',maps:'地圖'}[v];
+ if(id){showDetail(V[1](id));const t=v==='mobs'?(DB.mobs[id]||{}).n:v==='maps'?(DB.maps[id]||{}).n:(F(id)||[])[0];document.title=(t?t+'｜':'')+'小百科｜放置小黑窗'}
+ else{showDetail(`<h3>從清單選一筆資料</h3><p class="mut">可以看詳細數值和相關資料，點名字可以在道具、怪物、地圖之間跳轉。</p>`);document.title=tag+'｜小百科｜放置小黑窗'}}
+let shP=null;const loadSH=()=>shP||(shP=fetch('shadow.json').then(r=>r.json()).then(d=>{SH=d}));
+fetch('db.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d;
+ for(const mk in DB.maps)for(const [id,c] of DB.maps[mk].m)(MOBMAP[id]=MOBMAP[id]||[]).push([mk,c]);
+ DB.combos.forEach(([ids],i)=>{for(const k of ids)(comboOf[k]=comboOf[k]||[]).push(i)});
+ addEventListener('hashchange',route);route()}).catch(()=>{app.innerHTML='<p class="empty">資料載入失敗，請重新整理</p>'});
+})();
+</script>
+</body>
+</html>
