@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612192254";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612201032";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -990,8 +990,8 @@ function instSetFloor(){const I=ROOT.inst,M=MAPS[INSTMAP];if(!I){M.mons=[];INST.
   else{const id=I.stages[I.fl-1];INST.bq=[id];M.mons=[instMon({...MON[id],count:1},I.dv)];I.need=1;M.n=`道館 第 ${I.fl} 關（${IDIFF[I.dv].n}）`}}
 function instLoad(){const I=ROOT.inst;if(!I)return;if(!I.mem||!I.mem.some(j=>ROOT.chars[j])){ROOT.inst=null;return}
   for(const j of I.mem)if(ROOT.chars[j])ROOT.chars[j].cfg.map=INSTMAP;
-  if(I.st==='run'||I.st==='resume'){if(I.k==='tower')I.fl=Math.max(1,Math.min(I.fl,(I.cp||0)+1));I.st='resume'}
-  instSetFloor();if(I.k==='dun')setTimeout(dunPop,800)}
+  if(I.st==='run'||I.st==='resume'){if(I.k==='tower')I.fl=Math.max(1,Math.min(I.fl,(I.cp||0)+1));I.st=I.batch?'run':'resume'}
+  instSetFloor();if(I.k==='dun'&&!I.batch)setTimeout(dunPop,800)}
 function instWake(){const I=ROOT.inst;if(!I)return;for(const j of I.mem)if(ROOT.chars[j])withChar(j,()=>{if(!S.auto)S.auto=true;sitting=false;if(mode!=='dead'){target=null;mode='search'}schedule(step,600+Math.random()*600)})}
 function instMembers(){return partyOn()&&inParty(CUR)?P().members.filter(j=>ROOT.chars[j]):[CUR]}
 /* 無限塔跳層：以全隊最高紀錄為準（依難度分開記），花錢從 50F／75F／100F 開始；跳過的樓層照樣擲掉落（放進倉庫），不給經驗 */
@@ -1025,9 +1025,10 @@ function instKill(t){const I=ROOT.inst;if(!I||I.st!=='run'||!t.inst)return;if(I.
   if(INST.bq.length){const i=INST.bq.indexOf(t.id);if(i<0)return;INST.bq.splice(i,1);if(INST.boss&&INST.boss.id===t.id)INST.boss=null;I.kill++}else I.kill++;
   if(I.kill>=I.need)instClear()}
 function instClear(){const I=ROOT.inst;const f=I.fl;
-  if(I.k==='dun'){if(f>=DUN[I.id].st.length)return instEnd(true);I.st='ask';log('lvl',`🏰 ${DUN[I.id].n}：「${dunSt(I).n}」完成！`);save();dunPop();return}
+  if(I.k==='dun'){if(f>=DUN[I.id].st.length)return instEnd(true);I.st='ask';log('lvl',`🏰 ${DUN[I.id].n}：「${dunSt(I).n}」完成！`);save();if(I.batch){instAnswer('go');return}dunPop();return}
   if(I.k==='tower'){etRec(I,f);if(f%5===0)I.cp=f;
     if(f>=102)return instEnd(true,3);
+    if((f===50||f===75)&&I.batch){if(f>=((ROOT.ibatch||{}).tstop||102))return instEnd(true,f===50?1:2);I.fl++;instSetFloor();log('sys',`🗼 打完 ${f}F（批量攻略：繼續往上），前往 ${I.fl}F。`);return}
     if(f===50||f===75){I.st='ask';log('lvl',`🗼 打完 ${f}F！可以現在離開領 ${f===50?1:2} 個寶箱，或繼續往上（繼續後死光就什麼都沒有）。`);toast(`打完無限塔 ${f}F，請選擇離開或繼續`);save();return}
     I.fl++;instSetFloor();log('sys',`🗼 打完 ${f}F，前往 ${I.fl}F${I.fl%5===0?'（MVP 樓層）':''}。`);if(f%5===0)save();return}
   if(f>=10)return instEnd(true);
@@ -1037,6 +1038,7 @@ function instAnswer(a){const I=ROOT.inst;if(!I)return;
   if(a==='leave'&&I.k==='tower'&&I.st==='ask')return instEnd(true,I.fl>=75?2:1);
   instEnd(false,0,'放棄')}
 function instEnd(ok,nbox,why){const I=ROOT.inst;if(!I)return;const tier=I.dv,bk='ibox'+tier;
+  if(I.batch&&ROOT.ibatch){const gb=ok&&I.k==='tower'&&I.fl>=102?[3,7,15][tier]||3:0;(ROOT.ibRes=ROOT.ibRes||[]).push({n:instNm(I),dv:I.dv,ok:!!ok,why:ok?'':(why||'失敗'),fl:I.k==='tower'?I.fl:0,box:ok&&I.k==='tower'?(nbox||0):0,gb,t:Math.round(((ROOT.chars[I.lead]||{}).clock-(I.bclk||0))/1000)||0});ROOT.ibatch.pend=true}
   if(ok&&I.k==='dun'){log('lvl',`🏆 副本「${DUN[I.id].n}」（${IDIFF[I.dv].n}）通關！`);toast(`${DUN[I.id].n} 通關！`);relicGive(I);const RW=DUN[I.id].rew;if(RW){ROOT.stor=ROOT.stor||{};const n=I.mem.filter(j=>ROOT.chars[j]).length;ROOT.stor.i1000405=(ROOT.stor.i1000405||0)+RW.n*n;let kk=0;if(RW.key)for(let j=0;j<n;j++)if(Math.random()*100<RW.key)kk++;if(kk)ROOT.stor.i1000471=(ROOT.stor.i1000471||0)+kk;log('lvl',`🎁 通關獎勵：紫水晶碎片 ×${RW.n*n}${kk?`、別墅地下鑰匙 ×${kk}`:''}（已放進倉庫）。`)}}
   else if(ok){ROOT.stor=ROOT.stor||{};if(I.k==='tower'){ROOT.stor[bk]=(ROOT.stor[bk]||0)+nbox;const gb=I.fl>=102?[3,7,15][tier]||3:0;if(gb)ROOT.stor.gbox=(ROOT.stor.gbox||0)+gb;log('lvl',`🎁 無限塔結束（到 ${I.fl}F），隊長 ${ROOT.chars[I.lead]?ROOT.chars[I.lead].name:''} 得到 ${BASE[bk].n} ×${nbox}${gb?`、公會寶箱 ×${gb}`:''}（已放進倉庫）。`);toast(`無限塔獎勵：${BASE[bk].n} ×${nbox}${gb?`＋公會寶箱 ×${gb}`:''}`)}
     else{const n=I.mem.filter(j=>ROOT.chars[j]).length;ROOT.stor[bk]=(ROOT.stor[bk]||0)+n;log('lvl',`🎁 道館 10 關全破！全隊每人一個 ${BASE[bk].n}，共 ${n} 個（已放進倉庫）。`);toast('道館全破！')}}
@@ -1045,10 +1047,11 @@ function instEnd(ok,nbox,why){const I=ROOT.inst;if(!I)return;const tier=I.dv,bk=
   ROOT.inst=null;INST.boss=null;INST.bq=[];MAPS[INSTMAP].mons=[];MAPS[INSTMAP].n='副本';
   for(const j of I.mem){const o=ROOT.chars[j];if(!o)continue;o.cfg.map=I.back[j]!=null&&I.back[j]<INSTMAP?I.back[j]:mapIdx('prt_fild08');withChar(j,()=>{target=null;sitting=false;if(S.hp>0){mode='search'}else mode='dead';if(S.auto)schedule(step,1500)})}
   dirty=true;save()}
-function instPause(){const I=ROOT.inst;if(I&&I.st==='run'){I.st='resume';if(I.k==='dun')I.fl=I.fl;log('sys','離線期間副本暫停（副本不算離線），回來後按「繼續」接著打。');if(I.k==='dun'){instSetFloor();setTimeout(dunPop,500)}}}
+function instPause(){const I=ROOT.inst;if(I&&I.batch)return;if(I&&I.st==='run'){I.st='resume';if(I.k==='dun')I.fl=I.fl;log('sys','離線期間副本暫停（副本不算離線），回來後按「繼續」接著打。');if(I.k==='dun'){instSetFloor();setTimeout(dunPop,500)}}}
 function instTick(){const I=ROOT.inst;if(!I||I.st!=='run')return;const al=I.mem.filter(j=>ROOT.chars[j]&&ROOT.chars[j].hp>0);if(!al.length)instEnd(false,0,'失敗：全隊陣亡')}
 setInterval(()=>{try{instTick()}catch(e){}},1000);
 function instGate(){const I=ROOT.inst;if(!I||!I.mem.includes(CUR)){C().map=mapIdx('prt_fild08');return false}
+  if(I.batch&&I.bclk!=null&&ROOT.chars[I.lead]&&ROOT.chars[I.lead].clock-I.bclk>ibLimit(I)){instEnd(false,0,'失敗：超過時間還沒打完');schedule(step,800);return true}
   if(mode==='dead'&&!S.revived){instTick();if(!ROOT.inst)return true;setState('死亡（等隊友復活）');schedule(step,2000);return true}
   if(I.st!=='run'){sitting=true;setState(I.st==='ask'?'等你選擇':'副本暫停中');schedule(step,2000);return true}
   return false}
@@ -1084,6 +1087,53 @@ function instBannerIn(){const I=ROOT.inst;if(!I)return'';const nm=instNm(I),al=I
   else if(I.st==='resume')btn=`<button type="button" class="pri" data-a="instans" data-k="go">${I.k==='tower'?`從 ${I.fl}F 繼續`:`繼續第 ${I.fl} 關`}</button><button type="button" data-a="instquit">${armed==='iq'?'<span class="bad">再按一次：放棄（沒有獎勵）</span>':'放棄'}</button>`;
   else btn=`<button type="button" data-a="instquit">${armed==='iq'?'<span class="bad">再按一次：放棄（沒有獎勵）</span>':'放棄副本'}</button>`;
   return `<section class="card" style="border:2px solid #d8b45a;margin-bottom:10px"><h3><span>${I.k==='tower'?'🗼':I.k==='dun'?'🏰':'🥋'} ${nm}（${IDIFF[I.dv].n}）${I.st==='run'?'進行中':I.st==='ask'?'— 請選擇':'— 暫停中'}</span></h3><div class="cb"><div>${st}・存活 ${al}/${I.mem.length} 人${INST.boss&&!INST.boss.dead?`・${esc(INST.boss.n)} HP ${fmt(Math.max(0,Math.floor(INST.boss.cur)))} / ${fmt(INST.boss.hp)}`:''}</div><div class="row" style="margin-top:6px">${btn}</div></div></section>`}
+/* v499：副本批量攻略：勾選今天還能進的副本，依序自動打（線上、離線都會跑；離線時用快轉實際模擬），打完再回原本地圖掛機 */
+const ibLimit=I=>(I.k==='tower'?4:1.5)*3600000;
+const ibKeys=()=>['tower',...Object.entries(DUN).sort((a,b)=>a[1].lv-b[1].lv).map(([id])=>'dun:'+id)];
+const ibName=k=>k==='tower'?'無限塔':(DUN[k.slice(4)]||{}).n||k;
+function ibWhy(k,mem,day){const L=[];
+  if(k==='tower'){const cd=mem.filter(j=>ROOT.chars[j].etDay===day);if(cd.length)L.push('今天已進：'+cd.map(j=>ROOT.chars[j].name).join('、'));return L}
+  const id=k.slice(4),D0=DUN[id];if(!D0)return['沒有這個副本'];
+  const lo=mem.filter(j=>ROOT.chars[j].lv<D0.lv);if(lo.length)L.push(`等級不到 ${D0.lv}：`+lo.map(j=>ROOT.chars[j].name).join('、'));
+  if(D0.max){const hi=mem.filter(j=>ROOT.chars[j].lv>D0.max);if(hi.length)L.push(`等級超過 ${D0.max}`)}
+  if(D0.days&&!D0.days.includes(new Date(Date.now()+8*3600e3).getUTCDay()))L.push('只在週六、週日開放');
+  const cd=mem.filter(j=>(ROOT.chars[j].dunDay||{})[id]===day);if(cd.length)L.push('今天已進：'+cd.map(j=>ROOT.chars[j].name).join('、'));
+  if(D0.key&&qHave(D0.key)<mem.length)L.push(`每人需要 1 把${ITEMS[D0.key].n}`);return L}
+function batchStart(){if(ROOT.inst){toast('已經在副本裡了，先打完或放棄');return}if(ROOT.ibatch){toast('批量攻略已經在進行中');return}
+  const mem=instMembers(),day=todayTW(),sel=ui.ibSel||{};const q=ibKeys().filter(k=>sel[k]&&!ibWhy(k,mem,day).length);
+  if(!q.length){toast('沒有勾選可以進入的副本');return}
+  const busy=mem.filter(j=>ROOT.chars[j].vend&&ROOT.chars[j].vend.on);if(busy.length){toast(`${busy.map(j=>ROOT.chars[j].name).join('、')} 正在擺攤，先收攤`);return}
+  ROOT.ibatch={q,lead:CUR,mem:mem.slice(),dv:ui.ibdv||0,tstop:ui.ibts||102,n:q.length,pend:false,t0:Date.now()};ROOT.ibRes=[];
+  for(const j of mem)ROOT.chars[j].auto=true;
+  log('lvl',`📋 開始批量攻略（${IDIFF[ROOT.ibatch.dv].n}）：${q.map(ibName).join('、')}。可以直接離線，回來會顯示結果。`);toast(`批量攻略開始：${q.length} 個副本`);batchNext();save()}
+function batchNext(){const B=ROOT.ibatch;if(!B||ROOT.inst)return;
+  while(B.q.length){const k=B.q.shift(),mem=B.mem.filter(j=>ROOT.chars[j]);if(!mem.length)break;
+    for(const j of mem)withChar(j,()=>{const d=D();S.hp=d.maxHp;S.sp=d.maxSp;S.revived=false;S.auto=true;sitting=false;target=null;mode='search'});/* 每個副本之間回城整理、補滿 HP／SP */
+    const why=ibWhy(k,mem,todayTW());if(why.length){(ROOT.ibRes=ROOT.ibRes||[]).push({n:ibName(k),dv:B.dv,ok:false,why:'沒進去：'+why.join('；'),skip:1});continue}
+    let msg='';const tt=toast;toast=m=>{msg=m};
+    try{withChar(B.lead,()=>{if(k==='tower')instStart('tower',B.dv);else dunStart(k.slice(4),B.dv)})}catch(e){msg=String(e&&e.message||e)}finally{toast=tt}
+    const I=ROOT.inst;if(I){I.batch=1;I.bclk=(ROOT.chars[B.lead]||{}).clock||0;document.getElementById('dunPop')?.remove();if(I.st!=='run'){I.st='run';instSetFloor()}instWake();return}
+    (ROOT.ibRes=ROOT.ibRes||[]).push({n:ibName(k),dv:B.dv,ok:false,why:'沒進去：'+(msg||'不明原因'),skip:1})}
+  const R0=ROOT.ibRes||[],okN=R0.filter(x=>x.ok).length,bx=R0.reduce((a,x)=>a+(x.box||0),0),gb=R0.reduce((a,x)=>a+(x.gb||0),0);
+  log('lvl',`📋 批量攻略結束：成功 ${okN}／${R0.length} 個${bx?`，寶箱 ×${bx}`:''}${gb?`、公會寶箱 ×${gb}`:''}。全隊回到原本的地圖繼續掛機。`);toast('批量攻略結束');ROOT.ibatch=null;dirty=true}
+function ibResHtml(L,ov){const B=ROOT.ibatch,okN=L.filter(x=>x.ok).length,bx=L.reduce((a,x)=>a+(x.box||0),0),gb=L.reduce((a,x)=>a+(x.gb||0),0);
+  return `<div style="border:2px solid #d8b45a;border-radius:8px;padding:8px 10px;margin-bottom:8px"><b>📋 副本批量攻略${B?'（進行中）':'結果'}</b>
+   ${L.length?`<div class="note">成功 <b>${okN}</b>／${L.length} 個${bx||gb?`・寶箱：${bx?`${BASE['ibox'+(L.find(x=>x.box)||{dv:0}).dv].n} ×${bx}`:''}${gb?`${bx?'、':''}公會寶箱 ×${gb}`:''}（已放進倉庫）`:''}</div>`:''}
+   ${L.map(x=>`<div>${x.ok?'<span class="good">✔</span>':'<span class="bad">✘</span>'} ${esc(x.n)}（${IDIFF[x.dv].n}）${x.ok?(x.fl?` 到 ${x.fl}F`:' 通關')+(x.box?`・寶箱 ×${x.box}`:'')+(x.gb?`・公會寶箱 ×${x.gb}`:''):`<span class="note">${esc(x.why||'')}</span>`}${x.t&&!x.skip?`<span class="note">・約 ${dur(x.t*1000)}</span>`:''}</div>`).join('')}
+   ${B?`<div class="note">${ROOT.inst&&ROOT.inst.batch?`目前：${esc(instNm(ROOT.inst))}${ROOT.inst.k==='tower'?` ${ROOT.inst.fl}F`:` 第 ${ROOT.inst.fl} 段`}・`:''}還沒打：${B.q.length?B.q.map(k=>esc(ibName(k))).join('、'):'（無）'}</div>`:''}
+   ${ov?'':'<div class="note">副本裡掉的道具、經驗照常拿；副本獎勵寶箱、遺物照常放進倉庫。</div>'}</div>`}
+function batchBox(){const B=ROOT.ibatch,mem=instMembers(),day=todayTW(),sel=ui.ibSel=ui.ibSel||{},dv=ui.ibdv||0,ts=ui.ibts||102;
+  if(B)return box('副本批量攻略',ibResHtml(ROOT.ibRes||[])+`<button type="button" data-a="ibstop">${armed==='ibstop'?'<span class="bad">再按一次：打完目前這個就停</span>':'停止批量攻略'}</button>`);
+  const rows=ibKeys().map(k=>{const w=ibWhy(k,mem,day),ok=!w.length,on=ok&&sel[k];const D0=k==='tower'?null:DUN[k.slice(4)];
+    return `<tr><td><button type="button" class="sm ${on?'on':''}" data-a="ibsel" data-k="${k}" ${ok?'':'disabled'} style="min-width:2.6em">${on?'☑':'☐'}</button></td><td><b>${esc(ibName(k))}</b><div class="note">${k==='tower'?`102 層，打到 ${ts}F 就領寶箱離開`:`Lv ${D0.lv} 以上・${D0.st.length} 段`}${w.length?`・<span class="bad">${esc(w.join('；'))}</span>`:''}</div></td></tr>`}).join('');
+  return box('副本批量攻略（可以離線）',`<div class="note">勾選今天還能進的副本，按「開始」後會一個接一個自動打（成員是目前的隊伍，難度一起選）。<b>可以直接離線</b>：離線時用快轉照實際戰鬥模擬，回來會顯示每個副本有沒有成功、拿到多少寶箱；全部打完後全隊回原本的地圖，剩下的離線時間照常掛機。<br>每個副本開始前會回城補滿 HP／SP；全隊陣亡或超過時間（無限塔 4 小時、其他 1.5 小時）就算失敗，接著打下一個。道館不限次數，不放在這裡。</div>
+   <div class="btns">${IDIFF.map((x,i)=>`<button type="button" class="sm ${dv===i?'on':''}" data-a="ibdv" data-n="${i}">${x.n}</button>`).join('')}</div>
+   <div class="btns"><span class="note">無限塔打到：</span>${[50,75,102].map(f=>`<button type="button" class="sm ${ts===f?'on':''}" data-a="ibts" data-n="${f}">${f}F（${f===50?1:f===75?2:3} 箱${f===102?'＋公會寶箱':''}）</button>`).join('')}</div>
+   <div class="tw" style="max-height:360px;overflow:auto"><table><tbody>${rows}</tbody></table></div>
+   <div class="row"><button type="button" class="sm" data-a="ibsel" data-k="*all">全選可以進的</button><button type="button" class="sm" data-a="ibsel" data-k="*none">全部取消</button></div>
+   <div class="note">成員：${mem.map(j=>esc(ROOT.chars[j].name)).join('、')}</div>
+   <button type="button" class="pri" data-a="ibgo" ${ROOT.inst?'disabled':''}>開始批量攻略（${IDIFF[dv].n}，${ibKeys().filter(k=>sel[k]&&!ibWhy(k,mem,day).length).length} 個）</button>
+   ${(ROOT.ibRes||[]).length?'<div style="margin-top:8px"></div>'+ibResHtml(ROOT.ibRes):''}`)}
 function instView(){const I=ROOT.inst,mem=instMembers(),day=todayTW();
   const who=mem.map(j=>{const o=ROOT.chars[j];return `${esc(o.name)}${o.etDay===day?'<span class="bad">（今天已進塔）</span>':''}`}).join('、');
   const dsel=k=>`<div class="btns">${IDIFF.map((x,i)=>`<button type="button" class="sm ${(ui['dv'+k]||0)===i?'on':''}" data-a="instdv" data-k="${k}" data-n="${i}">${x.n}</button>`).join('')}</div>`;
@@ -1096,7 +1146,7 @@ function instView(){const I=ROOT.inst,mem=instMembers(),day=todayTW();
     ${dsel('d')}<div style="margin:6px 0">入場費：${IDIFF.map(x=>`${x.n} ${fmt(x.fee)}z`).join('・')}　成員：${mem.map(j=>esc(ROOT.chars[j].name)).join('、')}</div><button type="button" class="pri" data-a="instgo" data-k="dojo" ${I||S.zeny<IDIFF[ui.dvd||0].fee?'disabled':''}>開始挑戰（${IDIFF[ui.dvd||0].n}，${fmt(IDIFF[ui.dvd||0].fee)}z）</button>`);
   const bx=[0,1,2].map(t=>{const k='ibox'+t,n=(S.inv[k]||0)+((ROOT.stor||{})[k]||0);return `<tr><td>${BASE[k].n}</td><td class="r">${n}</td><td class="r"><button type="button" class="sm" data-a="boxopen" data-k="${t}" ${n?'':'disabled'}>開 1 個</button> <button type="button" class="sm" data-a="boxopen" data-k="${t}" data-n="2" ${n>1?'':'disabled'}>全部打開</button></td></tr>`}).join('')+(()=>{const n=(S.inv.gbox||0)+((ROOT.stor||{}).gbox||0);return `<tr><td>${BASE.gbox.n}</td><td class="r">${n}</td><td class="r"><button type="button" class="sm" data-a="gboxopen" ${n?'':'disabled'}>開 1 個</button> <button type="button" class="sm" data-a="gboxopen" data-n="2" ${n>1?'':'disabled'}>全部打開</button></td></tr>`})();
   const boxes=box('寶箱',`<table><tbody>${bx}</tbody></table>${ui.boxRes?`<div class="good" style="margin-top:6px">${esc(ui.boxRes)}</div>`:''}<div class="note">寶箱（背包和倉庫的都算）：必定有商城幣（初級 1、中級 3、高級 5 枚），其他都是隨機：70% 開出 1 種礦石或天地樹（神之金屬、鋁、濃縮神之金屬、濃縮鋁、天地樹芽、天地樹果實，初級 1–3、中級 3–5、高級 5–10 個）；30% 附魔石；25% 額外商城幣（初級 1–4、中級 5–9、高級 10–15，越少越常見）；35% 影子精煉石（影子神秘金屬或鍺金石，初級 1–2、中級 2–4、高級 3–6 個）；8% 高密度礦石；8% Booster 硬幣。打開的東西放進倉庫。<br>公會寶箱：無限塔 102 樓打完額外給（初級 3、中級 7、高級 15 個）。內容是所有攻城戰寶箱的道具合在一起、每樣各自判定：神秘箱子 50%、枯樹枝 50%、3克拉鑽石 38.8%、鋁 36.38%、天地樹果實 25%、神之金屬 24.25%、城戰藥水箱（直接換成藥水）、天地樹芽 15%、老舊寶箱 12.5%、老舊收集冊 5%（換成隨機一般卡片）、新城武器各 0.75%、高級武器箱／寶石盒（隨機武器／飾品）各 0.2%、神級材料寶箱 0.05%（隨機一種神器材料），<b>神器材料每種 0.1%</b>。</div>`);
-  return instBanner()+dunBox()+'<div style="height:10px"></div>'+tower+'<div style="height:10px"></div>'+dojo+'<div style="height:10px"></div>'+boxes}
+  return instBanner()+batchBox()+'<div style="height:10px"></div>'+dunBox()+'<div style="height:10px"></div>'+tower+'<div style="height:10px"></div>'+dojo+'<div style="height:10px"></div>'+boxes}
 
 const ALLMON=[];MAPS.forEach((m,i)=>mapMonsX(m).forEach(x=>{let a=ALLMON.find(y=>y.id===x.id);if(!a){a={...x,maps:[]};ALLMON.push(a)}a.maps.push(i)}));
 const POP=MAPS.map(m=>{let h=0;for(const ch of m.c)h=(h*31+ch.charCodeAt(0))%9973;const t=30+h%2400;return[t,Math.max(1,Math.round(t/(7+h%6)))]});
@@ -3865,6 +3915,7 @@ function stop(why){S.stopLog=(S.stopLog||[]).concat([{t:Date.now(),why}]).slice(
 
 function step(){
   if(!S.auto){mode='idle';return}
+  if(ROOT.ibatch&&ROOT.ibatch.pend&&!ROOT.inst&&CUR===ROOT.ibatch.lead){ROOT.ibatch.pend=false;batchNext();if(ROOT.inst&&C().map===INSTMAP)return schedule(step,600)}
   if(C().map===INSTMAP&&instGate())return;
   if(S.vend.on){mode='vend';return vendStep()}
   const d=D(),c=C();
@@ -7894,6 +7945,11 @@ panel.addEventListener('click',e=>{
   case'instgo':instStart(k,k==='tower'?(ui.dvt||0):(ui.dvd||0));break;
   case'instdv':ui['dv'+k]=Number(b.dataset.n)||0;break;
   case'instans':instAnswer(k);break;
+  case'ibsel':{ui.ibSel=ui.ibSel||{};if(k==='*all'||k==='*none'){const mem=instMembers(),day=todayTW();for(const x of ibKeys())ui.ibSel[x]=k==='*all'&&!ibWhy(x,mem,day).length}else ui.ibSel[k]=!ui.ibSel[k]}break;
+  case'ibdv':ui.ibdv=Number(b.dataset.n)||0;break;
+  case'ibts':ui.ibts=Number(b.dataset.n)||102;break;
+  case'ibgo':batchStart();break;
+  case'ibstop':if(armed==='ibstop'){armed='';if(ROOT.ibatch){ROOT.ibatch.q=[];log('sys','📋 批量攻略：打完目前這個副本就停止。');if(!ROOT.inst)batchNext()}}else{armed='ibstop';keepArm=true}break;
   case'instquit':if(armed==='iq'){instEnd(false,0,'放棄')}else{armed='iq';keepArm=true}break;
   case'boxopen':instOpen(+k,b.dataset.n==='2');break;
   case'fairm':ui.fairM=k;break;
@@ -9358,7 +9414,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted&&!document.hidden)resumeAl
 const OFF_CAP=48*3600000;
 const binom=(n,p)=>{if(n<=0||p<=0)return 0;if(p>=1)return n;const m=n*p;if(m<30){const L=Math.exp(-m);let k=0,q=1;do{k++;q*=Math.random()}while(q>L);return Math.min(n,k-1)}const v=Math.sqrt(m*(1-p));let z=0;for(let i=0;i<12;i++)z+=Math.random();return Math.max(0,Math.min(n,Math.round(m+(z-6)*v)))};
 function offlineRun(gap){
-  instPause();
+  instPause();const ibr0=(ROOT.ibRes||[]).length,ib0=!!ROOT.ibatch;
   const runners=RUNNERS().filter(i=>ROOT.chars[i].auto);
   lastLive=Date.now();if(!runners.length)return;
   const g=Math.min(gap,OFF_CAP);
@@ -9430,6 +9486,7 @@ function offlineRun(gap){
           const ot=hl.filter(x=>!/等級提升/.test(x));
           return (L.length?`<div class="note" style="margin-top:4px">${L.join('<br>')}</div>`:'<div class="note">這段時間沒有升級或特別的掉落。</div>')+(ot.length?`<div class="note">${ot.slice(0,10).map(esc).join('<br>')}</div>`:'')})()}</div>
       <div style="margin-top:4px"><b>各角色明細</b></div>${rows}`}
+    if(ib0||(ROOT.ibRes||[]).length>ibr0)$('ovlB').insertAdjacentHTML('afterbegin',ibResHtml((ROOT.ibRes||[]).slice(ibr0),true));
     $('ovlOk').hidden=false;$('ovlX').hidden=false;
     log('sys',`離線收益：計算了 ${dur(g)} 的掛機。`);dirty=true;save();renderTab()};
   setTimeout(slice,30)}
