@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612202249";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612202253";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1973,8 +1973,8 @@ const SKI={
  SN_SHARPSHOOTING:{k:'atk',need:['bow'],mul:L=>2+.5*L,sp:L=>16+2*L,cast:()=>2000,fd:L=>`銳利射擊：弓 ATK ${200+50*L}%`},
  SN_WINDWALK:{k:'buff',sp:L=>44+2*L,dur:L=>130*L,eff:L=>({flee:L}),fd:L=>`風之步：FLEE +${L}、移動更快；持續 ${130*L} 秒`},
  ASC_KATAR:{k:'passive',fd:L=>`使用拳刃時爆擊傷害 +${10+2*L}%`},
- ASC_EDP:{k:'buff',need:['katar','dagger','sword'],sp:L=>60+10*L,dur:L=>20+20*L+(SLC('GC_RESEARCHNEWPOISON')?30+15*SLC('GC_RESEARCHNEWPOISON'):0),eff:L=>({atkP:50+50*L}),fd:L=>`塗佈劇毒：物理傷害 ×${(1.5+.5*L).toFixed(1)}；普通攻擊 ${Math.floor((L+1)/2)+2}% 機率讓怪物中劇毒（立刻扣最大 HP 15%，不會低於 25%，之後持續中毒；BOSS 免疫）；消耗毒藥瓶 1 個；持續 ${20+20*L} 秒（學了新毒研究再加 30＋15×等級 秒）`},
- ASC_BREAKER:{k:'atk',rng:()=>9,mul:()=>0,flat:(L,d)=>(d.atk+Math.floor((d.matkMin+d.matkMax)/2))*L+rnd(500,1000),sure:1,sp:L=>20+5*L,cast:()=>500,fd:L=>`破碎靈魂：(ATK + MATK) × ${L} + 500～1000 的傷害`},
+ ASC_EDP:{k:'buff',need:['katar','dagger','sword'],sp:L=>60+10*L,dur:L=>20+20*L+(SLC('GC_RESEARCHNEWPOISON')?30+15*SLC('GC_RESEARCHNEWPOISON'):0),fd:L=>`塗佈劇毒：後段 ATK（武器 ATK＋精煉＋裝備卡片 ATK）× ${250+30*L}%，素質 ATK 不加成（官方新版公式；毒性感染、黑暗瞬間、無影之牙、毒刃、噴砂不吃加成）；普通攻擊 ${Math.floor((L+1)/2)+2}% 機率讓怪物中劇毒（立刻扣最大 HP 15%，不會低於 25%，之後持續中毒；BOSS 免疫）；消耗毒藥瓶 1 個；持續 ${20+20*L} 秒（學了新毒研究再加 30＋15×等級 秒）`},
+ ASC_BREAKER:{k:'atk',rng:()=>9,mul:()=>0,flat:(L,d)=>(d.atk+(d.wAtk+Math.max(0,d.atk-d.sAtk-d.wAtk-(d.mastA||0)))*(edpK()-1)+Math.floor((d.matkMin+d.matkMax)/2))*L+rnd(500,1000),sure:1,sp:L=>20+5*L,cast:()=>500,fd:L=>`破碎靈魂：(ATK + MATK) × ${L} + 500～1000 的傷害`},
  ASC_METEORASSAULT:{k:'atk',rng:()=>2,mul:L=>.8+.4*L,sp:L=>8+2*L,after:t=>{if(!(t.boss||t.mvp)&&R()<.1)monSt(t,'stun')},fd:L=>`流星爆擊：ATK ${80+40*L}%，機率暈眩`},
  ASC_CDP:{k:'passive',fd:()=>'製作毒藥瓶：到「背包 → 製作 → 製藥」使用。材料：毒牙、仙人掌刺、蜂針、毒魔菇芽孢、卡勒波迪藥水、菠色克藥水、空瓶各 1 個；成功率 20% + DEX×0.4% + LUK×0.2%；失敗會扣自己 25% HP；SP 50'},
  PA_PRESSURE:{k:'atk',rng:()=>9,mul:()=>0,flat:L=>500+300*L,sure:1,nodef:1,sp:L=>30+10*L,cast:()=>2000,fd:L=>`榮耀之光：${500+300*L} 點固定傷害`},
@@ -4250,14 +4250,17 @@ const zoneMul=e=>insWk(e)?1.5*zoneMul0(e):zoneMul0(e);
 const zoneMul0=e=>{const k={'火':'SA_VOLCANO','水':'SA_DELUGE','風':'SA_VIOLENTGALE'}[eleOf(e||'無')];if(!k)return 1;const L=buffLvC(k);return L?1+[10,14,17,19,20][Math.min(5,L)-1]/100:1};
 /* 盾牌技能基礎（官方前期）：素質 ATK + 4×盾牌精煉 + 盾牌重量 */
 const shieldBase=d=>{const st=d.st,it=ITEMS[S.eq.shield]||{};return st.str+Math.pow(Math.floor(st.str/10),2)+Math.floor(st.dex/5)+Math.floor(st.luk/5)+4*(it.refine||0)+(it.w||0)};
+const EDPX=new Set(['AS_SPLASHER','ASC_METEORASSAULT','AS_GRIMTOOTH','AS_VENOMKNIFE','TF_SPRINKLESAND']);
+const edpK=()=>{const L=buffLvC('ASC_EDP');return L?(250+30*L)/100:1};
 function physDmg(d,t,mul,ele,flat,opt){opt=opt||{};
   /* 特殊攻擊（Misc，例如強酸火煙瓶）：只看公式，固定無屬性，不吃武器、卡片、防禦 */
   if(opt.misc){const m=opt.misc(d,t)*eMul('無',t.ele);return{dmg:Math.max(0,Math.floor(m))}}
   const hitc=opt.sure||(d.E.sureP&&R()*100<d.E.sureP)?100:clamp(Math.floor((80+d.hit-t.flee)*(1+(opt.hitP||0)/100)),5,100);
   if(R()*100>=hitc)return{miss:true};
   const pure=opt.pure,nocard=opt.pure||opt.nocard,em=eMul(ele||d.wele,t.ele);let dmg;
-  if(opt.base)dmg=opt.base(d,t)*mul*em;
-  else{const wv=.05*((W()||{}).wl||1),wp=(d.wAtk-(pure?d.refA||0:0))*(buffOnC('BS_MAXIMIZE')?1+wv:(1-wv+R()*2*wv))*sizeMul(d,t),eA=Math.max(0,d.atk-d.sAtk-d.wAtk-(d.mastA||0));dmg=((wp+eA)*em+d.sAtk*eMul('無',t.ele)+(pure?0:d.mastA||0))*mul}
+  const eK=opt.noEdp?1:edpK();/* v506：致命塗毒照官方新版：只放大後段 ATK（武器＋精煉＋裝備），× (250+30×Lv)% */
+  if(opt.base){dmg=opt.base(d,t)*mul*em;if(eK>1){const eA0=Math.max(0,d.atk-d.sAtk-d.wAtk-(d.mastA||0)),bk=d.wAtk+eA0,all=bk+d.sAtk;if(all>0)dmg*=(d.sAtk+bk*eK)/all}}
+  else{const wv=.05*((W()||{}).wl||1),wp=(d.wAtk-(pure?d.refA||0:0))*(buffOnC('BS_MAXIMIZE')?1+wv:(1-wv+R()*2*wv))*sizeMul(d,t),eA=Math.max(0,d.atk-d.sAtk-d.wAtk-(d.mastA||0));dmg=((wp+eA)*eK*em+d.sAtk*eMul('無',t.ele)+(pure?0:d.mastA||0))*mul}
   if(opt.nodef&&opt.vitdef)dmg-=buffOnC('BD_ETERNALCHAOS')?0:t.vdef;
   if(opt.def50)dmg=dmg*(t.def+(buffOnC('BD_ETERNALCHAOS')?0:t.vdef))/50;/* 浸透勁（官方前期）：× (DEF + VIT DEF) ÷ 50 */
   else if(!opt.nodef){if(d.E.defRatio)dmg=dmg*(t.def+t.vdef)/100;else{const ig=Math.max(Math.min(100,((d.E.ignDef||{})[t.race]||0)+((d.E.ignDefC||{})[(t.boss||t.mvp)?'b':'n']||0))/100,((t.boss||t.mvp)?d.E.ignDefB:d.E.ignDefN)?1:0);dmg=dmg*(100-t.def*(1-ig))/100-(buffOnC('BD_ETERNALCHAOS')?0:t.vdef*(1-ig))}}
@@ -4589,7 +4592,7 @@ function fight(d){if(target)S.lastStep=['戰鬥中：'+target.n,S.clock];
       const self=Math.round(Math.max(0,(Math.max(0,d.atk*(100-d.hard)/100-d.soft)+(d.matkMin+d.matkMax)/2*(100-d.mdef)/100)*ratio*eMul('聖',d.E.armorEle||'無'))/2*3);if(self>0)S.hp=Math.max(1,S.hp-self);
       log('skill',`聖十字審判 Lv ${L}！對 ${t.n} 造成 ${fmt(tot)} 點傷害${tg.length>1?`，波及另外 ${tg.length-1} 隻共 ${fmt(oth)} 點${kill?`、擊倒 ${kill} 隻`:''}`:''}；自己扣 20% HP${self>0?`、被自己的十字架打到 ${fmt(self)}`:''}。`);el=ct+1500}
     else if(sk.k==='atk'){if(sk.hpCost)S.hp=Math.max(1,S.hp-Math.floor(d.maxHp*sk.hpCost));if(sk.hpFlat)S.hp=Math.max(1,S.hp-sk.hpFlat);if(sk.zeny){const zc=Math.floor(sk.zeny(L)*(SLC('BS_UNFAIRLYTRICK')?.9:1));S.zeny-=zc;zOut('技能：'+sk.n,zc)}const hits=sk.hits?sk.hits(L,t):1;let tot=0,miss=0;const mul0=(sk.mulD?sk.mulD(L,d,t):sk.mul(L))*(sk.mulT?sk.mulT(t,L):1)*(t.amb?1+t.amb/100:1)*(sk.c==='AS_SONICBLOW'&&SLC('AS_SONICACCEL')?1.1:1)*((sk.c==='AS_SONICBLOW'&&buffOnC('SL_ASSASIN'))||(sk.c==='CR_SHIELDBOOMERANG'&&buffOnC('SL_CRUSADER'))?2:1);if(sk.charge)t.dist=1;
-      for(let i=0;i<hits;i++){const r2=physDmg(d,t,mul0,sk.ele,sk.flat?sk.flat(L,d):0,{sure:sk.sure||(sk.c==='CR_SHIELDBOOMERANG'&&buffOnC('SL_CRUSADER'))||buffOnC('SG_FUSION'),nodef:sk.nodef,vitdef:sk.vitdef,pure:sk.pure,nocard:sk.nocard,misc:sk.misc,base:sk.base?((dd,tt)=>sk.base(L,dd,tt)):null,def50:sk.def50,hitP:HITP[sk.c]?HITP[sk.c](L):0});if(r2.miss)miss++;else tot+=r2.dmg}
+      for(let i=0;i<hits;i++){const r2=physDmg(d,t,mul0,sk.ele,sk.flat?sk.flat(L,d):0,{sure:sk.sure||(sk.c==='CR_SHIELDBOOMERANG'&&buffOnC('SL_CRUSADER'))||buffOnC('SG_FUSION'),nodef:sk.nodef,vitdef:sk.vitdef,pure:sk.pure,nocard:sk.nocard,misc:sk.misc,base:sk.base?((dd,tt)=>sk.base(L,dd,tt)):null,def50:sk.def50,noEdp:EDPX.has(sk.c),hitP:HITP[sk.c]?HITP[sk.c](L):0});if(r2.miss)miss++;else tot+=r2.dmg}
       if(sk.extra&&miss<hits)tot+=sk.extra(L,d,t);
       if(d.E.skAtk&&d.E.skAtk[sk.c])tot=Math.round(tot*(1+d.E.skAtk[sk.c]/100));hitT(t,tot);log('skill',`施放 ${sk.n} Lv ${L}！${miss===hits?`攻擊 ${t.n} 落空。`:`對 ${t.n} 造成 ${tot} 點傷害。`}`);aoeSplash(d,t,sk,L,'atk',mul0);el=ACDEL(d,sk,L,castT(sk,L,d));
       if(tot>0&&t.cur>0){if(sk.kb&&!(t.boss||t.mvp)){t.dist=Math.min(14,(t.dist||1)+sk.kb);t.arrived=0}if(sk.after)sk.after(t,L,d);
@@ -8606,7 +8609,7 @@ function advSks(d){const o=[];for(const r of C().atk.rules||[]){const sk=SK[r.sk
 function advSkTk(X,m,pmf){let best=null;const d=X.d;for(const o of X.sks||[]){const {r,sk,L}=o;if(r.mon&&!(r.mon==='@boss'?(m.boss||m.mvp):r.mon==='@mob'?!(m.boss||m.mvp):r.mon===m.n))continue;if(r.ele&&eleOf(m.ele)!==r.ele)continue;
     let ds=0;try{const t={...m,deb:{},fld:{},cur:m.hp,used:{},dmgBy:{},tries:{}};if(sk.vs&&!sk.vs(t))continue;const N=4;
       for(let k=0;k<N;k++){const t2={...t,deb:{},fld:{},cur:m.hp};if(sk.k==='atk'){const hits=sk.hits?sk.hits(L,t2):1,mul0=(sk.mulD?sk.mulD(L,d,t2):sk.mul(L))*(sk.mulT?sk.mulT(t2,L):1);let v=0;
-          for(let i=0;i<hits;i++){const r2=physDmg(d,t2,mul0,sk.ele,sk.flat?sk.flat(L,d):0,{sure:sk.sure,nodef:sk.nodef,vitdef:sk.vitdef,pure:sk.pure,nocard:sk.nocard,misc:sk.misc,base:sk.base?((dd,tt)=>sk.base(L,dd,tt)):null,def50:sk.def50,hitP:HITP[sk.c]?HITP[sk.c](L):0});if(!r2.miss)v+=r2.dmg||0}
+          for(let i=0;i<hits;i++){const r2=physDmg(d,t2,mul0,sk.ele,sk.flat?sk.flat(L,d):0,{sure:sk.sure,nodef:sk.nodef,vitdef:sk.vitdef,pure:sk.pure,nocard:sk.nocard,misc:sk.misc,base:sk.base?((dd,tt)=>sk.base(L,dd,tt)):null,def50:sk.def50,noEdp:EDPX.has(sk.c),hitP:HITP[sk.c]?HITP[sk.c](L):0});if(!r2.miss)v+=r2.dmg||0}
           if(d.E.skAtk&&d.E.skAtk[sk.c])v*=1+d.E.skAtk[sk.c]/100;ds+=v}
         else{const smul=sk.mul(L)*(sk.mulT?sk.mulT(t2,L):1);ds+=magHits(d,t2,sk,L,smul,sk.hits(L,t2))}}ds=ds/N*pmf}catch(e){continue}
     if(!(ds>0))continue;const eff=o.el+Math.max(0,o.cost-X.spStand*o.el)/Math.max(1e-6,X.spSit),tk=Math.ceil(m.hp/ds)*eff/1000+1.5;if(!best||tk<best.tk)best={tk,n:sk.n}}
