@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612202257";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612202318";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -573,6 +573,10 @@ const EN_NPC={
  for(const t of ['普隆德拉','依斯魯得','吉芬','艾爾貝塔','斐揚','夢羅克','朱諾','艾音布羅克','里希塔樂鎮'])put(t,ARW);
  for(const t of ['艾音布羅克','普隆德拉','依斯魯得','吉芬','艾爾貝塔'])put(t,BUL);
  put('斐揚',['i1773','i1774']);}
+/* v508：高濃縮鋁／高濃縮神之金屬（官方是商城道具，這裡在工匠用 10 個濃縮換 1 個），用來換官方的高濃縮乙太鋁／高濃縮乙太神之金屬 */
+{const add=(k,o)=>{if(!GD.items[k])GD.items[k]=o};
+ add('i6240',{n:'高濃縮神之金屬',w:1,sell:0,t:'etc',d:'濃度非常高的神之金屬。\n用途：加乙太星塵 ×3、50,000z 換高濃縮乙太神之金屬（打造 → 乙太材料兌換）。\n來源：工匠分頁用 10 個濃縮神之金屬換 1 個'});
+ add('i6241',{n:'高濃縮鋁',w:1,sell:0,t:'etc',d:'濃度非常高的鋁。\n用途：加乙太星塵 ×3、50,000z 換高濃縮乙太鋁（打造 → 乙太材料兌換）。\n來源：工匠分頁用 10 個濃縮鋁換 1 個'});}
 /* v404：無限空間的無限卡片、破碎的魔法石、無限裝備兌換與附魔（rAthena InfiniteSpace_merchants：50 顆換裝備，20 顆附魔第 4、3 洞，先選類型再隨機） */
 {const add=(k,o)=>{if(!GD.items[k])GD.items[k]=o};
  add('i6905',{n:'破碎的魔法石',w:0.2,sell:0,t:'etc',d:'散發微弱魔力的碎石。\n無限空間的守護者一定會掉。\n可以拿去換無限裝備（50 顆），或在附魔分頁替無限裝備附魔（每次 20 顆）。'});
@@ -5154,7 +5158,7 @@ function autoCraft(){const c=C();if(!c.craft||!c.craft.length)return;
 const craftHave=k=>(S.inv[k]||0)+(S.ammo&&S.ammo.id===k?S.ammo.n:0);
 const craftMat=k=>(C().craft||[]).some(e=>{const r=CRAFTBY[e.id];return r&&craftMats(r).some(([m])=>m===k)});
 /* ===== 城鎮工匠 NPC ===== */
-const NPCR=[{id:'ore:i984',out:'i984',n:1,mats:[['i756',5]],g:'ore'},{id:'ore:i985',out:'i985',n:1,mats:[['i757',5]],g:'ore'},{id:'ore:i7620',out:'i7620',n:1,mats:[['i984',10]],g:'ore'},{id:'ore:i6226',out:'i6226',n:1,mats:[['i6224',10]],g:'ore'},{id:'ore:i6225',out:'i6225',n:1,mats:[['i6223',10]],g:'ore'},{id:'ore:i7619',out:'i7619',n:1,mats:[['i985',10]],g:'ore'},{id:'hw',out:'i523',n:1,mats:[['i713',1]],g:'hw'},
+const NPCR=[{id:'ore:i984',out:'i984',n:1,mats:[['i756',5]],g:'ore'},{id:'ore:i985',out:'i985',n:1,mats:[['i757',5]],g:'ore'},{id:'ore:i7620',out:'i7620',n:1,mats:[['i984',10]],g:'ore'},{id:'ore:i6226',out:'i6226',n:1,mats:[['i6224',10]],g:'ore'},{id:'ore:i6225',out:'i6225',n:1,mats:[['i6223',10]],g:'ore'},{id:'ore:i7619',out:'i7619',n:1,mats:[['i985',10]],g:'ore'},{id:'ore:i6240',out:'i6240',n:1,mats:[['i7620',10]],g:'ore'},{id:'ore:i6241',out:'i6241',n:1,mats:[['i7619',10]],g:'ore'},{id:'hw',out:'i523',n:1,mats:[['i713',1]],g:'hw'},
   ...CRAFT.filter(r=>r.sk==='AC_MAKINGARROW'&&ITEMS[r.out]).map(r=>({id:'arw:'+r.id,out:r.out,n:r.n,mats:r.mats,g:'arrow'}))];
 const NPCBY={};NPCR.forEach(r=>NPCBY[r.id]=r);
 const npcUseStor=()=>ROOT.ui.npcStor!==false;
@@ -6653,7 +6657,7 @@ const J3DROP=(()=>{const dr=new Set();for(const id in GD.mobs)for(const d of GD.
   return out})();
 const T4L=[...Object.keys(EQ4),...Object.keys(NEWMAP13),...SH_EX,...J3DROP].filter(k=>GD.items[k]&&GD.items[k].t==='eq'&&!GD.items[k].ga4&&!GD.items[k].vill&&!GD.items[k].issg&&!GD.items[k].varm&&!GD.items[k].relic&&!ISG_GLW.includes(k)).filter((k,i,a)=>a.indexOf(k)===i);
 const T4S=[...new Set(T4L.map(k=>GD.items[k].ser))];
-const BAR4=[["i1000331",10000,[["i1000322",1],["i985",1]]],["i1000332",10000,[["i1000322",1],["i984",1]]],["i1000368",50000,[["i1000322",3],["i6224",1]]],["i1000370",50000,[["i1000322",3],["i6223",1]]],["i1000333",20000,[["i1000322",2],["i7619",1]]],["i1000334",20000,[["i1000322",2],["i7620",1]]],["i1000369",50000,[["i1000322",3],["i6226",1]]],["i1000371",50000,[["i1000322",3],["i6225",1]]],["i1000323",100000,[["i1000322",5]]],["i1000337",100000,[["i1000322",5],["i6635",1]]],["i1000325",100000,[["i1000323",3],["i720",1]]],["i1000326",200000,[["i1000323",6],["i728",1]]],["i1000327",300000,[["i1000323",10],["i719",1]]]];
+const BAR4=[["i1000331",10000,[["i1000322",1],["i985",1]]],["i1000332",10000,[["i1000322",1],["i984",1]]],["i1000368",50000,[["i1000322",3],["i6224",1]]],["i1000370",50000,[["i1000322",3],["i6223",1]]],["i1000333",20000,[["i1000322",2],["i7619",1]]],["i1000334",20000,[["i1000322",2],["i7620",1]]],["i1000335",50000,[["i1000322",3],["i6241",1]]],["i1000336",50000,[["i1000322",3],["i6240",1]]],["i1000369",50000,[["i1000322",3],["i6226",1]]],["i1000371",50000,[["i1000322",3],["i6225",1]]],["i1000323",100000,[["i1000322",5]]],["i1000337",100000,[["i1000322",5],["i6635",1]]],["i1000325",100000,[["i1000323",3],["i720",1]]],["i1000326",200000,[["i1000323",6],["i728",1]]],["i1000327",300000,[["i1000323",10],["i719",1]]]];
 const GR4={"A2":[{"ch":{"9":10.0,"10":20.0,"11":70.0,"12":70.0,"13":70.0,"14":70.0,"15":70.0,"16":80.0,"17":80.0,"18":80.0,"19":80.0,"20":80.0},"cat":["i1000337",1,10,1.0],"opt":[["i1000325",1,175000,100.0,0],["i1000325",5,875000,0.0,0]]},{"ch":{"10":20.0,"11":60.0,"12":60.0,"13":60.0,"14":60.0,"15":60.0,"16":70.0,"17":70.0,"18":70.0,"19":70.0,"20":70.0},"cat":["i1000337",3,10,1.0],"opt":[["i1000326",1,175000,100.0,0],["i1000326",5,875000,0.0,0]]},{"ch":{"11":50.0,"12":50.0,"13":50.0,"14":50.0,"15":50.0,"16":60.0,"17":60.0,"18":60.0,"19":60.0,"20":60.0},"cat":["i1000337",5,10,1.0],"opt":[["i1000327",1,175000,100.0,0],["i1000327",5,875000,0.0,0]]},{"ch":{"11":40.0,"12":40.0,"13":40.0,"14":40.0,"15":40.0,"16":50.0,"17":50.0,"18":50.0,"19":50.0,"20":50.0},"cat":["i1000337",7,10,1.0],"opt":[["i1000328",2,175000,100.0,0],["i1000328",10,875000,0.0,0]]}],"W5":[{"ch":{"9":10.0,"10":20.0,"11":70.0,"12":70.0,"13":70.0,"14":70.0,"15":70.0,"16":80.0,"17":80.0,"18":80.0,"19":80.0,"20":80.0},"cat":["i1000337",1,10,1.0],"opt":[["i1000325",1,175000,100.0,0],["i1000325",5,875000,0.0,0]]},{"ch":{"10":20.0,"11":60.0,"12":60.0,"13":60.0,"14":60.0,"15":60.0,"16":70.0,"17":70.0,"18":70.0,"19":70.0,"20":70.0},"cat":["i1000337",3,10,1.0],"opt":[["i1000326",1,175000,100.0,0],["i1000326",5,875000,0.0,0]]},{"ch":{"11":50.0,"12":50.0,"13":50.0,"14":50.0,"15":50.0,"16":60.0,"17":60.0,"18":60.0,"19":60.0,"20":60.0},"cat":["i1000337",5,10,1.0],"opt":[["i1000327",1,175000,100.0,0],["i1000327",5,875000,0.0,0]]},{"ch":{"11":40.0,"12":40.0,"13":40.0,"14":40.0,"15":40.0,"16":50.0,"17":50.0,"18":50.0,"19":50.0,"20":50.0},"cat":["i1000337",7,10,1.0],"opt":[["i1000328",2,175000,100.0,0],["i1000328",10,875000,0.0,0]]}]};
 function fourBox(){const ser=ui.t4s||T4S[0],tab=ui.t4t||'eq';const tk=qHave('t4tk');
   const tb=(v,n)=>`<button type="button" class="sm ${tab===v?'on':''}" data-a="t4t" data-k="${v}">${n}</button>`;
@@ -6786,6 +6790,15 @@ function acqBuild(){const A={},U={};const add=(out,w,req,z,base)=>{if(!out)retur
   T(()=>SH_EX.forEach(k=>add(k,'轉蛋（影子裝備，每期輪替 8 件、每件 0.25%）')));
   T(()=>{for(const [bk,nm] of [['i617','打開 神秘紫箱'],['obb','打開 神秘箱子']]){const L=BOXP[bk];let t=0;for(const [,w] of L)t+=w;for(const [x,w] of L){const pc=w*100/t;add(x,nm+'（'+(pc>=0.1?pc.toFixed(2):pc.toFixed(3))+'%）')}}});
   T(()=>T4L.forEach(k=>add(k,'四轉裝備兌換員（兌換券 '+T4P(k)+' 張）')));
+  T(()=>BAR4.forEach(([o,z,req])=>add(o,'打造 → 乙太材料兌換',req,z)));
+  T(()=>{for(const m in PETS){const P=PETS[m];if(P&&P.egg&&MON[m])add(P.egg,'捕捉寵物：對 '+MON[m].n+' 使用 '+(ITEMS[P.tame]?ITEMS[P.tame].n:P.tame))}});
+  T(()=>PEVO.forEach(e=>{const P=PETS[e.to];const egg=P&&P.egg;if(egg)add(egg,'寵物進化：'+(MON[e.from]?MON[e.from].n:e.from)+' → '+e.n,e.mats)}));
+  T(()=>GA_CONS.forEach(([k])=>{if(!A[k]||!A[k].some(e=>e.w.startsWith('轉蛋')))add(k,'轉蛋（安慰獎）')}));
+  T(()=>FUNX.forEach(([k,c])=>add(k,'娛樂 → 遊樂幣兌換（'+fmt(c)+' 枚）')));
+  T(()=>{for(const k in PEVOTK){const v=PEVOTK[k];const n=Array.isArray(v)?v[0]:v;add(k,'寵物進化材料兌換（四轉裝備兌換券 '+n+' 張）')}});
+  T(()=>{for(const c in ITEMS){const ad=ITEMS[c].eff&&ITEMS[c].eff.ad;if(!Array.isArray(ad))continue;for(const [x,race,r] of ad)add(x,'裝備 '+ITEMS[c].n+' 打倒'+(race||'')+'型怪物時 '+r+'% 機率得到')}});
+  T(()=>EDEN_SHOP.forEach(([k,z])=>add(k,'伊甸園市集（'+fmt(z)+'z）')));
+  T(()=>{const done=new Set(['i617','obb']);for(const bk in BOXP){if(done.has(bk)||!ITEMS[bk])continue;const L=BOXP[bk];if(!L||!L.length)continue;let t=0;for(const [,w] of L)t+=w;for(const [x,w] of L){if(!ITEMS[x])continue;const pc=w*100/t;add(x,'打開 '+ITEMS[bk].n+'（'+(pc>=0.1?pc.toFixed(2):pc.toFixed(3))+'%）')}}});
   ACQ={A,U};return ACQ}
 const acqNm=x=>`<span class="iname" data-ii="${x}" style="text-decoration:underline dotted;cursor:pointer">${ITEMS[x]?ITEMS[x].n:x}</span>`;
 function acqHtml(k){const {A,U}=ACQ||acqBuild();const b=baseOf(k);const L=A[b]||[];let h='';
