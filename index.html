@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612202318";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612202331";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -575,8 +575,8 @@ const EN_NPC={
  put('斐揚',['i1773','i1774']);}
 /* v508：高濃縮鋁／高濃縮神之金屬（官方是商城道具，這裡在工匠用 10 個濃縮換 1 個），用來換官方的高濃縮乙太鋁／高濃縮乙太神之金屬 */
 {const add=(k,o)=>{if(!GD.items[k])GD.items[k]=o};
- add('i6240',{n:'高濃縮神之金屬',w:1,sell:0,t:'etc',d:'濃度非常高的神之金屬。\n用途：加乙太星塵 ×3、50,000z 換高濃縮乙太神之金屬（打造 → 乙太材料兌換）。\n來源：工匠分頁用 10 個濃縮神之金屬換 1 個'});
- add('i6241',{n:'高濃縮鋁',w:1,sell:0,t:'etc',d:'濃度非常高的鋁。\n用途：加乙太星塵 ×3、50,000z 換高濃縮乙太鋁（打造 → 乙太材料兌換）。\n來源：工匠分頁用 10 個濃縮鋁換 1 個'});}
+ add('i6240',{n:'高濃縮神之金屬',w:1,sell:0,t:'etc',d:'濃度非常高的神之金屬。\n用途：加乙太星塵 ×3、50,000z 換高濃縮乙太神之金屬（工匠 → 四轉裝備兌換員 → 乙太材料）。\n來源：工匠分頁用 10 個濃縮神之金屬換 1 個'});
+ add('i6241',{n:'高濃縮鋁',w:1,sell:0,t:'etc',d:'濃度非常高的鋁。\n用途：加乙太星塵 ×3、50,000z 換高濃縮乙太鋁（工匠 → 四轉裝備兌換員 → 乙太材料）。\n來源：工匠分頁用 10 個濃縮鋁換 1 個'});}
 /* v404：無限空間的無限卡片、破碎的魔法石、無限裝備兌換與附魔（rAthena InfiniteSpace_merchants：50 顆換裝備，20 顆附魔第 4、3 洞，先選類型再隨機） */
 {const add=(k,o)=>{if(!GD.items[k])GD.items[k]=o};
  add('i6905',{n:'破碎的魔法石',w:0.2,sell:0,t:'etc',d:'散發微弱魔力的碎石。\n無限空間的守護者一定會掉。\n可以拿去換無限裝備（50 顆），或在附魔分頁替無限裝備附魔（每次 20 顆）。'});
@@ -5178,7 +5178,7 @@ function npcBox(){const g=ui.npcG||'ore';const all=ui.npcAll;
     return `<tr><td><b>${nmOf(r.out)}</b>${r.n>1?` ×${r.n}`:''}<div class="note">${r.mats.map(([k,q])=>`<span class="${npcHave(k)<q?'bad':''}">${nmOf(k)} ${q}（身上 ${fmt(S.inv[k]||0)}${npcUseStor()?`＋倉庫 ${fmt(ROOT.stor[k]||0)}`:''}）</span>`).join('、')}</div></td>
       <td class="r" style="white-space:nowrap"><span class="btns" style="justify-content:flex-end;align-items:center">${mx>1?`<input type="number" id="npq_${esc(r.id)}" value="${Math.min(mx,ui['npq_'+r.id]||1)}" min="1" max="${mx}" inputmode="numeric" style="width:4.2em"><button type="button" class="sm pri" data-a="npcmkq" data-k="${esc(r.id)}">做</button>`:''}<button type="button" class="sm" data-a="npcmk" data-k="${esc(r.id)}" data-n="1" ${mx<1?'disabled':''}>做 1</button><button type="button" class="sm" data-a="npcmk" data-k="${esc(r.id)}" data-n="999999" ${mx<2?'disabled':''}>全做${mx>1?` ${fmt(mx)}`:''}</button></span></td></tr>`}).join('');
   const tabs=[['ore','原石精煉'],['hw','聖水'],['arrow','箭矢']].map(([k,n])=>`<button type="button" class="sm ${g===k?'on':''}" data-a="npcg" data-k="${k}">${n}</button>`).join('');
-  return box('工匠 NPC',`<div class="note">不需要技能、成功率 100%、免費。原石 5 顆換 1 顆精煉礦石（可以在數量框輸入要做幾個）；神之金屬／鋁 10 個換 1 個濃縮神之金屬／濃縮鋁；鈽鐳礦石／鈣礦石 10 個換 1 個高密度礦；空瓶換聖水；箭矢照弓箭手「製作箭矢」的配方。</div>
+  return box('工匠 NPC',`<div class="note">不需要技能、成功率 100%、免費。原石 5 顆換 1 顆精煉礦石（可以在數量框輸入要做幾個）；神之金屬／鋁 10 個換 1 個濃縮神之金屬／濃縮鋁；鈽鐳礦石／鈣礦石 10 個換 1 個高密度礦；濃縮神之金屬／濃縮鋁 10 個換 1 個高濃縮神之金屬／高濃縮鋁（拿去「四轉裝備兌換員 → 乙太材料」換高濃縮乙太材料）；空瓶換聖水；箭矢照弓箭手「製作箭矢」的配方。</div>
     <div class="btns">${tabs}</div>
     <label class="chk"><input type="checkbox" data-a2="npcstor" ${npcUseStor()?'checked':''}> 材料不夠時從倉庫拿</label>
     <label class="chk"><input type="checkbox" data-a2="npctos" ${ROOT.ui.npcToStor?'checked':''}> 成品一律直接存倉庫（不勾時只有身上放不下才存倉）</label>
@@ -6790,7 +6790,7 @@ function acqBuild(){const A={},U={};const add=(out,w,req,z,base)=>{if(!out)retur
   T(()=>SH_EX.forEach(k=>add(k,'轉蛋（影子裝備，每期輪替 8 件、每件 0.25%）')));
   T(()=>{for(const [bk,nm] of [['i617','打開 神秘紫箱'],['obb','打開 神秘箱子']]){const L=BOXP[bk];let t=0;for(const [,w] of L)t+=w;for(const [x,w] of L){const pc=w*100/t;add(x,nm+'（'+(pc>=0.1?pc.toFixed(2):pc.toFixed(3))+'%）')}}});
   T(()=>T4L.forEach(k=>add(k,'四轉裝備兌換員（兌換券 '+T4P(k)+' 張）')));
-  T(()=>BAR4.forEach(([o,z,req])=>add(o,'打造 → 乙太材料兌換',req,z)));
+  T(()=>BAR4.forEach(([o,z,req])=>add(o,'工匠 → 四轉裝備兌換員 → 乙太材料',req,z)));
   T(()=>{for(const m in PETS){const P=PETS[m];if(P&&P.egg&&MON[m])add(P.egg,'捕捉寵物：對 '+MON[m].n+' 使用 '+(ITEMS[P.tame]?ITEMS[P.tame].n:P.tame))}});
   T(()=>PEVO.forEach(e=>{const P=PETS[e.to];const egg=P&&P.egg;if(egg)add(egg,'寵物進化：'+(MON[e.from]?MON[e.from].n:e.from)+' → '+e.n,e.mats)}));
   T(()=>GA_CONS.forEach(([k])=>{if(!A[k]||!A[k].some(e=>e.w.startsWith('轉蛋')))add(k,'轉蛋（安慰獎）')}));
