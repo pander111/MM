@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612202331";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612202340";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -5210,6 +5210,7 @@ function batchRefine(src,cnt,to,q){const [w,key]=src.split(/:(.+)/);let k0=w==='
       useI(mat,1);if(!S.inv[mat])delete S.inv[mat];S.zeny-=row[4];zOut('精煉',row[4]);matU++;zU+=row[4];
       const bbN=rfBB(cur,row);if(bbN){qTake('i6635',bbN)}
       const ok=R()*100<(hd&&row[7]&&row[7].hr!=null?row[7].hr:enr?ENR[rfG(cur)][r]:row[3])+(ITEMS[cur].slot==='weapon'?SLC('WS_WEAPONREFINE'):0);const fo=ok?0:bbN?0:rfFail(row,hi,hd,enr);
+      if(hi){/* v510：+10 以上每一下都記在日誌，玩家才看得到「+11 成功、+12 失敗碎掉」 */const nm=BASE[baseOf(cur)].n,mn=ITEMS[mat].n;log(ok?'lvl':'warn',ok?`精煉 +${r}→+${r+1} 成功！（${mn}）${nm}`:`精煉 +${r}→+${r+1} 失敗（${mn}）…${nm} ${fo===0?'祝福保住了':fo>0?`退 ${fo} 級`:'碎掉了'}。`)}
       if(ok){const nk=mkKey(baseOf(cur),cardsOf(cur),r+1,enchOf(cur),gradeOf(cur),roOf(cur));if(w==='eq')S.eq[key]=nk;else{useI(cur,1);if(!S.inv[cur])delete S.inv[cur];S.inv[nk]=(S.inv[nk]||0)+1}cur=nk}
       else if(fo===0){}
       else if(fo>0){const nk=mkKey(baseOf(cur),cardsOf(cur),Math.max(0,r-fo),enchOf(cur),gradeOf(cur),roOf(cur));if(w==='eq')S.eq[key]=nk;else{useI(cur,1);if(!S.inv[cur])delete S.inv[cur];S.inv[nk]=(S.inv[nk]||0)+1}cur=nk;dn++}
