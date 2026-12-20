@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612201508";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612202215";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -2886,6 +2886,7 @@ for(const c in DB4){const a=DB4[c].acd;if(a&&ACD[c]==null)ACD[c]=a.length>1?a:a[
 const delayPct=d=>{let p=(d.E.delayP||0);const b=songBC('BA_POEMBRAGI');if(b)p+=b.lv<10?3*b.lv:50;return Math.max(0,Math.min(100,p))};
 const acdBase=(sk,L)=>{const a=ACD[sk.c];if(a==null)return 0;return Array.isArray(a)?a[Math.min(a.length,Math.max(1,L))-1]:a};
 const acdT=(sk,L,d)=>Math.round(acdBase(sk,L)*(100-delayPct(d))/100);
+const acdW=b=>Math.max(b,Math.round((S.acdT||0)-S.clock));
 const ACDEL=(d,sk,L,ct)=>ct+Math.max(acdT(sk,L,d),d.interval);
 const buffOnC=c=>(SKBY[c]||[]).some(buffOn);
 /* 地面魔法（rAthena 目標類型 Ground）：地元素領域會讓它們失效 */
@@ -4522,7 +4523,7 @@ function magHits(d,t,sk,L,smul,h){if(sk.sg&&t.frozen>0)return 0;let tot=0;const 
 const freezeRate=(base,t)=>base*Math.max(0,(100-(t.mdef||0))/100)*Math.max(0,1-((t.lv||1)-S.lv)/1000);
 function fight(d){if(target)S.lastStep=['戰鬥中：'+target.n,S.clock];
   const t=target,c=C();if(t&&!t.dead&&t.cur<=0)return win(d);
-  if(!t||t.dead){if(t&&t.killer!=null&&t.killer!==CUR&&ROOT.chars[t.killer])log('battle',`${t.n} 被隊友 ${ROOT.chars[t.killer].name} 打倒了（經驗值照隊伍分配，${P().lootMode==='even'?'掉落物隨機分給隊友':'掉落物給最後一擊的人'}）。`);target=null;mode='search';return schedule(step,400)}
+  if(!t||t.dead){if(t&&t.killer!=null&&t.killer!==CUR&&ROOT.chars[t.killer])log('battle',`${t.n} 被隊友 ${ROOT.chars[t.killer].name} 打倒了（經驗值照隊伍分配，${P().lootMode==='even'?'掉落物隨機分給隊友':'掉落物給最後一擊的人'}）。`);target=null;mode='search';return schedule(step,acdW(400))}
   stEle(t);
   // 逃生
   if(c.esc.hpAct!=='none'&&S.hp<d.maxHp*c.esc.hp/100&&!incap()&&c.hpPot.on&&!hasS('confusion')){for(let i=0;i<3&&S.hp<d.maxHp*Math.max(c.esc.hp,c.hpPot.pct)/100;i++){const k=c.potList.find(x=>(S.inv[x]||0)>0);if(!k)break;useI(k,1);if(!S.inv[k])delete S.inv[k];dirty=true;const g=potGain(k,d);log('skill',`HP 危險，先喝 ${ITEMS[k].n}，恢復 ${g}。`)}}
@@ -4573,7 +4574,7 @@ function fight(d){if(target)S.lastStep=['戰鬥中：'+target.n,S.clock];
     if(sk.k==='counter'&&(t.counter||t.rng>3||t.dist>t.rng+.01))continue;
     acted=true;t.used[r.sk]=1;if(S.why)delete S.why[r.sk];t.byMag=sk.k==='magic';landHook(sk.c);S.sp-=cost;apUse(sk,L);skAbon(sk.c);skItemUse(sk,L);if(sk.coin)S.coins--;if(sk.cd){S.cdU=S.cdU||{};S.cdU[sk.c]=S.clock+cdT(sk,L)}{const sn=sk.soulsL?sk.soulsL(L):sk.souls||0;if(sn)S.souls-=sn}if(sk.ammoN){S.ammo.n-=sk.ammoN;useC(S.ammo.id,sk.ammoN)}
     if(SPHC.has(sk.c)){const u=sk.c==='MO_EXTREMITYFIST'?5:sk.c==='MO_FINGEROFFENSIVE'?Math.min(S.spheres,L):1;S.spheres-=u;t.sphUsed=u}
-    if(sk.custom){el=sk.custom(d,t,L)}else
+    if(sk.custom){const ct0=castT(sk,L,d);el=Math.max(sk.custom(d,t,L)||0,ACDEL(d,sk,L,ct0))/* v503：特殊技能也照官方算詠唱＋技能後延遲，不能比這個快 */}else
     if(sk.k==='atk'&&sk.hamm){const n=S.coins||0;S.coins=0;const tg=[t,...pileOf(t).filter(o=>o!==t)];let tot=0,kill=0;for(const o of tg){const m=LVM(100*L+(o.deb&&o.deb.cmark?400:150)*n);const r2=physDmg(d,o,m);if(!r2.miss){hitT(o,r2.dmg);tot+=r2.dmg}if(o!==t&&o.cur<=0){kill++;winExtra(d,o)}}log('skill',`天神憤怒（硬幣 ${n} 枚）！共 ${fmt(tot)} 點傷害${kill?`，擊倒 ${kill} 隻`:''}。`);el=1500}else
     if(sk.k==='atk'&&sk.zg){const z=Math.min(S.zeny,rnd(500*L,1000*L));S.zeny-=z;zOut('技能：投擲金錢',z);const v=Math.floor(z/((t.boss||t.mvp)?3:1));hitT(t,v);log('skill',`投擲金錢 ${fmt(z)} Zeny！對 ${t.n} 造成 ${v} 點傷害。`);el=1000}
     else if(sk.k==='atk'&&sk.issen){const v=d.st.str*40+Math.floor(S.hp*8*L/100);S.hp=1;hitT(t,v);log('skill',`一閃擊！對 ${t.n} 造成 ${v} 點傷害，自己的 HP 剩 1。`);el=1500}
@@ -4587,7 +4588,7 @@ function fight(d){if(target)S.lastStep=['戰鬥中：'+target.n,S.clock];
     else if(sk.k==='atk'){if(sk.hpCost)S.hp=Math.max(1,S.hp-Math.floor(d.maxHp*sk.hpCost));if(sk.hpFlat)S.hp=Math.max(1,S.hp-sk.hpFlat);if(sk.zeny){const zc=Math.floor(sk.zeny(L)*(SLC('BS_UNFAIRLYTRICK')?.9:1));S.zeny-=zc;zOut('技能：'+sk.n,zc)}const hits=sk.hits?sk.hits(L,t):1;let tot=0,miss=0;const mul0=(sk.mulD?sk.mulD(L,d,t):sk.mul(L))*(sk.mulT?sk.mulT(t,L):1)*(t.amb?1+t.amb/100:1)*(sk.c==='AS_SONICBLOW'&&SLC('AS_SONICACCEL')?1.1:1)*((sk.c==='AS_SONICBLOW'&&buffOnC('SL_ASSASIN'))||(sk.c==='CR_SHIELDBOOMERANG'&&buffOnC('SL_CRUSADER'))?2:1);if(sk.charge)t.dist=1;
       for(let i=0;i<hits;i++){const r2=physDmg(d,t,mul0,sk.ele,sk.flat?sk.flat(L,d):0,{sure:sk.sure||(sk.c==='CR_SHIELDBOOMERANG'&&buffOnC('SL_CRUSADER'))||buffOnC('SG_FUSION'),nodef:sk.nodef,vitdef:sk.vitdef,pure:sk.pure,nocard:sk.nocard,misc:sk.misc,base:sk.base?((dd,tt)=>sk.base(L,dd,tt)):null,def50:sk.def50,hitP:HITP[sk.c]?HITP[sk.c](L):0});if(r2.miss)miss++;else tot+=r2.dmg}
       if(sk.extra&&miss<hits)tot+=sk.extra(L,d,t);
-      if(d.E.skAtk&&d.E.skAtk[sk.c])tot=Math.round(tot*(1+d.E.skAtk[sk.c]/100));hitT(t,tot);log('skill',`施放 ${sk.n} Lv ${L}！${miss===hits?`攻擊 ${t.n} 落空。`:`對 ${t.n} 造成 ${tot} 點傷害。`}`);aoeSplash(d,t,sk,L,'atk',mul0);el=ACDEL(d,sk,L,0);
+      if(d.E.skAtk&&d.E.skAtk[sk.c])tot=Math.round(tot*(1+d.E.skAtk[sk.c]/100));hitT(t,tot);log('skill',`施放 ${sk.n} Lv ${L}！${miss===hits?`攻擊 ${t.n} 落空。`:`對 ${t.n} 造成 ${tot} 點傷害。`}`);aoeSplash(d,t,sk,L,'atk',mul0);el=ACDEL(d,sk,L,castT(sk,L,d));
       if(tot>0&&t.cur>0){if(sk.kb&&!(t.boss||t.mvp)){t.dist=Math.min(14,(t.dist||1)+sk.kb);t.arrived=0}if(sk.after)sk.after(t,L,d);
         if(sk.c==='SM_BASH'&&L>=6&&SLC('SM_FATALBLOW')&&!(t.boss||t.mvp)&&R()*100<(L-5)*S.lv/10){t.stop=Math.max(t.stop||0,5000);t.stopK='stun';log('skill',`攻擊弱點！${t.n} 暈眩了。`)}}}
     else if(sk.k==='magic'&&sk.tu){const ct=castT(sk,L,d);const ch=(20*L+d.st.luk+d.st.int+S.lv+Math.floor((1-t.cur/t.hp)*200))/10;
@@ -4670,6 +4671,7 @@ function fight(d){if(target)S.lastStep=['戰鬥中：'+target.n,S.clock];
     if(SL('blitz')&&SLC('HT_FALCON')&&wcls()==='bow'&&t.cur>0&&R()*1000<=Math.floor(d.st.luk*10/3)+1){const L=Math.max(1,Math.min(SL('blitz'),Math.floor((S.jlv+9)/10)));const v=Math.round((Math.floor(d.st.dex/10)+Math.floor(d.st.int/2)+3*SL('ht_steelcrow')+40)*2*L*eMul('無',t.ele));hitT(t,v);log('skill',`獵鷹自動發動 ${SK.blitz.n} Lv ${L}！對 ${t.n} 造成 ${v} 點傷害。`)}
   }
   if(t.cur>0)homAct(d,t,el);if(t.cur>0)mercAct(d,t,el);if(t.cur>0)elemAct(d,t,el);if(t.cur>0)fawAct(d,t,el);
+  S.acdT=S.clock+el;/* v503：打死怪也要等完技能後延遲才能做下一個動作 */
   if(t.cur<=0)return win(d);
   // 怪物只攻擊先打牠的人；那個人離開後改打還在打牠的人
   if(t.inst)instAggro(t);
@@ -4991,13 +4993,13 @@ function win(d){
   if(target&&target.bb&&!target.morph){const u=target.bb;ROOT.bb=(ROOT.bb||[]).filter(e=>e.u!==u);const left=ROOT.bb.filter(e=>e.map===C().map).length;log('lvl',`🩸 打倒了血腥樹枝召喚的「${target.n}」！${left?`這張地圖還剩 ${left} 隻。`:'這張地圖的召喚 MVP 已經清空。'}`)}
   if(target&&target.morph&&MON[target.morph]){const t0=target,keep={owner:t0.owner,dist:t0.dist,pack:t0.pack};const nt=mkMob(MON[t0.morph],true);
     for(const k of Object.keys(t0))delete t0[k];Object.assign(t0,nt,keep,{dead:false});log('lvl',`「${MON[nt.id].n.replace(/（.*）/,'')}」倒下後……現出了真身！`);toast('貝雷傑現出真身！');
-    mode='fight';setState('戰鬥中');if(S.auto)schedule(step2,600);return}
+    mode='fight';setState('戰鬥中');if(S.auto)schedule(step2,acdW(600));return}
   const t0=target,t={...t0};target=null;t0.dead=true;t0.killer=CUR;t.dead=true;t.killer=CUR;const bd=[];winReward(d,t,bd);
   bossLog(t,'擊殺',bd);
   t0.dead=false;
   if(promote(t0)){const rest=t0.pack;
-    target=t0;mode='fight';setState(C().pullOnly?'繞怪中':'戰鬥中');if(!(S.packLogAt>S.clock)){S.packLogAt=S.clock+4000;log('battle',`接著打聚過來的 ${t0.n}（還剩 ${rest.length+1} 隻）。`)}if(S.auto)schedule(step2,400);return}
-  t0.dead=true;mode='search';if(S.auto)schedule(step,600)}
+    target=t0;mode='fight';setState(C().pullOnly?'繞怪中':'戰鬥中');if(!(S.packLogAt>S.clock)){S.packLogAt=S.clock+4000;log('battle',`接著打聚過來的 ${t0.n}（還剩 ${rest.length+1} 隻）。`)}if(S.auto)schedule(step2,acdW(400));return}
+  t0.dead=true;mode='search';if(S.auto)schedule(step,acdW(600))}
 function winReward(d,t,bd){
   log(t.mvp?'lvl':'battle',t.mvp?`★ 擊敗 MVP「${t.n}」！`:`成功擊敗 ${t.n}！`);if(t.mvp)toast(`擊敗 MVP「${t.n}」！`);
   S.stats.kills[t.n]=(S.stats.kills[t.n]||0)+1;
@@ -8596,7 +8598,7 @@ function advCtx(){const d=D(),mag=d.matkMax>d.atk*1.3,X={d,mag,iv:Math.max(150,d
 /* v466：練功估算算進「掛機技能」裡的攻擊技能（一般物理／魔法攻擊技能；特殊技能略過） */
 function advSks(d){const o=[];for(const r of C().atk.rules||[]){const sk=SK[r.sk],L=Math.min(r.lv||1,SL(r.sk));if(!sk||!L||typeof sk.sp!=='function')continue;
   if(!(sk.k==='atk'||sk.k==='magic')||sk.custom||sk.hamm||sk.zg||sk.issen||sk.gc||sk.tu||sk.coin||sk.souls||sk.soulsL||SPHC.has(sk.c))continue;if(r.minMob>1)continue;if(!needOk(sk))continue;
-  try{const ct=sk.k==='magic'?castT(sk,L,d):0,el=ACDEL(d,sk,L,ct),cd=sk.cd?cdT(sk,L):0;o.push({r,sk,L,cost:spc(sk,L),el:Math.max(el,cd)})}catch(e){}}return o}
+  try{const ct=castT(sk,L,d),el=ACDEL(d,sk,L,ct),cd=sk.cd?cdT(sk,L):0;o.push({r,sk,L,cost:spc(sk,L),el:Math.max(el,cd)})}catch(e){}}return o}
 function advSkTk(X,m,pmf){let best=null;const d=X.d;for(const o of X.sks||[]){const {r,sk,L}=o;if(r.mon&&!(r.mon==='@boss'?(m.boss||m.mvp):r.mon==='@mob'?!(m.boss||m.mvp):r.mon===m.n))continue;if(r.ele&&eleOf(m.ele)!==r.ele)continue;
     let ds=0;try{const t={...m,deb:{},fld:{},cur:m.hp,used:{},dmgBy:{},tries:{}};if(sk.vs&&!sk.vs(t))continue;const N=4;
       for(let k=0;k<N;k++){const t2={...t,deb:{},fld:{},cur:m.hp};if(sk.k==='atk'){const hits=sk.hits?sk.hits(L,t2):1,mul0=(sk.mulD?sk.mulD(L,d,t2):sk.mul(L))*(sk.mulT?sk.mulT(t2,L):1);let v=0;
@@ -9465,7 +9467,7 @@ function offlineRun(gap){
       withChar(idx,()=>{timer=null;try{tick(ev.ms);ev.fn()}catch(err){stepErr(err)}})}
     const pg=$('ovlP');if(pg)pg.style.width=Math.min(100,FF.now/g*100)+'%';setTimeout(slice,0)};
   const finish=()=>{const hl=FF.hl,smp=FF.sampled||0;FF=null;lastLive=Date.now();
-    runners.forEach(i=>withChar(i,()=>{timer=null;if(S.auto){if(mode==='idle')mode='search';schedule(S.vend.on?step:(mode==='fight'?step2:step),500)}}));
+    runners.forEach(i=>withChar(i,()=>{timer=null;if(S.auto){if(mode==='idle')mode='search';schedule(S.vend.on?step:(mode==='fight'?step2:step),acdW(500))}}));
     const rows=snap.map(o=>{const c=ROOT.chars[o.i];if(!c)return'';const kills=Object.values(c.stats.kills).reduce((a,b)=>a+b,0)-o.kills;
       const got=Object.entries(c.stats.items).map(([k,n])=>[k,n-(o.items[k]||0)]).filter(([k,n])=>n>0&&ITEMS[k]);
       const special=got.filter(([k])=>ITEMS[k].t==='card'||ITEMS[k].t==='eq'||ITEMS[k].t==='box');
