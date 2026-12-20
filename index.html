@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612202244";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612202249";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1973,7 +1973,7 @@ const SKI={
  SN_SHARPSHOOTING:{k:'atk',need:['bow'],mul:L=>2+.5*L,sp:L=>16+2*L,cast:()=>2000,fd:L=>`銳利射擊：弓 ATK ${200+50*L}%`},
  SN_WINDWALK:{k:'buff',sp:L=>44+2*L,dur:L=>130*L,eff:L=>({flee:L}),fd:L=>`風之步：FLEE +${L}、移動更快；持續 ${130*L} 秒`},
  ASC_KATAR:{k:'passive',fd:L=>`使用拳刃時爆擊傷害 +${10+2*L}%`},
- ASC_EDP:{k:'buff',need:['katar','dagger','sword'],sp:L=>60+10*L,dur:L=>20+20*L,eff:L=>({atkP:50+50*L}),fd:L=>`塗佈劇毒：物理傷害 ×${(1.5+.5*L).toFixed(1)}；消耗毒藥瓶 1 個；持續 ${20+20*L} 秒`},
+ ASC_EDP:{k:'buff',need:['katar','dagger','sword'],sp:L=>60+10*L,dur:L=>20+20*L+(SLC('GC_RESEARCHNEWPOISON')?30+15*SLC('GC_RESEARCHNEWPOISON'):0),eff:L=>({atkP:50+50*L}),fd:L=>`塗佈劇毒：物理傷害 ×${(1.5+.5*L).toFixed(1)}；普通攻擊 ${Math.floor((L+1)/2)+2}% 機率讓怪物中劇毒（立刻扣最大 HP 15%，不會低於 25%，之後持續中毒；BOSS 免疫）；消耗毒藥瓶 1 個；持續 ${20+20*L} 秒（學了新毒研究再加 30＋15×等級 秒）`},
  ASC_BREAKER:{k:'atk',rng:()=>9,mul:()=>0,flat:(L,d)=>(d.atk+Math.floor((d.matkMin+d.matkMax)/2))*L+rnd(500,1000),sure:1,sp:L=>20+5*L,cast:()=>500,fd:L=>`破碎靈魂：(ATK + MATK) × ${L} + 500～1000 的傷害`},
  ASC_METEORASSAULT:{k:'atk',rng:()=>2,mul:L=>.8+.4*L,sp:L=>8+2*L,after:t=>{if(!(t.boss||t.mvp)&&R()<.1)monSt(t,'stun')},fd:L=>`流星爆擊：ATK ${80+40*L}%，機率暈眩`},
  ASC_CDP:{k:'passive',fd:()=>'製作毒藥瓶：到「背包 → 製作 → 製藥」使用。材料：毒牙、仙人掌刺、蜂針、毒魔菇芽孢、卡勒波迪藥水、菠色克藥水、空瓶各 1 個；成功率 20% + DEX×0.4% + LUK×0.2%；失敗會扣自己 25% HP；SP 50'},
@@ -4839,6 +4839,7 @@ function flashCombo(d,t,L){S.buffs.fc_atk={lv:L,until:S.clock+3000,eff:{atk:20*L
 function bzkMobs(L){const t=target;if(!t||t.cur<=0)return;const u=S.clock+10000*L;let n=0;for(const o of [t,...pileOf(t).filter(o=>o!==t)]){if(o.boss||o.mvp||o.cur<=0)continue;if(!o.bzkS)o.bzkS=[o.def,o.mdef,o.vdef,o.flee];o.def=0;o.mdef=0;o.vdef=0;o.flee=Math.floor(o.bzkS[3]/2);o.bzkU=u;n++}
   if(n)log('skill',`血腥欲望：周圍 ${n} 隻怪物也狂暴了（攻擊力 ×3，DEF、MDEF 變 0、FLEE 減半）。`)}
 function exOnHit(d,t){
+  {const L=buffLvC('ASC_EDP');if(L&&t.cur>0&&!(t.boss||t.mvp)&&R()*100<Math.floor((L+1)/2)+2){const q=Math.floor(t.hp/4);if(t.cur>q){const v=Math.min(Math.floor(t.hp*.15),t.cur-q);if(v>0)hitT(t,v)}t.dot=Math.max(t.dot||0,10000);log('skill',`致命塗毒！${t.n} 中了劇毒，HP 驟減。`)}}/* v505：致命塗毒的劇毒（官方 SC_DPOISON：怪物立刻扣 15% 最大 HP，不低於 25%） */
   if(S.crush&&t.cur>0){S.crush=0;const w=W()||{};const r=physDmg(d,t,((w.atk||0)+(w.w||0))/100);if(!r.miss){hitT(t,r.dmg);log('skill',`重擊強襲！追加 ${fmt(r.dmg)} 點傷害。`)}}
   if(buffOnC('GC_POISONINGWEAPON')&&S.gcPz&&t.cur>0&&R()*100<4+4*buffLvC('GC_POISONINGWEAPON'))poisonHit(t,S.gcPz);
   if(buffOnC('GC_POISONINGWEAPON')&&!S.gcPz&&t.cur>0&&R()*100<4+4*buffLvC('GC_POISONINGWEAPON'))monSt(t,'poison');
