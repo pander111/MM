@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612211137";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612211433";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6217,6 +6217,9 @@ panel.addEventListener('click',e=>{const mb=e.target.closest('[data-mj]');if(mb)
 panel.addEventListener('change',e=>{const el=e.target;const a=el.dataset&&el.dataset.fun;if(!a)return;if(a==='fast'){fun().fast=el.checked;dirty=true}else if(a==='dskip'){fun().diceSkip=el.checked;dirty=true}else if(a==='ba'){const c=C();c.boostAuto=c.boostAuto||{};c.boostAuto[el.dataset.k]=el.checked;dirty=true}});
 
 panel.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.a==='fairhave'){ui.fairHave=el.checked;renderTab()}});
+/* v519：從 txt 檔匯入存檔：讀檔後放進貼上框，直接按「讀取存檔」 */
+panel.addEventListener('change',e=>{const el=e.target;if(!el||el.id!=='svFile'||!el.files||!el.files[0])return;const f=el.files[0];const m=$('svMsg2');if(f.size>20*1024*1024){if(m)m.textContent='檔案太大，這不是存檔檔案。';return}
+  const r=new FileReader();r.onload=()=>{ui.svIn=String(r.result||'').trim();ui.svObj=null;ui.svErr='';renderTab();const ta=$('svIn');if(ta)ta.value=ui.svIn;const b=panel.querySelector('button[data-a="svimp"]');if(b)b.click()};r.onerror=()=>{if(m)m.textContent='讀不到這個檔案，請再試一次。'};r.readAsText(f)});
 panel.addEventListener('pointerdown',()=>lastTouch=Date.now());
 panel.addEventListener('focusin',()=>lastTouch=Date.now());
 
@@ -6465,7 +6468,7 @@ function renderTab(){try{suFix()}catch(_){}try{dorFix()}catch(_){}EBV++;
   $('tabTitle').textContent=(TABS.find(t=>t[0]===tab)||['','換角色'])[1];
   const fn=VIEWS[tab]||VIEWS.main;
   const keep=[...panel.querySelectorAll('details.card')].map(x=>x.open);
-  const FX=el=>el.id&&!el.dataset.c&&!el.dataset.ih&&!el.dataset.vp&&!el.dataset.look&&!el.dataset.p&&!el.dataset.a2&&el.type!=='checkbox'&&el.type!=='radio'&&el.id!=='qIn'&&el.id!=='svIn'&&el.id!=='svOut';
+  const FX=el=>el.id&&!el.dataset.c&&!el.dataset.ih&&!el.dataset.vp&&!el.dataset.look&&!el.dataset.p&&!el.dataset.a2&&el.type!=='checkbox'&&el.type!=='radio'&&el.type!=='file'&&el.id!=='qIn'&&el.id!=='svIn'&&el.id!=='svOut';
   const fv=tab===ui.lastTab&&!ui.formClear?[...panel.querySelectorAll('input[id],select[id]')].filter(FX).map(el=>[el.id,el.value]):[];ui.formClear=false;
   /* 記住框內小捲軸（交易會、倉庫等清單）的捲動位置，重畫後放回去，不會一按按鈕就跳回清單最上面 */
   const scl=[];if(tab===ui.lastTab){const all=panel.getElementsByTagName('*');for(let i=0;i<all.length;i++){const e=all[i];if(e.scrollTop>0&&e.scrollHeight>e.clientHeight+2){const tg=e.tagName,same=panel.getElementsByTagName(tg);scl.push([tg,Array.prototype.indexOf.call(same,e),e.scrollTop,e.className])}}}
@@ -7334,10 +7337,10 @@ chars(){return box(`換角色（${ROOT.chars.length}/${MAXC}）`,`<div class="no
     <div class="row"><button type="button" class="pri" data-a="cloudup">立刻上傳</button><button type="button" data-a="cloudbak">${armed==='cbk'?'<span class="bad">再按一次：載入 1 小時前的備份</span>':'載入備份'}</button><button type="button" data-a="cloudbest">${armed==='cbs'?'<span class="bad">再按一次：載入進度最高的備份</span>':'載入最高進度備份'}</button><button type="button" data-a="clouddl">${armed==='cdl'?'<span class="bad">再按一次：用雲端存檔覆蓋這台</span>':'從雲端載入'}</button></div>
     <label class="chk"><input type="checkbox" data-a2="sessStrict" ${ROOT.ui.sessStrict?'checked':''}> 同一個帳號只能在一個地方玩（另一邊會停止）</label><div class="note">預設關閉：多個裝置同時開著只會提醒，不會停止。打開後比較不會互相蓋存檔，但有些手機瀏覽器會在背景多開頁面，可能會誤判。</div>`
     :CLOUD.checked?(CLOUD.err==='perm'?'<div class="note"><span class="bad">你目前的權限只能看、不能雲端存檔。</span>請分享這個遊戲的人把你的權限改成「參與者（Contributor）」以上，重新整理後就能用。在那之前進度只存在這台裝置，請用下面的「存檔搬家」備份。</div>':'<div class="note">這個畫面用不了雲端存檔（可能沒登入 Claude）。請用下面的「存檔搬家」備份。</div>'):'<div class="note">連線中…</div>')+`<div style="height:10px"></div>`+box('存檔搬家',`<div class="note"><b>遊戲版本：搬家修正版 v26</b>（兩台裝置都要看到這個版本號才能互通）</div><div class="note">把這台裝置的全部角色、背包、倉庫、隊伍和設定變成一串文字，貼到另一台裝置就能接著玩。</div>
-    <b>從這台裝置搬出</b><div class="row"><button type="button" class="pri" data-a="svexp">產生存檔文字</button><button type="button" data-a="svcpy">複製</button><span class="note" id="svMsg"></span></div>
+    <b>從這台裝置搬出</b><div class="row"><button type="button" class="pri" data-a="svexp">產生存檔文字</button><button type="button" data-a="svcpy">複製</button><button type="button" data-a="svtxt">下載成 txt 檔</button><span class="note" id="svMsg"></span></div>
     <textarea id="svOut" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" readonly placeholder="按「產生存檔文字」"></textarea>
     <b>搬進這台裝置</b><textarea id="svIn" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="把另一台裝置複製的存檔文字貼在這裡">${esc(ui.svIn||'')}</textarea>
-    <div class="row"><button type="button" data-a="svpaste">從剪貼簿貼上</button><button type="button" class="pri" data-a="svimp">讀取存檔</button><span class="note" id="svMsg2">${ui.svErr||(ui.svIn&&!ui.svObj?`已貼上 ${fmt(ui.svIn.length)} 字`:'')}</span></div>
+    <div class="row"><label class="btn" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid currentColor;border-radius:8px;padding:4px 10px">📄 選擇 txt 檔匯入<input type="file" id="svFile" accept=".txt,text/plain" style="display:none"></label><button type="button" data-a="svpaste">從剪貼簿貼上</button><button type="button" class="pri" data-a="svimp">讀取存檔</button><span class="note" id="svMsg2">${ui.svErr||(ui.svIn&&!ui.svObj?`已貼上 ${fmt(ui.svIn.length)} 字`:'')}</span></div>
     ${ui.svObj?`<div class="card" style="padding:8px 10px;border:2px solid var(--bad)"><b>讀到 ${ui.svObj.chars.length} 個角色：</b><div>${ui.svObj.chars.map(c=>`${esc(c.name)}（${jobName(c)} Lv ${c.lv} / Job ${c.jlv}）`).join('<br>')}</div><div class="note">確定要用這份存檔<b>覆蓋</b>這台裝置目前的存檔嗎？</div><div class="row"><button type="button" class="pri" data-a="svok">確定匯入</button><button type="button" data-a="svno">取消</button></div></div>`:''}
     <div class="note">匯入會<b>完全取代</b>這台裝置目前的存檔，建議先在這台按「產生存檔文字」備份一份。搬家後兩台裝置各自獨立，不會同步；離線收益從匯入當下開始算。</div>`)}
 };
@@ -8087,6 +8090,9 @@ panel.addEventListener('click',e=>{
     const nRT={};for(const key in RT){const i=+key;if(i!==di)nRT[mp(i)]=RT[key]}for(const key in RT)delete RT[key];Object.assign(RT,nRT);
     ROOT.chars.splice(di,1);ROOT.ui.cord=(ROOT.ui.cord||[]).filter(i=>i!==di).map(mp);for(const q of ROOT.parties)q.members=q.members.filter(i=>i!==di).map(mp);ROOT.cur=mp(ROOT.cur);loadRT(ROOT.cur)}else{armed='del'+k;keepArm=true}break;
   case'svexp':{rr=false;const m=$('svMsg');m.textContent='產生中…';save();packSave().then(t=>{$('svOut').value=t;m.textContent=`完成（${fmt(t.length)} 字）。按「複製」再貼到另一台裝置。用 LINE 傳時請確認只有一則訊息。`}).catch(()=>{m.textContent='產生失敗，請再試一次。'})}break;
+  case'svtxt':{rr=false;const m=$('svMsg');m.textContent='產生中…';save();packSave().then(t=>{const o=$('svOut');if(o)o.value=t;
+    const d=new Date(),p2=n=>String(n).padStart(2,'0'),fn=`idle_save_${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.txt`;
+    try{const u=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},5000);m.textContent=`已下載 ${fn}（${fmt(t.length)} 字）。如果沒有跳出下載，請改用「複製」。`}catch(e){m.textContent='這個瀏覽器不讓網頁下載檔案，請改用「複製」。'}}).catch(()=>{m.textContent='產生失敗，請再試一次。'})}break;
   case'svcpy':{rr=false;const o=$('svOut'),m=$('svMsg');if(!o.value){m.textContent='先按「產生存檔文字」。';break}
     const fb=()=>{o.focus();o.select();m.textContent='已選取文字，請長按選「拷貝」。'};
     try{navigator.clipboard.writeText(o.value).then(()=>{m.textContent='已複製！'}).catch(fb)}catch(e){fb()}}break;
