@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612212059";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612212102";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -7824,7 +7824,7 @@ function bigDoc(db,p){const d0=db.doc(p);let q=Promise.resolve();
   const okTxt=t=>{const m=/^ROSAVE[0-3]:(\d+):/.exec(t||'');return !!m&&t.length-m[0].length===+m[1]};
   const readSlot=async(slot,n)=>{let t='',g=null;for(let i=0;i<(n||60);i++){const x=sdata(await db.doc(p+'_'+slot+i).get());if(!x){if(n)return null;break}if(g==null)g=x.g;else if(x.g!==g)return null;t+=x.s}return okTxt(t)?{t,g}:null};
   return{_slot:null,
-  async get(){const d=sdata(await d0.get());if(d){this._slot=d.slot||null;if(d.n&&!d.save){let r=null;try{r=await readSlot(d.slot,d.n);if(r&&r.g!==d.g)r=null}catch(e){}
+  async get(){const d0d=sdata(await d0.get());const d=d0d?{...d0d}:null;/* v533：雲端回傳的資料是唯讀的，要先複製再改 */if(d){this._slot=d.slot||null;if(d.n&&!d.save){let r=null;try{r=await readSlot(d.slot,d.n);if(r&&r.g!==d.g)r=null}catch(e){}
       if(!r){const o=d.slot==='a'?'b':'a';try{r=await readSlot(o,0)}catch(e){}if(!r)try{r=await readSlot(d.slot,0)}catch(e){}if(r)CLOUD.chunkFix=1}
       if(!r)throw Object.assign(new Error('雲端存檔分片讀不到'),{code:'chunk'});d.save=r.t}}return{exists:!!d,data:()=>d}},
   set(o){const run=async()=>{const t=o.save||'';if(t.length<=BIGCH)return d0.set(o);
