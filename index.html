@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612211434";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612211527";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -4914,7 +4914,7 @@ function die(t){if(globalThis.__god){S.hp=D().maxHp;return schedule(step2,300)}
 }
 function addItem(k,n){if(typeof VIVSET!=='undefined'&&VIVSET.has(k)&&ROOT.inst&&ROOT.inst.id==='advs2'){const it=ITEMS[k],gp=it.matk?'PONTIFEX_BELIEF':'PONTIFEX_TENACITY';for(let i=0;i<n;i++){const nk=mkKey(k,[],0,[],0,roRoll(gp));S.inv[nk]=(S.inv[nk]||0)+1}S.stats.items[k]=(S.stats.items[k]||0)+n;dirty=true;return}S.inv[k]=(S.inv[k]||0)+n;S.stats.items[k]=(S.stats.items[k]||0)+n;dirty=true}
 function giveExp(t,ratio){
-  const pen=(t.mvp?100:penRate(REPEN.Exp,t.lv-S.lv))/100;
+  const pen=(t.mvp&&t.inst?100:penRate(REPEN.Exp,t.lv-S.lv))/100;/* v521：MVP 也吃等級差經驗（官方 rAthena 新版：一般經驗對所有怪套用等級差；副本 MVP 維持不扣） */
   const rate=(1+((((D().E.expRace)||{})[t.race]||0)+(D().E.expAll||0)+sgBless(t))/100)*EXPB(),be=Math.max(1,Math.round(t.exp*pen*ratio*rate)),je=Math.max(1,Math.round(t.jexp*pen*ratio*rate));
   if(pen<.9&&!S.penWarn){S.penWarn=1;log('warn',`怪物和你的等級差太多，經驗值只有 ${Math.round(pen*100)}%（新版等級差規則）。建議到「掛機設定 → 掛機地圖」換張圖。`)}
   if(pen>=.9)S.penWarn=0;
@@ -7421,7 +7421,7 @@ async function xRecv(d){if(!NET.ok||NET.xseen.has(d.id))return;NET.xseen.add(d.i
   if(!v||!v.m||Date.now()-(v.t||0)>3600000)return;MONID=MONID||Object.fromEntries(Object.values(MON).map(m=>[m.id,m]));
   const prev=CUR;let tb=0,tj=0;
   for(const [mi,mm] of Object.entries(v.m)){const js=RUNNERS().filter(j=>ROOT.chars[j]&&ROOT.chars[j].auto&&ROOT.chars[j].cfg.map===+mi&&ROOT.chars[j].hp>0);if(!js.length)continue;
-    for(const j of js)withChar(j,()=>{let be=0,je=0;for(const [id,r] of Object.entries(mm)){const t=MONID[id];if(!t)continue;const pen=(t.mvp?100:penRate(REPEN.Exp,t.lv-S.lv))/100;
+    for(const j of js)withChar(j,()=>{let be=0,je=0;for(const [id,r] of Object.entries(mm)){const t=MONID[id];if(!t)continue;const pen=(t.mvp&&t.inst?100:penRate(REPEN.Exp,t.lv-S.lv))/100;
         const rate=1+((((D().E.expRace)||{})[t.race]||0)+(D().E.expAll||0))/100;be+=t.exp*pen*r*rate/js.length;je+=t.jexp*pen*r*rate/js.length}
       {const xb=EXPB();be*=xb;je*=xb}be=Math.round(be);je=Math.round(je);if(be<1&&je<1)return;log('exp',`隊友 ${v.fn||'玩家'} 打怪分到經驗：Base +${fmt(be)} / Job +${fmt(je)}。`);gainExp(be,je);if(homOut())homGain(Math.max(1,Math.round(be*.1)));tb+=be;tj+=je})}
   NET.xin.be+=tb;NET.xin.je+=tj;NET.xin.n++;dirty=true}
@@ -8663,7 +8663,7 @@ function advMap(i,X){const M=MAPS[i];if(!M||M.inst||!M.mons||!M.mons.length)retu
   let exp=0,jexp=0,tim=0,cnt=0,risk=0,hitL=100,avL=100,lvs=[],hasB=0,mvpBad=0;const mobs=[];
   let tim0=0,exp0=0;
   for(const m of ms){const big=m.mvp||m.boss,w=m.count||1,pmf=big?(X.pm||1):1,[a0,bs]=dmgOn(m),avg0=a0*pmf;let tk0=avg0>0?Math.ceil(m.hp/avg0)*iv/1000+1.5:Infinity;const sw=bs?bs.A:null,avg=sw?bs.a*pmf:avg0;
-    let tk=sw?Math.ceil(m.hp/avg)*sw.iv/1000+1.5:tk0;const skB=advSkTk(X,m,pmf);if(skB&&skB.tk<tk){tk=skB.tk;tk0=Math.min(tk0,skB.tk)}const pen0=(m.mvp?100:penRate(REPEN.Exp,m.lv-S.lv))/100,xr=(1+(((d.E.expRace||{})[m.race]||0)+(d.E.expAll||0)+sgBless(m))/100)*EXPB(),pen=pen0*xr;
+    let tk=sw?Math.ceil(m.hp/avg)*sw.iv/1000+1.5:tk0;const skB=advSkTk(X,m,pmf);if(skB&&skB.tk<tk){tk=skB.tk;tk0=Math.min(tk0,skB.tk)}const pen0=penRate(REPEN.Exp,m.lv-S.lv)/100,xr=(1+(((d.E.expRace||{})[m.race]||0)+(d.E.expAll||0)+sgBless(m))/100)*EXPB(),pen=pen0*xr;
     const hc=clamp(80+d.hit-(m.flee||0),5,100),av=100-clamp(80+(m.hit||0)-d.flee,5,95);
     const md=Math.max(1,((m.atk||0)+(m.batk||0))*(100-d.hard)/100-d.soft),dps=md*1000/Math.max(100,m.aspd||1500)*(1-av/100),rk=isFinite(tk)?dps*tk/d.maxHp:9;
     if(!big&&isFinite(tk0)){tim0+=w*tk0;exp0+=w*m.exp*pen}else if(!big)tim0+=w*999;else tim0+=w*(advMvp()&&isFinite(tk0)&&tk0<=1800?tk0:1.5);
@@ -8694,7 +8694,7 @@ function advCalc(){const PI=advPartyInfo(),X=advCtx(),maps=[],rb=advReb();X.pm=P
   for(let i=0;i<MAPS.length;i++){if(!!MAPS[i].reb!==!!rb)continue;const r=pAdj(i,advMap(i,X));if(r&&!r.slow&&r.eh>0){r.mobs=null;maps.push(r)}}
   maps.sort((a,b)=>b.eh-a.eh);
   const cur=pAdj(C().map,advMap(C().map,X));
-  return{alts:X.alts.map(a=>({lab:a.lab,ele:a.ele,kind:a.kind})),at:Date.now(),ch:CUR,rb,pt:PI?PI.mem.length:0,pe:PI?PI.even:false,mv:advMvp(),fp:advFP(),mag:X.mag,top:maps.slice(0,8),risky:[],sks:(X.sks||[]).map(o=>o.sk.n),cur,need:nextBase(S.lv)}}
+  return{alts:X.alts.map(a=>({lab:a.lab,ele:a.ele,kind:a.kind})),at:Date.now(),ch:CUR,rb,pt:PI?PI.mem.length:0,pe:PI?PI.even:false,mv:advMvp(),fp:advFP(),mag:X.mag,top:maps.slice(0,15),risky:[],sks:(X.sks||[]).map(o=>o.sk.n),cur,need:nextBase(S.lv)}}
 let DROPIX=null;const dropIx=()=>{if(DROPIX)return DROPIX;DROPIX={};for(const id in MON)for(const [k,r] of MON[id].drops||[]){if(!ITEMS[k])continue;(DROPIX[k]=DROPIX[k]||[]).push([+id,r])}return DROPIX};
 function advDropSearch(q){q=String(q||'').trim();if(!q)return[];const ix=dropIx(),out=[];for(const k in ix){const n=ITEMS[k].n||'';if(n.includes(q))out.push(k)}out.sort((a,b)=>ITEMS[a].n.length-ITEMS[b].n.length);return out.slice(0,40)}
 function advDropOne(i,X,key){const r=advMap(i,X);if(!r||!r.tim)return null;let ph=0,src=[];const lf=1+r.luk*.005,db=DROPB();
