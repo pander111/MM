@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612210007";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612210958";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -2816,7 +2816,7 @@ function proc4(d,t){let L;scarAdd4(t);
       const hraw=dd.hit||db.hit||1,hAt=L=>{let v=hraw;if(Array.isArray(hraw)){v=1;for(const e of hraw)if((e.Level||1)<=L)v=e.Count}return v>1?v:1},hits0=hAt(1),dot=DOT4.has(c),aoe=(dd.fl||[]).includes('Splash')||(db.fl||[]).includes('Splash')||d4a(dd.sa||db.sa,1)>0||db.tt==='Ground';
       const rc2=rc==='EB'?null:rc;const rf=(L,t,d)=>rc==='EB'?rTot4(ebPick(),L,t,d):rTot4(rc2,L,t,d);
       const nh=L=>hAt(L)*(dot?ticks4(c,L):1);
-      const o=Object.assign(base,{k:magic?'magic':'atk',mul:()=>1,mulT:(t,L)=>CLX4.has(c)&&buffLvC('AG_CLIMAX')===4?0:rf(L,t,D())/100,hits:L=>c==='SHC_ETERNAL_SLASH'?Math.max(1,scV('SC_E_SLASH_COUNT')):nh(L),rng:L=>{const r=d4a(db.rng||dd.rng,L);return r>2?r:2}});
+      const o=Object.assign(base,{k:magic?'magic':'atk',mul:()=>1,mulT:(t,L)=>CLX4.has(c)&&buffLvC('AG_CLIMAX')===4?0:rf(L,t,D())/100,hits:L=>c==='SHC_ETERNAL_SLASH'?Math.max(1,scV('SC_E_SLASH_COUNT')):nh(L),rng:L=>{const r=Math.abs(d4a(db.rng||dd.rng,L)||0);/* v515：官方射程負數＝會受鷹眼類技能加長的射程，數字本身就是射程（之前被當成 2 格） */return r>2?r:2}});
       if(aoe)o.aoe=1;const el=rc==='EB'?null:dd.ele||db.ele;if(el&&E4[el])o.ele=E4[el];if(rc==='EB'){o.eb4=1;o.ele='火'}if(ELE4F[c]){o.ef4=ELE4F[c];o.ele0=o.ele}
       if((dd.fl||[]).includes('IgnoreDefense'))o.nodef=1;
       o.fd=L=>{let v=0;try{v=Math.round(rf(L,T4D,D()))}catch(e){}const n=nh(L);return `${nm}：${aoe?'範圍':''}${o.ele?o.ele+'屬性':''}${magic?'魔法':'物理'}攻擊，倍率約 ${fmt(v)}%${n>1?` × ${n} 下${dot?`（持續 ${(d4a((U4[c]||{}).d1,L)/1000).toFixed(1)} 秒）`:''}`:''}${FOLLOW4[c]?'，另有追加攻擊':''}${HC4[c]?`；${typeof HC4[c][1]==='function'?HC4[c][1](L):HC4[c][1]}% 讓目標${STN_[HC4[c][0]]||(HC4[c][0]==='burning'?'燃燒':HC4[c][0])}`:''}（照官方公式，依目前素質與 Base Lv 計算）${o.nodef?'；無視防禦':''}`+apTxt(L)+itTxt(L)+needTxt()};
