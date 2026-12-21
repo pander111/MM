@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612211621";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612211800";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -7821,8 +7821,10 @@ async function cloudPush(force){
       const at=ROOT.ui.savedAt||Date.now();await CLOUD.doc.set({save:txt,at,v:1,sc:progScore(ROOT)});CLOUD.score=progScore(ROOT);CLOUD.last=txt;CLOUD.at=at;CLOUD.has=true;CLOUD.err='';LOCAL_FRESH=false}}
   catch(e){CLOUD.err=e&&e.code||'error';if(CLOUD.err==='invalid_argument'){CLOUD.ok=false;CLOUD.err='perm';if(tab==='chars')renderTab()}}
   CLOUD.busy=false}
+/* v525：按了任何操作（轉職、設定、開副本…）5 秒後就上傳一次雲端，不用等每分鐘的自動上傳；避免剛改完就關掉，雲端還是舊的 */
+let pushSoonT=0;const pushSoon=()=>{clearTimeout(pushSoonT);pushSoonT=setTimeout(()=>{try{cloudPush(false)}catch(e){}},5000)};
 panel.addEventListener('click',e=>{
-  const b=e.target.closest('button[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k,n=Number(b.dataset.n)||1;const c=C();
+  const b=e.target.closest('button[data-a]');if(!b)return;pushSoon();const a=b.dataset.a,k=b.dataset.k,n=Number(b.dataset.n)||1;const c=C();
   try{ui.anchor={sel:'button[data-a="'+CSS.escape(a)+'"]'+(k!=null?'[data-k="'+CSS.escape(k)+'"]':''),top:b.getBoundingClientRect().top,tab}}catch(_){ui.anchor=null}
   if(/add$|^newchar$/.test(b.dataset.a||''))ui.formClear=true;
   let keepArm=false,rr=true;
