@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612211800";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612211818";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3114,7 +3114,7 @@ function normalize(c){for(const k of ['cg_longingfreedom','cg_longingfreedom_t_d
   for(const k in c.inv)if(!ITEMS[k])delete c.inv[k];for(const k in c.stor)if(!ITEMS[k])delete c.stor[k];return c}
 ROOT.chars.forEach(normalize);migStor();instLoad();ROOT.ver=5;ROOT.ui.rate=1;
 let KICKED=false;
-const progScore=R0=>{try{return (R0&&R0.chars||[]).reduce((a,c)=>a+(c.lv||1)+(c.jlv||1)*.5+((c.trans||(JOBS[c.job]||{}).trans)?100:0)+((JOBS[c.job]||{}).tier||0)*20,0)}catch(e){return 0}};
+const progScore=R0=>{try{return (R0&&R0.chars||[]).reduce((a,c)=>a+(c.lv||1)+(c.jlv||1)*.5+((c.trans||(JOBS[c.job]||{}).trans)?100:0)+((JOBS[c.job]||{}).tier||0)*20+((JOBS[c.job]||{}).four?60:0)/* v526：四轉的 Job 等級從 1 開始，要補分，不然 206 級四轉會被算成比 200 級三轉低 */,0)}catch(e){return 0}};
 const save=()=>{if(FF||KICKED)return;ROOT.ui.lastSeen=lastLive;ROOT.ui.savedAt=Date.now();try{const txt=JSON.stringify(ROOT);localStorage.setItem(KEY,txt);const sc=progScore(ROOT);if(!LOCAL_FRESH&&sc>=(+localStorage.getItem(KEY+'-bestsc')||0)*.98){localStorage.setItem(KEY+'-best',txt);localStorage.setItem(KEY+'-bestsc',String(sc))}}catch(e){}};
 const C=()=>S.cfg;
 
@@ -7819,8 +7819,9 @@ async function cloudPush(force){
       if(CLOUD.last&&CLOUD.bak&&Date.now()-(CLOUD.bakAt||0)>3600000){try{const bs=await CLOUD.bak.get();const bd=bs&&bs.exists?(typeof bs.data==='function'?bs.data():bs.data):null;const lsc=CLOUD.score||progScore(ROOT);if(!bd||!(bd.sc>lsc*1.25+10))await CLOUD.bak.set({save:CLOUD.last,at:CLOUD.at||0,v:1,sc:lsc});CLOUD.bakAt=Date.now()}catch(e){}}
       cloudBest();
       const at=ROOT.ui.savedAt||Date.now();await CLOUD.doc.set({save:txt,at,v:1,sc:progScore(ROOT)});CLOUD.score=progScore(ROOT);CLOUD.last=txt;CLOUD.at=at;CLOUD.has=true;CLOUD.err='';LOCAL_FRESH=false}}
-  catch(e){CLOUD.err=e&&e.code||'error';if(CLOUD.err==='invalid_argument'){CLOUD.ok=false;CLOUD.err='perm';if(tab==='chars')renderTab()}}
-  CLOUD.busy=false}
+  catch(e){CLOUD.err=e&&e.code||e&&e.message||'error';if(CLOUD.err==='invalid_argument'){CLOUD.ok=false;CLOUD.err='perm';if(tab==='chars')renderTab()}
+    /* v526：上傳失敗要讓玩家看到，不能默默失敗 */CLOUD.failN=(CLOUD.failN||0)+1;if(CLOUD.failN===2||CLOUD.failN%10===0){log('warn',`⚠ 雲端存檔上傳失敗（${CLOUD.err}），目前進度只存在這台裝置。請先不要關掉，到「換角色 → 雲端存檔」按「立刻上傳」，或用「存檔搬家 → 下載成 txt 檔」備份。`);toast('⚠ 雲端存檔上傳失敗，請先備份')}}
+  if(!CLOUD.err)CLOUD.failN=0;CLOUD.busy=false}
 /* v525：按了任何操作（轉職、設定、開副本…）5 秒後就上傳一次雲端，不用等每分鐘的自動上傳；避免剛改完就關掉，雲端還是舊的 */
 let pushSoonT=0;const pushSoon=()=>{clearTimeout(pushSoonT);pushSoonT=setTimeout(()=>{try{cloudPush(false)}catch(e){}},5000)};
 panel.addEventListener('click',e=>{
