@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612212211";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612212340";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3965,7 +3965,9 @@ function step(){
   setState('尋找怪物');
   const wp=wPct(d);
   if(wp>=wGate(c.sellAt)&&invHas('sell',k=>sellQty(k)>0))return goTown(`負重 ${wp}%，回城賣`);
-  if(c.stop90&&wp>=90)return stop('負重達 90%');
+  /* v536：負重 90% 時還有能賣／存的東西就先回城整理，不會因為「整理後還是很重、門檻被拉高」而直接停掉 */
+  if(wp>=90&&!(S.wTownCD>S.clock)&&(invHas('sell',k=>sellQty(k)>0)||(c.storeOn&&invHas('store',k=>S.inv[k]>0&&(ih(k).act==='store'||sellQty(k)>0)))))return goTown(`負重 ${wp}%，先回城整理`);
+  if(c.stop90&&wp>=90){const hv=Object.keys(S.inv).filter(k=>S.inv[k]>0&&ITEMS[k]).map(k=>[k,ITEMS[k].w*S.inv[k]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>`${ITEMS[k].n} ×${S.inv[k]}`).join('、');if(hv)log('warn',`負重 ${wp}%，身上沒有設成賣或存倉的東西可以整理。最重的是：${hv}。可以到「回城處理」把它們設為賣／存，或調低「保留」數量。`);return stop('負重達 90%')}
   if(!c.storeOn&&wp>=90&&!(S.noStoreWarn>S.clock)&&invHas('store',k=>S.inv[k]>0&&ih(k).act==='store')){S.noStoreWarn=S.clock+1800000;log('warn',`負重 ${wp}%，但「負重到 ${c.storeAt}% 回城存倉」沒有打勾，所以不會回去存倉。到「掛機設定 → 回城處理」打勾就會自動存。`)}
   if(c.storeOn&&wp>=wGate(c.storeAt)&&invHas('store',k=>S.inv[k]>0&&(ih(k).act==='store'||sellQty(k)>0)))return goTown(`負重 ${wp}%，回城賣東西、存倉`);/* 存倉門檻也會順便賣掉設為「賣」的東西 */
   const low=Object.entries(c.restock).find(([k,r])=>r.on&&craftHave(k)<r.min);
@@ -4134,6 +4136,7 @@ function pullTop(t){const c=C();if(!(c.pull>0)||!(c.pullTop>0)||!t||t.dead||t.cu
 const wGate=th=>S.wTownCD>S.clock?101:Math.max(th,S.townW>=th?Math.min(S.townW+15,98):0);/* v516：留在身上的東西太重時，門檻最多到 98%，背包快滿還是會回去存新撿的東西（之前會超過 100% 變成永遠不回城） *//* 回城整理後還是超過門檻（身上留的東西太重）：多撿 15% 再回城，不會停掉不回 */
 /* 戰鬥中負重一超過門檻就回城（拖怪、補拖時一直在打，不會回到搜尋），打 BOSS／MVP 時等打完 */
 function fightTown(t){const c=C(),wp=wPct();if(t&&!t.dead&&(t.boss||t.mvp))return false;
+  if(wp>=90&&!(S.wTownCD>S.clock)&&(invHas('sell',k=>sellQty(k)>0)||(c.storeOn&&invHas('store',k=>S.inv[k]>0&&(ih(k).act==='store'||sellQty(k)>0))))){goTown(`戰鬥中負重 ${wp}%，先回城整理`);return true}
   if(wp>=wGate(c.sellAt)&&invHas('sell',k=>sellQty(k)>0)){goTown(`戰鬥中負重 ${wp}%，先回城賣`);return true}
   if(c.storeOn&&wp>=wGate(c.storeAt)&&invHas('store',k=>S.inv[k]>0&&(ih(k).act==='store'||sellQty(k)>0))){goTown(`戰鬥中負重 ${wp}%，先回城賣東西、存倉`);return true}
   return false}
