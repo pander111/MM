@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612211433";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612211434";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -8092,7 +8092,9 @@ panel.addEventListener('click',e=>{
   case'svexp':{rr=false;const m=$('svMsg');m.textContent='產生中…';save();packSave().then(t=>{$('svOut').value=t;m.textContent=`完成（${fmt(t.length)} 字）。按「複製」再貼到另一台裝置。用 LINE 傳時請確認只有一則訊息。`}).catch(()=>{m.textContent='產生失敗，請再試一次。'})}break;
   case'svtxt':{rr=false;const m=$('svMsg');m.textContent='產生中…';save();packSave().then(t=>{const o=$('svOut');if(o)o.value=t;
     const d=new Date(),p2=n=>String(n).padStart(2,'0'),fn=`idle_save_${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.txt`;
-    try{const u=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},5000);m.textContent=`已下載 ${fn}（${fmt(t.length)} 字）。如果沒有跳出下載，請改用「複製」。`}catch(e){m.textContent='這個瀏覽器不讓網頁下載檔案，請改用「複製」。'}}).catch(()=>{m.textContent='產生失敗，請再試一次。'})}break;
+    const blobDl=()=>{try{const u=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},5000);m.textContent=`已下載 ${fn}（${fmt(t.length)} 字）。如果沒有跳出下載，請改用「複製」。`}catch(e){m.textContent='這個瀏覽器不讓網頁下載檔案，請改用「複製」。'}};
+    /* 在 Claude 裡要透過 downloads 能力存檔（會跳確認）；GitHub 版直接下載 */
+    if(window.claude&&window.claude.use){window.claude.use('downloads').then(dl=>{if(!dl){blobDl();return}m.textContent='請在跳出的視窗按確認儲存…';return dl.save({filename:fn,data:t}).then(()=>{m.textContent=`已存成 ${fn}（${fmt(t.length)} 字）。`}).catch(e=>{m.textContent=e&&e.code==='declined'?'已取消下載。':'這裡沒辦法下載檔案，請改用「複製」。'})}).catch(blobDl)}else blobDl()}).catch(()=>{m.textContent='產生失敗，請再試一次。'})}break;
   case'svcpy':{rr=false;const o=$('svOut'),m=$('svMsg');if(!o.value){m.textContent='先按「產生存檔文字」。';break}
     const fb=()=>{o.focus();o.select();m.textContent='已選取文字，請長按選「拷貝」。'};
     try{navigator.clipboard.writeText(o.value).then(()=>{m.textContent='已複製！'}).catch(fb)}catch(e){fb()}}break;
