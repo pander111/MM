@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612220142";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612220204";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -196,12 +196,12 @@ canvas{image-rendering:pixelated}
 <div class="toast" id="toast" hidden></div>
 <div class="ovl" id="ovl" hidden><div class="ovlbox" role="dialog" aria-modal="true" aria-labelledby="ovlT"><div style="display:flex;align-items:center;gap:8px;position:sticky;top:-14px;background:var(--win);padding:4px 0;z-index:1"><h3 id="ovlT" style="flex:1">離線收益</h3><button type="button" id="ovlX" hidden aria-label="關閉" style="min-width:40px;font-size:18px;font-weight:bold">✕</button></div><div id="ovlB"></div><div class="row" style="justify-content:flex-end"><button type="button" class="pri" id="ovlOk" hidden>收下</button></div></div></div>
 
-<script src="data/db1.js?v=202612220142" onerror="window.__RDERR=1"></script>
-<script src="data/db2.js?v=202612220142" onerror="window.__RDERR=1"></script>
-<script src="data/db3.js?v=202612220142" onerror="window.__RDERR=1"></script>
-<script src="data/db4.js?v=202612220142" onerror="window.__RDERR=1"></script>
-<script src="data/db5.js?v=202612220142" onerror="window.__RDERR=1"></script>
-<script src="data/db6.js?v=202612220142" onerror="window.__RDERR=1"></script>
+<script src="data/db1.js?v=202612220204" onerror="window.__RDERR=1"></script>
+<script src="data/db2.js?v=202612220204" onerror="window.__RDERR=1"></script>
+<script src="data/db3.js?v=202612220204" onerror="window.__RDERR=1"></script>
+<script src="data/db4.js?v=202612220204" onerror="window.__RDERR=1"></script>
+<script src="data/db5.js?v=202612220204" onerror="window.__RDERR=1"></script>
+<script src="data/db6.js?v=202612220204" onerror="window.__RDERR=1"></script>
 <script>/* 資料庫載入檢查 */(function(){var K=["GD", "MIG", "NEWMAP", "NEWMAP2", "NEWMAP6", "NEWMAP5", "NEWMAP4", "NEWMAP7", "NEWMAP8", "NEWMAP9", "NEWMAP10", "NEWMAP11", "EQ4", "NEWMAP12", "NEWMAP13", "NEWMAP15", "RELIC", "Object_assign", "NEWMAP21", "MOC_R", "NEWMAP22", "EIN_UP", "NEWMAP3", "GACHAD", "QITEMS", "SHITEMS", "GODNEW", "Object_assign_2", "CPRE", "ELT", "REMOB", "Object_assign_3", "Object_assign_4", "Object_assign_5", "Object_assign_6", "Object_assign_7", "Object_assign_8", "Object_assign_9", "Object_assign_10", "Object_assign_11", "Object_assign_12", "Object_assign_13", "Object_assign_14", "Object_assign_15", "Object_assign_16", "Object_assign_17", "Object_assign_18", "EN_ST", "EN_TY", "EN_IT", "SOCK", "EN_NPC", "BOXRAW", "USEFIX", "SA", "ET_FL", "JOBS", "J3DEF", "SKT_TK", "TKHS", "TKEQ", "EQ3", "EQ3JS", "OSADI", "J3IT", "REEQ", "REEXP", "SKT_EX", "XD", "EXHS", "SKT_J3", "Object_assign_19", "J4DEF", "B4", "SKCOST", "CRAFT", "SKT", "SKT_J4", "DB4", "SC4", "U4", "SPCT", "ACD", "CARDJS", "Object_assign_20", "Object_assign_21", "Object_assign_22", "Object_assign_23", "Object_assign_24", "Object_assign_25", "Object_assign_26", "Object_assign_27", "Object_assign_28", "Object_assign_29", "Object_assign_30", "Object_assign_31", "Object_assign_32", "Object_assign_33", "Object_assign_34", "Object_assign_35", "Object_assign_36", "Object_assign_37", "ICO_CU", "ICO_SH", "Object_assign_38", "ICO_MOT", "MSKD", "RECAST", "RJOB", "RECARD", "RECOMBO", "RELT", "Object_assign_39", "Object_assign_40", "RECOMBO_push", "RECOMBO_push_2", "RECOMBO_push_3", "AREA", "J3RC", "HOMUN", "HOMS", "HEXPS", "MERC", "HOMD", "GA_ALL", "TOPICON", "Object_assign_41", "QREC", "EV", "PETIMG", "JBODY", "JHAIR", "HGIMG", "Object_assign_42", "MONIMG"],R=window.__RD||{},m=K.filter(function(k){return !(k in R)});if(m.length){window.__RDERR=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#c23a2b;color:#fff;padding:12px;border-radius:8px;font-size:15px";d.textContent="遊戲資料沒有載入完整（缺 "+m.length+" 項），請重新整理頁面；還是不行請檢查網路。";(document.body||document.documentElement).appendChild(d)}})();</script>
 <script>
 (()=>{
@@ -1097,7 +1097,7 @@ function instGate(){const I=ROOT.inst;if(!I||!I.mem.includes(CUR)){C().map=mapId
   if(I.st!=='run'){sitting=true;setState(I.st==='ask'?'等你選擇':'副本暫停中');schedule(step,2000);return true}
   return false}
 function instSearch(){const I=ROOT.inst;if(!I||!INST.bq.length)return null;
-  if(INST.boss&&!INST.boss.dead&&INST.boss.cur>0){target=INST.boss;autoGear(target,1);mode='fight';setState('戰鬥中');return schedule(step2,500)||true}
+  if(INST.boss&&!INST.boss.dead&&INST.boss.cur>0){target=INST.boss;autoGear(target,1);autoWeapon(target);autoAmmo(false,target);mode='fight';setState('戰鬥中');return schedule(step2,500)||true}
   const m=MAPS[INSTMAP].mons.find(x=>x.id===INST.bq[0]);if(!m)return null;
   if(!m.mvp)log('lvl',`${I.k==='tower'?'🗼':I.k==='dun'?'🏰':'🥋'} BOSS「${m.n}」出現了！`);_ibG=1;try{engage(m,true)}finally{_ibG=0}INST.boss=target;return true}
 function instAggro(t){if(!t.mvp||!ROOT.inst||t.owner!==CUR)return;if(t.aggAt>S.clock)return;t.aggAt=S.clock+5000+Math.random()*3000;
@@ -3831,9 +3831,9 @@ function step(){
   if(c.supOnly&&partyOn()&&inParty(CUR)&&P().members.some(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].cfg.map===c.map)){S.lastStep=['純輔助模式（不找怪）',S.clock];return supStep(d,c)}
   if((c.assist||c.assistOnly||c.assistMvp!==false)&&partyOn()&&inParty(CUR)){const all=P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].cfg.map===c.map).map(j=>(RT[j]||{}).target).filter(t=>t&&!t.dead&&t.cur>0);
     const big=c.assistMvp!==false?all.filter(t=>isBig(t)&&!['flee','skip'].includes(c.mc[t.n])):[];
-    if(big.length){const t=pick(big);target=t;mode='fight';setState('戰鬥中');log('lvl',`協助隊友圍攻 ${t.mvp?'MVP':'BOSS'}「${t.n}」（HP ${fmt(Math.floor(t.cur))} / ${fmt(t.hp)}）！`);return schedule(step2,500)}
+    if(big.length){const t=pick(big);autoGear(t);autoWeapon(t);autoAmmo(false,t);target=t;mode='fight';setState('戰鬥中');log('lvl',`協助隊友圍攻 ${t.mvp?'MVP':'BOSS'}「${t.n}」（HP ${fmt(Math.floor(t.cur))} / ${fmt(t.hp)}）！`);return schedule(step2,500)}
     const ts=c.assist||c.assistOnly?all.filter(t=>!['flee','skip'].includes(c.mc[t.n])):[];
-    if(ts.length&&(c.assistOnly||R()<.7)){const t=pick(ts);target=t;mode='fight';setState('戰鬥中');S.lastStep=['協助隊友攻擊',S.clock];log('battle',`協助隊友攻擊 ${t.n}（HP ${Math.floor(t.cur)} / ${t.hp}）。`);return schedule(step2,500)}}
+    if(ts.length&&(c.assistOnly||R()<.7)){const t=pick(ts);autoGear(t);autoWeapon(t);autoAmmo(false,t);target=t;mode='fight';setState('戰鬥中');S.lastStep=['協助隊友攻擊',S.clock];log('battle',`協助隊友攻擊 ${t.n}（HP ${Math.floor(t.cur)} / ${t.hp}）。`);return schedule(step2,500)}}
   if(c.assistOnly&&partyOn()&&inParty(CUR)&&P().members.some(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].cfg.map===c.map&&!ROOT.chars[j].cfg.assistOnly)){S.lastStep=['只協助：等隊友引怪',S.clock];setState('等隊友引怪');if(!(S.waitLogAt>S.clock)){S.waitLogAt=S.clock+15000;log('battle','只協助模式：等隊友把怪引過來。')}return schedule(step,1000)}
   {const bt=bbPick(c.map);if(bt)return engage(bt,true)}
   if(S.cultQ){const m=MON[S.cultQ];S.cultQ=0;if(m){log('warn',`種出來的 ${m.n} 出現了！`);return engage({...m,count:1},true)}}
@@ -4880,7 +4880,7 @@ function win(d){
   bossLog(t,'擊殺',bd);
   t0.dead=false;
   if(promote(t0)){const rest=t0.pack;
-    target=t0;mode='fight';setState(C().pullOnly?'繞怪中':'戰鬥中');if(!(S.packLogAt>S.clock)){S.packLogAt=S.clock+4000;log('battle',`接著打聚過來的 ${t0.n}（還剩 ${rest.length+1} 隻）。`)}if(S.auto)schedule(step2,acdW(400));return}
+    /* v542：接著打聚過來的怪也照怪物屬性換武器／箭矢（協助隊友同樣） */autoGear(t0);autoWeapon(t0);autoAmmo(true,t0);target=t0;mode='fight';setState(C().pullOnly?'繞怪中':'戰鬥中');if(!(S.packLogAt>S.clock)){S.packLogAt=S.clock+4000;log('battle',`接著打聚過來的 ${t0.n}（還剩 ${rest.length+1} 隻）。`)}if(S.auto)schedule(step2,acdW(400));return}
   t0.dead=true;mode='search';if(S.auto)schedule(step,acdW(600))}
 function winReward(d,t,bd){
   log(t.mvp?'lvl':'battle',t.mvp?`★ 擊敗 MVP「${t.n}」！`:`成功擊敗 ${t.n}！`);if(t.mvp)toast(`擊敗 MVP「${t.n}」！`);
