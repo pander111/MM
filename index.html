@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612212345";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612220018";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -758,6 +758,15 @@ const ET_FL={"1":[[1613,15],[1242,5],[1031,5],[1113,5],[1090,1],[1002,5]],"2":[[
 const IDIFF=[{n:'初級',hp:1,atk:1,def:1,as:1,ws:1,fee:2500000},{n:'中級',hp:5,atk:5,def:2,as:2,ws:.5,fee:6000000},{n:'高級',hp:10,atk:10,def:3,as:4,ws:.5,fee:10000000}];
 const INST={boss:null,bq:[]};
 const todayTW=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+/* v536：打卡保底（每角色、每張卡分開算，只看卡片原本的掉落率，不算 LUK 和掉寶糖）：
+   每打一隻會掉這張卡的怪，進度加「掉落率」；加到 2（＝掉落率倒數的兩倍隻數，例如 0.1% 約 2000 隻）還沒掉，下一隻必掉。中途自然掉到就從 0 重算。 */
+const PITY_N=2;
+function pityRoll(k,r,hit){if(!(typeof k==='string'&&k.startsWith('card_'))||!(r>0))return hit;S.pity=S.pity||{};
+  if(hit){delete S.pity[k];return true}const a=(S.pity[k]||0)+r/100;if(a>=PITY_N-1e-9){delete S.pity[k];log('drop',`🎯 打卡保底：${ITEMS[k]?ITEMS[k].n:k} 打了約 ${fmt(Math.round(PITY_N*100/r))} 隻還沒掉，這次必掉！`);return true}S.pity[k]=a;return false}
+const pityLeft=(k,r)=>Math.max(0,Math.ceil((PITY_N-((S.pity||{})[k]||0))/(r/100)));
+function pityBox(){const P=S.pity||{},rate={};for(const id in MON)for(const [k,r] of MON[id].drops||[])if(k in P&&r>0)rate[k]=Math.max(rate[k]||0,r);
+  const L=Object.keys(P).filter(k=>ITEMS[k]&&rate[k]).map(k=>[k,P[k]/PITY_N,pityLeft(k,rate[k])]).sort((a,b)=>b[1]-a[1]).slice(0,30);
+  return box('打卡保底進度（這個角色）',`<div class="note">每個角色、每張卡分開算，只看卡片原本的掉落率（不算 LUK、掉寶糖）。打到「掉落率倒數 × 2」隻還沒掉，下一隻必掉，例如 0.01% 約 20,000 隻、0.1% 約 2,000 隻。中途自然掉到就從 0 重新算。同一張卡有好幾種怪會掉的話，打哪一種都算進去。</div>${L.length?`<div class="tw"><table><tbody>${L.map(([k,f,n])=>`<tr><td>${IN(k)}</td><td class="r">${(f*100).toFixed(1)}%</td><td class="r note">還要約 ${fmt(n)} 隻</td></tr>`).join('')}</tbody></table></div>`:'<div class="note">還沒有累積（打會掉卡的怪就會開始算）。</div>'}`)}
 function instMon(m,dv){const X=IDIFF[dv]||IDIFF[0],o={...m,inst:1,count:m.count||1};o.hp=Math.round(m.hp*X.hp);for(const f of ['atk','batk','matk'])if(o[f])o[f]=Math.round(o[f]*X.atk);
   if(m.rdef!=null){o.rdef=m.rdef*X.def;o.def=RDEFP(o.rdef)}if(m.rmdef!=null){o.rmdef=m.rmdef*X.def;o.mdef=RMDEFP(o.rmdef)}if(o.vdef)o.vdef*=X.def;
   if(o.aspd)o.aspd=Math.max((m.mvp||m.boss)?600:100,Math.round(o.aspd/X.as));/* MVP／BOSS 出手間隔至少 0.6 秒（骷髏觸角魔 140ms、夜勝魔 76ms 原本會一秒打十幾下） */o.ws=Math.max(60,Math.round((m.ws||150)*X.ws));return o}
@@ -5058,7 +5067,7 @@ function winReward(d,t,bd){
   {const E=d.E;if(E.spGain&&E.spGain[t.race])S.sp=Math.min(d.maxSp,S.sp+E.spGain[t.race]);if(E.ad)for(const [it,rc,r] of E.ad){if((!rc||rc===t.race)&&ITEMS[it]&&R()*100<r*DROPB()){addItem(it,1);log('drop',`裝備效果：得到 ${ITEMS[it].n} ×1。`)}}}
   const lootEven=partyOn()&&inParty(CUR)&&P().lootMode==='even';
   if(C().loot.on||lootEven){let got=false;
-    for(let [k,r] of t.drops){if(R()*100<r*(1+d.st.luk*.005)*DROPB()){if(k==='en_rand'){k=enRoll();if(!k)continue}
+    for(let [k,r] of t.drops){if(pityRoll(k,r,R()*100<r*(1+d.st.luk*.005)*DROPB())){if(k==='en_rand'){k=enRoll();if(!k)continue}
       if(lootEven){/* 道具隨機分配（官方「隊伍共享」）：每件掉落隨機給同地圖、活著、會撿這件、背得動的隊友 */
         const me=CUR,cand=P().members.filter(j=>{const o=ROOT.chars[j];return o&&o.hp>0&&o.cfg.map===S.cfg.map&&o.cfg.loot&&o.cfg.loot.on&&withChar(j,()=>ih(k).pick&&weight()+ITEMS[k].w<=D().maxW)});
         if(!cand.length)continue;const to=pick(cand);
@@ -7268,7 +7277,7 @@ stats(){const s=S.stats,hrs=Math.max(1/60,s.play/3600000);const ks=Object.entrie
   const zBox=box('Zeny 收支（從上次重設統計起）',(zo.length||zi.length)?`<div class="tw"><table><thead><tr><th>支出</th><th class="r">Zeny</th><th class="r">每小時</th></tr></thead><tbody>${zrow(zo)||'<tr><td colspan=3 class="note">沒有</td></tr>'}<tr><td><b>支出合計</b></td><td class="r"><b>${fmt(zsum(zo))}</b></td><td></td></tr></tbody></table></div>
     <div class="tw" style="margin-top:8px"><table><thead><tr><th>收入</th><th class="r">Zeny</th><th class="r">每小時</th></tr></thead><tbody>${zrow(zi)||'<tr><td colspan=3 class="note">沒有</td></tr>'}<tr><td><b>收入合計</b></td><td class="r"><b>${fmt(zsum(zi))}</b></td><td></td></tr></tbody></table></div>
     <div class="note">淨收入 <b>${zsum(zi)-zsum(zo)>=0?'+':''}${fmt(zsum(zi)-zsum(zo))}</b>。改版前的花費沒有記錄；按下方「重設統計」可以從現在開始重新算。</div>`:'<div class="note">還沒有紀錄（這個功能是新加的，從現在開始記）。</div>')+'<div style="height:10px"></div>';
-  return zBox+bossBox+(sl?box('自動停止紀錄（最近 10 次）',`<ul class="note" style="margin:0;padding-left:20px">${sl}</ul>`)+'<div style="height:10px"></div>':'')+box('統計',`<div class="kv"><div>掛機時間（遊戲內）<b>${dur(s.play)}</b></div><div>總擊殺<b>${fmt(tk)}</b></div><div>每小時擊殺<b>${fmt(tk/hrs)}</b></div><div>累積 Base EXP<b>${fmt(s.exp)}</b></div><div>每小時 Base EXP<b>${fmt(s.exp/hrs)}</b></div><div>累積 Zeny<b>${fmt(s.zeny)}</b></div><div>死亡次數<b>${s.deaths}</b></div></div>
+  return zBox+bossBox+(sl?box('自動停止紀錄（最近 10 次）',`<ul class="note" style="margin:0;padding-left:20px">${sl}</ul>`)+'<div style="height:10px"></div>':'')+pityBox()+'<div style="height:10px"></div>'+box('統計',`<div class="kv"><div>掛機時間（遊戲內）<b>${dur(s.play)}</b></div><div>總擊殺<b>${fmt(tk)}</b></div><div>每小時擊殺<b>${fmt(tk/hrs)}</b></div><div>累積 Base EXP<b>${fmt(s.exp)}</b></div><div>每小時 Base EXP<b>${fmt(s.exp/hrs)}</b></div><div>累積 Zeny<b>${fmt(s.zeny)}</b></div><div>死亡次數<b>${s.deaths}</b></div></div>
     <div class="tw"><table><thead><tr><th>怪物</th><th class="r">擊殺</th></tr></thead><tbody>${ks.length?ks.map(([n,c])=>`<tr><td>${n}</td><td class="r">${fmt(c)}</td></tr>`).join(''):'<tr><td class="note">還沒有擊殺紀錄。</td></tr>'}</tbody></table></div>
     <div class="tw"><table><thead><tr><th>撿到的道具</th><th class="r">數量</th></tr></thead><tbody>${it.map(([k,c])=>`<tr><td>${IN(k)}</td><td class="r">${fmt(c)}</td></tr>`).join('')||'<tr><td class="note">—</td></tr>'}</tbody></table></div>
     <div class="tw"><table><thead><tr><th>消耗的道具</th><th class="r">數量</th><th class="r">每小時</th></tr></thead><tbody>${Object.entries(s.used||{}).filter(([k,c])=>c>0&&ITEMS[k]).sort((a,b)=>b[1]-a[1]).map(([k,c])=>`<tr><td>${IN(k)}</td><td class="r">${fmt(c)}</td><td class="r">${fmt(c/hrs)}</td></tr>`).join('')||'<tr><td class="note" colspan="3">—</td></tr>'}</tbody></table></div>
@@ -9561,7 +9570,7 @@ function offlineRun(gap){
       /* 卡片：照推算出的擊殺數，用實際掉落率重新擲，不放大抽樣期間的運氣 */
       const mons=(MAPS[S.cfg.map]||{}).mons||[],luk=1+((D().st||{}).luk||0)*.005,db=DROPB();
       for(const [n,v] of kd){const m=mons.find(x=>x.n===n)||Object.values(MON).find(x=>x.n===n);if(!m||!Array.isArray(m.drops))continue;const kn=sr(v*k);
-        for(const [it,r] of m.drops){if(!ITEMS[it]||ITEMS[it].t!=='card'||!ih(it).pick)continue;const c=binom(kn,Math.min(1,r*luk*db/100));if(c>0){addItem(it,c);if(FF.hl.length<40)FF.hl.push(`${partyOn()&&inParty(CUR)?`[${S.name}] `:''}撿取物品：${ITEMS[it].n} ×${c}（推算）`)}}}
+        for(const [it,r] of m.drops){if(!ITEMS[it]||ITEMS[it].t!=='card'||!ih(it).pick)continue;let c=binom(kn,Math.min(1,r*luk*db/100));{S.pity=S.pity||{};if(c>0)delete S.pity[it];else{let a=(S.pity[it]||0)+kn*r/100;while(a>=PITY_N){c++;a-=PITY_N}if(a>0)S.pity[it]=a;else delete S.pity[it]}}if(c>0){addItem(it,c);if(FF.hl.length<40)FF.hl.push(`${partyOn()&&inParty(CUR)?`[${S.name}] `:''}撿取物品：${ITEMS[it].n} ×${c}（推算）`)}}}
       const dz=S.zeny-b.zeny;S.zeny=Math.max(0,S.zeny+Math.round(dz*k));const dsz=(S.stats.zeny||0)-b.sz;if(dsz>0)S.stats.zeny=(S.stats.zeny||0)+Math.round(dsz*k);
       S.stats.play+=skip;
       if(acc&&(acc.be||acc.je)){gainExp(Math.round(acc.be*k),Math.round(acc.je*k));if(acc.be>0&&typeof homOut==='function'&&homOut())homGain(Math.max(1,Math.round(acc.be*k*.1)))}});/* v424：離線推算的經驗也分 10% 給生命體 */
