@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612211818";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612211821";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -7775,7 +7775,7 @@ async function cloudInit(){
     const id=await user.id();if(!id){CLOUD.checked=true;CLOUD.err='none';return}
     let cw=null;try{cw=await user.can('data.write')}catch(e){}
     if(cw===false){CLOUD.checked=true;CLOUD.err='perm';if(tab==='chars')renderTab();return}
-    CLOUD.db=db;CLOUD.doc=db.doc('data/users/'+id+'/save');CLOUD.bak=db.doc('data/users/'+id+'/backup');CLOUD.best=db.doc('data/users/'+id+'/best');CLOUD.ok=true;
+    CLOUD.db=db;CLOUD.doc=bigDoc(db,'data/users/'+id+'/save');CLOUD.bak=bigDoc(db,'data/users/'+id+'/backup');CLOUD.best=bigDoc(db,'data/users/'+id+'/best');CLOUD.ok=true;
     try{SESS.doc=db.doc('data/users/'+id+'/sess');let prev=null;try{const sn=await SESS.doc.get();prev=sn&&sn.exists?sn.data():null}catch(e){}
       if(SBC){SBC.postMessage({type:'ping',sid:SESS.id});await new Promise(r=>setTimeout(r,600))}
       if(SESS.alive){sessKicked({dev:'這台裝置的另一個視窗'},false,true);if(KICKED)return}
@@ -7791,6 +7791,16 @@ async function cloudInit(){
   if(tab==='chars')renderTab()}
 function localBest(){try{const t=localStorage.getItem(KEY+'-best');return t?JSON.parse(t):null}catch(e){return null}}
 async function cloudBest(){if(!CLOUD.db||!CLOUD.best||LOCAL_FRESH||Date.now()-(CLOUD.bestAt||0)<600000)return;CLOUD.bestAt=Date.now();try{const sc=progScore(ROOT);const bs=await CLOUD.best.get();const bd=bs&&bs.exists?(typeof bs.data==='function'?bs.data():bs.data):null;if(!bd||!(bd.sc>sc)){const txt=await packSave();await CLOUD.best.set({save:txt,at:Date.now(),v:1,sc})}}catch(e){}}
+/* v527：雲端一份文件最多 256KB，存檔太大就上傳不上去（以前會默默失敗，每次打開都回到舊存檔）。
+   現在超過 180KB 會切成好幾份存，用 a/b 兩組輪流寫，寫到一半斷掉也不會壞掉舊的那份。 */
+const BIGCH=180000,sdata=sn=>sn&&sn.exists?(typeof sn.data==='function'?sn.data():sn.data):null;
+function bigDoc(db,p){const d0=db.doc(p);return{_slot:null,
+  async get(){const d=sdata(await d0.get());if(d){this._slot=d.slot||null;if(d.n&&!d.save){const ps=await Promise.all(Array.from({length:d.n},(_,i)=>db.doc(p+'_'+d.slot+i).get()));let t='';for(const q of ps){const x=sdata(q);if(!x||x.g!==d.g)throw new Error('chunk');t+=x.s}d.save=t}}return{exists:!!d,data:()=>d}},
+  async set(o){const t=o.save||'';if(t.length<=BIGCH)return d0.set(o);
+    if(this._slot==null){try{const d=sdata(await d0.get());this._slot=d&&d.slot||''}catch(e){this._slot=''}}
+    const slot=this._slot==='a'?'b':'a',n=Math.ceil(t.length/BIGCH),g=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    for(let i=0;i<n;i++)await db.doc(p+'_'+slot+i).set({g,s:t.slice(i*BIGCH,(i+1)*BIGCH)});
+    await d0.set({...o,save:'',n,g,slot,len:t.length});this._slot=slot}}}
 async function cloudPull(force){
   if(!CLOUD.ok)return;
   let snap;try{snap=await CLOUD.doc.get()}catch(e){CLOUD.err=e&&e.code||'error';CLOUD.pullFail=true;return}CLOUD.pullFail=false;
