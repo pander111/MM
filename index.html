@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612220204";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612221332";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -196,12 +196,12 @@ canvas{image-rendering:pixelated}
 <div class="toast" id="toast" hidden></div>
 <div class="ovl" id="ovl" hidden><div class="ovlbox" role="dialog" aria-modal="true" aria-labelledby="ovlT"><div style="display:flex;align-items:center;gap:8px;position:sticky;top:-14px;background:var(--win);padding:4px 0;z-index:1"><h3 id="ovlT" style="flex:1">離線收益</h3><button type="button" id="ovlX" hidden aria-label="關閉" style="min-width:40px;font-size:18px;font-weight:bold">✕</button></div><div id="ovlB"></div><div class="row" style="justify-content:flex-end"><button type="button" class="pri" id="ovlOk" hidden>收下</button></div></div></div>
 
-<script src="data/db1.js?v=202612220204" onerror="window.__RDERR=1"></script>
-<script src="data/db2.js?v=202612220204" onerror="window.__RDERR=1"></script>
-<script src="data/db3.js?v=202612220204" onerror="window.__RDERR=1"></script>
-<script src="data/db4.js?v=202612220204" onerror="window.__RDERR=1"></script>
-<script src="data/db5.js?v=202612220204" onerror="window.__RDERR=1"></script>
-<script src="data/db6.js?v=202612220204" onerror="window.__RDERR=1"></script>
+<script src="data/db1.js?v=202612221332" onerror="window.__RDERR=1"></script>
+<script src="data/db2.js?v=202612221332" onerror="window.__RDERR=1"></script>
+<script src="data/db3.js?v=202612221332" onerror="window.__RDERR=1"></script>
+<script src="data/db4.js?v=202612221332" onerror="window.__RDERR=1"></script>
+<script src="data/db5.js?v=202612221332" onerror="window.__RDERR=1"></script>
+<script src="data/db6.js?v=202612221332" onerror="window.__RDERR=1"></script>
 <script>/* 資料庫載入檢查 */(function(){var K=["GD", "MIG", "NEWMAP", "NEWMAP2", "NEWMAP6", "NEWMAP5", "NEWMAP4", "NEWMAP7", "NEWMAP8", "NEWMAP9", "NEWMAP10", "NEWMAP11", "EQ4", "NEWMAP12", "NEWMAP13", "NEWMAP15", "RELIC", "Object_assign", "NEWMAP21", "MOC_R", "NEWMAP22", "EIN_UP", "NEWMAP3", "GACHAD", "QITEMS", "SHITEMS", "GODNEW", "Object_assign_2", "CPRE", "ELT", "REMOB", "Object_assign_3", "Object_assign_4", "Object_assign_5", "Object_assign_6", "Object_assign_7", "Object_assign_8", "Object_assign_9", "Object_assign_10", "Object_assign_11", "Object_assign_12", "Object_assign_13", "Object_assign_14", "Object_assign_15", "Object_assign_16", "Object_assign_17", "Object_assign_18", "EN_ST", "EN_TY", "EN_IT", "SOCK", "EN_NPC", "BOXRAW", "USEFIX", "SA", "ET_FL", "JOBS", "J3DEF", "SKT_TK", "TKHS", "TKEQ", "EQ3", "EQ3JS", "OSADI", "J3IT", "REEQ", "REEXP", "SKT_EX", "XD", "EXHS", "SKT_J3", "Object_assign_19", "J4DEF", "B4", "SKCOST", "CRAFT", "SKT", "SKT_J4", "DB4", "SC4", "U4", "SPCT", "ACD", "CARDJS", "Object_assign_20", "Object_assign_21", "Object_assign_22", "Object_assign_23", "Object_assign_24", "Object_assign_25", "Object_assign_26", "Object_assign_27", "Object_assign_28", "Object_assign_29", "Object_assign_30", "Object_assign_31", "Object_assign_32", "Object_assign_33", "Object_assign_34", "Object_assign_35", "Object_assign_36", "Object_assign_37", "ICO_CU", "ICO_SH", "Object_assign_38", "ICO_MOT", "MSKD", "RECAST", "RJOB", "RECARD", "RECOMBO", "RELT", "Object_assign_39", "Object_assign_40", "RECOMBO_push", "RECOMBO_push_2", "RECOMBO_push_3", "AREA", "J3RC", "HOMUN", "HOMS", "HEXPS", "MERC", "HOMD", "GA_ALL", "TOPICON", "Object_assign_41", "QREC", "EV", "PETIMG", "JBODY", "JHAIR", "HGIMG", "Object_assign_42", "MONIMG"],R=window.__RD||{},m=K.filter(function(k){return !(k in R)});if(m.length){window.__RDERR=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#c23a2b;color:#fff;padding:12px;border-radius:8px;font-size:15px";d.textContent="遊戲資料沒有載入完整（缺 "+m.length+" 項），請重新整理頁面；還是不行請檢查網路。";(document.body||document.documentElement).appendChild(d)}})();</script>
 <script>
 (()=>{
@@ -3704,7 +3704,9 @@ const shows=c=>logFilter==='pskill'?false:logFilter==='all'?ROOT.ui.incl[catOf(c
 const LITE=/^(對 .+ 造成 [\d,]+ 點傷害。|正在搜尋附近的怪物|已鎖定目標|走向 |發現 .+（距離|協助隊友攻擊|隊伍分配：|.+ 被隊友 .+ 打倒了|閃過了 |.+ 對你造成 [\d,]+ 點傷害。$|.+ 沒打中你)/;
 const liteHide=e=>ROOT.ui.lite&&LITE.test(String(e.h).replace(/<[^>]+>/g,''));
 const showE=e=>liteHide(e)?false:logFilter==='pskill'?(catOf(e.c)==='skill'&&mateCh(e.ch)):((!e.ch||e.ch===ROOT.chars[ROOT.cur])&&shows(e.c));
-function line(e){const d=document.createElement('div');const who=logFilter==='pskill'&&e.ch?`<span class="who">[${esc(e.ch.name)}]</span> `:'';d.innerHTML=`<span class="ts">[${e.t}]</span> ${who}<span class="${CLS[e.c]||''}">${e.h}</span>`;return d}
+/* v543：紀錄裡的傷害、HP 數字一律加千分位（只改顯示） */
+const logNum=h=>String(h).replace(/(^|[^\d,.\w#])(\d{4,})(?=\s*點)/g,(m,a,n)=>a+fmt(+n)).replace(/HP (\d{4,}) ?\/ ?(\d{4,})/g,(m,a,b)=>`HP ${fmt(+a)} / ${fmt(+b)}`);
+function line(e){const d=document.createElement('div');const who=logFilter==='pskill'&&e.ch?`<span class="who">[${esc(e.ch.name)}]</span> `:'';d.innerHTML=`<span class="ts">[${e.t}]</span> ${who}<span class="${CLS[e.c]||''}">${logNum(e.h)}</span>`;return d}
 function log(c,h){if(c==='skill'&&CN&&CN.ch===S&&String(h).includes(CN.n)){if(CN.txt)h=String(h).replace(/([。！]*)$/,CN.txt+'$1');CN=null}if(FF){if(c==='lvl'&&FF.hl.length<40)FF.hl.push(`${partyOn()&&inParty(CUR)?`[${S.name}] `:''}${h.replace(/<[^>]+>/g,'')}`);return}const e={t:now(),c,h,ch:S};logBuf.push(e);if(AR.on)try{arenaEv(c,h)}catch(x){}if(logBuf.length>3000)logBuf.shift();if(!showE(e))return;if(logPaused){logPaused++;$('pauseBtn').textContent=`▶ 繼續（新 ${logPaused-1}）`;return}
   const atBot=logEl.scrollHeight-logEl.scrollTop-logEl.clientHeight<40;
   logEl.appendChild(line(e));while(logEl.children.length>maxLines){const f=logEl.firstChild;const h=f.offsetHeight;f.remove();if(!atBot)logEl.scrollTop=Math.max(0,logEl.scrollTop-h)}
@@ -6320,7 +6322,8 @@ function secNav(){if(tab==='main'||!VIEWS[tab])return;const ex=panel.querySelect
    改用 scrollIntoView（會一起捲外層），並在框內不該捲動時自動歸零。 */
 const docScrollable=()=>{const se=document.scrollingElement||document.documentElement;return se.scrollHeight>innerHeight+2};
 function safeJump(el,off){try{el.style.scrollMarginTop=(off||0)+'px';el.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){const y=el.getBoundingClientRect().top+scrollY-(off||0);scrollTo(0,Math.max(0,y))}setTimeout(fixStuck,700)}
-function goTop(){try{(document.getElementById('top')||document.body.firstElementChild||document.body).scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}window.scrollTo({top:0,behavior:'smooth'});setTimeout(fixStuck,700)}
+/* v543：回到最上面改成直接跳（不用平滑捲動）：兩個平滑捲動同時跑時，手機上會互相打斷、停在半路 */
+function goTop(){const el=document.getElementById('top')||document.body.firstElementChild||document.body;const go=()=>{try{el.scrollIntoView({block:'start',behavior:'auto'})}catch(e){}if(scrollY>0)window.scrollTo(0,0)};go();setTimeout(go,120);setTimeout(go,450);setTimeout(fixStuck,700)}
 function fixStuck(){const se=document.scrollingElement||document.documentElement,mx=Math.max(0,se.scrollHeight-innerHeight);if(scrollY>mx+2||(!docScrollable()&&scrollY>0))scrollTo(0,mx)}
 addEventListener('scroll',()=>{clearTimeout(fixStuck.t);fixStuck.t=setTimeout(fixStuck,250)},{passive:true});addEventListener('resize',()=>setTimeout(fixStuck,250));
 /* 右下角的「回到最上面」按鈕：往下捲超過一個畫面才出現 */
@@ -8029,7 +8032,7 @@ function arBar(g,x,y,w,p,col){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(x-w/2-1,y
 function arFx(type,o){if(!AR.on)return;AR.fx.push(Object.assign({type,t0:performance.now()},o));if(AR.fx.length>40)AR.fx.shift()}
 function arenaEv(c,h){if(!AR.on||S!==ROOT.chars[ROOT.cur])return;const s=String(h).replace(/<[^>]+>/g,'');let m;
   {const sm=s.match(/(?:施放|詠唱|發動) (.+?)(?: Lv|！|，|。|（|$)/)||(/爆破陷阱/.test(s)?[0,'爆破陷阱']:null);if(sm&&!/對你/.test(s)){const k=spfxKind(sm[1]);if(k!=='trap')arFx('spell',{k,n:sm[1]})}}
-  if((m=s.match(/對 (.+?) 造成 (\d+) 點傷害(（爆擊！）)?/))&&!/對你/.test(s)){AR.me.lunge=1;if(AR.mon)AR.mon.hit=1;arFx('num',{who:'mon',v:m[2],crit:!!m[3]});arFx('spark',{crit:!!m[3]});if(m[3])AR.shake=Math.max(AR.shake||0,.6);if(/使用|施放|發動/.test(s)){AR.me.cast=1;AR.me.castCol=/聖|治癒/.test(s)?'#fff6b0':/火/.test(s)?'#ff8a4a':/冰|水|霜/.test(s)?'#8ad0ff':/雷|風/.test(s)?'#f6f08a':'#b8f0ff'}if(/使用|施放|發動/.test(s))arFx('skill',{who:'mon',col:/聖|治癒/.test(s)?'#fff6b0':/火/.test(s)?'#ff8a4a':/冰|水|霜/.test(s)?'#8ad0ff':/雷|風/.test(s)?'#f6f08a':'#b8f0ff'})}
+  if((m=s.match(/對 (.+?) 造成 ([\d,]+) 點傷害(（爆擊！）)?/))&&!/對你/.test(s)){AR.me.lunge=1;if(AR.mon)AR.mon.hit=1;arFx('num',{who:'mon',v:m[2].replace(/,/g,''),crit:!!m[3]});arFx('spark',{crit:!!m[3]});if(m[3])AR.shake=Math.max(AR.shake||0,.6);if(/使用|施放|發動/.test(s)){AR.me.cast=1;AR.me.castCol=/聖|治癒/.test(s)?'#fff6b0':/火/.test(s)?'#ff8a4a':/冰|水|霜/.test(s)?'#8ad0ff':/雷|風/.test(s)?'#f6f08a':'#b8f0ff'}if(/使用|施放|發動/.test(s))arFx('skill',{who:'mon',col:/聖|治癒/.test(s)?'#fff6b0':/火/.test(s)?'#ff8a4a':/冰|水|霜/.test(s)?'#8ad0ff':/雷|風/.test(s)?'#f6f08a':'#b8f0ff'})}
   else if(/落空（Miss）/.test(s))arFx('txt',{who:'mon',v:'Miss',col:'#ddd'});
   else if((m=s.match(/對你造成 (\d+) 點傷害/))){AR.me.hurt=1;AR.shake=Math.max(AR.shake||0,.35);if(AR.mon)AR.mon.atk=1;arFx('num',{who:'me',v:m[1],col:'#ff6a6a'})}
   else if(/閃過|迴避/.test(s)&&/你/.test(s))arFx('txt',{who:'me',v:'Miss',col:'#ddd'});
