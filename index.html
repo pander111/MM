@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612230113";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612230118";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -196,12 +196,12 @@ canvas{image-rendering:pixelated}
 <div class="toast" id="toast" hidden></div>
 <div class="ovl" id="ovl" hidden><div class="ovlbox" role="dialog" aria-modal="true" aria-labelledby="ovlT"><div style="display:flex;align-items:center;gap:8px;position:sticky;top:-14px;background:var(--win);padding:4px 0;z-index:1"><h3 id="ovlT" style="flex:1">離線收益</h3><button type="button" id="ovlX" hidden aria-label="關閉" style="min-width:40px;font-size:18px;font-weight:bold">✕</button></div><div id="ovlB"></div><div class="row" style="justify-content:flex-end"><button type="button" class="pri" id="ovlOk" hidden>收下</button></div></div></div>
 
-<script src="data/db1.js?v=202612230113" onerror="window.__RDERR=1"></script>
-<script src="data/db2.js?v=202612230113" onerror="window.__RDERR=1"></script>
-<script src="data/db3.js?v=202612230113" onerror="window.__RDERR=1"></script>
-<script src="data/db4.js?v=202612230113" onerror="window.__RDERR=1"></script>
-<script src="data/db5.js?v=202612230113" onerror="window.__RDERR=1"></script>
-<script src="data/db6.js?v=202612230113" onerror="window.__RDERR=1"></script>
+<script src="data/db1.js?v=202612230118" onerror="window.__RDERR=1"></script>
+<script src="data/db2.js?v=202612230118" onerror="window.__RDERR=1"></script>
+<script src="data/db3.js?v=202612230118" onerror="window.__RDERR=1"></script>
+<script src="data/db4.js?v=202612230118" onerror="window.__RDERR=1"></script>
+<script src="data/db5.js?v=202612230118" onerror="window.__RDERR=1"></script>
+<script src="data/db6.js?v=202612230118" onerror="window.__RDERR=1"></script>
 <script>/* 資料庫載入檢查 */(function(){var K=["DGLW","GD", "MIG", "NEWMAP", "NEWMAP2", "NEWMAP6", "NEWMAP5", "NEWMAP4", "NEWMAP7", "NEWMAP8", "NEWMAP9", "NEWMAP10", "NEWMAP11", "EQ4", "NEWMAP12", "NEWMAP13", "NEWMAP15", "RELIC", "Object_assign", "NEWMAP21", "MOC_R", "NEWMAP22", "EIN_UP", "NEWMAP3", "GACHAD", "QITEMS", "SHITEMS", "GODNEW", "Object_assign_2", "CPRE", "ELT", "REMOB", "Object_assign_3", "Object_assign_4", "Object_assign_5", "Object_assign_6", "Object_assign_7", "Object_assign_8", "Object_assign_9", "Object_assign_10", "Object_assign_11", "Object_assign_12", "Object_assign_13", "Object_assign_14", "Object_assign_15", "Object_assign_16", "Object_assign_17", "Object_assign_18", "EN_ST", "EN_TY", "EN_IT", "SOCK", "EN_NPC", "BOXRAW", "USEFIX", "SA", "ET_FL", "JOBS", "J3DEF", "SKT_TK", "TKHS", "TKEQ", "EQ3", "EQ3JS", "OSADI", "J3IT", "REEQ", "REEXP", "SKT_EX", "XD", "EXHS", "SKT_J3", "Object_assign_19", "J4DEF", "B4", "SKCOST", "CRAFT", "SKT", "SKT_J4", "DB4", "SC4", "U4", "SPCT", "ACD", "CARDJS", "Object_assign_20", "Object_assign_21", "Object_assign_22", "Object_assign_23", "Object_assign_24", "Object_assign_25", "Object_assign_26", "Object_assign_27", "Object_assign_28", "Object_assign_29", "Object_assign_30", "Object_assign_31", "Object_assign_32", "Object_assign_33", "Object_assign_34", "Object_assign_35", "Object_assign_36", "Object_assign_37", "ICO_CU", "ICO_SH", "Object_assign_38", "ICO_MOT", "MSKD", "RECAST", "RJOB", "RECARD", "RECOMBO", "RELT", "Object_assign_39", "Object_assign_40", "RECOMBO_push", "RECOMBO_push_2", "RECOMBO_push_3", "AREA", "J3RC", "HOMUN", "HOMS", "HEXPS", "MERC", "HOMD", "GA_ALL", "TOPICON", "Object_assign_41", "QREC", "EV", "PETIMG", "JBODY", "JHAIR", "HGIMG", "Object_assign_42", "MONIMG", "ICEST", "GLWEN"],R=window.__RD||{},m=K.filter(function(k){return !(k in R)});if(m.length){window.__RDERR=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#c23a2b;color:#fff;padding:12px;border-radius:8px;font-size:15px";d.textContent="遊戲資料沒有載入完整（缺 "+m.length+" 項），請重新整理頁面；還是不行請檢查網路。";(document.body||document.documentElement).appendChild(d)}})();</script>
 <script>
 (()=>{
@@ -3007,7 +3007,12 @@ for(const id in SK){const s=SK[id];if(SUPC.has(s.c))s.sup=1;if(PWC.has(s.c))s.pw
   SA_FLAMELAUNCHER:[['i6360',1]],SA_FROSTWEAPON:[['i6361',1]],SA_LIGHTNINGLOADER:[['i6362',1]],SA_SEISMICWEAPON:[['i6363',1]],
   SC_ENERVATION:MASQ,SC_GROOMY:MASQ,SC_IGNORANCE:MASQ,SC_LAZINESS:MASQ,SC_UNLUCKY:MASQ,SC_WEAKNESS:MASQ,
   SC_CHAOSPANIC:[['i6123',2],['i6122',0]],SC_FEINTBOMB:[['i6123',1],['i6122',0]],
-  WM_DANCE_WITH_WUG:WMC(1),WM_LERADS_DEW:WMC(1),WM_SONG_OF_MANA:WMC(1),WM_UNLIMITED_HUMMING_VOICE:WMC(5),WM_GREAT_ECHO:WMC(2),WM_LULLABY_DEEPSLEEP:WMC(2),WM_POEMOFNETHERWORLD:WMC(2),WM_FRIGG_SONG:[['i6144',1]]};
+  WM_DANCE_WITH_WUG:WMC(1),WM_LERADS_DEW:WMC(1),WM_SONG_OF_MANA:WMC(1),WM_UNLIMITED_HUMMING_VOICE:WMC(5),WM_GREAT_ECHO:WMC(2),WM_LULLABY_DEEPSLEEP:WMC(2),WM_POEMOFNETHERWORLD:WMC(2),WM_FRIGG_SONG:[['i6144',1]],
+  /* v553：照 rAthena skill_db ItemCost 補上漏掉的（遊戲裡拿得到的道具才加；數量 0＝身上要有、不會用掉） */
+  WM_DEADHILLHERE:[['i6144',1]],WM_SOUND_OF_DESTRUCTION:WMC(10),WM_SATURDAY_NIGHT_FEVER:WMC(5),WM_MELODYOFSINK:WMC(2),WM_BEYOND_OF_WARCRY:WMC(2),
+  SC_BODYPAINT:[['i6123',1],['i6122',0]],SC_DIMENSIONDOOR:[['i6123',1],['i6122',0]],SC_MAELSTROM:[['i6123',2],['i6122',0]],SC_ESCAPE:[['x8',1]],
+  NC_REPAIR:[['i12392',1,1],['i12392',1,2],['i12393',1,3],['i12393',1,4],['i12394',1,5]],AB_ANCILLA:[['i717',0]],WH_HAWK_M:[['i1000311',0]],MT_M_MACHINE:[['i1000352',0]],
+  NC_ACCELERATION:[['x12',1]],NC_HOVERING:[['x12',1]],NC_F_SIDESLIDE:[['x12',1]],NC_B_SIDESLIDE:[['x12',1]],NC_EMERGENCYCOOL:[['x12',1]],GC_ANTIDOTE:[['i6128',1]],GN_MANDRAGORA:[['i6217',1]]};
  const AMMO={AC_DOUBLE:1,AC_SHOWER:1,AC_CHARGEARROW:1,BA_MUSICALSTRIKE:1,DC_THROWARROW:1,SN_SHARPSHOOTING:1,CG_ARROWVULCAN:1,HT_POWER:1,GS_TRIPLEACTION:1,GS_BULLSEYE:1,GS_CRACKER:1,GS_TRACKING:1,GS_DISARM:1,GS_PIERCINGSHOT:1,GS_RAPIDSHOWER:1,GS_DESPERADO:10,GS_DUST:1,GS_FULLBUSTER:2,GS_SPREADATTACK:5,GS_GROUNDDRIFT:1,RA_ARROWSTORM:5,RA_AIMEDBOLT:3,SC_TRIANGLESHOT:3,WM_REVERBERATION:5,WM_SEVERE_RAINSTORM:10,RL_MASS_SPIRAL:1,RL_BANISHING_BUSTER:1,RL_S_STORM:1,RL_QD_SHOT:1,ABC_CHAIN_REACTION_SHOT:7,ABC_FRENZY_SHOT:3,WH_GALESTORM:5,WH_CRESCIVE_BOLT:1,TR_ROSEBLOSSOM:1,TR_RHYTHMSHOOTING:1,TR_METALIC_FURY:1,TR_RHYTHMICAL_WAVE:1,NW_THE_VIGILANTE_AT_NIGHT:10,NW_ONLY_ONE_BULLET:1,NW_SPIRAL_SHOOTING:6,NW_MAGAZINE_FOR_ONE:6,NW_WILD_FIRE:5,NW_WILD_SHOT:5,NW_MIDNIGHT_FALLEN:5};
  for(const id in SK){const s=SK[id];if(FIX[s.c])s.items=FIX[s.c];if(AMMO[s.c]&&!s.ammoN)s.ammoN=AMMO[s.c]}}
 const SPHC=new Set(['MO_INVESTIGATE','MO_FINGEROFFENSIVE','MO_EXTREMITYFIST','MO_EXPLOSIONSPIRITS']);
@@ -3098,11 +3103,11 @@ const skItemMiss=(s,L)=>skItems(s,L).find(([k,n])=>(S.inv[k]||0)<Math.max(1,n));
 const skItemUse=(s,L)=>{for(const [k,n] of skItems(s,L)){if(!n)continue;useI(k,n);if(!S.inv[k])delete S.inv[k]}};
 /* v552：技能消耗品自動回城補：技能要用的道具商店有賣、又還沒設定回城補時，自動加進「其他補給」（少於 每次用量×10 就買到 ×50）；掛機技能卡片可以關掉 */
 const skItemBuyable=k=>!!(SHOP.tool.includes(k)||edenPr(k));
-function skItemAutoRs(s,L){const c=C();if(c.skNoAutoRs)return '';const add=[];for(const [k,n] of skItems(s,L)){if(!n||!skItemBuyable(k)||c.restock[k])continue;const m=Math.max(1,n);c.restock[k]={on:true,min:m*10,to:m*50};add.push(ITEMS[k].n)}
+function skItemAutoRs(s,L){const c=C();if(c.skNoAutoRs)return '';const add=[];for(const [k,n] of skItems(s,L)){if(!skItemBuyable(k)||c.restock[k])continue;c.restock[k]=n?{on:true,min:n*10,to:n*50}:{on:true,min:1,to:1};add.push(ITEMS[k].n)}
   if(add.length){log('sys',`${s.n} 要用 ${add.join('、')}：已自動加進回城補給（少於每次用量 ×10 就買到 ×50，可在「藥水與補給 → 其他補給」調整）。`);S.restockCD=0}return add.join('、')}
 function skItemsAutoAll(){const c=C();if(c.skNoAutoRs)return;const ids=new Set();for(const k in c.buffs||{})if(c.buffs[k]&&c.buffs[k].on)ids.add(k);for(const r of (c.atk&&c.atk.rules)||[])if(r&&r.sk)ids.add(r.sk);
   for(const id of ids){const s=SK[id];if(s&&SL(id))skItemAutoRs(s,Math.max(1,Math.min(SL(id),(c.buffs[id]&&c.buffs[id].lv)||SL(id))))}}
-const skItemTxt=(s,L)=>skItems(s,L).filter(([k,n])=>n>0&&ITEMS[k]).map(([k,n])=>`${ITEMS[k].n} ×${n}`).join('、');
+const skItemTxt=(s,L)=>skItems(s,L).filter(([k])=>ITEMS[k]).map(([k,n])=>n?`${ITEMS[k].n} ×${n}`:`${ITEMS[k].n}（身上要有，不會用掉）`).join('、');
 function skItemWarn(s,k){const c0=C();if(skItemBuyable(k)&&!c0.restock[k]&&!c0.skNoAutoRs){const m=Math.max(1,...(s.items||[]).filter(x=>x[0]===k).map(x=>x[1]||1));c0.restock[k]={on:true,min:m*10,to:m*50};S.restockCD=0;log('sys',`${s.n} 要用 ${ITEMS[k].n}：已自動加進回城補給（少於 ${m*10} 個就買到 ${m*50} 個，可在「藥水與補給 → 其他補給」調整）。`)}
   if(!(S.itemWarnAt>S.clock)){S.itemWarnAt=S.clock+60000;const r=C().restock[k];log('warn',`缺少 ${ITEMS[k]?ITEMS[k].n:k}，${s.n} 放不出來${r&&r.on?'（已設定回城補，下次回城會買）':skItemBuyable(k)?'（可在「掛機設定 → 藥水與補給 → 其他補給」設定回城自動買）':'（商店不賣，要自己打或做）'}。`)}}
 const skReqMiss=id=>{const s=SK[id],o=[];for(const [c,lv] of s.req||[]){const have=Math.max(0,...(SKBY[c]||[]).map(i=>S.sk[i]||0));if(have<lv){const nm=(SKBY[c]||[]).map(i=>SK[i]).find(Boolean);o.push(`${nm?nm.n:(GD.skn[c]||c)} Lv ${lv}（目前 ${have}）`)}}
@@ -7089,7 +7094,7 @@ job(){const j=J(),ch=chain(S.job);if(S.trans&&JOBS[S.job].tier===2)ch.push('t_'+
     const quest=s.quest?(S.job===s.j||chain(S.job).indexOf(s.j)<chain(S.job).length-1)&&(S.job!==s.j||S.jlv>=s.quest):false;
     const canUp=!miss.length&&(s.quest?(L<s.max&&quest):(S.skp>0&&L<s.max));
     return `<div class="sk"><b>${s.n}${s.quest?' <span class="note">[任務]</span>':''}</b><span>Lv ${L} / ${s.max}</span><button type="button" class="sm" data-a="learn" data-k="${id}" ${canUp?'':'disabled'}>＋</button>
-      <div class="d">${miss.length?`<span class="bad">需要先學：${miss.join('、')}</span><br>`:''}${s.ni?`<span class="note">${s.d(1)}</span>`:`${L?`目前：${s.d(L)}<br>`:''}`}${acdBase(s,Math.max(1,L))&&!/後延遲/.test(s.d(Math.max(1,L)))?`<span class="note">技能後延遲 ${(acdBase(s,Math.max(1,L))/1000).toFixed(1)} 秒（可被裝備減少）</span><br>`:''}${(()=>{const t=skItemTxt(s,Math.max(1,L));return t?`<span class="warn">🧪 每次消耗：${esc(t)}${skItems(s,Math.max(1,L)).some(([k])=>!skItemBuyable(k))?'（有商店不賣的）':''}</span><br>`:''})()}${!s.ni&&L<s.max?`下一級：${s.d(L+1)}`:''}${s.quest&&!L?`<br>任務技能：需要 ${JOBS[s.j].n} Job Lv ${s.quest}（目前 ${S.job===s.j?S.jlv:'—'}），不花技能點`:''}</div></div>`}).join('');
+      <div class="d">${miss.length?`<span class="bad">需要先學：${miss.join('、')}</span><br>`:''}${s.ni?`<span class="note">${s.d(1)}</span>`:`${L?`目前：${s.d(L)}<br>`:''}`}${acdBase(s,Math.max(1,L))&&!/後延遲/.test(s.d(Math.max(1,L)))?`<span class="note">技能後延遲 ${(acdBase(s,Math.max(1,L))/1000).toFixed(1)} 秒（可被裝備減少）</span><br>`:''}${(()=>{const t=skItemTxt(s,Math.max(1,L));return t?`<span class="warn">🧪 需要道具：${esc(t)}${skItems(s,Math.max(1,L)).some(([k])=>!skItemBuyable(k))?'（有商店不賣的）':''}</span><br>`:''})()}${!s.ni&&L<s.max?`下一級：${s.d(L+1)}`:''}${s.quest&&!L?`<br>任務技能：需要 ${JOBS[s.j].n} Job Lv ${s.quest}（目前 ${S.job===s.j?S.jlv:'—'}），不花技能點`:''}</div></div>`}).join('');
   h+=`<div style="height:10px"></div>`+box('技能',`<div class="btns">${tabs}</div><div>${sks}</div><div class="note">Job Level 每升一級得 1 技能點。任務技能達到 Job 等級後可直接學。${J().tier===4&&false?'<br><b>三轉技能陸續加入中</b>，目前先沿用二轉、轉生的技能；三轉後 Base 上限 175、能力上限 130、Job 上限 70。':''}</div>`);
   h+=sklBox();h+=rebirthBox();
   {const sib=swapJobs();if(sib.length){const blocks=sib.map(k=>{const n=jobOf({job:k,trans:S.trans});const bad=JOBS[k].sex&&C().look.g!==JOBS[k].sex?(JOBS[k].sex==='m'?'詩人限男性角色（在「人物 → 形象」設定性別）':'舞孃限女性角色（在「人物 → 形象」設定性別）'):'';
@@ -7601,7 +7606,7 @@ function autoView(){
   const learned=Object.keys(SK).filter(k=>SL(k));
   const atkSk=(L=>{const seen=new Set();return L.filter(k=>{const g=SKC[k]||k;if(seen.has(g))return false;seen.add(g);return true})})(learned).filter(k=>SK[k].f!=='sw'&&(['atk','magic','steal','asura','field','debuff','counter','random','stealz','tarot'].includes(SK[k].k)||SK[k].undAtk));
   const gaveTag=g=>!g?'':g[0]?`<span class="good" style="font-size:12px">上次給了 ${g[0]} 位隊友</span>`:`<span class="bad" style="font-size:12px">⚠ 上次沒給任何隊友${g[1]?`（隊伍其他 ${g[1]} 人都不在同一張地圖或已陣亡）`:'（沒有組隊）'}</span>`;
-  const itTag=(id,L)=>{const s=SK[id];if(!s)return'';const it=skItems(s,Math.max(1,L||SL(id)||1)).filter(([k,n])=>n>0&&ITEMS[k]);if(!it.length)return'';return`<span class="note" style="font-size:12px">🧪 消耗 ${it.map(([k,n])=>{const r=c.restock[k];return`${esc(ITEMS[k].n)} ×${n}（身上 ${fmt(S.inv[k]||0)}・${r&&r.on?`回城補 ${fmt(r.min)}→${fmt(r.to)}`:skItemBuyable(k)?(c.skNoAutoRs?'沒設回城補':'勾選後自動回城補'):'商店不賣'}）`}).join('、')}</span>`};
+  const itTag=(id,L)=>{const s=SK[id];if(!s)return'';const it=skItems(s,Math.max(1,L||SL(id)||1)).filter(([k])=>ITEMS[k]);if(!it.length)return'';return`<span class="note" style="font-size:12px">🧪 消耗 ${it.map(([k,n])=>{const r=c.restock[k];return`${esc(ITEMS[k].n)} ×${n}（身上 ${fmt(S.inv[k]||0)}・${r&&r.on?`回城補 ${fmt(r.min)}→${fmt(r.to)}`:skItemBuyable(k)?(c.skNoAutoRs?'沒設回城補':'勾選後自動回城補'):'商店不賣'}）`}).join('、')}</span>`};
   const whyTag=w=>w&&S.clock-w[1]<120000?`<span class="bad" style="font-size:12px">⚠ 最近沒放出來：${esc(w[0])}</span>`:'';
   /* v484：同一招有多個職業版本（例：超級初學者、舞孃版）時只列一個，優先列已勾選的、再來是自己真的學的那個 */
   const skDedupe=L=>{const pr=k=>(c.buffs[k]&&c.buffs[k].on?2:0)+(S.sk[k]>0?1:0);const best={};for(const k of L){const g=SKC[k]||k;if(!(g in best)||pr(k)>pr(best[g]))best[g]=k}return L.filter(k=>{const g=SKC[k]||k,keep=best[g]===k;if(!keep&&c.buffs[k]&&c.buffs[k].on&&c.buffs[best[g]]&&c.buffs[best[g]].on)c.buffs[k].on=false;return keep})};
