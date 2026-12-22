@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612221458";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612221554";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -196,12 +196,12 @@ canvas{image-rendering:pixelated}
 <div class="toast" id="toast" hidden></div>
 <div class="ovl" id="ovl" hidden><div class="ovlbox" role="dialog" aria-modal="true" aria-labelledby="ovlT"><div style="display:flex;align-items:center;gap:8px;position:sticky;top:-14px;background:var(--win);padding:4px 0;z-index:1"><h3 id="ovlT" style="flex:1">離線收益</h3><button type="button" id="ovlX" hidden aria-label="關閉" style="min-width:40px;font-size:18px;font-weight:bold">✕</button></div><div id="ovlB"></div><div class="row" style="justify-content:flex-end"><button type="button" class="pri" id="ovlOk" hidden>收下</button></div></div></div>
 
-<script src="data/db1.js?v=202612221458" onerror="window.__RDERR=1"></script>
-<script src="data/db2.js?v=202612221458" onerror="window.__RDERR=1"></script>
-<script src="data/db3.js?v=202612221458" onerror="window.__RDERR=1"></script>
-<script src="data/db4.js?v=202612221458" onerror="window.__RDERR=1"></script>
-<script src="data/db5.js?v=202612221458" onerror="window.__RDERR=1"></script>
-<script src="data/db6.js?v=202612221458" onerror="window.__RDERR=1"></script>
+<script src="data/db1.js?v=202612221554" onerror="window.__RDERR=1"></script>
+<script src="data/db2.js?v=202612221554" onerror="window.__RDERR=1"></script>
+<script src="data/db3.js?v=202612221554" onerror="window.__RDERR=1"></script>
+<script src="data/db4.js?v=202612221554" onerror="window.__RDERR=1"></script>
+<script src="data/db5.js?v=202612221554" onerror="window.__RDERR=1"></script>
+<script src="data/db6.js?v=202612221554" onerror="window.__RDERR=1"></script>
 <script>/* 資料庫載入檢查 */(function(){var K=["GD", "MIG", "NEWMAP", "NEWMAP2", "NEWMAP6", "NEWMAP5", "NEWMAP4", "NEWMAP7", "NEWMAP8", "NEWMAP9", "NEWMAP10", "NEWMAP11", "EQ4", "NEWMAP12", "NEWMAP13", "NEWMAP15", "RELIC", "Object_assign", "NEWMAP21", "MOC_R", "NEWMAP22", "EIN_UP", "NEWMAP3", "GACHAD", "QITEMS", "SHITEMS", "GODNEW", "Object_assign_2", "CPRE", "ELT", "REMOB", "Object_assign_3", "Object_assign_4", "Object_assign_5", "Object_assign_6", "Object_assign_7", "Object_assign_8", "Object_assign_9", "Object_assign_10", "Object_assign_11", "Object_assign_12", "Object_assign_13", "Object_assign_14", "Object_assign_15", "Object_assign_16", "Object_assign_17", "Object_assign_18", "EN_ST", "EN_TY", "EN_IT", "SOCK", "EN_NPC", "BOXRAW", "USEFIX", "SA", "ET_FL", "JOBS", "J3DEF", "SKT_TK", "TKHS", "TKEQ", "EQ3", "EQ3JS", "OSADI", "J3IT", "REEQ", "REEXP", "SKT_EX", "XD", "EXHS", "SKT_J3", "Object_assign_19", "J4DEF", "B4", "SKCOST", "CRAFT", "SKT", "SKT_J4", "DB4", "SC4", "U4", "SPCT", "ACD", "CARDJS", "Object_assign_20", "Object_assign_21", "Object_assign_22", "Object_assign_23", "Object_assign_24", "Object_assign_25", "Object_assign_26", "Object_assign_27", "Object_assign_28", "Object_assign_29", "Object_assign_30", "Object_assign_31", "Object_assign_32", "Object_assign_33", "Object_assign_34", "Object_assign_35", "Object_assign_36", "Object_assign_37", "ICO_CU", "ICO_SH", "Object_assign_38", "ICO_MOT", "MSKD", "RECAST", "RJOB", "RECARD", "RECOMBO", "RELT", "Object_assign_39", "Object_assign_40", "RECOMBO_push", "RECOMBO_push_2", "RECOMBO_push_3", "AREA", "J3RC", "HOMUN", "HOMS", "HEXPS", "MERC", "HOMD", "GA_ALL", "TOPICON", "Object_assign_41", "QREC", "EV", "PETIMG", "JBODY", "JHAIR", "HGIMG", "Object_assign_42", "MONIMG", "ICEST"],R=window.__RD||{},m=K.filter(function(k){return !(k in R)});if(m.length){window.__RDERR=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#c23a2b;color:#fff;padding:12px;border-radius:8px;font-size:15px";d.textContent="遊戲資料沒有載入完整（缺 "+m.length+" 項），請重新整理頁面；還是不行請檢查網路。";(document.body||document.documentElement).appendChild(d)}})();</script>
 <script>
 (()=>{
@@ -1566,8 +1566,8 @@ const SKI={
  GC_CLOAKINGEXCEED:{k:'passive',fd:()=>'偽裝強化：隱身（掛機中不需要）'},
  GC_PHANTOMMENACE:{k:'atk',aoe:1,rng:()=>3,mul:()=>3,sp:xsp('GC_PHANTOMMENACE'),cast:xct('GC_PHANTOMMENACE'),fd:()=>'惡靈威脅：周圍 ATK 300%，把躲起來的敵人揪出來'},
  GC_HALLUCINATIONWALK:{k:'buff',sp:xsp('GC_HALLUCINATIONWALK'),cast:xct('GC_HALLUCINATIONWALK'),dur:xdu('GC_HALLUCINATIONWALK'),eff:L=>({flee:50*L}),fd:L=>`幻影步：FLEE +${50*L}（官方 50% 機率閃開魔法，結束後會變慢）`},
- GC_ROLLINGCUTTER:{k:'atk',aoe:1,need:['katar'],rng:()=>2,mul:L=>LVM(50+80*L),after:()=>{S.rcut=Math.min(10,(S.rcut||0)+1)},sp:xsp('GC_ROLLINGCUTTER'),cast:xct('GC_ROLLINGCUTTER'),fd:L=>`迴旋刀刃：拳刃周圍 ATK ${50+80*L}% × Base Lv/100，累積 1 層迴旋（最多 10）`},
- GC_CROSSRIPPERSLASHER:{k:'atk',need:['katar'],vs:()=>(S.rcut||0)>0,rng:L=>8+L,mul:L=>LVM(80*L+3*D().st.agi)+2*(S.rcut||0),after:()=>{S.rcut=0},sp:xsp('GC_CROSSRIPPERSLASHER'),cast:xct('GC_CROSSRIPPERSLASHER'),fd:L=>`迴旋十字斬：用掉迴旋層數，ATK [(${80*L} + AGI×3)% × Base Lv/100 + 層數×200%]`},
+ GC_ROLLINGCUTTER:{k:'atk',aoe:1,need:['katar'],rng:()=>2,mul:L=>LVM(50+80*L),after:()=>{S.rcut=Math.min(10,rcutN()+1);S.rcutT=S.clock+10000},sp:xsp('GC_ROLLINGCUTTER'),cast:xct('GC_ROLLINGCUTTER'),fd:L=>`迴旋刀刃：拳刃周圍 ATK ${50+80*L}% × Base Lv/100，累積 1 層迴旋（最多 10 層，持續 10 秒，再轉一次重新計時）`},
+ GC_CROSSRIPPERSLASHER:{k:'atk',need:['katar'],vs:()=>rcutN()>0,rng:L=>8+L,mul:L=>LVM(80*L+3*D().st.agi)+2*rcutN(),after:()=>{S.rcut=0},sp:xsp('GC_CROSSRIPPERSLASHER'),cast:xct('GC_CROSSRIPPERSLASHER'),fd:L=>`迴旋十字斬：用掉迴旋層數，ATK [(${80*L} + AGI×3)% × Base Lv/100 + 層數×200%]`},
  GC_DARKCROW:{k:'atk',rng:()=>2,hits:()=>3,mul:L=>L,sp:xsp('GC_DARKCROW'),cast:xct('GC_DARKCROW'),fd:L=>`致命爪痕：ATK ${100*L}% × 3 下`},
  /* ===== 魅影追蹤者 ===== */
  SC_FATALMENACE:{k:'atk',aoe:1,rng:()=>2,mul:L=>LVM(100+120*L+D().st.agi),sp:xsp('SC_FATALMENACE'),cast:xct('SC_FATALMENACE'),fd:L=>`致命威脅：範圍 ATK (${100+120*L} + AGI)% × Base Lv/100`},
@@ -4410,10 +4410,12 @@ function monSkill(t,code,L,d){const m=MSK[code],nm=msn(code);let dmg=0;if(m.fx){
   if(dmg>0){S.hp-=dmg;log('warn',`${t.n} 使用 ${nm}！對你造成 ${dmg} 點傷害。`);if(m.drain&&t.cur>0){const h=Math.min(t.hp-t.cur,dmg);if(h>0){t.cur+=h;log('warn',`${t.n} 吸了 ${fmt(h)} 點 HP。`)}}if(hasS('sleep'))cureS(['sleep'],'受到攻擊驚醒')}else log('warn',`${t.n} 使用 ${nm}！`);
   if(m.st&&S.hp>0&&R()*100<(m.chance?m.chance(L):Math.min(100,20+10*L)))inflict(m.st,m.dur,d);
   return S.hp<=0}
-const RCOND=[['','任何時候'],['frozen','怪物冰凍中才放'],['!frozen','怪物沒冰凍才放'],['stop','怪物不能動才放'],['!stop','怪物能動才放'],['far','怪物還沒靠近才放'],['near','怪物在身邊才放'],['hp50','怪物 HP 低於 50% 才放'],['boss','只對 BOSS／MVP']];
+const RCOND=[['','任何時候'],['frozen','怪物冰凍中才放'],['!frozen','怪物沒冰凍才放'],['stop','怪物不能動才放'],['!stop','怪物能動才放'],['far','怪物還沒靠近才放'],['near','怪物在身邊才放'],['hp50','怪物 HP 低於 50% 才放'],['boss','只對 BOSS／MVP'],['rc5','迴旋層數 ≥ 5 才放'],['rc10','迴旋層數滿 10 才放']];
 const RCN=Object.fromEntries(RCOND);
 function condOk(cd,t){switch(cd){case'frozen':return t.frozen>0;case'!frozen':return !(t.frozen>0);case'stop':return t.frozen>0||t.stop>0;case'!stop':return !(t.frozen>0||t.stop>0);
-  case'far':return (t.dist||0)>3;case'near':return (t.dist||0)<=2;case'hp50':return t.cur<t.hp*.5;case'boss':return !!(t.boss||t.mvp);default:return true}}
+  case'far':return (t.dist||0)>3;case'near':return (t.dist||0)<=2;case'hp50':return t.cur<t.hp*.5;case'boss':return !!(t.boss||t.mvp);case'rc5':return rcutN()>=5;case'rc10':return rcutN()>=10;default:return true}}
+/* v546：迴旋刀刃的旋轉次數照台版持續 10 秒（再轉一次重新計時），最多 10 次 */
+const rcutN=()=>(S.rcut||0)>0&&S.clock<(S.rcutT||Infinity)?S.rcut:0;
 function stEle(t){const fz=t.frozen>0,st=t.stop>0&&t.stopK==='stone';const want=fz?'水1':st?'地1':null;
   if(want){if(!t.eleSave){t.eleSave=t.ele;t.defSave=[t.def,t.mdef];t.def=Math.floor(t.def/2);t.mdef=Math.floor(t.mdef*1.25)}t.ele=want}
   else if(t.eleSave){t.ele=t.eleSave;t.eleSave=null;if(t.defSave){t.def=t.defSave[0];t.mdef=t.defSave[1];t.defSave=null}}}
@@ -4492,6 +4494,7 @@ function fight(d){if(target)S.lastStep=['戰鬥中：'+target.n,S.clock];
       for(let i=0;i<hits;i++){const r2=physDmg(d,t,mul0,sk.ele,sk.flat?sk.flat(L,d):0,{sure:sk.sure||(sk.c==='CR_SHIELDBOOMERANG'&&buffOnC('SL_CRUSADER'))||buffOnC('SG_FUSION'),nodef:sk.nodef,vitdef:sk.vitdef,pure:sk.pure,nocard:sk.nocard,misc:sk.misc,base:sk.base?((dd,tt)=>sk.base(L,dd,tt)):null,def50:sk.def50,noEdp:EDPX.has(sk.c),lng:skLong(sk,L),hitP:HITP[sk.c]?HITP[sk.c](L):0});if(r2.miss)miss++;else tot+=r2.dmg}
       if(sk.extra&&miss<hits)tot+=sk.extra(L,d,t);
       if(d.E.skAtk&&d.E.skAtk[sk.c])tot=Math.round(tot*(1+d.E.skAtk[sk.c]/100));hitT(t,tot);log('skill',`施放 ${sk.n} Lv ${L}！${miss===hits?`攻擊 ${t.n} 落空。`:`對 ${t.n} 造成 ${tot} 點傷害。`}`);aoeSplash(d,t,sk,L,'atk',mul0);el=ACDEL(d,sk,L,castT(sk,L,d));
+      if(sk.c==='GC_ROLLINGCUTTER'&&tot>0&&!(t.cur>0))sk.after(t,L,d);/* 怪打死了也照樣累積旋轉次數 */
       if(tot>0&&t.cur>0){if(sk.kb&&!(t.boss||t.mvp)){t.dist=Math.min(14,(t.dist||1)+sk.kb);t.arrived=0}if(sk.after)sk.after(t,L,d);
         if(sk.c==='SM_BASH'&&L>=6&&SLC('SM_FATALBLOW')&&!(t.boss||t.mvp)&&R()*100<(L-5)*S.lv/10){t.stop=Math.max(t.stop||0,5000);t.stopK='stun';log('skill',`攻擊弱點！${t.n} 暈眩了。`)}}}
     else if(sk.k==='magic'&&sk.tu){const ct=castT(sk,L,d);const ch=(20*L+d.st.luk+d.st.int+S.lv+Math.floor((1-t.cur/t.hp)*200))/10;
