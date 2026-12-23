@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612232343";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612240115";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -196,12 +196,12 @@ canvas{image-rendering:pixelated}
 <div class="toast" id="toast" hidden></div>
 <div class="ovl" id="ovl" hidden><div class="ovlbox" role="dialog" aria-modal="true" aria-labelledby="ovlT"><div style="display:flex;align-items:center;gap:8px;position:sticky;top:-14px;background:var(--win);padding:4px 0;z-index:1"><h3 id="ovlT" style="flex:1">離線收益</h3><button type="button" id="ovlX" hidden aria-label="關閉" style="min-width:40px;font-size:18px;font-weight:bold">✕</button></div><div id="ovlB"></div><div class="row" style="justify-content:flex-end"><button type="button" class="pri" id="ovlOk" hidden>收下</button></div></div></div>
 
-<script src="data/db1.js?v=202612232343" onerror="window.__RDERR=1"></script>
-<script src="data/db2.js?v=202612232343" onerror="window.__RDERR=1"></script>
-<script src="data/db3.js?v=202612232343" onerror="window.__RDERR=1"></script>
-<script src="data/db4.js?v=202612232343" onerror="window.__RDERR=1"></script>
-<script src="data/db5.js?v=202612232343" onerror="window.__RDERR=1"></script>
-<script src="data/db6.js?v=202612232343" onerror="window.__RDERR=1"></script>
+<script src="data/db1.js?v=202612240115" onerror="window.__RDERR=1"></script>
+<script src="data/db2.js?v=202612240115" onerror="window.__RDERR=1"></script>
+<script src="data/db3.js?v=202612240115" onerror="window.__RDERR=1"></script>
+<script src="data/db4.js?v=202612240115" onerror="window.__RDERR=1"></script>
+<script src="data/db5.js?v=202612240115" onerror="window.__RDERR=1"></script>
+<script src="data/db6.js?v=202612240115" onerror="window.__RDERR=1"></script>
 <script>/* 資料庫載入檢查 */(function(){var K=["DGLW","GD", "MIG", "NEWMAP", "NEWMAP2", "NEWMAP6", "NEWMAP5", "NEWMAP4", "NEWMAP7", "NEWMAP8", "NEWMAP9", "NEWMAP10", "NEWMAP11", "EQ4", "NEWMAP12", "NEWMAP13", "NEWMAP15", "RELIC", "Object_assign", "NEWMAP21", "MOC_R", "NEWMAP22", "EIN_UP", "NEWMAP3", "GACHAD", "QITEMS", "SHITEMS", "GODNEW", "Object_assign_2", "CPRE", "ELT", "REMOB", "Object_assign_3", "Object_assign_4", "Object_assign_5", "Object_assign_6", "Object_assign_7", "Object_assign_8", "Object_assign_9", "Object_assign_10", "Object_assign_11", "Object_assign_12", "Object_assign_13", "Object_assign_14", "Object_assign_15", "Object_assign_16", "Object_assign_17", "Object_assign_18", "EN_ST", "EN_TY", "EN_IT", "SOCK", "EN_NPC", "BOXRAW", "USEFIX", "SA", "ET_FL", "JOBS", "J3DEF", "SKT_TK", "TKHS", "TKEQ", "EQ3", "EQ3JS", "OSADI", "J3IT", "REEQ", "REEXP", "SKT_EX", "XD", "EXHS", "SKT_J3", "Object_assign_19", "J4DEF", "B4", "SKCOST", "CRAFT", "SKT", "SKT_J4", "DB4", "SC4", "U4", "SPCT", "ACD", "CARDJS", "Object_assign_20", "Object_assign_21", "Object_assign_22", "Object_assign_23", "Object_assign_24", "Object_assign_25", "Object_assign_26", "Object_assign_27", "Object_assign_28", "Object_assign_29", "Object_assign_30", "Object_assign_31", "Object_assign_32", "Object_assign_33", "Object_assign_34", "Object_assign_35", "Object_assign_36", "Object_assign_37", "ICO_CU", "ICO_SH", "Object_assign_38", "ICO_MOT", "MSKD", "RECAST", "RJOB", "RECARD", "RECOMBO", "RELT", "Object_assign_39", "Object_assign_40", "RECOMBO_push", "RECOMBO_push_2", "RECOMBO_push_3", "AREA", "J3RC", "HOMUN", "HOMS", "HEXPS", "MERC", "HOMD", "GA_ALL", "TOPICON", "Object_assign_41", "QREC", "EV", "PETIMG", "JBODY", "JHAIR", "HGIMG", "Object_assign_42", "MONIMG", "ICEST", "GLWEN"],R=window.__RD||{},m=K.filter(function(k){return !(k in R)});if(m.length){window.__RDERR=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#c23a2b;color:#fff;padding:12px;border-radius:8px;font-size:15px";d.textContent="遊戲資料沒有載入完整（缺 "+m.length+" 項），請重新整理頁面；還是不行請檢查網路。";(document.body||document.documentElement).appendChild(d)}})();</script>
 <script>
 (()=>{
@@ -3919,6 +3919,10 @@ function step(){
     if(m.beh==='主動'&&R()<.5){noTarget=0;return engage(m,true)}
   }
   noTarget++;S.lastStep=['這一輪沒遇到可打的怪',S.clock];
+  /* v555：這張地圖沒有任何一隻怪符合選怪／怪物控制設定時，明確警告（不然只會一直「尋找怪物」） */
+  {const okM=m=>{const act=c.mc[m.n]||'normal';return act!=='skip'&&act!=='flee'&&(!c.lvMin||m.lv>=c.lvMin)&&(!c.lvMax||m.lv<=c.lvMax)&&(!c.white.length||c.white.includes(m.n))&&!(c.skipAggro&&m.beh==='主動')};
+   if(!map.mons.some(okM)&&!(S.noMobWarnAt>S.clock)){S.noMobWarnAt=S.clock+60000;const why=[c.white.length?`只打清單（${c.white.slice(0,3).join('、')}${c.white.length>3?'…':''}）`:'',c.lvMin||c.lvMax?`怪物等級 ${c.lvMin||'不限'}～${c.lvMax||'不限'}`:'',c.skipAggro?'避開主動怪':'',map.mons.some(m=>['skip','flee'].includes(c.mc[m.n]))?'怪物控制設成略過／逃走':''].filter(Boolean).join('、');
+     log('warn',`「${map.n}」沒有任何一隻怪符合目前的選怪設定（${why||'請檢查選怪設定'}），所以一直找不到可以打的怪。請到「掛機設定 → 選怪／怪物控制」調整，或換地圖。`);setState('沒有符合設定的怪')}}
   if(c.esc.noTarget>0&&noTarget>=c.esc.noTarget&&c.esc.noTargetAct!=='none'){
     log('skill',`連續 ${noTarget} 秒找不到目標，使用 ${c.esc.noTargetAct==='fly'?(SL('tele')&&S.sp>=10&&!hasS('silence')?'瞬間移動':'蒼蠅翅膀'):'蝴蝶翅膀'}。`);noTarget=0;return escape(c.esc.noTargetAct,true)}
   schedule(step,1000)
