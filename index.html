@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612250210";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612250211";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6741,7 +6741,7 @@ const T4C={"card_300263":150,"card_300264":150,"card_300265":150,"card_300266":3
 const T4P=k=>{if(T4C[k])return T4C[k];if(GRACE.tk[k])return GRACE.tk[k];const it=ITEMS[k];if(it.shx)return 100;if(it.j3x)return it.slot==='weapon'?100:60;return it.slot==='weapon'?300:it.slot==='shield'||it.slot==='acc'?150:200};
 const SH_EX=(()=>{const dr=new Set();for(const id in GD.mobs)for(const d of GD.mobs[id].drops||[])dr.add(d[0]);const sh=new Set();for(const t of GD.towns||[])for(const l of Object.values(t.s||{}))l.forEach(x=>sh.add(x));
   const SN={sw:'手套',ss:'神盾',sa:'鎧甲',sf:'戰靴',se:'耳環',sn:'墜飾'};
-  return Object.keys(GD.items).filter(k=>{const it=GD.items[k];return it.t==='eq'&&/影子|影之/.test(it.n)&&!it.ga4&&!it.s4&&!it.relic&&!dr.has(k)&&!sh.has(k)}).map(k=>{const it=GD.items[k];it.shx=1;it.ser='影子・'+(SN[it.slot]||'其他');it.src='轉蛋（影子裝備）、四轉裝備兌換員（兌換券 100 張）';it.d=/來源：/.test(String(it.d||''))?String(it.d).replace(/來源：.*$/m,'來源：轉蛋（影子裝備）、四轉裝備兌換員（兌換券 100 張）'):String(it.d||'')+'\n來源：轉蛋（影子裝備）、四轉裝備兌換員（兌換券 100 張）';return k})})();
+  return Object.keys(GD.items).filter(k=>{const it=GD.items[k];return it.t==='eq'&&/影子|影之/.test(it.n)&&!CZR.items[k]&&!it.ga4&&!it.s4&&!it.relic&&!dr.has(k)&&!sh.has(k)}).map(k=>{const it=GD.items[k];it.shx=1;it.ser='影子・'+(SN[it.slot]||'其他');it.src='轉蛋（影子裝備）、四轉裝備兌換員（兌換券 100 張）';it.d=/來源：/.test(String(it.d||''))?String(it.d).replace(/來源：.*$/m,'來源：轉蛋（影子裝備）、四轉裝備兌換員（兌換券 100 張）'):String(it.d||'')+'\n來源：轉蛋（影子裝備）、四轉裝備兌換員（兌換券 100 張）';return k})})();
 /* 三轉裝備商人裡，遊戲中已經有怪物會掉的：從商店移除，改成打怪或兌換券換 */
 const J3DROP=(()=>{const dr=new Set();for(const id in GD.mobs)for(const d of GD.mobs[id].drops||[])dr.add(d[0]);const SN={weapon:'武器',shield:'盾牌',armor:'鎧甲',head:'頭飾',garment:'披肩',shoes:'鞋子',acc:'飾品'};
   const out=Object.keys(EQ3).filter(k=>GD.items[k]&&dr.has(k));const os=new Set(out);for(const t of GD.towns||[])if(t.s.j3)t.s.j3=t.s.j3.filter(k=>!os.has(k));
