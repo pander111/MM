@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612241646";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612242018";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -573,6 +573,9 @@ for(const [mid,k,r] of [["1023", "i2147", 0.02], ["1278", "i2147", 0.03], ["1030
 /* 和官方數值不一致的裝備 */const FIX={i2117:{def:50},i2423:{def:13},i2509:{def:10},i2519:{def:9},i2342:{def:79},i2412:{def:27},i2515:{def:12},i1565:{matk:100},i2000:{matk:280},i5012:{w:10}};for(const k in FIX)if(BASE[k])Object.assign(BASE[k],FIX[k]);
 BASE.i7619={n:'濃縮鋁',w:1,sell:0,t:'etc',d:'濃度更高的鋁。\n在「工匠」分頁用 10 個鋁換 1 個。\n精煉防具超過安全值時使用：成功率比鋁高，失敗一樣會碎。',buy:0};BASE.i6226={n:'高密度鈽鐳礦石',w:1,sell:0,t:'etc',d:'高密度的鈽鐳礦石。\n在「工匠」分頁用 10 個鈽鐳礦石換 1 個。\n武器精煉 +11 以上使用：成功率跟鈽鐳礦石一樣，失敗不會碎，精煉值 −1。',buy:0};BASE.i6225={n:'高密度鈣礦石',w:1,sell:0,t:'etc',d:'高密度的鈣礦石。\n在「工匠」分頁用 10 個鈣礦石換 1 個。\n防具精煉 +11 以上使用：成功率跟鈣礦石一樣，失敗不會碎，精煉值 −1。',buy:0};BASE.i7620={n:'濃縮神之金屬',w:1,sell:0,t:'etc',d:'濃度更高的神之金屬。\n在「工匠」分頁用 10 個神之金屬換 1 個。\n精煉武器超過安全值時使用：成功率比一般精煉石高，失敗一樣會碎。',buy:0}})();
 BASE.en_rand={n:'附魔石（隨機）',w:1,sell:0,t:'etc',d:`Lv ${EN_MINLV} 以上的怪物都可能掉落（機率和卡片一樣），撿到時會隨機變成一顆附魔石，等級越高越稀有。`};
+/* v561：防爆卷：精煉用，每次都扣 1 張，失敗不碎也不退級。初級到 +10（一般、影子裝備）、中級 +11～+15、高級 +16～+20 */
+const RFSP={rfp1:{n:'初級防爆卷',c:1500,t:'+10 以內',d:'一般裝備、影子裝備精煉到 +10 以內時使用（四轉裝備 +10 以內失敗本來就不會碎，請用鐵匠的祝福）。'},rfp2:{n:'中級防爆卷',c:15000,t:'+11～+15',d:'精煉到 +11～+15 時使用，一般裝備和四轉裝備都可以。'},rfp3:{n:'高級防爆卷',c:50000,t:'+16～+20',d:'精煉到 +16～+20 時使用，一般裝備和四轉裝備都可以。'}};
+for(const k in RFSP){const x=RFSP[k];BASE[k]={n:x.n,w:0,sell:0,t:'etc',keep:1,d:`${x.d}\n失敗時裝備不會碎、精煉值也不會下降。每次精煉用掉 1 張，成功也會扣；成功率 100% 的階段不扣。\n使用：「工匠」分頁 → 精煉師，勾選「使用防爆卷」。\n來源：工匠 → 精煉師用商城幣 ${x.c.toLocaleString()} 枚購買${k==='rfp1'?'':`；進階轉生地圖 Lv200 以上的 MVP（${k==='rfp2'?1:.2}%）`}`}}
 BASE.en_prot={n:'附魔保護卷',w:0,sell:0,t:'etc',keep:1,d:'鑲嵌附魔前可以選擇使用。不論成功或失敗都會用掉 1 張；失敗時裝備不會損壞、已有的附魔也不會被洗掉。\n不能保護精煉值歸零。只能用遊樂幣兌換。'};
 BASE.en_bcoin={n:'Booster 硬幣',w:0,sell:0,t:'etc',d:'官方衝等活動的硬幣。每隻 MVP 有 1% 機率掉落 1 枚，可以存倉給其他角色用（要用時放在背包）。\n在「附魔」分頁的 Booster 附魔師直接指定附魔：第 4 洞 80 枚、第 3 洞 180 枚。'};
 BASE.en_reset={n:'木天蓼果實',w:1,sell:0,t:'etc',keep:1,d:'瑪朗島 Mayomayo 清除武器附魔用（官方的重置道具），每次用掉 1 個。只能用遊樂幣兌換。'};
@@ -803,6 +806,13 @@ const rebMon=m=>{const o={...m,reb:1};for(const f of ['hp','atk','batk','matk','
 MAPS.push(...MAPS.slice(0,MAPNB).map(m=>({...m,n:m.n+'（轉生）',reb:1,mons:m.mons.map(rebMon)})));
 /* ===== 副本：無限塔、道館、寶箱（線上限定，不算離線；死亡、回城都不會離開副本，全隊陣亡就失敗） ===== */
 const INSTMAP=MAPS.length;MAPS.push({r:'副本',n:'副本',c:'inst',inst:1,mons:[]});
+/* v561：進階轉生地圖：對正常版 HP ×10、攻擊 ×4、防禦 ×3、經驗 ×4；掉寶 Lv175 以上 ×10（兌換券小怪 10%、BOSS 50%、MVP 5 張）、以下 ×4。
+   商城幣：MVP 必掉 1 枚，Lv175 以上的其他怪 10% 掉 1 枚；Lv200 以上 MVP 另掉中級防爆卷 1%、高級 0.2%。
+   接在副本地圖後面，舊存檔的地圖編號不用搬 */
+const ADVLV=175,ADVMON=m=>{const o={...m,reb:2},X=(l,n)=>{for(const f of l)if(o[f])o[f]=o[f]*n};X(['hp'],10);X(['atk','batk','matk','exp','jexp'],4);X(['rdef','rmdef','vdef','smdef'],3);if(m.rdef!=null)o.def=RDEFP(o.rdef);if(m.rmdef!=null)o.mdef=RMDEFP(o.rmdef);
+  if(Array.isArray(m.drops)){const hi=m.lv>=ADVLV,q=hi?10:4;o.drops=m.drops.map(([k,r])=>[k,Math.min(100,r*q)]);if(m.mvp&&hi&&m.drops.some(x=>x[0]==='t4tk'))for(let i=0;i<4;i++)o.drops.push(['t4tk',100]);if(m.mvp&&m.lv>=200)o.drops.push(['rfp2',1],['rfp3',.2])}return o};
+MAPS.push(...MAPS.slice(0,MAPNB).map(m=>({...m,n:m.n+'（進階轉生）',reb:2,mons:m.mons.map(ADVMON)})));
+const mapTier=i=>i>INSTMAP?2:i>=MAPNB&&i<INSTMAP?1:0,TIERN=['正常地圖','轉生地圖','進階轉生'];
 const ET_FL=__RD.ET_FL;
 const IDIFF=[{n:'初級',hp:1,atk:1,def:1,as:1,ws:1,fee:2500000},{n:'中級',hp:5,atk:5,def:2,as:2,ws:.5,fee:6000000},{n:'高級',hp:10,atk:10,def:3,as:4,ws:.5,fee:10000000}];
 const INST={boss:null,bq:[]};
@@ -1065,7 +1075,7 @@ function dunStart(id,dv){if(ROOT.inst){toast('已經在副本裡了');return}con
   const I={k:'dun',id,dv,lead:CUR,mem,back:{},fl:1,kill:0,need:0,st:'resume',cp:0,t0:Date.now()};
   if(id==='wkd')I.wkb=WKB(ROOT.chars[CUR].lv);
   if(id==='wolf'){const p=WOLFB.filter(x=>MON[x]);I.wb=[];while(I.wb.length<3&&p.length)I.wb.push(p.splice(Math.floor(Math.random()*p.length),1)[0])}
-  for(const j of mem){const o=ROOT.chars[j];I.back[j]=o.cfg.map<INSTMAP?o.cfg.map:mapIdx('prt_fild08');o.cfg.map=INSTMAP;o.dunDay=o.dunDay||{};o.dunDay[id]=day}
+  for(const j of mem){const o=ROOT.chars[j];I.back[j]=o.cfg.map!==INSTMAP?o.cfg.map:mapIdx('prt_fild08');o.cfg.map=INSTMAP;o.dunDay=o.dunDay||{};o.dunDay[id]=day}
   ROOT.inst=I;instSetFloor();log('lvl',`🏰 進入副本「${D0.n}」（${IDIFF[dv].n}），成員：${mem.map(j=>ROOT.chars[j].name).join('、')}。`);save();dunPop()}
 function dunBox(){const mem=instMembers(),day=todayTW(),dv=ui.dvx||0;
   const rows=Object.entries(DUN).sort((a,b)=>a[1].lv-b[1].lv).map(([id,D0])=>{const cd=mem.filter(j=>(ROOT.chars[j].dunDay||{})[id]===day),lo=mem.filter(j=>ROOT.chars[j].lv<D0.lv),hi=D0.max?mem.filter(j=>ROOT.chars[j].lv>D0.max):[];
@@ -1110,7 +1120,7 @@ function instStart(k,dv,jump){if(ROOT.inst){toast('已經在副本裡了');retur
   const I={k,dv,lead:CUR,mem,back:{},fl:1,kill:0,need:0,st:'run',cp:0,t0:Date.now(),mult:dN};
   if(k==='dojo'){const sp=new Set(MAPS.slice(0,MAPNB).flatMap(x=>x.mons.map(y=>y.id)));const pool=Object.values(MON).filter(m=>m.mvp&&!m.imm&&m.hp>0&&!m.morphOnly&&sp.has(m.id)).map(m=>m.id);
     I.stages=[];while(I.stages.length<10&&pool.length)I.stages.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])}
-  for(const j of mem){const o=ROOT.chars[j];I.back[j]=o.cfg.map<INSTMAP?o.cfg.map:mapIdx('prt_fild08');o.cfg.map=INSTMAP;if(k==='tower')o.etDay=day}
+  for(const j of mem){const o=ROOT.chars[j];I.back[j]=o.cfg.map!==INSTMAP?o.cfg.map:mapIdx('prt_fild08');o.cfg.map=INSTMAP;if(k==='tower')o.etDay=day}
   if(JP){const f=JP[0];ROOT.inst=I;if(f===100){I.fl=100;I.cp=99;I.st='resume';etSkipLoot(I,99)}else{I.fl=f;I.cp=f;I.st='ask';etSkipLoot(I,f)}instSetFloor();
     log('lvl',`🗼 花 ${fmt(JP[1])}z 跳到無限塔 ${f}F（${IDIFF[dv].n}），成員：${mem.map(names).join('、')}。${f===100?'按「從 100F 繼續」開始打最後 3 層。':'可以離開領寶箱，或繼續往上（繼續後全隊陣亡就沒有寶箱）。'}`);toast(`跳到無限塔 ${f}F`);save();return}
   ROOT.inst=I;instSetFloor();instWake();
@@ -1143,7 +1153,7 @@ function instEnd(ok,nbox,why){const I=ROOT.inst;if(!I)return;const tier=I.dv,bk=
   else{log('warn',`${instNm(I)}${why||'失敗'}${I.k==='dun'?'。':'，沒有獎勵。'}`);toast(`${instNm(I)}${why||'失敗'}`)}
   document.getElementById('dunPop')?.remove();
   ROOT.inst=null;INST.boss=null;INST.bq=[];MAPS[INSTMAP].mons=[];MAPS[INSTMAP].n='副本';
-  for(const j of I.mem){const o=ROOT.chars[j];if(!o)continue;o.cfg.map=I.back[j]!=null&&I.back[j]<INSTMAP?I.back[j]:mapIdx('prt_fild08');withChar(j,()=>{target=null;sitting=false;if(S.hp>0){mode='search'}else mode='dead';if(S.auto)schedule(step,1500)})}
+  for(const j of I.mem){const o=ROOT.chars[j];if(!o)continue;o.cfg.map=I.back[j]!=null&&I.back[j]!==INSTMAP&&MAPS[I.back[j]]?I.back[j]:mapIdx('prt_fild08');withChar(j,()=>{target=null;sitting=false;if(S.hp>0){mode='search'}else mode='dead';if(S.auto)schedule(step,1500)})}
   dirty=true;save()}
 function instPause(){const I=ROOT.inst;if(I&&I.batch)return;if(I&&I.st==='run'){I.st='resume';if(I.k==='dun')I.fl=I.fl;log('sys','離線期間副本暫停（副本不算離線），回來後按「繼續」接著打。');if(I.k==='dun'){instSetFloor();setTimeout(dunPop,500)}}}
 function instTick(){const I=ROOT.inst;if(!I||I.st!=='run')return;const al=I.mem.filter(j=>ROOT.chars[j]&&ROOT.chars[j].hp>0);if(!al.length)instEnd(false,0,'失敗：全隊陣亡')}
@@ -3158,7 +3168,7 @@ let LOCAL_FRESH=false;
 if(!ROOT||!Array.isArray(ROOT.chars)||!ROOT.chars.length){ROOT={cur:0,chars:[freshChar('冒險者1')],ui:{}};LOCAL_FRESH=true}
 ROOT.ui=ROOT.ui||{};
 let S=ROOT.chars[ROOT.cur]||ROOT.chars[0];
-function migStor(){{const o=ROOT.mapNB;if(o&&o!==MAPNB)for(const c of ROOT.chars)if(c.cfg&&c.cfg.map>=o)c.cfg.map=c.cfg.map-o+MAPNB;ROOT.mapNB=MAPNB}ROOT.stor=ROOT.stor||{};for(const c of ROOT.chars){for(const k in c.stor||{}){if(c.stor[k]>0)ROOT.stor[k]=(ROOT.stor[k]||0)+c.stor[k]}c.stor={}}for(const k in ROOT.stor)if(!ITEMS[k]||!(ROOT.stor[k]>0))delete ROOT.stor[k]}
+function migStor(){{const o=ROOT.mapNB;if(o&&o!==MAPNB)for(const c of ROOT.chars)if(c.cfg&&c.cfg.map>=o){const x=c.cfg.map;c.cfg.map=x<2*o?x-o+MAPNB:x===2*o?INSTMAP:x-2*o-1+INSTMAP+1}ROOT.mapNB=MAPNB}ROOT.stor=ROOT.stor||{};for(const c of ROOT.chars){for(const k in c.stor||{}){if(c.stor[k]>0)ROOT.stor[k]=(ROOT.stor[k]||0)+c.stor[k]}c.stor={}}for(const k in ROOT.stor)if(!ITEMS[k]||!(ROOT.stor[k]>0))delete ROOT.stor[k]}
 function normalize(c){for(const k of ['cg_longingfreedom','cg_longingfreedom_t_dancer'])if(c.sk&&c.sk[k]){c.skp=(c.skp||0)+c.sk[k];delete c.sk[k]}if(!c.mapv){if(c.cfg&&MAPMIG[c.cfg.map]>=0)c.cfg.map=MAPMIG[c.cfg.map];c.mapv=2}const d=freshChar(c.name);for(const k in d)if(c[k]==null)c[k]=d[k];
   for(const id of SK_GONE)if(c.sk&&c.sk[id]){c.skp=(c.skp||0)+c.sk[id];delete c.sk[id]}
   if(c.cfg&&c.cfg.atk&&c.cfg.atk.rules)c.cfg.atk.rules=c.cfg.atk.rules.filter(r=>SK[r.sk]);if(c.cfg&&c.cfg.buffs)for(const k in c.cfg.buffs)if(!SK[k])delete c.cfg.buffs[k];
@@ -4994,7 +5004,8 @@ function winReward(d,t,bd){
   log(t.mvp?'lvl':'battle',t.mvp?`★ 擊敗 MVP「${t.n}」！`:`成功擊敗 ${t.n}！`);if(t.mvp)toast(`擊敗 MVP「${t.n}」！`);
   S.stats.kills[t.n]=(S.stats.kills[t.n]||0)+1;
   if(t.inst)instKill(t);
-  if(t.mvp&&t.reb&&Math.random()<.2){ROOT.coin=(ROOT.coin||0)+1;log('lvl',`🪙 轉生地圖 MVP：得到商城幣 1 枚（帳號共用，現在 ${ROOT.coin} 枚）。`);toast('得到商城幣 ×1')}
+  if(t.reb===2&&!t.mvp&&t.lv>=ADVLV&&Math.random()<.1){ROOT.coin=(ROOT.coin||0)+1;log('drop',`🪙 進階轉生：${t.n} 掉了商城幣 1 枚（現在 ${ROOT.coin} 枚）。`)}
+  if(t.mvp&&t.reb&&(t.reb===2||Math.random()<.2)){ROOT.coin=(ROOT.coin||0)+1;log('lvl',`🪙 ${t.reb===2?'進階':''}轉生地圖 MVP：得到商城幣 1 枚（帳號共用，現在 ${ROOT.coin} 枚）。`);toast('得到商城幣 ×1')}
   {let sh=expShares(t);const xm=xMates(S.cfg.map,S.lv);
     if(xm.length){const loc=sh.map(([j])=>j);const n=loc.length+xm.length,per=(1+.1*(n-1))/n;
       sh=loc.map(j=>[j,per]);for(const u of xm)xQueue(u,S.cfg.map,t.id,per)}
@@ -5170,9 +5181,10 @@ function doRefine(src){const [w,key]=src.split(/:(.+)/);const k=w==='eq'?S.eq[ke
   if(!tb||r>=10){toast('不能再精煉了');return}const row=tb[r],mat=MATK_[row[5]];
   if(!(S.inv[mat]>0)){toast(`需要 ${ITEMS[mat].n}`);return}if(S.zeny<row[4]){toast('Zeny 不夠');return}
   if(w==='inv'&&!(S.inv[k]>0))return;
+  const sp=rfBB(k,row)?'':rfSp(k,r,rfPct(k,r));if(sp&&!(qHave(sp)>0)){toast(`${ITEMS[sp].n} 不夠（可以用商城幣買）`);return}
   useI(mat,1);if(!S.inv[mat])delete S.inv[mat];S.zeny-=row[4];zOut('精煉',row[4]);
-  const bbN=rfBB(k,row);if(bbN)qTake('i6635',bbN);const ok=R()*100<row[3]+(ITEMS[k].slot==='weapon'?SLC('WS_WEAPONREFINE'):0);const it0=ITEMS[k].n;const fo=ok?0:bbN?0:rfFail(row,false,false,false);
-  if(!ok&&fo>=0){const nk=fo?mkKey(baseOf(k),cardsOf(k),Math.max(0,r-fo),enchOf(k),gradeOf(k),roOf(k)):k;if(nk!==k){if(w==='eq')S.eq[key]=nk;else{useI(k,1);if(!S.inv[k])delete S.inv[k];S.inv[nk]=(S.inv[nk]||0)+1}}log('warn',fo?`精煉失敗……${it0} 退了 ${fo} 級。`:`精煉失敗，鐵匠的祝福保住了 ${it0}。`);toast(fo?`精煉失敗，退 ${fo} 級`:'精煉失敗，祝福保住了');dirty=true;save();return}
+  const bbN=rfBB(k,row);if(bbN)qTake('i6635',bbN);if(sp)qTake(sp,1);const ok=R()*100<row[3]+(ITEMS[k].slot==='weapon'?SLC('WS_WEAPONREFINE'):0);const it0=ITEMS[k].n;const fo=ok?0:bbN||sp?0:rfFail(row,false,false,false);
+  if(!ok&&fo>=0){const nk=fo?mkKey(baseOf(k),cardsOf(k),Math.max(0,r-fo),enchOf(k),gradeOf(k),roOf(k)):k;if(nk!==k){if(w==='eq')S.eq[key]=nk;else{useI(k,1);if(!S.inv[k])delete S.inv[k];S.inv[nk]=(S.inv[nk]||0)+1}}log('warn',fo?`精煉失敗……${it0} 退了 ${fo} 級。`:`精煉失敗，${sp?'防爆卷':'鐵匠的祝福'}保住了 ${it0}。`);toast(fo?`精煉失敗，退 ${fo} 級`:`精煉失敗，${sp?'防爆卷':'祝福'}保住了`);dirty=true;save();return}
   if(ok){const nk=mkKey(baseOf(k),cardsOf(k),r+1,enchOf(k),gradeOf(k),roOf(k));if(w==='eq')S.eq[key]=nk;else{useI(k,1);if(!S.inv[k])delete S.inv[k];S.inv[nk]=(S.inv[nk]||0)+1}
     log('lvl',`精煉成功！${ITEMS[nk].n}`);toast(`精煉成功 +${r+1}`)}
   else{if(w==='eq')S.eq[key]=null;else{useI(k,1);if(!S.inv[k])delete S.inv[k]}log('warn',`精煉失敗……${it0} 碎掉了。`);toast('精煉失敗，裝備碎掉了')}
@@ -5181,22 +5193,28 @@ function doRefine(src){const [w,key]=src.split(/:(.+)/);const k=w==='eq'?S.eq[ke
 function rfFail(row,hi,hd,enr){const f=row[7];if(f)return hd?f.fh:enr?f.fe:f.fn;if(!hi)return -1;return hd?1:R()<0.2?-1:3}
 /* 鐵匠的祝福：勾選時，四轉裝備 +8 以上精煉會用掉祝福，失敗不退級也不碎 */
 function rfBB(k,row){const n=row[7]&&row[7].bb||0;return n&&ui.rfBB&&qHave('i6635')>=n?n:0}
+/* v561：這一次精煉要用哪種防爆卷（沒勾、必定成功、不適用時回傳空字串） */
+function rfSp(k,r,pct){if(!ui.rfSP||pct>=100)return'';const row=(refRow(k)||[])[r];if(!row)return'';return r<10?(row[7]?'':'rfp1'):r<15?'rfp2':'rfp3'}
+const rfPct=(k,r,hd,enr)=>{const row=refRow(k)[r];return(hd&&row[7]&&row[7].hr!=null?row[7].hr:enr?ENR[rfG(k)][r]:row[3])+(ITEMS[k].slot==='weapon'?SLC('WS_WEAPONREFINE'):0)};
+const rfSpTxt=o=>Object.keys(o||{}).map(x=>`、${ITEMS[x].n} ${fmt(o[x])} 張`).join('');
+function rfSpBuy(k,n){const x=RFSP[k];n=Math.max(1,n|0);if(!x)return;const c=x.c*n;ROOT.coin=ROOT.coin||0;if(ROOT.coin<c){toast(`商城幣不夠（要 ${fmt(c)} 枚，有 ${fmt(ROOT.coin)} 枚）`);return}ROOT.coin-=c;ROOT.stor=ROOT.stor||{};ROOT.stor[k]=(ROOT.stor[k]||0)+n;log('sys',`用 ${fmt(c)} 枚商城幣買了 ${x.n} ×${n}（已放進倉庫）。`);toast(`買到 ${x.n} ×${n}`);dirty=true;save()}
 function batchRefine(src,cnt,to,q){const [w,key]=src.split(/:(.+)/);let k0=w==='eq'?S.eq[key]:key;if(!k0||!refRow(k0))return;to=Math.min(refRow(k0).length,to);if(refineOf(k0)>=to){if(!q)toast('已經達到目標等級');return}
-  const units=w==='eq'?1:Math.min(cnt,S.inv[k0]||0);let okN=0,brk=0,dn=0,stop='',matU=0,zU=0;
+  const units=w==='eq'?1:Math.min(cnt,S.inv[k0]||0);let okN=0,brk=0,dn=0,stop='',matU=0,zU=0;const spU={};
   for(let u=0;u<units&&!stop;u++){let cur=k0;if(w==='inv'){if(!(S.inv[cur]>0))break}
     while(refineOf(cur)<to){const tb=refRow(cur),r=refineOf(cur),row=tb[r],hi=r>=10,hd=!!(hi&&ui.rfHD&&(!row[7]||row[7].hm)),enr=!!(ui.rfEnr&&row[6]&&!hi&&!ITEMS[cur].sh),mat=hd?hdMat(cur):enr?enrMat(cur):MATK_[row[5]];
       if(!(S.inv[mat]>0)){stop=`${ITEMS[mat].n} 用完了`;break}if(S.zeny<row[4]){stop='Zeny 不夠';break}
+      const pct=rfPct(cur,r,hd,enr),sp=rfBB(cur,row)?'':rfSp(cur,r,pct);if(sp&&!(qHave(sp)>0)){stop=`${ITEMS[sp].n} 用完了`;break}
       useI(mat,1);if(!S.inv[mat])delete S.inv[mat];S.zeny-=row[4];zOut('精煉',row[4]);matU++;zU+=row[4];
-      const bbN=rfBB(cur,row);if(bbN){qTake('i6635',bbN)}
-      const ok=R()*100<(hd&&row[7]&&row[7].hr!=null?row[7].hr:enr?ENR[rfG(cur)][r]:row[3])+(ITEMS[cur].slot==='weapon'?SLC('WS_WEAPONREFINE'):0);const fo=ok?0:bbN?0:rfFail(row,hi,hd,enr);
-      if(hi){/* v510：+10 以上每一下都記在日誌，玩家才看得到「+11 成功、+12 失敗碎掉」 */const nm=BASE[baseOf(cur)].n,mn=ITEMS[mat].n;log(ok?'lvl':'warn',ok?`精煉 +${r}→+${r+1} 成功！（${mn}）${nm}`:`精煉 +${r}→+${r+1} 失敗（${mn}）…${nm} ${fo===0?'祝福保住了':fo>0?`退 ${fo} 級`:'碎掉了'}。`)}
+      const bbN=rfBB(cur,row);if(bbN){qTake('i6635',bbN)}if(sp){qTake(sp,1);spU[sp]=(spU[sp]||0)+1}
+      const ok=R()*100<pct;const fo=ok?0:bbN||sp?0:rfFail(row,hi,hd,enr);
+      if(hi){/* v510：+10 以上每一下都記在日誌，玩家才看得到「+11 成功、+12 失敗碎掉」 */const nm=BASE[baseOf(cur)].n,mn=ITEMS[mat].n;log(ok?'lvl':'warn',ok?`精煉 +${r}→+${r+1} 成功！（${mn}）${nm}`:`精煉 +${r}→+${r+1} 失敗（${mn}）…${nm} ${fo===0?(sp?'防爆卷保住了':'祝福保住了'):fo>0?`退 ${fo} 級`:'碎掉了'}。`)}
       if(ok){const nk=mkKey(baseOf(cur),cardsOf(cur),r+1,enchOf(cur),gradeOf(cur),roOf(cur));if(w==='eq')S.eq[key]=nk;else{useI(cur,1);if(!S.inv[cur])delete S.inv[cur];S.inv[nk]=(S.inv[nk]||0)+1}cur=nk}
       else if(fo===0){}
       else if(fo>0){const nk=mkKey(baseOf(cur),cardsOf(cur),Math.max(0,r-fo),enchOf(cur),gradeOf(cur),roOf(cur));if(w==='eq')S.eq[key]=nk;else{useI(cur,1);if(!S.inv[cur])delete S.inv[cur];S.inv[nk]=(S.inv[nk]||0)+1}cur=nk;dn++}
       else{if(w==='eq')S.eq[key]=null;else{useI(cur,1);if(!S.inv[cur])delete S.inv[cur]}brk++;cur=null;break}}
     if(cur&&refineOf(cur)>=to)okN++}
-  if(q){q.ok+=okN;q.brk+=brk;q.dn=(q.dn||0)+dn;q.mat+=matU;q.z+=zU;if(stop)q.stop=stop;return}
-  const msg=`批次精煉 ${BASE[baseOf(k0)].n} 到 +${to}：成功 ${okN} 件${brk?`、碎掉 ${brk} 件`:''}；用掉 ${matU} 個精煉石、${fmt(zU)}z${stop?`（${stop}，提前停止）`:''}。`;
+  if(q){q.ok+=okN;q.brk+=brk;q.dn=(q.dn||0)+dn;q.mat+=matU;q.z+=zU;q.sp=q.sp||{};for(const x in spU)q.sp[x]=(q.sp[x]||0)+spU[x];if(stop)q.stop=stop;return}
+  const msg=`批次精煉 ${BASE[baseOf(k0)].n} 到 +${to}：成功 ${okN} 件${brk?`、碎掉 ${brk} 件`:''}；用掉 ${matU} 個精煉石、${fmt(zU)}z${rfSpTxt(spU)}${stop?`（${stop}，提前停止）`:''}。`;
   log(okN?'lvl':'warn',msg);toast(msg);dirty=true;save()}
 function massRefine(){const sel=rfSel();if(!sel.length){toast('先勾選要精煉的裝備');return}
   const mats=RFMATS(),moved={},orig={};if(ui.rfStorMat!==false)for(const m of mats){const n=ROOT.stor[m]||0;if(n>0){moved[m]=n;orig[m]=S.inv[m]||0;delete ROOT.stor[m];S.inv[m]=(S.inv[m]||0)+n}}
@@ -5210,7 +5228,7 @@ function massRefine(){const sel=rfSel();if(!sel.length){toast('先勾選要精�
     if(q.stop){if(/Zeny/.test(q.stop)){q.halt=q.stop;break}q.miss.add(q.stop.replace(' 用完了',''))}}
   /* 先用倉庫的精煉石，身上原本的盡量留著 */for(const m in moved){const back=Math.max(0,Math.min(moved[m],(S.inv[m]||0)-orig[m]));if(back>0){S.inv[m]-=back;if(!S.inv[m])delete S.inv[m];ROOT.stor[m]=(ROOT.stor[m]||0)+back}}
   ui.rfSel={};const to=ui.rfmT||'safe';
-  const msg=`批量精煉（${to==='safe'?'到安全值':'到 +'+to}）：成功 ${q.ok} 件${q.brk?`、碎掉 ${q.brk} 件`:''}${q.dn?`、失敗降級 ${q.dn} 次`:''}；用掉 ${q.mat} 個精煉石、${fmt(q.z)}z${q.miss.size?`；${[...q.miss].join('、')} 不夠，相關裝備沒衝完`:''}${q.halt?`（${q.halt}，提前停止）`:''}。`;
+  const msg=`批量精煉（${to==='safe'?'到安全值':'到 +'+to}）：成功 ${q.ok} 件${q.brk?`、碎掉 ${q.brk} 件`:''}${q.dn?`、失敗降級 ${q.dn} 次`:''}；用掉 ${q.mat} 個精煉石、${fmt(q.z)}z${rfSpTxt(q.sp)}${q.miss.size?`；${[...q.miss].join('、')} 不夠，相關裝備沒衝完`:''}${q.halt?`（${q.halt}，提前停止）`:''}。`;
   log(q.ok?'lvl':'warn',msg);toast(msg);dirty=true;save()}
 function purify(raw,out){if((S.inv[raw]||0)<5){toast(`需要 5 個 ${ITEMS[raw].n}`);return}useI(raw,5);if(!S.inv[raw])delete S.inv[raw];addItem(out,1);log('sys',`把 5 個 ${ITEMS[raw].n} 純化成 ${ITEMS[out].n}。`);save()}
 /* ===== 寵物 ===== */
@@ -6392,6 +6410,7 @@ panel.addEventListener('change',e=>{const el=e.target;
   if(el.dataset.a2==='rfen'){ui.rfEnr=el.checked;armed=null;renderTab();return}
   if(el.dataset.a2==='rfhd'){ui.rfHD=el.checked;armed=null;renderTab();return}
   if(el.dataset.a2==='grcat'){ui.grCat=Math.max(0,Number(el.value)||0);renderTab();return}
+  if(el.dataset.a2==='rfsp'){ui.rfSP=el.checked;armed=null;renderTab();return}
   if(el.dataset.a2==='rfbb'){ui.rfBB=el.checked;armed=null;renderTab();return}
   if(el.dataset.a2==='wmobadd'&&el.value){const c=C();c.wsw=c.wsw||{};c.wsw.mob=c.wsw.mob||{};c.wsw.mob[el.value]=S.eq.weapon||'';save();renderTab();return}
   if(el.dataset.a2==='amobadd'&&el.value){const c=C();c.arrows.mob=c.arrows.mob||{};c.arrows.mob[el.value]=c.arrows.type;save();renderTab();return}
@@ -6515,15 +6534,16 @@ const rfRows=(all)=>{const out=[];const q=(ui.rfQ||'').trim();const ok=k=>ITEMS[
   for(const k in ROOT.stor)if(ROOT.stor[k]>0&&ok(k))out.push({id:'stor:'+k,k,n:ROOT.stor[k],src:'倉庫'});
   return out.sort((a,b)=>ITEMS[a.k].n.localeCompare(ITEMS[b.k].n,'zh-Hant')||refineOf(a.k)-refineOf(b.k))};
 const rfSel=()=>{ui.rfSel=ui.rfSel||{};const rows=rfRows(true);const live=new Set(rows.map(r=>r.id));for(const id in ui.rfSel)if(!live.has(id))delete ui.rfSel[id];return rows.filter(r=>ui.rfSel[r.id]>0).map(r=>({...r,cnt:Math.min(r.n,ui.rfSel[r.id])}))};
-const rfMassUI=()=>{const to=ui.rfmT||'safe';const rows=rfRows();const sel=rfSel();const selN=sel.reduce((a,r)=>a+r.cnt,0);const risky=sel.some(r=>rfTo(r.k)>rfSafe(r.k));
-  const tr=rows.map(r=>{const k=r.k,tb=refRow(k),cur=refineOf(k),t=rfTo(k),row0=tb[cur],hi=cur>=10,hd=!!(hi&&ui.rfHD),enr=!!(ui.rfEnr&&row0[6]&&!hi&&!ITEMS[k].sh),row=enr?Object.assign([...row0],{3:ENR[rfG(k)][cur]}):row0,mat=hd?hdMat(k):enr?enrMat(k):MATK_[row[5]],on=ui.rfSel[r.id]>0,done=cur>=t,pct=hd&&row0[7]&&row0[7].hr!=null?row0[7].hr:row[3],fo=done?0:rfFail(row0,hi,hd,enr);/* v511：顯示實際用的石頭的成功率和失敗結果 */
-    return `<tr><td><label class="chk"><input type="checkbox" data-a2="rfck" data-id="${esc(r.id)}" ${on?'checked':''} ${done?'disabled':''}> <span>${ITEMS[k].n}</span></label><div class="note">${r.src}・下一級 +${cur+1}：<b class="${pct<100?'bad':''}">${pct}%</b>・${ITEMS[mat].n}・${fmt(row[4])}z${done?'・<span class="bad">已達目標</span>':pct>=100?'':rfBB(k,row0)?`・失敗有鐵匠的祝福保護（用 ${rfBB(k,row0)} 個）`:fo<0?'・<span class="bad">失敗會碎</span>':fo>0?`・失敗退 ${fo} 級`:'・失敗不會碎、不退級'}${!done&&t>cur+1?`・目標 +${t}（成功會繼續往上衝）`:''}</div></td>
+const rfMassUI=()=>{const to=ui.rfmT||'safe';const rows=rfRows();const sel=rfSel();const selN=sel.reduce((a,r)=>a+r.cnt,0);const risky=!ui.rfSP&&sel.some(r=>rfTo(r.k)>rfSafe(r.k));
+  const tr=rows.map(r=>{const k=r.k,tb=refRow(k),cur=refineOf(k),t=rfTo(k),row0=tb[cur],hi=cur>=10,hd=!!(hi&&ui.rfHD),enr=!!(ui.rfEnr&&row0[6]&&!hi&&!ITEMS[k].sh),row=enr?Object.assign([...row0],{3:ENR[rfG(k)][cur]}):row0,mat=hd?hdMat(k):enr?enrMat(k):MATK_[row[5]],on=ui.rfSel[r.id]>0,done=cur>=t,pct=hd&&row0[7]&&row0[7].hr!=null?row0[7].hr:row[3],sp=done||rfBB(k,row0)?'':rfSp(k,cur,pct),fo=done?0:sp?0:rfFail(row0,hi,hd,enr);/* v511：顯示實際用的石頭的成功率和失敗結果 */
+    return `<tr><td><label class="chk"><input type="checkbox" data-a2="rfck" data-id="${esc(r.id)}" ${on?'checked':''} ${done?'disabled':''}> <span>${ITEMS[k].n}</span></label><div class="note">${r.src}・下一級 +${cur+1}：<b class="${pct<100?'bad':''}">${pct}%</b>・${ITEMS[mat].n}・${fmt(row[4])}z${done?'・<span class="bad">已達目標</span>':pct>=100?'':rfBB(k,row0)?`・失敗有鐵匠的祝福保護（用 ${rfBB(k,row0)} 個）`:sp?`・用 ${ITEMS[sp].n} 1 張（有 ${fmt(qHave(sp))}）`:fo<0?'・<span class="bad">失敗會碎</span>':fo>0?`・失敗退 ${fo} 級`:'・失敗不會碎、不退級'}${!done&&t>cur+1?`・目標 +${t}（成功會繼續往上衝）`:''}</div></td>
       <td class="r">${r.n>1?`<input type="number" data-a2="rfqn" data-id="${esc(r.id)}" min="0" max="${r.n}" value="${on?Math.min(r.n,ui.rfSel[r.id]):r.n}" inputmode="numeric" style="width:4.2em;padding:3px 4px" ${done?'disabled':''}>／${fmt(r.n)}`:'1'}</td></tr>`}).join('');
   const mats=RFMATS().map(m=>`${ITEMS[m].n} ${fmt(S.inv[m]||0)}${ui.rfStorMat!==false&&ROOT.stor[m]?`＋倉 ${fmt(ROOT.stor[m])}`:''}`).join('、');
-  return `<div class="card" style="padding:8px;margin:6px 0;border:1px dashed var(--line,#bbb)"><b>批量精煉</b><div class="note">從裝備中、身上、倉庫挑要衝的裝備打勾（同一種可以填數量），選目標後按開始。可衝到 +20：一般裝備 +11 以上用鈽鐳礦石（武器）／鈣礦石（防具），每次 10 萬 Z，失敗 20% 會碎、其餘降 3 級；四轉裝備（Lv5 武器／Lv2 防具）用乙太系列精煉石：+1～+10 失敗退級、不會碎（乙太退 3 級、濃縮乙太退 1 級）；<b class="bad">+11～+20 失敗一定會碎</b>（+11～+14 勾鐵匠的祝福才不會碎，+15 以上沒有保護）。每件裝備下面會寫下一級用的石頭、成功率和失敗結果。機率、材料、費用跟單件精煉一樣；倉庫裡的裝備衝完會放回倉庫。某種精煉石不夠時只跳過用那種石頭的裝備，Zeny 不夠就整個停止。</div>
+  return `<div class="card" style="padding:8px;margin:6px 0;border:1px dashed var(--line,#bbb)"><b>批量精煉</b><div class="note">從裝備中、身上、倉庫挑要衝的裝備打勾（同一種可以填數量），選目標後按開始。可衝到 +20：一般裝備 +11 以上用鈽鐳礦石（武器）／鈣礦石（防具），每次 10 萬 Z，失敗 20% 會碎、其餘降 3 級；四轉裝備（Lv5 武器／Lv2 防具）用乙太系列精煉石：+1～+10 失敗退級、不會碎（乙太退 3 級、濃縮乙太退 1 級）；<b class="bad">+11～+20 失敗一定會碎</b>（+11～+14 可以勾鐵匠的祝福保護，+11～+20 可以用防爆卷）。每件裝備下面會寫下一級用的石頭、成功率和失敗結果。機率、材料、費用跟單件精煉一樣；倉庫裡的裝備衝完會放回倉庫。某種精煉石不夠時只跳過用那種石頭的裝備，Zeny 不夠就整個停止。</div>
   <div class="row" style="gap:6px;flex-wrap:wrap"><input type="search" data-a2="rfm" id="rfQ" value="${esc(ui.rfQ||'')}" placeholder="🔍 搜尋裝備名稱（例如：緋紅弓）" style="flex:1;min-width:12em">
   <label class="chk">目標 <select data-a2="rfm" id="rfmT"><option value="safe" ${to==='safe'?'selected':''}>各自的安全值（不會碎）</option>${Array.from({length:20},(_,i)=>i+1).map(v=>`<option value="${v}" ${to==String(v)?'selected':''}>+${v}</option>`).join('')}</select></label></div>
-  <div class="row" style="gap:6px;flex-wrap:wrap"><label class="chk"><input type="checkbox" data-a2="rfsm" ${ui.rfStorMat!==false?'checked':''}> 精煉石不夠時從倉庫拿</label><label class="chk"><input type="checkbox" data-a2="rfen" ${ui.rfEnr?'checked':''}> 超過安全值時改用濃縮礦（+10 以內，成功率較高）<span class="note" style="display:block">・一般裝備：安全值以上～+10 用濃縮神之金屬／濃縮鋁，失敗<b class="bad">會碎</b><br>・四轉裝備：+1～+10 用濃縮乙太神之金屬／濃縮乙太鋁，失敗退 1 級，不會碎（+11 以上不能用濃縮乙太）</span></label><label class="chk"><input type="checkbox" data-a2="rfhd" ${ui.rfHD?'checked':''}> +11 以上改用高密度礦<span class="note" style="display:block">・一般裝備：+11～+20 用高密度鈽鐳／高密度鈣礦石，成功率不變，失敗退 1 級，不會碎<br>・四轉裝備：+11～+15 用高濃縮乙太、+16～+20 用高密度乙太，成功率較高，失敗<b class="bad">會碎</b></span></label><label class="chk"><input type="checkbox" data-a2="rfbb" ${ui.rfBB?'checked':''}> 四轉裝備 +8～+14 使用鐵匠的祝福（失敗不退級、不碎；+8／9／10／11／12／13／14 各用 1／2／4／7／11／16／22 個；有 ${fmt(qHave('i6635'))} 個）</label><span class="note">精煉石：${mats}</span></div>
+  <div class="row" style="gap:6px;flex-wrap:wrap"><label class="chk"><input type="checkbox" data-a2="rfsm" ${ui.rfStorMat!==false?'checked':''}> 精煉石不夠時從倉庫拿</label><label class="chk"><input type="checkbox" data-a2="rfen" ${ui.rfEnr?'checked':''}> 超過安全值時改用濃縮礦（+10 以內，成功率較高）<span class="note" style="display:block">・一般裝備：安全值以上～+10 用濃縮神之金屬／濃縮鋁，失敗<b class="bad">會碎</b><br>・四轉裝備：+1～+10 用濃縮乙太神之金屬／濃縮乙太鋁，失敗退 1 級，不會碎（+11 以上不能用濃縮乙太）</span></label><label class="chk"><input type="checkbox" data-a2="rfhd" ${ui.rfHD?'checked':''}> +11 以上改用高密度礦<span class="note" style="display:block">・一般裝備：+11～+20 用高密度鈽鐳／高密度鈣礦石，成功率不變，失敗退 1 級，不會碎<br>・四轉裝備：+11～+15 用高濃縮乙太、+16～+20 用高密度乙太，成功率較高，失敗<b class="bad">會碎</b></span></label><label class="chk"><input type="checkbox" data-a2="rfbb" ${ui.rfBB?'checked':''}> 四轉裝備 +8～+14 使用鐵匠的祝福（失敗不退級、不碎；+8／9／10／11／12／13／14 各用 1／2／4／7／11／16／22 個；有 ${fmt(qHave('i6635'))} 個）</label><label class="chk"><input type="checkbox" data-a2="rfsp" ${ui.rfSP?'checked':''}> <span><b>使用防爆卷</b><span class="note" style="display:block">失敗不碎、不退級；每次精煉扣 1 張（成功也扣，成功率 100% 時不扣），用完就停下來。<br>・+10 以內用初級（一般、影子裝備）、+11～+15 用中級、+16～+20 用高級<br>・四轉裝備 +10 以內失敗不會碎，不用防爆卷；同時勾鐵匠的祝福時先用祝福</span></span></label>
+  <div style="flex-basis:100%"><b>防爆卷</b><span class="note">（🪙 商城幣 ${fmt(ROOT.coin||0)} 枚；買了直接放倉庫，所有角色共用）</span>${Object.keys(RFSP).map(k=>{const x=RFSP[k],c=ROOT.coin||0;return `<div class="row" style="align-items:center;gap:6px"><span>${IN(k)} <span class="note">${x.t}・有 ${fmt(qHave(k))} 張</span></span>${[1,10].map(n=>`<button type="button" class="sm" data-a="rfspbuy" data-k="${k}:${n}" ${c>=x.c*n?'':'disabled'}>${fmt(x.c*n)} 枚買 ${n}</button>`).join('')}</div>`}).join('')}</div><span class="note">精煉石：${mats}</span></div>
   ${tr?`<div class="tw" style="max-height:24em;overflow-y:auto"><table><thead><tr><th>裝備（${rows.length} 種）</th><th class="r">數量</th></tr></thead><tbody>${tr}</tbody></table></div>`:`<div class="note">${ui.rfQ?'找不到符合的裝備。':'裝備中、身上、倉庫都沒有可以精煉的裝備。'}</div>`}
   <div class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="sm" data-a="rfall" data-k="1" ${rows.length?'':'disabled'}>全選${ui.rfQ?'（搜尋結果）':''}</button><button type="button" class="sm" data-a="rfall" data-k="0" ${sel.length?'':'disabled'}>全部取消</button>
   <button type="button" class="sm ${risky?'':'pri'}" data-a="mrefine" ${sel.length?'':'disabled'}>${armed==='mrf'?'<span class="bad">再按一次：超過安全值會碎</span>':`開始精煉（已選 ${sel.length} 種、${fmt(selN)} 件）`}</button></div>
@@ -6537,7 +6557,7 @@ const TOPIMG={};for(const k in TOPICON){try{const im=new Image();im.src='data:im
 try{document.head.insertAdjacentHTML('beforeend','<style>.topic{display:inline-block;vertical-align:middle;margin-right:4px;flex:none}.topic svg{width:100%;height:100%;display:block}.gaGrid{display:flex;flex-wrap:wrap;gap:6px}.gaCell{border:1px solid var(--btn-edge);border-radius:8px;padding:4px 6px;font-size:13px;display:flex;align-items:center;gap:4px}.gaCell.off{opacity:.45}.gaCell.top{border-color:#d8b45a}.gaNew{color:#d8b45a;font-weight:700}</style>')}catch(e){}
 const topIcon=(k,px)=>TOPICON[k]?`<span class="topic" style="width:${px}px;height:${px}px">${TOPICON[k]}</span>`:'';
 const GA_EPOCH=Date.UTC(2026,10,15,16,0,0),GA_DAYS=14,GA_N_TOP=3,GA_N_NOR=30,GA_P_TOP=0.2,GA_P_NOR=1;
-const GA_CONS=[['i12208',1,11],['i12210',1,11],['i6635',1,1],['i608',1,12],['i607',1,6],['iexp2',1,5],['i7619',1,5],['i7620',1,5],['idrop2',1,4],['en_bcoin',1,4.4],['i6226',1,2],['i6225',1,2]];
+const GA_CONS=[['i12208',1,9],['i12210',1,9],['i6635',1,1],['i608',1,10],/* v561：這三樣各 -2%，總和回到 100%（原本 106%，排最後的高密度礦石抽不到、Booster 硬幣只剩 2.4%） */['i607',1,6],['iexp2',1,5],['i7619',1,5],['i7620',1,5],['idrop2',1,4],['en_bcoin',1,4.4],['i6226',1,2],['i6225',1,2]];
 const gaPer=(t=Date.now())=>Math.max(0,Math.floor((t-GA_EPOCH)/(GA_DAYS*864e5)));
 const gaShuf=(arr,seed)=>{let s=seed;const r=()=>(s=(s*1103515245+12345)%2147483648)/2147483648;const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const GA_TOPL=gaShuf(GA_ALL.filter(x=>x[1]).map(x=>x[0]),7),GA_NORL=gaShuf(GA_ALL.filter(x=>!x[1]).map(x=>x[0]),11);
@@ -6807,6 +6827,7 @@ let ACQ=null;
 function acqBuild(){const A={},U={};const add=(out,w,req,z,base)=>{if(!out)return;const e={w,req:req||[],z:z||0,base:base||null};(A[out]=A[out]||[]).push(e);for(const [x] of e.req)(U[x]=U[x]||[]).push([out,w]);if(base)(U[base]=U[base]||[]).push([out,w])};
   const T=(f)=>{try{f()}catch(e){}};
   T(()=>QREC.forEach(r=>add(r.k,'工匠 → '+r.g,r.req,r.z)));
+  T(()=>{for(const k in RFSP)add(k,`工匠 → 精煉師（商城幣 ${fmt(RFSP[k].c)} 枚）`);add('rfp2','進階轉生地圖 Lv200 以上的 MVP（1%）');add('rfp3','進階轉生地圖 Lv200 以上的 MVP（0.2%）')});
   T(()=>GODREC.forEach(r=>add(r.k,'工匠 → 神器工匠',r.req)));
   T(()=>NPCR.forEach(r=>add(r.out,'工匠 NPC',r.mats)));
   T(()=>CRAFT.forEach(r=>add(r.out,'技能製作：'+(r.sk==='COOK'?'料理':((SKBY[r.sk]||[]).map(x=>SK[x]).find(Boolean)||{}).n||r.sk),r.mats)));
@@ -7323,8 +7344,10 @@ help(){return box('說明',`<div class="note" style="font-size:14px">
   <p><b>副本</b>（「副本」分頁）：<b>無限塔</b>共 102 層，每個角色每天一次，打完 50F／75F 可以離開領 1／2 個寶箱或繼續，打完 102F 得 3 個；打過的話可以花錢跳層（50F 50 萬、75F 100 萬、全破後 100F 150 萬），跳過的樓層照樣給掉落（放進倉庫），不給經驗，跳層也算當天那一次；<b>道館</b>連打 10 隻隨機 MVP，全破每人 1 個寶箱，入場費初級 250 萬、中級 600 萬、高級 1000 萬。難度：中級怪物 HP、攻擊 ×5、防禦 ×2、攻速 ×2；高級 ×10、防禦 ×3、攻速 ×4。副本只在線上進行，離線或關掉網頁會暫停（無限塔從最近的 5 層存檔點接著打）。全隊陣亡就失敗。</p>
   <p>隊伍、公會、交易需要伺服器，這個版本沒有。</p></div>`)+'<div style="height:10px"></div>'+box('商城幣、轉蛋與圖鑑',`<div class="note" style="font-size:14px">
   <p><b>商城幣</b>：帳號共用，所有角色一起存、一起用（在「轉蛋」分頁看得到目前有幾枚）。<br>
-  <b>怎麼拿</b>：到<b>轉生地圖</b>掛機，每打倒一隻 MVP 有 20% 機率得到 1 枚。之後開放的無限塔、道館寶箱也會給商城幣。</p>
+  <b>怎麼拿</b>：到<b>轉生地圖</b>掛機，每打倒一隻 MVP 有 20% 機率得到 1 枚；到<b>進階轉生</b>地圖，MVP 必掉 1 枚，Lv175 以上的其他怪物有 10% 機率掉 1 枚。無限塔、道館的寶箱也會給商城幣。</p>
   <p><b>轉生地圖</b>：在「掛機設定 → 掛機地圖」上方切換「正常／轉生」。轉生地圖的怪物和正常地圖一樣，但 HP、攻擊、防禦都是 2 倍；經驗值和掉寶率也是 2 倍。隊友要選同一個版本的地圖才算同地圖。</p>
+  <p><b>進階轉生地圖</b>：同樣在掛機地圖上方切換。和正常地圖比，HP 10 倍、攻擊 4 倍、防禦 3 倍、經驗 4 倍；掉寶率 Lv175 以上的怪物 10 倍、以下 4 倍（最高 100%）。四轉裝備兌換券（Lv175 以上）小怪 10%、BOSS 50%、MVP 固定 5 張。Lv200 以上的 MVP 還有機會掉中級防爆卷（1%）、高級防爆卷（0.2%）。</p>
+  <p><b>防爆卷</b>：在「工匠」分頁的精煉師用商城幣買，初級 1,500 枚（+10 以內）、中級 15,000 枚（+11～+15）、高級 50,000 枚（+16～+20）。勾選後每次精煉扣 1 張，失敗不碎也不退級。</p>
   <p><b>轉蛋</b>：抽 1 次 20 枚、抽 11 次 200 枚。獎勵直接放進倉庫。沒有保底、不能直購。<br>
   <b>內容</b>：每 ${GA_DAYS} 天換一期，每期有 ${GA_N_TOP} 件頂級裝備（每件 ${GA_P_TOP}%）、${GA_N_NOR} 件一般裝備（每件 ${GA_P_NOR}%），其餘是道具：戰鬥教範、泡泡糖、天地樹芽、天地樹果實、強化戰鬥教範、濃縮鋁、濃縮神之金屬、美味的泡泡糖、Booster 硬幣、高密度礦石。附魔石不會從轉蛋出，要靠掛機打。<br>
   <b>頂級裝備</b>：有專屬圖示，穿上後在戰鬥畫面角色頭上、人物頁裝備欄都看得到。</p>
@@ -7629,8 +7652,8 @@ function cfgSync(nm,btn){const box=btn.closest('details');const paths=new Set(SY
   toast(n?`「${nm}」已同步到 ${n} 位隊友`:'沒有可以同步的隊友');log('sys',`掛機設定「${nm}」已同步到 ${n} 位隊友${skip.length?`（${skip.join('、')} 職業不同，技能類設定沒有同步）`:''}。`);save()}
 function autoView(){
   const c=C(),map=MAPS[c.map];
-  const regions=[...new Set(MAPS.map(m=>m.r))];const rbm=ui.reb??(c.map>=MAPNB?1:0);
-  const mapList=regions.map(r=>{const ms=MAPS.map((m,i)=>[m,i]).filter(([m,i])=>m.r===r&&i<INSTMAP&&(i>=MAPNB)===!!rbm);const RP=realPop(),on=ms.reduce((s,[,i])=>s+(RP[i]||0),0);
+  const regions=[...new Set(MAPS.map(m=>m.r))];const rbm=ui.reb??mapTier(c.map);
+  const mapList=regions.map(r=>{const ms=MAPS.map((m,i)=>[m,i]).filter(([m,i])=>m.r===r&&i!==INSTMAP&&mapTier(i)===rbm);const RP=realPop(),on=ms.reduce((s,[,i])=>s+(RP[i]||0),0);
     const open=ui.mapOpen[r]??ms.some(([,i])=>i===c.map);
     return `<details ${open?'open':''} data-reg="${r}"><summary><span style="flex:1">${r}（${ms.length}）</span><span class="note">${on?`${on} 人在這區`:''}</span></summary>${ms.map(([m,i])=>{const lo=Math.min(...m.mons.map(x=>x.lv)),hi=Math.max(...m.mons.map(x=>x.lv));
       return `<button type="button" class="mi ${i===c.map?'on':''}" data-a="map" data-k="${i}"><span>${m.n} <small>Lv ${lo}–${hi}</small></span><span>${RP[i]?`<b class="good">${RP[i]} 人</b>`:''}</span></button>`}).join('')}</details>`}).join('');
@@ -7667,7 +7690,7 @@ function autoView(){
   const allocRows=c.alloc.rules.map((r,i)=>`<tr><td>${i+1}</td><td>${cS(`alloc.rules.${i}.st`,[...STN.map(s=>[s,s.toUpperCase()]),...(is4th()||TRAITS.includes(r.st)?TRAITS.map(s=>[s,TRN[s]+'（特性）']):[])])}</td><td>${cN(`alloc.rules.${i}.to`,60)}</td><td class="r"><span class="btns" style="justify-content:flex-end"><button type="button" class="sm" data-a="amv" data-k="${i}" data-n="-1">▲</button><button type="button" class="sm" data-a="amv" data-k="${i}" data-n="1">▼</button><button type="button" class="sm" data-a="adel" data-k="${i}">✕</button></span></td></tr>`).join('');
   return `${syncSelHtml()}<div class="cfgNav"><div class="cfgNavIn"><button type="button" class="sm" data-a="cfgjump" data-k="掛機地圖">地圖</button><button type="button" class="sm" data-a="cfgjump" data-k="選怪">選怪</button><button type="button" class="sm" data-a="cfgjump" data-k="怪物控制">怪物控制</button><button type="button" class="sm" data-a="cfgjump" data-k="攻擊方式">攻擊方式</button><button type="button" class="sm" data-a="cfgjump" data-k="自動製作">自動製作</button><button type="button" class="sm" data-a="cfgjump" data-k="掛機技能">技能</button><button type="button" class="sm" data-a="cfgjump" data-k="藥水與補給">藥水補給</button><button type="button" class="sm" data-a="cfgjump" data-k="坐下休息">坐下休息</button><button type="button" class="sm" data-a="cfgjump" data-k="解除異常狀態">解除異常</button><button type="button" class="sm" data-a="cfgjump" data-k="組隊行為">組隊</button><button type="button" class="sm" data-a="cfgjump" data-k="撿取與負重">撿取負重</button><button type="button" class="sm" data-a="cfgjump" data-k="逃生">逃生</button><button type="button" class="sm" data-a="cfgjump" data-k="回城處理">整理</button><button type="button" class="sm" data-a="cfgjump" data-k="屬性武器切換">屬性武器</button><button type="button" class="sm" data-a="cfgjump" data-k="裝備組合">裝備組合</button><button type="button" class="sm" data-a="cfgjump" data-k="箭矢與子彈">箭矢子彈</button><button type="button" class="sm" data-a="cfgjump" data-k="自動配點">配點</button><button type="button" class="sm" data-a="cfgjump" data-k="匯入">匯入匯出</button><button type="button" class="sm" data-a="openall">▼全開</button><button type="button" class="sm" data-a="closeall">▲全收</button></div></div><div class="note" style="margin:-4px 0 8px">上方分類框固定在畫面頂端，點一下直接跳到那個設定；設定修改後立即生效。</div>`+
   (GHM?'':card('掉寶倍率（測試用）',`<label class="chk">掉寶率 <select data-a2="droprate">${[1,2,5,10].map(x=>`<option value="${x}" ${DROPM()===x?'selected':''}>×${x}${x===1?'（官方）':''}</option>`).join('')}</select></label><div class="note">全部角色一起套用，卡片也一樣變多。測試完記得改回 ×1。</div>`))+
-  card('掛機地圖',syncBtn('掛機地圖')+`${(()=>{const RP=realPop();const top=Object.entries(RP).filter(([i])=>MAPS[i]).sort((a,b)=>b[1]-a[1]).slice(0,8);return top.length?`<div style="margin-bottom:8px"><b>現在大家在哪掛機</b><div class="btns" style="margin-top:4px">${top.map(([i,n])=>`<button type="button" class="sm ${+i===c.map?'on':''}" data-a="map" data-k="${i}">${esc(MAPS[i].n)} <b class="good">${n} 人</b></button>`).join('')}</div></div>`:''})()}<div class="row"><input type="search" id="mapMonQ" placeholder="🔍 搜尋怪物名稱：查牠出現在哪些地圖" value="${esc(ui.mapMonQ||'')}" style="flex:1;min-width:10em" autocomplete="off" autocorrect="off" spellcheck="false"></div><div id="mapMonRes">${mapMonQHtml()}</div><div class="btns" style="margin:6px 0"><button type="button" class="sm ${rbm?'':'on'}" data-a="rebmode" data-k="0">正常地圖</button><button type="button" class="sm ${rbm?'on':''}" data-a="rebmode" data-k="1">轉生地圖</button><span class="note">轉生：怪物 HP／攻擊／防禦 ×2，經驗、掉寶 ×2，MVP 20% 給商城幣</span></div><div class="maplist">${mapList}</div><div class="note">人數是真人玩家（包含你自己）在這張地圖掛機的<b>角色數</b>，關掉遊戲在離線掛機的也算（48 小時內有開過遊戲的）。每個角色各自一個世界，不會被搶怪；同地圖的跨玩家隊友可以分經驗。</div><b>${map.n}</b>${monT}`)+
+  card('掛機地圖',syncBtn('掛機地圖')+`${(()=>{const RP=realPop();const top=Object.entries(RP).filter(([i])=>MAPS[i]).sort((a,b)=>b[1]-a[1]).slice(0,8);return top.length?`<div style="margin-bottom:8px"><b>現在大家在哪掛機</b><div class="btns" style="margin-top:4px">${top.map(([i,n])=>`<button type="button" class="sm ${+i===c.map?'on':''}" data-a="map" data-k="${i}">${esc(MAPS[i].n)} <b class="good">${n} 人</b></button>`).join('')}</div></div>`:''})()}<div class="row"><input type="search" id="mapMonQ" placeholder="🔍 搜尋怪物名稱：查牠出現在哪些地圖" value="${esc(ui.mapMonQ||'')}" style="flex:1;min-width:10em" autocomplete="off" autocorrect="off" spellcheck="false"></div><div id="mapMonRes">${mapMonQHtml()}</div><div class="btns" style="margin:6px 0">${TIERN.map((n,i)=>`<button type="button" class="sm ${rbm===i?'on':''}" data-a="rebmode" data-k="${i}">${n}</button>`).join('')}<span class="note" style="display:block">${rbm===2?'進階轉生：怪物 HP ×10、攻擊 ×4、防禦 ×3、經驗 ×4。掉寶 Lv175 以上 ×10、以下 ×4；兌換券（Lv175 以上）小怪 10%、BOSS 50%、MVP 5 張。商城幣：MVP 必掉 1 枚，Lv175 以上的其他怪 10% 掉 1 枚。Lv200 以上 MVP 有機會掉中級、高級防爆卷':'轉生：怪物 HP／攻擊／防禦 ×2，經驗、掉寶 ×2，MVP 20% 給商城幣'}</span></div><div class="maplist">${mapList}</div><div class="note">人數是真人玩家（包含你自己）在這張地圖掛機的<b>角色數</b>，關掉遊戲在離線掛機的也算（48 小時內有開過遊戲的）。每個角色各自一個世界，不會被搶怪；同地圖的跨玩家隊友可以分經驗。</div><b>${map.n}</b>${monT}`)+
   card('選怪',syncBtn('選怪')+`<div class="row">怪物等級 ${cN('lvMin',56)} ～ ${cN('lvMax',56)} <span class="note">（0 = 不限）</span></div>${cC('skipAggro','搜尋到主動怪時略過')}
     <div>白名單（只打這些；空 = 不限）：</div><div class="chips">${c.white.map((n,i)=>`<button type="button" class="chip" data-a="wdel" data-k="${i}">${n} ✕</button>`).join('')||'<span class="note">（不限）</span>'}</div>
     <select data-a2="wadd"><option value="">＋ 加入怪物（本地圖的怪物在前）…</option>${[...mapMonsX(map).map(m=>m.n),...mons.filter(n=>!map.mons.some(m=>m.n===n))].map(n=>`<option>${n}</option>`).join('')}</select>
@@ -7875,6 +7898,7 @@ panel.addEventListener('click',e=>{
   case'ammo':{if(S.ammo.id&&S.ammo.n)S.inv[S.ammo.id]=(S.inv[S.ammo.id]||0)+S.ammo.n;S.ammo={id:k,n:S.inv[k]};S.inv[k]=0;log('sys',`裝上 ${ITEMS[k].n} ×${S.ammo.n}。`)}break;
   case'crmtry':{const r=crmTry(($('crmSrc')||{}).value,+(($('crmCi')||{}).value||0),($('crmM')||{}).value||'z',false);break}
   case'crmauto':{const n=Math.max(1,Math.min(1000,+(($('crmMax')||{}).value)||50));ui.crmMax=n;crmAuto(($('crmSrc')||{}).value,+(($('crmCi')||{}).value||0),($('crmM')||{}).value||'z',n);break}
+  case'rfspbuy':{const [it,n]=k.split(':');rfSpBuy(it,+n);break}
   case'crmbuy':{const [it,h]=k.split(':');crmBuy(it,h[0],h.length>1?10:1);break}
   case'pbx':{ui.pbOpen=ui.pbOpen||{};ui.pbOpen[k]=!ui.pbOpen[k];break}
   case'insert':{const sel=document.getElementById('ci_'+k);const v=sel&&sel.value;if(!v||!(S.inv[k]>0))break;const ix=v.indexOf(':'),w=v.slice(0,ix),key=v.slice(ix+1);let nk;
@@ -7957,9 +7981,9 @@ panel.addEventListener('click',e=>{
   case'twi':twilight(k);break;
   case'brefine':{const nEl=document.getElementById('rfn_'+k),tEl=document.getElementById('rft_'+k);const cnt=nEl?Math.max(1,Math.floor(Number(nEl.value)||1)):1,to=tEl?+tEl.value:0;if(!to)break;
     const k0=k.startsWith('eq:')?S.eq[k.slice(3)]:k.slice(4);const tb=k0&&refRow(k0);const risky=tb&&tb.slice(refineOf(k0),to).some(x=>x[6]);
-    if(risky&&armed!=='brf'+k){armed='brf'+k;keepArm=true;toast('目標超過安全值，失敗會碎掉，再按一次確認');break}batchRefine(k,cnt,to)}break;
+    if(risky&&!ui.rfSP&&armed!=='brf'+k){armed='brf'+k;keepArm=true;toast('目標超過安全值，失敗會碎掉，再按一次確認');break}batchRefine(k,cnt,to)}break;
   case'refine':{const it=ITEMS[(k.startsWith('eq:')?S.eq[k.slice(3)]:k.slice(4))];const tb=it&&refRow(k.startsWith('eq:')?S.eq[k.slice(3)]:k.slice(4));const r=it?it.refine||0:0;
-    if(tb&&r<10&&tb[r][6]&&armed!=='rf'+k){armed='rf'+k;keepArm=true;break}doRefine(k)}break;
+    if(tb&&r<10&&tb[r][6]&&!ui.rfSP&&armed!=='rf'+k){armed='rf'+k;keepArm=true;break}doRefine(k)}break;
   case'enc':{rr=false;const f0=enInfo(k);if(f0&&f0.N.rnd){enDo(k,'');rr=true;break}enAsk(k,b.dataset.st)}break;
   case'enrs':rr=false;enResetAsk(k);break;
   case'icedraw':iceDraw(+k||1);break;
@@ -7971,7 +7995,7 @@ panel.addEventListener('click',e=>{
   case'sock':rr=false;skAsk(k);break;
   case'enx':rr=false;enX(EN_UI.xf,EN_UI.xt);renderTab();break;
   case'purify':{const [a,b2]=k.split('|');purify(a,b2)}break;
-  case'mrefine':{const risky=rfSel().some(r=>rfTo(r.k)>rfSafe(r.k));if(risky&&armed!=='mrf'){armed='mrf';keepArm=true;break}massRefine()}break;
+  case'mrefine':{const risky=!ui.rfSP&&rfSel().some(r=>rfTo(r.k)>rfSafe(r.k));if(risky&&armed!=='mrf'){armed='mrf';keepArm=true;break}massRefine()}break;
   case'rfall':{ui.rfSel=ui.rfSel||{};if(k==='1'){for(const r of rfRows())if(refineOf(r.k)<rfTo(r.k))ui.rfSel[r.id]=r.n}else ui.rfSel={}}break;
   case'gcreate':rr=false;gCreate(($('gName')||{}).value||'');break;
   case'gjoin':rr=false;gJoin(k);break;
@@ -8737,10 +8761,10 @@ function advPartyExp(i,r,PI,pm){if(!PI||!PI.even||!r)return r;const K={};for(con
   const n=PI.mem.length,f=(1+.1*(n-1))/n;let e=0,jx=0;for(const x of r.mobs){const k=K[x.id]||0;e+=k*x.rexp*x.pen0*x.xr*f;jx+=k*x.rjexp*x.pen0*x.xr*f}r.eh=e;r.jh=jx;r.pt=n;return r}
 function advPartyInfo(){if(!ui.advParty||!partyOn()||!inParty(CUR))return null;const mem=P().members.filter(j=>ROOT.chars[j]);if(mem.length<2)return null;
   const atk=mem.filter(j=>!ROOT.chars[j].cfg.supOnly),lv=mem.map(j=>ROOT.chars[j].lv);return{mem,atk,even:P().expMode==='even'&&Math.max(...lv)-Math.min(...lv)<=15}}
-const advReb=()=>ui.advReb??(C().map>=MAPNB&&!MAPS[C().map].inst?1:0);
+const advReb=()=>ui.advReb??mapTier(C().map);
 function advCalc(){const PI=advPartyInfo(),X=advCtx(),maps=[],rb=advReb();X.pm=PI?Math.max(1,PI.atk.length):1;
   const pAdj=(i,r)=>advPartyExp(i,r,PI,X.pm);
-  for(let i=0;i<MAPS.length;i++){if(!!MAPS[i].reb!==!!rb)continue;const r=pAdj(i,advMap(i,X));if(r&&!r.slow&&r.eh>0){r.mobs=null;maps.push(r)}}
+  for(let i=0;i<MAPS.length;i++){if((MAPS[i].reb||0)!==rb||MAPS[i].inst)continue;const r=pAdj(i,advMap(i,X));if(r&&!r.slow&&r.eh>0){r.mobs=null;maps.push(r)}}
   maps.sort((a,b)=>b.eh-a.eh);
   const cur=pAdj(C().map,advMap(C().map,X));
   return{alts:X.alts.map(a=>({lab:a.lab,ele:a.ele,kind:a.kind})),at:Date.now(),ch:CUR,rb,pt:PI?PI.mem.length:0,pe:PI?PI.even:false,mv:advMvp(),fp:advFP(),mag:X.mag,top:maps.slice(0,15),risky:[],sks:(X.sks||[]).map(o=>o.sk.n),cur,need:nextBase(S.lv)}}
@@ -8750,7 +8774,7 @@ function advDropOne(i,X,key){const r=advMap(i,X);if(!r||!r.tim)return null;let p
   for(const x of r.mobs){if(!x.kill)continue;const dr=x.drops.find(([k])=>k===key);if(!dr)continue;const p=Math.min(1,dr[1]*lf*db/100),kh=3600*x.w/r.tim;ph+=kh*p;src.push({n:x.n,r:dr[1],kh,big:x.big})}
   return{r,ph,src}}
 function advDropCalc(key){const PI=advPartyInfo(),X=advCtx(),rb=advReb();X.pm=PI?Math.max(1,PI.atk.length):1;const ix=dropIx()[key]||[],ids=new Set(ix.map(x=>x[0])),res=[],cant=[];
-  for(let i=0;i<MAPS.length;i++){const M=MAPS[i];if(M.inst||!!M.reb!==!!rb||!M.mons||!M.mons.some(m=>ids.has(m.id)))continue;
+  for(let i=0;i<MAPS.length;i++){const M=MAPS[i];if(M.inst||(M.reb||0)!==rb||!M.mons||!M.mons.some(m=>ids.has(m.id)))continue;
     const o=advDropOne(i,X,key);if(!o)continue;let ph=o.ph;
     if(PI){ph=0;for(const j of PI.atk){const q=j===CUR?o:withChar(j,()=>advDropOne(i,{...advCtx(),pm:X.pm},key));if(q)ph+=q.ph}}
     const allSrc=M.mons.filter(m=>ids.has(m.id)).map(m=>({n:m.n,r:(ix.find(x=>x[0]===m.id)||[])[1],big:m.mvp||m.boss}));
@@ -8784,7 +8808,7 @@ function advPop(mi){const PI=advPartyInfo(),X=advCtx();X.pm=PI?Math.max(1,PI.atk
   o.innerHTML=`<div style="background:var(--win,#fff);color:var(--ink,#222);border-radius:10px;padding:12px 14px;max-width:520px;width:100%;max-height:86vh;overflow:auto;line-height:1.6;position:relative">
     <div style="display:flex;justify-content:flex-end;position:sticky;top:-12px;margin:-12px -14px 0;padding:8px 10px 0;background:var(--win,#fff);z-index:1"><button type="button" class="sm" data-advclose="1">✕ 關閉</button></div>${advDetHtml(R)}</div>`;
   o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-advclose]'))o.remove();else{const g=e.target.closest('[data-a="map"]');if(g){const mi=+g.dataset.k,c=C();if(ROOT.inst&&ROOT.inst.mem.includes(CUR)){toast('副本進行中，要換地圖請先放棄副本');return}if(partyOn()&&inParty(CUR))setPartyMap(mi);else{c.map=mi;target=null;sitting=false;log('sys',`掛機地圖改為 ${MAPS[c.map].n}。`);if(S.auto&&!S.vend.on){mode='search';schedule(step,800)}}toast('掛機地圖改為「'+MAPS[mi].n+'」');o.remove();save();renderTab()}}});document.body.appendChild(o)}
-function advRegs(){const rb=advReb(),g={};MAPS.forEach((m,i)=>{if(m.inst||!m.mons||!m.mons.length||!!m.reb!==!!rb)return;(g[m.r||'其他']=g[m.r||'其他']||[]).push(i)});return g}
+function advRegs(){const rb=advReb(),g={};MAPS.forEach((m,i)=>{if(m.inst||!m.mons||!m.mons.length||(m.reb||0)!==rb)return;(g[m.r||'其他']=g[m.r||'其他']||[]).push(i)});return g}
 function advCurReg(g){const pick=ui.advSel!=null&&MAPS[ui.advSel]?ui.advSel:C().map,r0=MAPS[pick]&&(MAPS[pick].r||'其他');return ui.advReg&&g[ui.advReg]?ui.advReg:g[r0]?r0:Object.keys(g)[0]}
 function advRegOpts(){const g=advRegs(),cr=advCurReg(g);return Object.keys(g).map(r=>`<option value="${esc(r)}" ${r===cr?'selected':''}>${esc(r)}（${g[r].length}）</option>`).join('')}
 function advMapOpts(reg){const g=advRegs(),cr=reg||advCurReg(g),pick=ui.advSel!=null?ui.advSel:C().map;return (g[cr]||[]).map(i=>`<option value="${i}" ${i===pick?'selected':''}>${esc(MAPS[i].n)}</option>`).join('')}
@@ -8807,7 +8831,7 @@ function advHtml(){const A=ui.adv&&ui.adv.ch===CUR?ui.adv:null,d=D(),st=d.st,tip
     const t0=A.top[0];if(t0){if(t0.hitL<95&&!A.mag)tips.push(`在「${esc(t0.n)}」最低命中只有 ${Math.round(t0.hitL)}%，加 DEX 或 HIT 裝備會直接變快。`);if(t0.avL<60)tips.push(`在「${esc(t0.n)}」閃避率最低 ${Math.round(t0.avL)}%，被打比較痛，可以補 AGI/Flee 或防禦。`)}}
   tips.push(`暈眩抵抗：<b>${stun}%</b>（VIT ${st.vit}＋裝備 ${(d.E.resSt||{}).stun||0}%）${stun>=100?'，已經不會暈。':'，打中級以上無限塔建議拉高。'}`);
   return `<section class="card" data-advbox="1"><h3 style="margin:0">📋 角色健檢（升級效率建議）</h3>
-    <div class="row" style="margin:8px 0;gap:6px;align-items:center"><span class="note">地圖版本：</span><button type="button" class="sm ${advReb()?'':'on'}" data-a="advreb" data-k="0">一般</button><button type="button" class="sm ${advReb()?'on':''}" data-a="advreb" data-k="1">轉生</button>${partyOn()&&inParty(CUR)&&P().members.filter(j=>ROOT.chars[j]).length>1?`<span class="note" style="margin-left:6px">組隊：</span><button type="button" class="sm ${ui.advParty?'':'on'}" data-a="advpt" data-k="0">單人</button><button type="button" class="sm ${ui.advParty?'on':''}" data-a="advpt" data-k="1">目前隊伍（${P().members.filter(j=>ROOT.chars[j]).length} 人）</button>`:''}<span class="note" style="margin-left:6px">MVP：</span><button type="button" class="sm ${advMvp()?'':'on'}" data-a="advmvp" data-k="0">不打</button><button type="button" class="sm ${advMvp()?'on':''}" data-a="advmvp" data-k="1">會打</button><button type="button" class="pri" data-a="advrun" style="margin-left:6px">${A?'重新分析':'開始分析'}</button></div>${A&&(!!A.rb!==!!advReb()||A.fp!==advFP()||A.pt!==((advPartyInfo()||{}).mem||[]).length)?'<div class="note bad">裝備、素質或設定變了，按「重新分析」更新排名。</div>':''}
+    <div class="row" style="margin:8px 0;gap:6px;align-items:center"><span class="note">地圖版本：</span>${['一般','轉生','進階轉生'].map((n,i)=>`<button type="button" class="sm ${advReb()===i?'on':''}" data-a="advreb" data-k="${i}">${n}</button>`).join('')}${partyOn()&&inParty(CUR)&&P().members.filter(j=>ROOT.chars[j]).length>1?`<span class="note" style="margin-left:6px">組隊：</span><button type="button" class="sm ${ui.advParty?'':'on'}" data-a="advpt" data-k="0">單人</button><button type="button" class="sm ${ui.advParty?'on':''}" data-a="advpt" data-k="1">目前隊伍（${P().members.filter(j=>ROOT.chars[j]).length} 人）</button>`:''}<span class="note" style="margin-left:6px">MVP：</span><button type="button" class="sm ${advMvp()?'':'on'}" data-a="advmvp" data-k="0">不打</button><button type="button" class="sm ${advMvp()?'on':''}" data-a="advmvp" data-k="1">會打</button><button type="button" class="pri" data-a="advrun" style="margin-left:6px">${A?'重新分析':'開始分析'}</button></div>${A&&((A.rb||0)!==advReb()||A.fp!==advFP()||A.pt!==((advPartyInfo()||{}).mem||[]).length)?'<div class="note bad">裝備、素質或設定變了，按「重新分析」更新排名。</div>':''}
     <div class="row" style="gap:0;margin:6px 0"><button type="button" class="${ui.advMode==='drop'?'':'pri'}" style="flex:1;border-radius:8px 0 0 8px" data-a="advmode" data-k="lv">⚔ 練功</button><button type="button" class="${ui.advMode==='drop'?'pri':''}" style="flex:1;border-radius:0 8px 8px 0" data-a="advmode" data-k="drop">💰 打寶</button></div>
     ${ui.advMode==='drop'?advDropHtml():mapH}
     <div style="margin-top:10px"><b>查任一張地圖</b><div class="row" style="gap:6px;margin-top:4px"><select id="advRegSel" style="max-width:42%">${advRegOpts()}</select><select id="advMapSel" style="max-width:52%">${advMapOpts()}</select><button type="button" class="sm pri" data-a="advpick">計算這張</button></div></div>
@@ -9504,9 +9528,9 @@ function offlineRun(gap){
   FF={now:0,q:[],hl:[]};
   /* 長時間離線抽樣：超過 6 小時時，每 4 小時實際模擬 1 小時，其餘 3 小時依這 1 小時的收益推算（擺攤中不抽樣） */
   const BL=4*3600000,SM=3600000,SAMP=g>6*3600000&&!runners.some(i=>ROOT.chars[i].vend&&ROOT.chars[i].vend.on);let blk=0;
-  const snapB=()=>{FF.acc={};FF.bs=runners.map(i=>{const c=ROOT.chars[i];return{i,zeny:c.zeny,sz:c.stats.zeny||0,inv:{...c.inv},kills:{...c.stats.kills},items:{...c.stats.items},used:{...(c.stats.used||{})},zout:{...(c.stats.zout||{})},deaths:c.stats.deaths}})};
+  const snapB=()=>{FF.acc={};FF.coin0=ROOT.coin||0;FF.bs=runners.map(i=>{const c=ROOT.chars[i];return{i,zeny:c.zeny,sz:c.stats.zeny||0,inv:{...c.inv},kills:{...c.stats.kills},items:{...c.stats.items},used:{...(c.stats.used||{})},zout:{...(c.stats.zout||{})},deaths:c.stats.deaths}})};
   const extra=skip=>{const k=skip/SM,sr=x=>{const f=Math.floor(x);return f+(R()<x-f?1:0)};
-    const AC=FF.acc||{};FF.acc=null;
+    const AC=FF.acc||{};FF.acc=null;{const dc=(ROOT.coin||0)-(FF.coin0||0);if(dc>0)ROOT.coin+=sr(dc*k)}/* v561：離線推算的時段也要算商城幣（以前漏掉，離線超過 6 小時只拿到約 1/4） */
     for(const b of FF.bs)withChar(b.i,()=>{const acc=AC[b.i];
       const kd=Object.entries(S.stats.kills).map(([n,v])=>[n,v-(b.kills[n]||0)]).filter(([,v])=>v>0);
       for(const [n,v] of kd)S.stats.kills[n]+=sr(v*k);
