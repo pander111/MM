@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612250211";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612250217";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -269,6 +269,9 @@ const NIA=__RD.NIA;
 for(const k in NIA.items)if(!GD.items[k]){const x=NIA.items[k];GD.items[k]={n:x.n,w:x.w,t:'eq',buy:x.buy,sell:x.sell,slot:x.slot,slots:x.slots,def:x.df,lv:x.lv,ser:x.ser,src:x.src,d:x.d}}
 /* v563：超時空頭冠（19 職業）、時光斗篷（6 種）。能力照台版；附魔清單照台版整理文，各結果的機率、分解數量、掉落率官方沒公開，是暫定值 */
 const TIM=__RD.TIM;
+/* v567：不屈 1～10（戰死頭附魔用；其他六種特殊附魔和超時空頭冠共用） */
+for(let l=1;l<=10;l++){const v=l===10?44:4*l,e=`近距離物理傷害+${v}%，誘導攻擊機率+${l}%。`,k='i'+(29050+l);TIM.en[k]={n:'不屈'+l,sn:'不屈'+l,e,d:e,js:`B("bShortAtkRate",[${v}]); B("bPerfectHitAddRate",[${l}]);`}}
+for(let i=29051;i<=29120;i++)TIM.en['i'+i].d=TIM.en['i'+i].e+(i>29060?'\n附魔：超時空頭冠（「附魔」分頁的 OSC0005）、戰死頭（徘徊的邪念）':'\n附魔：戰死頭（「附魔」分頁的徘徊的邪念）');
 for(const k in TIM.items)if(!GD.items[k])GD.items[k]={t:'eq',...TIM.items[k]};for(const k in TIM.etc)if(!GD.items[k])GD.items[k]=TIM.etc[k];
 /* v564：影子四轉職業裝（18 職業＋影子大師手套、神盾）、影子四轉技能裝（17 職業＋魔法大師）、超時空職業飾品 14 件、湧現鎧甲＋時光天地樹苗。名稱、能力照台版 */
 const S4G=__RD.S4G;
@@ -676,6 +679,10 @@ const GLWEN=__RD.GLWEN,SNOW_ORE='i1000811',SNOW_UP=[['i1000811','i1000812'],['i1
  for(const t in NIA.ty)EN_TY[t]={pos:[4,3,2],pool:NIA.ty[t],p:{4:[1,0,0],3:[1,0,0],2:[1,0,0]}};
  for(const k in NIA.it)EN_IT[k]={n:NIA.it[k][0],t:NIA.it[k][1]};
  for(const k in NIA.en){const s=NIA.en[k];EN_ST[k]={n:s.sn,t:0,e:s.d.replace(/\n/g,''),nd:1,glw:1};BASE[k]={n:s.n,sn:s.sn,w:0,sell:0,buy:0,t:'etc',glw:1,d:s.d+(s.a?'\n附魔：「附魔」分頁選全自動裝備（麗莎），每次霸肋門德餐券 25 張。':'\n附魔：「附魔」分頁選幻象裝備（RS26），每次神秘零件 15 個＋核心元件 5 個，或 100 萬 Zeny。')}}}
+const LHZ={m:'i23016',sp:['i29051','i29061','i29071','i29081','i29091','i29101','i29111'],pick:[200,5000000],up:[20,40,50,70,100,150,250,500,1000],sure:[[100,3500000],[200,5000000],[250,8000000],[350,14000000]],w:{}};
+{const st=[4700,4710,4720,4730,4740,4750].flatMap(b=>[5,4,3,2,1].map((w,i)=>['en'+(b+i),w]));LHZ.w={4:st,3:st,2:[...st,...LHZ.sp.map(k=>[k,6])]};const pl=p=>LHZ.w[p].map(x=>x[0]);
+ EN_NPC.lhz={n:'徘徊的邪念',town:'戰死者之墓',cost:0,reset:0,rb:0,rndS:()=>[LHZ.m,10],wtS:p=>LHZ.w[p],resetMat:[LHZ.m,10],note:'戰死頭（神秘○○）的附魔，順序第 4 → 3 → 2 洞，每次咒怨碎片 10 個，一定附得上，效果隨機。第 4、3 洞：六種素質 +1～5。第 2 洞：素質 +1～5，或不屈、霸氣、魔精、銳氣、精弓、金剛、博愛 1；也可以付咒怨碎片 200 個＋500 萬 Zeny 直接指定。特殊附魔可以用咒怨碎片升到 10 階，失敗會退 1 階；1～4 階可以多付材料和 Zeny 找附魔機器人必定升階。材料數量照台版整理文；各結果的機率、升階成功率官方沒公開，是暫定值。清除附魔台版用邪念碎片 10 個，這裡用咒怨碎片 10 個代替。咒怨碎片打「戰死者之墓」的魔物。'};
+ EN_TY.lhz={pos:[4,3,2],pool:{4:pl(4),3:pl(3),2:pl(2)},p:{4:[1,0,0],3:[1,0,0],2:[1,0,0]}};for(const q of CZR.qrec)EN_IT[q.k]={n:'lhz',t:'lhz'}}
 {EN_NPC.osc={n:'OSC0005',town:'挑戰古城',cost:0,reset:0,rb:0,rndS:(p)=>p===2?['i25866',2]:p===3?(EN_UI.hi===0?['i25867',20]:['chsore',2]):['i25867',10],resetOpt:[[500000,.7],[5000000,1]],
   note:'超時空頭冠的附魔，順序第 4 → 3 → 2 洞，一定附得上，但效果隨機。第 4 洞：超時空魔力碎片 10 個，STR／INT／VIT／LUK +1～4。第 3 洞：超時空寶石原石 2 個（高級，只出附魔寶石），或碎片 20 個（一般，會混六種素質 +1～4）。第 2 洞：超時空魔力 2 個，銳利、神射手、攻後延遲、魔力 1～4，或霸氣、魔精、銳氣、精弓、金剛、博愛 1。霸氣等六種可以再用超時空魔力升到 10 階，失敗會退 1 階。清除附魔照台版：50 萬 Zeny 成功率 70%（失敗裝備消失）；台版的獼猴桃果實 100% 成功，這裡用 500 萬 Zeny 代替。各結果的機率官方沒公開，這裡低階機率較高。'};
  const W=TIM.pool,pl=k=>W[k].map(x=>x[0]);EN_TY.osc={pos:[4,3,2],pool:{4:pl('4'),3:pl('3'),2:pl('2')},p:{4:[1,0,0],3:[1,0,0],2:[1,0,0]}};for(const k of TIM.cir)EN_IT[k]={n:'osc',t:'osc'};
@@ -6276,7 +6283,7 @@ function enInfo(k){const I=EN_IT[baseOf(k)];if(!I)return null;let N=EN_NPC[I.n];
   const TP=T.rp?byR(T.rp):T.pool,PP=T.prp?byR(T.prp):T.p;
   const B=I.b&&rf>=9?EN_TY[I.b]:null;
   let pool=p==null?[]:[...new Set([...(TP[p]||[]),...(B&&B.pool[p]||[])])];
-  if(N.rndS){N={...N,rnd:N.rndS(p)};if(p!=null){wt=TIM.pool[p===3&&EN_UI.hi===0?'3n':p];pool=wt.map(x=>x[0])}}
+  if(N.rndS){N={...N,rnd:N.rndS(p)};if(p!=null){wt=N.wtS?N.wtS(p):TIM.pool[p===3&&EN_UI.hi===0?'3n':p];pool=wt.map(x=>x[0])}}
   return{I,N,T,B,TP,PP,pos,p,idx,cur,pool,wt,full:p==null,rup:T.rp?T.rp.map(x=>x[0]).filter(m=>m>rf)[0]:null}}
 function enProb(info,st){const {TP,PP,B,p}=info;const useB=!(TP[p]||[]).includes(st)&&B&&(B.pool[p]||[]).includes(st);const a=(useB?B.p[p]:PP[p])||[1,0,0];return{ok:a[0],er:a[1],ds:a[2],no:Math.max(0,1-a[0]-a[1]-a[2])}}
 function enTargets(){return Object.keys(S.inv).filter(k=>S.inv[k]>0&&ITEMS[k]&&ITEMS[k].t==='eq'&&EN_IT[baseOf(k)])}
@@ -6370,11 +6377,15 @@ function dglwUp(k){const f=enInfo(k);if(!f||f.I.t!=='dglw'||!(S.inv[k]>0))return
   for(const [m,n] of ms)if(qHave(m)<n){toast(`${ITEMS[m].n} 不夠（需要 ${fmt(n)}，背包＋倉庫有 ${fmt(qHave(m))}）`);return}
   ROOT.stor=ROOT.stor||{};for(const [m,n] of ms)qTake(m,n);const ens=f.cur.slice(),from=ens[i];ens[i]=to;const nk=mkKey(baseOf(k),cardsOf(k),refineOf(k),ens,gradeOf(k),roOf(k));enSwap(k,nk);if(EN_UI.item===k)EN_UI.item=nk;
   log('lvl',`升級成功：${enName(from)} → ${enName(to)}！${ITEMS[nk].n}`);toast('升級：'+enName(to));dirty=true;save()}
+/* v567：戰死頭附魔（徘徊的邪念＋附魔機器人） */
+function lhzPick(k,st){const f=enInfo(k);if(!f||f.I.n!=='lhz'||f.p!==2||!LHZ.sp.includes(st)||!(S.inv[k]>0))return;if(qHave(LHZ.m)<LHZ.pick[0]){toast('咒怨碎片不夠');return}if(S.zeny<LHZ.pick[1]){toast('Zeny 不夠');return}
+  ROOT.stor=ROOT.stor||{};qTake(LHZ.m,LHZ.pick[0]);S.zeny-=LHZ.pick[1];zOut('附魔',LHZ.pick[1]);const nk=mkKey(baseOf(k),cardsOf(k),refineOf(k),[...f.cur,st],gradeOf(k),roOf(k));enSwap(k,nk);EN_UI.item=nk;log('lvl',`指定附魔：${enName(st)}！${ITEMS[nk].n}`);toast(`附魔：${enName(st)}`);dirty=true;save()}
+function lhzPickBox(k,f){if(f.I.n!=='lhz'||f.p!==2)return'';const no=qHave(LHZ.m)<LHZ.pick[0]||S.zeny<LHZ.pick[1];return`<div class="note" style="margin-top:6px"><b>指定附魔</b>（咒怨碎片 ${LHZ.pick[0]}＋${fmt(LHZ.pick[1])}z，一定附上選的那種）：</div><div class="btns" style="flex-wrap:wrap">${LHZ.sp.map(x=>`<button type="button" class="sm" data-a="lhzp" data-k="${esc(k)}" data-st="${x}" ${no?'disabled':''}>${esc(enName(x))}</button>`).join('')}</div>`}
 /* v563：霸氣、魔精、銳氣、精弓、金剛、博愛升階（失敗退 1 階；成功率照非官方整理） */
 const TIM_UP=[[4,.5],[6,.35],[8,.2],[10,.1],[12,.07],[16,.05],[20,.02],[28,.01],[40,.01]];
-const timUpI=k=>{const I=EN_IT[baseOf(k)];if(!I||I.n!=='osc')return null;const c=enchOf(k)[2],n=c&&+c.slice(1);if(!(n>=29061&&n<=29120))return null;const l=(n-29061)%10+1;return{c,n,l,r:TIM_UP[l-1]}};
-function timUpBox(k){const u=timUpI(k);if(!u)return'';if(!u.r)return`<div class="note good">${esc(enName(u.c))}：已經是最高階。</div>`;const h=qHave('i25866');return`<div class="row"><button type="button" class="sm pri" data-a="timup" data-k="${esc(k)}" ${h>=u.r[0]?'':'disabled'}>${esc(enName(u.c))} 升階（超時空魔力 ${u.r[0]}，有 ${fmt(h)}；成功 ${pct(u.r[1])}）</button></div><div class="note">成功 → ${esc(enName('i'+(u.n+1)))}：${esc(enEff('i'+(u.n+1)))}　失敗${u.l>1?'退 1 階':'不變'}，裝備不會損壞。</div>`}
-function timUp(k){const u=timUpI(k);if(!u||!u.r||!(S.inv[k]>0))return;if(qHave('i25866')<u.r[0]){toast('超時空魔力不夠');return}ROOT.stor=ROOT.stor||{};qTake('i25866',u.r[0]);const ok=R()<u.r[1],nx='i'+(ok?u.n+1:u.l>1?u.n-1:u.n),es=enchOf(k).slice();es[2]=nx;const nk=mkKey(baseOf(k),cardsOf(k),refineOf(k),es,gradeOf(k),roOf(k));
+const timUpI=k=>{const I=EN_IT[baseOf(k)];if(!I||(I.n!=='osc'&&I.n!=='lhz'))return null;const c=enchOf(k)[2],n=c&&+c.slice(1);if(!(n>=29051&&n<=29120))return null;const l=(n-29051)%10+1,z=I.n==='lhz',t=TIM_UP[l-1];return{c,n,l,z,m:z?LHZ.m:'i25866',r:t&&[z?LHZ.up[l-1]:t[0],t[1]],sure:z?LHZ.sure[l-1]:null}};
+function timUpBox(k){const u=timUpI(k);if(!u)return'';if(!u.r)return`<div class="note good">${esc(enName(u.c))}：已經是最高階。</div>`;const h=qHave(u.m),mn=ITEMS[u.m].n;return`<div class="row"><button type="button" class="sm pri" data-a="timup" data-k="${esc(k)}" ${h>=u.r[0]?'':'disabled'}>${esc(enName(u.c))} 升階（${mn} ${fmt(u.r[0])}，有 ${fmt(h)}；成功 ${pct(u.r[1])}）</button></div>${u.sure?`<div class="row"><button type="button" class="sm" data-a="timup" data-k="${esc(k)}" data-st="sure" ${h>=u.sure[0]&&S.zeny>=u.sure[1]?'':'disabled'}>附魔機器人必定升階（${mn} ${u.sure[0]}＋${fmt(u.sure[1])}z）</button></div>`:''}<div class="note">成功 → ${esc(enName('i'+(u.n+1)))}：${esc(enEff('i'+(u.n+1)))}　失敗${u.l>1?'退 1 階':'不變'}，裝備不會損壞。</div>`}
+function timUp(k,sure){const u=timUpI(k);if(!u||!u.r||!(S.inv[k]>0)||(sure&&!u.sure))return;const need=sure?u.sure[0]:u.r[0];if(qHave(u.m)<need){toast(`${ITEMS[u.m].n}不夠`);return}if(sure&&S.zeny<u.sure[1]){toast('Zeny 不夠');return}ROOT.stor=ROOT.stor||{};qTake(u.m,need);if(sure){S.zeny-=u.sure[1];zOut('附魔',u.sure[1])}const ok=sure||R()<u.r[1],nx='i'+(ok?u.n+1:u.l>1?u.n-1:u.n),es=enchOf(k).slice();es[2]=nx;const nk=mkKey(baseOf(k),cardsOf(k),refineOf(k),es,gradeOf(k),roOf(k));
   if(nk!==k)enSwap(k,nk);EN_UI.item=nk;log(ok?'lvl':'warn',`${ITEMS[baseOf(k)].n} 升階${ok?'成功':'失敗'}：${enName(u.c)} → ${enName(nx)}`);toast(ok?`升階成功：${enName(nx)}`:`升階失敗：${enName(nx)}`);dirty=true;save()}
 function enchantBox(){const list=enTargets();if(!list.includes(EN_UI.item))EN_UI.item=list[0]||'';const k=EN_UI.item;
   const npcs=Object.values(EN_NPC).map(N=>`<div class="note"><b>${N.n}</b>（${N.town}）：${N.note}</div>`).join('');
@@ -6387,9 +6398,9 @@ function enchantBox(){const list=enTargets();if(!list.includes(EN_UI.item))EN_UI
     <div class="note">附魔師：<b>${N.n}</b>（${N.town}）・費用 ${N.rnd?`${ITEMS[N.rnd[0]].n} ${N.rnd[1]} 顆（有 ${qHave(N.rnd[0])}）`:N.direct?`Booster 硬幣（第 4 洞 ${N.coin[4]}、第 3 洞 ${N.coin[3]}；有 ${S.inv.en_bcoin||0}）`:enZ(f)?fmt(cz)+'z':N.mt?N.mt.map(m=>`${ITEMS[m].n} ${NIA_MAT[f.I.n].find(x=>x[0]===m)[1]}（有 ${fmt(qHave(m))}）`).join('、'):N.mat?`雪花魔石（雪花魔石 ${fmt(qHave('i1000812'))}・閃爍 ${fmt(qHave('i1000813'))}・耀眼 ${fmt(qHave('i1000814'))}）`:`${cz?fmt(cz)+'z＋':''}附魔石 1`}・保護卷 ${S.inv.en_prot||0} 張</div>
     <div class="note">附魔洞：${f.pos.map((p,i)=>`第 ${p} 洞${N.over?(f.cur[0]?`〈${enName(f.cur[0])}〉`:'（空）'):f.cur[i]?`〈${enName(f.cur[i])}〉`:i===f.idx?'（下一個）':'（空）'}`).join('・')}${f.B?'<br><span class="good">精煉 +9 以上：多開放一種類型的附魔石</span>':''}${f.T.rp?`<br><span class="note">能用的附魔石依精煉值決定${f.rup!=null?`（精煉到 +${f.rup} 會換成更好的一組）`:'（已是最高一組）'}</span>`:''}</div>
     ${N.zalt&&!f.full?`<div class="row"><label>付費方式 <select id="enPay"><option value="">材料</option><option value="1" ${EN_UI.payz?'selected':''}>${fmt(N.zalt)} Zeny</option></select></label></div>`:''}
-    ${N.rndS&&f.p===3?`<div class="row"><label>附魔方式 <select id="enHi"><option value="1">高級（寶石原石 2）</option><option value="0" ${EN_UI.hi===0?'selected':''}>一般（魔力碎片 20）</option></select></label></div>`:''}${timUpBox(k)}
+    ${f.I.n==='osc'&&f.p===3?`<div class="row"><label>附魔方式 <select id="enHi"><option value="1">高級（寶石原石 2）</option><option value="0" ${EN_UI.hi===0?'selected':''}>一般（魔力碎片 20）</option></select></label></div>`:''}${timUpBox(k)}
     ${f.full?`<div class="note">附魔洞已經滿了。</div>`:`<div class="note">第 ${f.p} 洞：${odds}</div>
-    ${N.rnd?`<div class="btns"><button type="button" class="sm pri" data-a="enc" data-k="${esc(k)}" data-st="" ${poor?'disabled':''}>隨機附魔（${N.rnd[1]} 顆${ITEMS[N.rnd[0]].n}）</button></div>`:`<div class="note">${N.direct?'直接選要附的效果（一定成功，不用附魔石）：':N.mat?'直接選要附的效果（一定成功；灰色的是材料不夠）：':'點一下背包裡的附魔石開始附魔：'}</div>
+    ${N.rnd?`<div class="btns"><button type="button" class="sm pri" data-a="enc" data-k="${esc(k)}" data-st="" ${poor?'disabled':''}>隨機附魔（${N.rnd[1]} 顆${ITEMS[N.rnd[0]].n}）</button></div>${lhzPickBox(k,f)}`:`<div class="note">${N.direct?'直接選要附的效果（一定成功，不用附魔石）：':N.mat?'直接選要附的效果（一定成功；灰色的是材料不夠）：':'點一下背包裡的附魔石開始附魔：'}</div>
     <div class="btns" style="flex-wrap:wrap">${has.length?has.map(x=>`<button type="button" class="sm" data-a="enc" data-k="${esc(k)}" data-st="${x}" ${poor||(N.mat&&glwMat(f,x).some(([m,n])=>qHave(m)<n))?'disabled':''}>${esc(enName(x))}${N.direct||N.mat?'':` ×${S.inv[x]}`}</button>`).join(''):'<span class="note">背包沒有能鑲在這一洞的附魔石（倉庫的要先領出來）。</span>'}</div>`}
     ${poor?`<div class="note bad">${N.rnd?`${ITEMS[N.rnd[0]].n} 不夠（需要 ${N.rnd[1]}）`:N.direct?`Booster 硬幣不夠（需要 ${N.coin[f.p]}）`:'Zeny 不夠'}</div>`:''}
     <details><summary class="note">這一洞可用的附魔石與效果（${f.pool.length} 種）</summary><div class="note">${f.pool.map(x=>`・<b>${esc(enName(x))}</b>（${f.wt?pct(f.wt.find(w=>w[0]===x)[1]/f.wt.reduce((a,w)=>a+w[1],0)):enZ(f)?fmt(cz)+'z':N.mat?glwMat(f,x).map(([m,n])=>`${ITEMS[m].n} ${n}`).join('、'):EN_TIER[EN_ST[x].t]}${N.direct||N.mat?'':S.inv[x]?`・有 ${S.inv[x]}`:''}）：${esc(enEff(x))}`).join('<br>')}</div></details>`}
@@ -8075,7 +8086,8 @@ panel.addEventListener('click',e=>{
   case'refine':{const it=ITEMS[(k.startsWith('eq:')?S.eq[k.slice(3)]:k.slice(4))];const tb=it&&refRow(k.startsWith('eq:')?S.eq[k.slice(3)]:k.slice(4));const r=it?it.refine||0:0;
     if(tb&&r<10&&tb[r][6]&&!ui.rfSP&&armed!=='rf'+k){armed='rf'+k;keepArm=true;break}doRefine(k)}break;
   case'enc':{rr=false;const f0=enInfo(k);if(f0&&f0.N.rnd){enDo(k,'');rr=true;break}enAsk(k,b.dataset.st)}break;
-  case'timup':timUp(k);break;
+  case'timup':timUp(k,b.dataset.st==='sure');break;
+  case'lhzp':lhzPick(k,b.dataset.st);break;
   case'enrs':rr=false;enResetAsk(k);break;
   case'icedraw':iceDraw(+k||1);break;
   case'snowup':snowUp(+k,+b.dataset.n||1);break;
