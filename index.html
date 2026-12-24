@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612240127";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612241331";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -196,12 +196,12 @@ canvas{image-rendering:pixelated}
 <div class="toast" id="toast" hidden></div>
 <div class="ovl" id="ovl" hidden><div class="ovlbox" role="dialog" aria-modal="true" aria-labelledby="ovlT"><div style="display:flex;align-items:center;gap:8px;position:sticky;top:-14px;background:var(--win);padding:4px 0;z-index:1"><h3 id="ovlT" style="flex:1">離線收益</h3><button type="button" id="ovlX" hidden aria-label="關閉" style="min-width:40px;font-size:18px;font-weight:bold">✕</button></div><div id="ovlB"></div><div class="row" style="justify-content:flex-end"><button type="button" class="pri" id="ovlOk" hidden>收下</button></div></div></div>
 
-<script src="data/db1.js?v=202612240127" onerror="window.__RDERR=1"></script>
-<script src="data/db2.js?v=202612240127" onerror="window.__RDERR=1"></script>
-<script src="data/db3.js?v=202612240127" onerror="window.__RDERR=1"></script>
-<script src="data/db4.js?v=202612240127" onerror="window.__RDERR=1"></script>
-<script src="data/db5.js?v=202612240127" onerror="window.__RDERR=1"></script>
-<script src="data/db6.js?v=202612240127" onerror="window.__RDERR=1"></script>
+<script src="data/db1.js?v=202612241331" onerror="window.__RDERR=1"></script>
+<script src="data/db2.js?v=202612241331" onerror="window.__RDERR=1"></script>
+<script src="data/db3.js?v=202612241331" onerror="window.__RDERR=1"></script>
+<script src="data/db4.js?v=202612241331" onerror="window.__RDERR=1"></script>
+<script src="data/db5.js?v=202612241331" onerror="window.__RDERR=1"></script>
+<script src="data/db6.js?v=202612241331" onerror="window.__RDERR=1"></script>
 <script>/* 資料庫載入檢查 */(function(){var K=["GRACE","DGLW","GD", "MIG", "NEWMAP", "NEWMAP2", "NEWMAP6", "NEWMAP5", "NEWMAP4", "NEWMAP7", "NEWMAP8", "NEWMAP9", "NEWMAP10", "NEWMAP11", "EQ4", "NEWMAP12", "NEWMAP13", "NEWMAP15", "RELIC", "Object_assign", "NEWMAP21", "MOC_R", "NEWMAP22", "EIN_UP", "NEWMAP3", "GACHAD", "QITEMS", "SHITEMS", "GODNEW", "Object_assign_2", "CPRE", "ELT", "REMOB", "Object_assign_3", "Object_assign_4", "Object_assign_5", "Object_assign_6", "Object_assign_7", "Object_assign_8", "Object_assign_9", "Object_assign_10", "Object_assign_11", "Object_assign_12", "Object_assign_13", "Object_assign_14", "Object_assign_15", "Object_assign_16", "Object_assign_17", "Object_assign_18", "EN_ST", "EN_TY", "EN_IT", "SOCK", "EN_NPC", "BOXRAW", "USEFIX", "SA", "ET_FL", "JOBS", "J3DEF", "SKT_TK", "TKHS", "TKEQ", "EQ3", "EQ3JS", "OSADI", "J3IT", "REEQ", "REEXP", "SKT_EX", "XD", "EXHS", "SKT_J3", "Object_assign_19", "J4DEF", "B4", "SKCOST", "CRAFT", "SKT", "SKT_J4", "DB4", "SC4", "U4", "SPCT", "ACD", "CARDJS", "Object_assign_20", "Object_assign_21", "Object_assign_22", "Object_assign_23", "Object_assign_24", "Object_assign_25", "Object_assign_26", "Object_assign_27", "Object_assign_28", "Object_assign_29", "Object_assign_30", "Object_assign_31", "Object_assign_32", "Object_assign_33", "Object_assign_34", "Object_assign_35", "Object_assign_36", "Object_assign_37", "ICO_CU", "ICO_SH", "Object_assign_38", "ICO_MOT", "MSKD", "RECAST", "RJOB", "RECARD", "RECOMBO", "RELT", "Object_assign_39", "Object_assign_40", "RECOMBO_push", "RECOMBO_push_2", "RECOMBO_push_3", "AREA", "J3RC", "HOMUN", "HOMS", "HEXPS", "MERC", "HOMD", "GA_ALL", "TOPICON", "Object_assign_41", "QREC", "EV", "PETIMG", "JBODY", "JHAIR", "HGIMG", "Object_assign_42", "MONIMG", "ICEST", "GLWEN"],R=window.__RD||{},m=K.filter(function(k){return !(k in R)});if(m.length){window.__RDERR=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#c23a2b;color:#fff;padding:12px;border-radius:8px;font-size:15px";d.textContent="遊戲資料沒有載入完整（缺 "+m.length+" 項），請重新整理頁面；還是不行請檢查網路。";(document.body||document.documentElement).appendChild(d)}})();</script>
 <script>
 (()=>{
@@ -3178,7 +3178,7 @@ function normalize(c){for(const k of ['cg_longingfreedom','cg_longingfreedom_t_d
 ROOT.chars.forEach(normalize);migStor();instLoad();ROOT.ver=5;ROOT.ui.rate=1;
 let KICKED=false;
 const progScore=R0=>{try{return (R0&&R0.chars||[]).reduce((a,c)=>a+(c.lv||1)+(c.jlv||1)*.5+((c.trans||(JOBS[c.job]||{}).trans)?100:0)+((JOBS[c.job]||{}).tier||0)*20+((JOBS[c.job]||{}).four?60:0)/* v526：四轉的 Job 等級從 1 開始，要補分，不然 206 級四轉會被算成比 200 級三轉低 */,0)}catch(e){return 0}};
-const save=()=>{if(FF||KICKED)return;ROOT.ui.lastSeen=lastLive;ROOT.ui.savedAt=Date.now();try{const txt=JSON.stringify(ROOT);localStorage.setItem(KEY,txt);const sc=progScore(ROOT);if(!LOCAL_FRESH&&sc>=(+localStorage.getItem(KEY+'-bestsc')||0)*.98){localStorage.setItem(KEY+'-best',txt);localStorage.setItem(KEY+'-bestsc',String(sc))}}catch(e){}};
+const save=()=>{if(FF||KICKED)return;if(Date.now()>collSyncAt){collSyncAt=Date.now()+60000;try{collSync()}catch(e){}}ROOT.ui.lastSeen=lastLive;ROOT.ui.savedAt=Date.now();try{const txt=JSON.stringify(ROOT);localStorage.setItem(KEY,txt);const sc=progScore(ROOT);if(!LOCAL_FRESH&&sc>=(+localStorage.getItem(KEY+'-bestsc')||0)*.98){localStorage.setItem(KEY+'-best',txt);localStorage.setItem(KEY+'-bestsc',String(sc))}}catch(e){}};
 const C=()=>S.cfg;
 
 /* ================= 計算 ================= */
@@ -6538,6 +6538,8 @@ const GA_P4T=5;/* v528：四轉裝備合計 5%，抽中時從「隊伍裡的職�
 function ga4Fit(){const set=new Set();for(const c of ROOT.chars||[]){let j=c.job,g=0;while(j&&g++<12){set.add(j);j=PARENT[j]}}
   const all=GA4.filter(k=>ITEMS[k]),f=all.filter(k=>{const js=ITEMS[k].jobs;return !js||!js.length||js.length>=20||js.some(x=>set.has(x))});return f.length?f:all}
 function gaRoll(pool){let r=Math.random()*100;if((r-=GA_P4T)<0){const f=ga4Fit();return{k:f[Math.floor(Math.random()*f.length)],n:1,top:1,f4:1}}for(const k of pool.sh||[])if((r-=GA_PSH)<0)return{k,n:1,eq:1};for(const k of pool.tops)if((r-=GA_P_TOP)<0)return{k,n:1,top:1};for(const k of pool.nor)if((r-=GA_P_NOR)<0)return{k,n:1,eq:1};for(const [k,n,p] of GA_CONS)if((r-=p)<0)return{k,n};return{k:GA_CONS[0][0],n:GA_CONS[0][1]}}
+/* v557：圖鑑改成「擁有過就登錄」：箱子開到、打怪掉、交易拿到的轉蛋裝備也算（掃描倉庫、各角色背包／身上／手推車） */
+let collSyncAt=0;function collSync(){ROOT.coll=ROOT.coll||{};let n=0;const reg=k=>{const b=baseOf(k);if(GA_SET.has(b)&&!ROOT.coll[b]){ROOT.coll[b]=1;n++}};for(const k in ROOT.stor||{})reg(k);for(const j in ROOT.chars){const ch=ROOT.chars[j];for(const k in ch.inv||{})reg(k);for(const k in ch.cart||{})reg(k);for(const s in ch.eq||{})if(ch.eq[s])reg(ch.eq[s])}if(n)log('lvl',`📖 圖鑑新增 ${n} 款（箱子或其他方式拿到的轉蛋裝備）。`);return n}
 const collN=()=>{const o=ROOT.coll||{};let n=0;for(const k in o)if(GA_SET.has(k))n++;return n};
 const collBonus=()=>Math.min(100,Math.floor(collN()/10)*0.5);
 function gaPull(times){const cost=times===11?200:20*times;ROOT.coin=ROOT.coin||0;if(ROOT.coin<cost){toast(`商城幣不夠（需要 ${cost} 枚，有 ${ROOT.coin} 枚）`);return}
@@ -6548,7 +6550,7 @@ function gaPull(times){const cost=times===11?200:20*times;ROOT.coin=ROOT.coin||0
   log(tops.length?'lvl':'sys',`🎰 轉蛋 ${times} 抽（花 ${cost} 枚商城幣）：${res.map(o=>(ITEMS[o.k]?ITEMS[o.k].n:o.k)+(o.n>1?'×'+o.n:'')).join('、')}。獎勵已放進倉庫。${nw?`圖鑑新增 ${nw} 款！`:''}`);
   toast(tops.length?`★ 抽中頂級裝備：${tops.join('、')}！`:`轉蛋完成，獎勵已放進倉庫${nw?`，圖鑑 +${nw}`:''}`)}
 function gaCell(k,on,extra){const it=ITEMS[k];if(!it)return'';const top=GA_TIER[k];return `<span class="gaCell ${on?'':'off'} ${top?'top':''}">${icoImg(k,top?26:22)}<span class="iname" data-ii="${k}">${esc(it.n)}</span>${extra||''}</span>`}
-function gachaView(){const coin=ROOT.coin||0,p=gaPer(),pool=gaPool(p),end=GA_EPOCH+(p+1)*GA_DAYS*864e5,left=Math.max(0,Math.ceil((end-Date.now())/864e5));
+function gachaView(){collSync();const coin=ROOT.coin||0,p=gaPer(),pool=gaPool(p),end=GA_EPOCH+(p+1)*GA_DAYS*864e5,left=Math.max(0,Math.ceil((end-Date.now())/864e5));
   const coll=ROOT.coll||{},cn=collN(),cb=collBonus(),f=ui.gaF||'pool';
   const last=ROOT.gaLast||[];
   const pullBox=box('轉蛋',`<div class="row" style="align-items:center"><span style="font-size:16px">🪙 商城幣：<b>${fmt(coin)}</b> 枚</span><span class="note">（帳號共用，所有角色一起用）</span></div>
@@ -7313,7 +7315,7 @@ help(){return box('說明',`<div class="note" style="font-size:14px">
   <b>內容</b>：每 ${GA_DAYS} 天換一期，每期有 ${GA_N_TOP} 件頂級裝備（每件 ${GA_P_TOP}%）、${GA_N_NOR} 件一般裝備（每件 ${GA_P_NOR}%），其餘是道具：戰鬥教範、泡泡糖、天地樹芽、天地樹果實、強化戰鬥教範、濃縮鋁、濃縮神之金屬、美味的泡泡糖、Booster 硬幣、高密度礦石。附魔石不會從轉蛋出，要靠掛機打。<br>
   <b>頂級裝備</b>：有專屬圖示，穿上後在戰鬥畫面角色頭上、人物頁裝備欄都看得到。</p>
   <p><b>無限塔、道館的寶箱</b>也會開出商城幣（必定 1／3／5 枚，還有機會更多；其他道具都是隨機）。</p>
-  <p><b>圖鑑</b>：轉蛋抽到的裝備會登錄進圖鑑（帳號共用）。每收集 10 款，全角色 ATK、MATK、MaxHP +0.5%，上限 100%。同一款抽到第二件不重複計算，多的那件可以穿、可以給別的角色用。在「轉蛋」分頁可以看本期、全部、已收集、未收集的清單。</p></div>`)+'<div style="height:10px"></div>'+box('精煉、工匠、附魔、打洞、套裝',`<div class="note" style="font-size:14px">
+  <p><b>圖鑑</b>：轉蛋池裡的裝備，只要拿到過就會登錄進圖鑑（帳號共用）：轉蛋抽到、箱子開到、打怪掉都算，放在倉庫、任何角色的背包或身上都會被登錄。每收集 10 款，全角色 ATK、MATK、MaxHP +0.5%，上限 100%。同一款抽到第二件不重複計算，多的那件可以穿、可以給別的角色用。在「轉蛋」分頁可以看本期、全部、已收集、未收集的清單。</p></div>`)+'<div style="height:10px"></div>'+box('精煉、工匠、附魔、打洞、套裝',`<div class="note" style="font-size:14px">
   <p><b>精煉</b>（「工匠」分頁 → 精煉師）：武器 Lv1 用${ITEMS.i1010.n}（安全 +7）、Lv2 用${ITEMS.i1011.n}（+6）、Lv3 用神之金屬（+5）、Lv4 用神之金屬（+4），防具用鋁（+4）。安全值以內一定成功，超過有機率失敗，失敗裝備會碎、插的卡片也一起消失。<br>
   <b>濃縮神之金屬／濃縮鋁</b>：超過安全值時可以改用，成功率比較高，但失敗一樣會碎。<br>
   <b>+11～+20</b>：武器用鈽鐳礦石、防具用鈣礦石，每次 10 萬 Z；失敗 20% 會碎，其餘精煉值 −3。改用<b>高密度鈽鐳礦石／高密度鈣礦石</b>時失敗不會碎，只會 −1。<br>
