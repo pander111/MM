@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612241522";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612241629";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6506,8 +6506,9 @@ const refineBox=()=>{const list=refineList();
       <div class="row"><button type="button" class="sm" data-a="purify" data-k="i756|i984" ${(S.inv.i756||0)<5?'disabled':''}>純化${ITEMS.i984.n}（${ITEMS.i756.n} 5 → 1，有 ${S.inv.i756||0}）</button><button type="button" class="sm" data-a="purify" data-k="i757|i985" ${(S.inv.i757||0)<5?'disabled':''}>純化${ITEMS.i985.n}（${ITEMS.i757.n} 5 → 1，有 ${S.inv.i757||0}）</button></div>`)};
 const rfSafe=k=>{const tb=refRow(k);const i=tb?tb.findIndex(x=>x[6]):-1;return i<0?10:i};
 /* 批量精煉：從裝備中、身上、倉庫挑裝備勾選 */
-const rfTo=k=>{const t=ui.rfmT||'safe';return t==='safe'?rfSafe(k):+t};
-const rfRows=(all)=>{const out=[];const q=(ui.rfQ||'').trim();const ok=k=>ITEMS[k]&&refRow(k)&&refineOf(k)<20&&(all||!q||ITEMS[k].n.includes(q));
+/* v559：影子裝備只到 +10，上限跟著各裝備自己的精煉表走 */
+const rfTo=k=>{const t=ui.rfmT||'safe';return t==='safe'?rfSafe(k):Math.min((refRow(k)||[]).length||10,+t)};
+const rfRows=(all)=>{const out=[];const q=(ui.rfQ||'').trim();const ok=k=>ITEMS[k]&&refRow(k)&&refineOf(k)<refRow(k).length&&(all||!q||ITEMS[k].n.includes(q));
   for(const s in S.eq){const k=S.eq[s];if(k&&ok(k))out.push({id:'eq:'+s,k,n:1,src:'裝備中'})}
   for(const k in S.inv)if(S.inv[k]>0&&ok(k))out.push({id:'inv:'+k,k,n:S.inv[k],src:'身上'});
   for(const k in ROOT.stor)if(ROOT.stor[k]>0&&ok(k))out.push({id:'stor:'+k,k,n:ROOT.stor[k],src:'倉庫'});
