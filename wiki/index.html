@@ -180,7 +180,7 @@ function mobDetail(id){const m=DB.mobs[id];if(!m)return'<p class="empty">找不�
  <p class="meta">命中 ${m.hit} · 迴避 ${m.flee} · 攻擊距離 ${m.rng} 格</p>
  <p class="meta">Base EXP ${m.exp.toLocaleString()} · Job EXP ${m.jexp.toLocaleString()}</p>`;
  const mp=MOBMAP[id]||[];
- h+=`<h4>出沒地圖</h4>`+(mp.length?`<div class="chips">${mp.map(([mk,c])=>`<a class="chip" href="#/maps/${encodeURIComponent(mk)}">${esc(DB.maps[mk].n)}<small>${c}</small></a>`).join('')}</div><p class="mut" style="font-size:13px">數字是遭遇權重，越大越常遇到。</p>`:'<p class="mut">沒有一般出沒地圖（副本、召喚或活動怪物）。</p>');
+ h+=`<h4>出沒地圖</h4>`+(mp.length?`<div class="chips">${mp.map(([mk,c])=>`<a class="chip" href="#/maps/${encodeURIComponent(mk)}">${esc(DB.maps[mk].n)}<small>${c}</small></a>`).join('')}</div><p class="mut" style="font-size:13px">數字是遭遇權重，越大越常遇到。</p>`:DB.mobs[id].w?`<p>${esc(DB.mobs[id].w)}</p>`:'<p class="mut">沒有一般出沒地圖（副本、召喚或活動怪物）。</p>');
  h+=`<h4>掉落</h4>`+(m.dr.length?`<ul class="eff">${m.dr.slice().sort((a,b)=>b[1]-a[1]).map(([k,r])=>`<li>${iLink(k)} · ${pct(r)}</li>`).join('')}</ul>`:'<p class="mut">沒有掉落</p>');
  if(m.sk.length)h+=`<h4>怪物技能</h4><ul class="eff">${m.sk.map(([n,l,r])=>`<li>${esc(n)} Lv${l} · ${pct(r)}</li>`).join('')}</ul>`;
  return h}
