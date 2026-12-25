@@ -19,4 +19,4 @@ RO 風格的放置文字遊戲。打開 https://pander111.github.io/MM/ 就能�
 - `data/db8.js` 的 `__RD.C577`：v577 補上的官方套裝。
 - `data/db8.js` 的 `__RD.E23`：v578 的卡片、魔物、裝備、套裝（index.html 會併進 E22 一起掛上）。
 - `data/db9.js` 的 `__RD.E24`：v579 的 CH1、零號細胞、改造（tune）、符文石碑（rune）、隨機能力（ero）、副本 dw1～dw5（index.html 會併進 E22 一起掛上）。
-- `data/db10.js` 的 `__RD.E25`：v580 起的新資料（符文石碑收集獎勵、改名，之後的批次也加在這裡；index.html 會併進 E22 一起掛上）。
+- `data/db10.js` 的 `__RD.E25`：v580 起的新資料（符文獎勵、幻影、拉比昂、披肩盾牌…），之後的批次也加在這裡；index.html 會併進 E22 一起掛上。加資料的工具和做法看 `tools/e25/README.md`。
