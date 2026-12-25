@@ -55,3 +55,7 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 2. 掉落在 xmKill（winReward 裡），直接進 ROOT.stor，不走 drops，所以不受倍率影響。離線用 xmNow()（FF.t0+FF.now）判斷時間，長時間推算用 xmSkip，只算活動期間內的時間。
 3. 收活動：過了 1/10 分頁會自動不見（還有禮盒的玩家會留著），小百科首頁的活動卡也會自動不見；小百科上方選單的「聖誕活動」要手動拿掉。聖誕襪和禮盒的道具資料不要刪，不然玩家的禮盒會壞掉。
 4. v591：掉落率改成一般怪 10%、BOSS 級 30%（數量不變，MVP 不變）。掉落率寫在 xmKill、xsock 說明、xmView 和小百科 vEvent 四個地方。
+
+# v592 補充（b12i.py，手機分頁按鈕）
+1. tapFix()：分頁列和下方狀態列在 touchend 直接觸發，不等 click；滑動超過 14px 或畫面有捲動就不算。
+2. lastTouch 改成整頁都記（原本只有 panel），碰畫面後 1.8 秒內不自動重畫；自動重畫的間隔＝上次重畫花的時間 ×50（最多 10 秒）。

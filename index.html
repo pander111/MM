@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612252255";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612260325";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -40,7 +40,10 @@ body{font-family:var(--f-ui);font-size:15px;padding-left:max(8px,env(safe-area-i
 .btns{display:flex;flex-wrap:wrap;gap:6px}
 button,select,input,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
 button{background:var(--btn);border:1.5px solid var(--btn-edge);border-radius:5px;padding:5px 11px;cursor:pointer;touch-action:manipulation}
-button:hover:not(:disabled){filter:brightness(1.04)}
+button,summary,.pill,#tabs,#statusBar{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(hover:hover){button:hover:not(:disabled){filter:brightness(1.04)}}
+button:active:not(:disabled){background:var(--btn-on)}button.pri:active:not(:disabled){background:var(--accent);filter:brightness(.88)}
+@media(pointer:coarse){#tabs button{min-height:40px;padding-inline:12px}}
 button.on{background:var(--btn-on);border-color:var(--accent);font-weight:700}
 button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 button:disabled{opacity:.45;cursor:default}
@@ -6424,6 +6427,11 @@ let tab='main',dirty=true,lastTouch=0,armed=null,ui={town:ROOT.ui.town||'普隆�
 if(Date.now()<XM.ex||(ROOT.stor||{}).xmasbox>0)TABS.splice(1,0,['xmas','🎄 聖誕活動']);
 $('tabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-t="${k}">${n}</button>`).join('');
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;armed=null;$('panelWin').classList.remove('min');renderTab();try{window.scrollTo(0,0);setTimeout(fixStuck,300)}catch(err){}};
+/* v592：手機上手指放開就算點到，不等瀏覽器判斷是不是長按；手指有滑動、畫面有捲動就不算。preventDefault 會擋掉後面的 click，所以只會觸發一次 */
+function tapFix(box){let t0=null;box.addEventListener('touchstart',e=>{const b=e.touches.length===1&&e.target.closest('button');t0=b?{b,x:e.touches[0].clientX,y:e.touches[0].clientY,s:scrollY}:null},{passive:true});
+  box.addEventListener('touchcancel',()=>t0=null,{passive:true});
+  box.addEventListener('touchend',e=>{const t=t0,c=e.changedTouches[0];t0=null;if(!t||!e.cancelable||t.b.disabled||Math.hypot(c.clientX-t.x,c.clientY-t.y)>14||Math.abs(scrollY-t.s)>4)return;e.preventDefault();t.b.click()},{passive:false})}
+tapFix($('tabs'));tapFix($('statusBar'));
 $('panelClose').onclick=()=>{tab='main';renderTab()};
 /* 視窗右上「_」：縮小／展開，並記住狀態 */
 function applyMin(){const m=(ROOT.ui&&ROOT.ui.min)||{};document.querySelectorAll('[data-min]').forEach(b=>{const w=$(b.dataset.min);if(!w)return;const on=!!m[b.dataset.min];w.classList.toggle('min',on);b.textContent=on?'□':'_';b.setAttribute('aria-label',on?'展開':'最小化')})}
@@ -6440,7 +6448,7 @@ panel.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.data
 /* v519：從 txt 檔匯入存檔：讀檔後放進貼上框，直接按「讀取存檔」 */
 panel.addEventListener('change',e=>{const el=e.target;if(!el||el.id!=='svFile'||!el.files||!el.files[0])return;const f=el.files[0];const m=$('svMsg2');if(f.size>20*1024*1024){if(m)m.textContent='檔案太大，這不是存檔檔案。';return}
   const r=new FileReader();r.onload=()=>{ui.svIn=String(r.result||'').trim();ui.svObj=null;ui.svErr='';renderTab();const ta=$('svIn');if(ta)ta.value=ui.svIn;const b=panel.querySelector('button[data-a="svimp"]');if(b)b.click()};r.onerror=()=>{if(m)m.textContent='讀不到這個檔案，請再試一次。'};r.readAsText(f)});
-panel.addEventListener('pointerdown',()=>lastTouch=Date.now());
+for(const ev of ['pointerdown','pointerup','touchmove'])document.addEventListener(ev,()=>lastTouch=Date.now(),{capture:true,passive:true});
 panel.addEventListener('focusin',()=>lastTouch=Date.now());
 
 /* ===== 附魔系統（功能） ===== */
@@ -9887,7 +9895,7 @@ function refresh(){if(FF)return;
   const st=!S.auto?(sitting?'坐下':'停止'):stateTxt;
   $('sbMap').textContent=MAPS[C().map].n;$('sbSt').textContent=st;$('sbUi').textContent='介面：'+(ROOT.ui.newui?'新版':'舊版');
   const on=$('sbOn');on.textContent=S.auto?'掛機中':'已停止';on.className='pill '+(S.auto?'dot-ok':'dot-off');
-  if(dirty&&Date.now()-lastTouch>1800&&!panel.contains(document.activeElement)&&['main','bag','stats','job','char','stor','rank','cart','party'].includes(tab))renderTab();
+  if(dirty&&Date.now()-lastTouch>1800&&Date.now()-(ui.rAt||0)>Math.min(10000,(ui.rMs||0)*50)&&!panel.contains(document.activeElement)&&['main','bag','stats','job','char','stor','rank','cart','party'].includes(tab)){const a=performance.now();renderTab();ui.rMs=performance.now()-a;ui.rAt=Date.now()}
 }
 $('statusBar').innerHTML=`<span class="pill" id="sbMap"></span><span class="pill" id="sbSt"></span><button type="button" class="pill" id="sbChat">南門聊天室</button><button type="button" class="pill" id="sbUi"></button><span class="pill" id="sbOn"></span><button type="button" class="pill" id="sbChar">換角色</button>`;
 {const sb=$('statusBar'),upd=()=>document.documentElement.style.setProperty('--sbH',sb.offsetHeight+'px');upd();try{new ResizeObserver(upd).observe(sb)}catch(e){addEventListener('resize',upd)}}
