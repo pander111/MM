@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612250948";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612250951";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1036,7 +1036,7 @@ function dunFloor(I){const st=dunSt(I),M=MAPS[INSTMAP];
   else{INST.bq=[];M.mons=st.kill.filter(([id])=>MON[id]).map(([id,c])=>instMon({...MON[id],count:c},I.dv));I.need=st.need}
   M.n=`${DUN[I.id].n} ${I.fl}/${DUN[I.id].st.length}・${st.n}（${IDIFF[I.dv].n}）`}
 function dunShadow(t){const I=ROOT.inst;if(!I||I.k!=='dun')return;const inQ=INST.bq.includes(t.id);if(!inQ)return;const last=I.fl>=DUN[I.id].st.length;const p=(t.mvp||(last&&inQ)?[25,40,60]:[5,10,15])[I.dv];if(Math.random()*100>=p)return;
-  const L=Object.keys(BASE).filter(k=>BASE[k].sh);const k=L[Math.floor(Math.random()*L.length)];addItem(k,1);log('drop',`🌑 ${t.n} 掉落了影子裝備「${BASE[k].n}」！`);toast(`影子裝備：${BASE[k].n}`)}
+  const L=Object.keys(BASE).filter(k=>BASE[k].sh&&!k.includes('|'));const k=L[Math.floor(Math.random()*L.length)];addItem(k,1);log('drop',`🌑 ${t.n} 掉落了影子裝備「${BASE[k].n}」！`);toast(`影子裝備：${BASE[k].n}`)}
 function dunPop(){const I=ROOT.inst;document.getElementById('dunPop')?.remove();if(!I||I.k!=='dun'||(I.st!=='ask'&&I.st!=='resume'))return;
   const D0=DUN[I.id],nx=I.st==='ask'?I.fl+1:I.fl,st=D0.st[nx-1];if(!st)return;
   const o=document.createElement('div');o.id='dunPop';o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px';
@@ -6689,7 +6689,7 @@ function fairPool(){if(FAIR_POOL)return FAIR_POOL;const src={};
     const p=Math.min(1,o.r/100),cls=it.t==='card'?'card':it.t==='eq'?'eq':'etc';
     let v=(o.lv+10)*30/Math.pow(p,.55)*(cls==='card'?3:cls==='eq'?1:.3);v=Math.max(v,(it.sell||1)*2);
     out.push({k,cls,p,v:Math.round(v)})}
-  for(const k in BASE){const it=BASE[k];if(it.sh)out.push({k,cls:'eq',p:.000005,v:Math.round(300000*(1+(it.lv||1)/50))})}
+  for(const k in BASE){const it=BASE[k];if(it.sh&&!k.includes('|'))out.push({k,cls:'eq',p:.000005,v:Math.round(300000*(1+(it.lv||1)/50))})}
   return FAIR_POOL=out}
 const fairRound=v=>{if(v<1000)return Math.max(1,Math.round(v));const d=Math.pow(10,Math.floor(Math.log10(v))-2);return Math.round(v/d)*d};
 const fairRefMul=r=>(1+.1*Math.min(r,7))*(r>7?Math.pow(1.35,r-7):1);
@@ -6762,7 +6762,9 @@ const T4C={"card_300263":150,"card_300264":150,"card_300265":150,"card_300266":3
 const T4P=k=>{if(T4C[k])return T4C[k];if(GRACE.tk[k])return GRACE.tk[k];const it=ITEMS[k];if(it.shx)return 100;if(it.j3x)return it.slot==='weapon'?100:60;return it.slot==='weapon'?300:it.slot==='shield'||it.slot==='acc'?150:200};
 const SH_EX=(()=>{const dr=new Set();for(const id in GD.mobs)for(const d of GD.mobs[id].drops||[])dr.add(d[0]);const sh=new Set();for(const t of GD.towns||[])for(const l of Object.values(t.s||{}))l.forEach(x=>sh.add(x));
   const SN={sw:'手套',ss:'神盾',sa:'鎧甲',sf:'戰靴',se:'耳環',sn:'墜飾'};
-  return Object.keys(GD.items).filter(k=>{const it=GD.items[k];return it.t==='eq'&&/影子|影之/.test(it.n)&&!CZR.items[k]&&!it.ga4&&!it.s4&&!it.relic&&!dr.has(k)&&!sh.has(k)}).map(k=>{const it=GD.items[k];it.shx=1;it.ser='影子・'+(SN[it.slot]||'其他');it.src='轉蛋（影子裝備）、四轉裝備兌換員（兌換券 100 張）';it.d=/來源：/.test(String(it.d||''))?String(it.d).replace(/來源：.*$/m,'來源：轉蛋（影子裝備）、四轉裝備兌換員（兌換券 100 張）'):String(it.d||'')+'\n來源：轉蛋（影子裝備）、四轉裝備兌換員（兌換券 100 張）';return k})})();
+  /* v570：只收原始裝備。存檔先載入時，自己身上精煉／附魔過的（key 有 |）會暫存在 GD.items，不能混進兌換和轉蛋；影子裝的暫存清掉，之後用到會照新的說明重建 */
+  for(const k of Object.keys(GD.items))if(k.includes('|')&&/影子|影之/.test(GD.items[k].n))delete GD.items[k];
+  return Object.keys(GD.items).filter(k=>{const it=GD.items[k];return !k.includes('|')&&it.t==='eq'&&/影子|影之/.test(it.n)&&!CZR.items[k]&&!it.ga4&&!it.s4&&!it.relic&&!dr.has(k)&&!sh.has(k)}).map(k=>{const it=GD.items[k];it.shx=1;it.ser='影子・'+(SN[it.slot]||'其他');it.src='轉蛋（影子裝備）、四轉裝備兌換員（兌換券 100 張）';it.d=/來源：/.test(String(it.d||''))?String(it.d).replace(/來源：.*$/m,'來源：轉蛋（影子裝備）、四轉裝備兌換員（兌換券 100 張）'):String(it.d||'')+'\n來源：轉蛋（影子裝備）、四轉裝備兌換員（兌換券 100 張）';return k})})();
 /* 三轉裝備商人裡，遊戲中已經有怪物會掉的：從商店移除，改成打怪或兌換券換 */
 const J3DROP=(()=>{const dr=new Set();for(const id in GD.mobs)for(const d of GD.mobs[id].drops||[])dr.add(d[0]);const SN={weapon:'武器',shield:'盾牌',armor:'鎧甲',head:'頭飾',garment:'披肩',shoes:'鞋子',acc:'飾品'};
   const out=Object.keys(EQ3).filter(k=>GD.items[k]&&dr.has(k));const os=new Set(out);for(const t of GD.towns||[])if(t.s.j3)t.s.j3=t.s.j3.filter(k=>!os.has(k));
@@ -7061,8 +7063,8 @@ function gboxRoll(){const got={},add=(k,n)=>{if(BASE[k])got[k]=(got[k]||0)+n};co
   for(const [k,r] of GBOX){if(Math.random()*100>=r)continue;
     if(k==='sgW')add('i504',30);else if(k==='sgB')add('i505',20);else if(k==='sgV'){add('i504',25);add('i505',25)}else if(k==='sgS'){add('i504',10);add('i505',10)}
     else if(k==='album'){const cs=Object.keys(BASE).filter(x=>BASE[x].t==='card'&&!BASE[x].mvpc&&!/^en/.test(x));if(cs.length)add(pick(cs),1)}
-    else if(k==='hwbox'||k==='swbox'){const ws=Object.keys(BASE).filter(x=>okEq(x)&&BASE[x].slot==='weapon'&&(BASE[x].wl||1)>=3);if(ws.length)add(pick(ws),1)}
-    else if(k==='accbox'){const as=Object.keys(BASE).filter(x=>okEq(x)&&BASE[x].slot==='acc');if(as.length)add(pick(as),1)}
+    else if(k==='hwbox'||k==='swbox'){const ws=Object.keys(BASE).filter(x=>!x.includes('|')&&okEq(x)&&BASE[x].slot==='weapon'&&(BASE[x].wl||1)>=3);if(ws.length)add(pick(ws),1)}
+    else if(k==='accbox'){const as=Object.keys(BASE).filter(x=>!x.includes('|')&&okEq(x)&&BASE[x].slot==='acc');if(as.length)add(pick(as),1)}
     else if(k==='gmbox')add(pick(GODMATS),1);
     else add(k,1)}
   return got}
