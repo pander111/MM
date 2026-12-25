@@ -19,3 +19,11 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 2. 新的查法：**仙境全書 ro.ntome.com 可以直接 curl**（/item/armour/headtop.html、/item/weapon/bow.html、/item/enchant/misc.html…，整頁就是整類的台版說明，txt.py 可以轉）；**幻想廳用 WebFetch 讀得到**（https://rd.fharr.com/item-道具ID.html、/db/search/?nameString=關鍵字），shell 不要用。官網活動頁 event.gnjoy.com.tw 也能 curl。官網公告有些是圖片，在巴哈攻略文裡找得到同一張圖（upload.gnjoy.com.tw），下載後直接看。
 3. E25 新欄位：npc 附魔師說明；enfix 附魔改名／修正；xen 的 pk.c＝每個選項自己的 [材料,Zeny]、pk.f／sf＝失敗裝備沒事的成功率；dsc 搭配 cj 可以整個換掉說明；tune 的 dr 可以是正數。附魔效果裡用 isEq(["裝備"]) 判斷搭配裝備，combo 的 i 也可以放附魔代碼。
 4. have() 和 /tmp/en.json（全部附魔的 {代碼:名稱}，用 gt.py 倒出 EN_ST）要先有，b6.py 才能跑。
+
+# v586 補充（第 7 批：b7.py；index.html 只改了 roRoll 和能力池那一行）
+1. **官網「機率」公告抓得到完整表格**：`prob.py 道具名稱…` 會搜尋機率公告（news_catalog_id=8）、讀 data-include-page 的代號，再 POST /Notice/forAjax_ScrollSubInfo2 拿到每項能力和機率，存成 web/prob.json。舊公告（Scroll/index.html）用沒有 2 的那支。官網表格偶爾有打錯字（例：MATK+1~0），在 b7.py 的 FIX 修正。
+2. E25.rog＝官方能力池（O_道具代碼：每一欄一條，每項 [代碼,最小,最大,機率%]）；E25.roc＝新的隨機能力代碼（110～156，下次從 157 開始）。只有一欄的道具只附加 1 條。
+3. 還是暫定的附加能力：血腥之血、白銀／黃金天使像、薩克萊四種、兩本研究錄秘笈（官網沒有機率公告；研究錄秘笈在官方其實是製作研究錄的配方，不是附加能力道具）。
+4. 仙境全書 /instance.html 有台版全部副本的等級、冷卻和官方介紹頁連結；/item/armour/headbot.html 是頭下。
+5. 還沒做、已經找到資料：超高頻物理／魔法／強運推進翼（仙境全書披肩頁，搭配戰鬥核心處理器、深藍太陽眼鏡、凱旋之耳）、封印王卡卡冊（41 種封印卡片，官網 215707 有機率）、戰死者之墓王卡卡冊（219694）。
+6. b7.py 不能重跑兩次，重跑前要把 data/db10.js 還原成上一版。
