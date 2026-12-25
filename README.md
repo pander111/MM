@@ -17,3 +17,4 @@ RO 風格的放置文字遊戲。打開 https://pander111.github.io/MM/ 就能�
 - Claude 版（artifact）要連 `data/` 裡的檔案一起上傳。
 - 小百科同步（v577 起）：遊戲資料有動到，先跑 `python3 tools/wiki.py`（用瀏覽器讀遊戲實際資料，重做 `wiki/db.json`，含取得方式），再寫更新紀錄、跑 `tools/stamp.py`。加 `--dry` 只輸出到 /tmp 不寫檔。
 - `data/db8.js` 的 `__RD.C577`：v577 補上的官方套裝。
+- `data/db8.js` 的 `__RD.E23`：v578 的卡片、魔物、裝備、套裝（index.html 會併進 E22 一起掛上）。
