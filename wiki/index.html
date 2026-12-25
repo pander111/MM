@@ -216,7 +216,7 @@ const EVL=[['i1000322',10,15],['i1000334',1,10],['i1000336',1,5],['rfp1',1,10],[
 function vEvent(){document.title='聖誕節活動｜小百科｜放置小黑窗';app.innerHTML=`<h1>🎄 聖誕節活動</h1><p><b class="gold">${evSt()}</b></p>
  <div class="grid"><div class="card" style="text-align:center"><img src="../img/xsock.webp" width="140" height="140" alt="聖誕襪"><h3>${iLink('xsock')}</h3><p class="mut">活動期間打怪掉落，直接放進倉庫</p></div><div class="card" style="text-align:center"><img src="../img/xbox.webp" width="140" height="140" alt="聖誕禮盒"><h3>${iLink('xmasbox')}</h3><p class="mut">聖誕襪 100 隻換 1 個，打開隨機得到一種獎勵</p></div></div>
  <h2>時間（台灣時間）</h2><table><tbody><tr><th>聖誕襪掉落</th><td>到 2026/12/31 24:00（1/1 00:00 停止）</td></tr><tr><th>兌換聖誕禮盒</th><td><b class="warn">到 2027/1/10 24:00</b>，過期後聖誕襪不能再換</td></tr><tr><th>打開聖誕禮盒</th><td>沒有期限，活動結束後也能打開</td></tr></tbody></table>
- <h2>聖誕襪掉落率</h2><table><thead><tr><th>怪物</th><th>機率</th><th>數量</th></tr></thead><tbody><tr><td>一般怪</td><td>20%</td><td>1 隻</td></tr><tr><td>精英怪（BOSS 級，不是 MVP）</td><td>50%</td><td>3 隻</td></tr><tr><td>MVP</td><td>100%</td><td>10 隻</td></tr></tbody></table>
+ <h2>聖誕襪掉落率</h2><table><thead><tr><th>怪物</th><th>機率</th><th>數量</th></tr></thead><tbody><tr><td>一般怪</td><td>10%</td><td>1 隻</td></tr><tr><td>精英怪（BOSS 級，不是 MVP）</td><td>30%</td><td>3 隻</td></tr><tr><td>MVP</td><td>100%</td><td>10 隻</td></tr></tbody></table>
  <p class="mut">所有地圖和副本的怪都會掉，離線掛機也算。機率固定，不受 LUK、泡泡糖和轉生地圖倍率影響。不占負重，帳號內所有角色共用。</p>
  <h2>聖誕禮盒機率</h2><table><thead><tr><th>獎勵</th><th>數量</th><th>機率</th></tr></thead><tbody>${EVL.map(([k,n,p])=>`<tr><td>${k?iLink(k):'商城幣'}</td><td>${n.toLocaleString()}</td><td>${p}%</td></tr>`).join('')}</tbody></table>
  <p class="mut">在遊戲的「🎄 聖誕活動」分頁兌換和打開。獎勵放進倉庫，商城幣直接入帳。</p>`}

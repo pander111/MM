@@ -54,3 +54,4 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 1. 設定都在 XM（st 開始、end 掉落結束＝2027/1/1 00:00、ex 兌換結束＝2027/1/10 24:00、need、L 禮盒機率）。小百科活動頁另有一份 EV／EVL，要一起改。圖在 img/xsock.webp、img/xbox.webp。
 2. 掉落在 xmKill（winReward 裡），直接進 ROOT.stor，不走 drops，所以不受倍率影響。離線用 xmNow()（FF.t0+FF.now）判斷時間，長時間推算用 xmSkip，只算活動期間內的時間。
 3. 收活動：過了 1/10 分頁會自動不見（還有禮盒的玩家會留著），小百科首頁的活動卡也會自動不見；小百科上方選單的「聖誕活動」要手動拿掉。聖誕襪和禮盒的道具資料不要刪，不然玩家的禮盒會壞掉。
+4. v591：掉落率改成一般怪 10%、BOSS 級 30%（數量不變，MVP 不變）。掉落率寫在 xmKill、xsock 說明、xmView 和小百科 vEvent 四個地方。
