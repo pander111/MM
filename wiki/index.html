@@ -88,7 +88,7 @@ mark{background:#e8cf7a;color:#15131c;border-radius:3px;padding:0 1px}
 <header class="top"><div class="w">
  <a class="brand" href="#/">放置小黑窗・小百科</a>
  <nav id="nav" aria-label="分類">
-  <a href="#/items">道具</a><a href="#/equip">裝備</a><a href="#/cards">卡片</a><a href="#/shadow">影子裝備</a><a href="#/mobs">怪物</a><a href="#/maps">地圖</a><a href="#/guide">影子與附魔說明</a><a href="#/log">更新紀錄</a>
+  <a href="#/event">🎄 聖誕活動</a><a href="#/items">道具</a><a href="#/equip">裝備</a><a href="#/cards">卡片</a><a href="#/shadow">影子裝備</a><a href="#/mobs">怪物</a><a href="#/maps">地圖</a><a href="#/guide">影子與附魔說明</a><a href="#/log">更新紀錄</a>
  </nav>
  <div class="r"><button type="button" id="theme" aria-label="切換日間／夜間">☀️</button><a href="../">回遊戲 ↗</a></div>
 </div></header>
@@ -209,11 +209,24 @@ function vLog(q0){app.innerHTML=`<h1>更新紀錄</h1><p class="mut">每次更�
   try{history.replaceState(null,'','#/log'+($('lq').value.trim()?'/'+encodeURIComponent($('lq').value.trim()):''))}catch(e){}};
  $('lq').value=q0||'';$('lq').oninput=draw;$('lc').onchange=draw;draw();document.title='更新紀錄｜小百科｜放置小黑窗'}
 
+/* ===== 活動 ===== */
+const EV={end:Date.UTC(2026,11,31,16),ex:Date.UTC(2027,0,10,16)};
+const evSt=()=>Date.now()<EV.end?'進行中':Date.now()<EV.ex?'掉落已結束，還可以兌換':'已結束';
+const EVL=[['i1000322',10,15],['i1000334',1,10],['i1000336',1,5],['rfp1',1,10],['rfp2',1,6],['rfp3',1,2],['',1,10],['',10,6],['',100,3.5],['',1000,1.5],['',10000,1],['i12208',1,8],['iexp2',1,4],['i12210',1,8],['idrop2',1,4],['iwtup',1,6]];
+function vEvent(){document.title='聖誕節活動｜小百科｜放置小黑窗';app.innerHTML=`<h1>🎄 聖誕節活動</h1><p><b class="gold">${evSt()}</b></p>
+ <div class="grid"><div class="card" style="text-align:center"><img src="../img/xsock.webp" width="140" height="140" alt="聖誕襪"><h3>${iLink('xsock')}</h3><p class="mut">活動期間打怪掉落，直接放進倉庫</p></div><div class="card" style="text-align:center"><img src="../img/xbox.webp" width="140" height="140" alt="聖誕禮盒"><h3>${iLink('xmasbox')}</h3><p class="mut">聖誕襪 100 隻換 1 個，打開隨機得到一種獎勵</p></div></div>
+ <h2>時間（台灣時間）</h2><table><tbody><tr><th>聖誕襪掉落</th><td>到 2026/12/31 24:00（1/1 00:00 停止）</td></tr><tr><th>兌換聖誕禮盒</th><td><b class="warn">到 2027/1/10 24:00</b>，過期後聖誕襪不能再換</td></tr><tr><th>打開聖誕禮盒</th><td>沒有期限，活動結束後也能打開</td></tr></tbody></table>
+ <h2>聖誕襪掉落率</h2><table><thead><tr><th>怪物</th><th>機率</th><th>數量</th></tr></thead><tbody><tr><td>一般怪</td><td>20%</td><td>1 隻</td></tr><tr><td>精英怪（BOSS 級，不是 MVP）</td><td>50%</td><td>3 隻</td></tr><tr><td>MVP</td><td>100%</td><td>10 隻</td></tr></tbody></table>
+ <p class="mut">所有地圖和副本的怪都會掉，離線掛機也算。機率固定，不受 LUK、泡泡糖和轉生地圖倍率影響。不占負重，帳號內所有角色共用。</p>
+ <h2>聖誕禮盒機率</h2><table><thead><tr><th>獎勵</th><th>數量</th><th>機率</th></tr></thead><tbody>${EVL.map(([k,n,p])=>`<tr><td>${k?iLink(k):'商城幣'}</td><td>${n.toLocaleString()}</td><td>${p}%</td></tr>`).join('')}</tbody></table>
+ <p class="mut">在遊戲的「🎄 聖誕活動」分頁兌換和打開。獎勵放進倉庫，商城幣直接入帳。</p>`}
+
 /* ===== 首頁 ===== */
 function vHome(){const c=f=>Object.values(DB.items).filter(f).length;
  app.innerHTML=`<section class="hero"><h1>放置小黑窗 小百科</h1><p>想查掉落、出沒地圖、裝備效果、影子裝備怎麼拿？在下面搜尋，或從分類找。每一筆資料都能直接複製網址分享。</p>
  <div class="tools"><input type="search" id="gq" placeholder="輸入道具、裝備、卡片、怪物或地圖名稱" aria-label="全站搜尋"></div></section>
  <div id="gres" class="res"></div>
+ ${Date.now()<EV.ex?`<a class="tile" href="#/event" style="display:flex;gap:12px;align-items:center;margin:14px 0"><img src="../img/xbox.webp" width="56" height="56" alt=""><span><b>🎄 聖誕節活動（${evSt()}）</b>聖誕襪掉到 12/31 24:00，兌換到 1/10 24:00。看掉落率和禮盒機率 →</span></a>`:''}
  ${LOG&&LOG[0]?`<div class="card" style="margin:14px 0"><h2 style="margin:0 0 6px;font-size:18px">最新更新：${esc(LOG[0].v)}　<span class="mut" style="font-weight:400;font-size:14px">${esc(LOG[0].d)}</span></h2>${logUl(LOG[0])}<a href="#/log">看全部更新紀錄 →</a></div>`:''}
  <div class="tiles">
   <a class="tile" href="#/items"><b>道具</b><span>${c(it=>it[1]!=='eq'&&it[1]!=='card')} 筆</span></a>
@@ -287,6 +300,7 @@ let curView='',redraw=null;
 function route(){const parts=location.hash.replace(/^#\/?/,'').split('/');const v=parts[0]||'',id=decodeURIComponent(parts[1]||'');
  for(const a of $('nav').querySelectorAll('a'))a.setAttribute('aria-current',a.getAttribute('href')==='#/'+v?'page':'false');
  if(v==='guide'){if(!SH){app.innerHTML='<p class="empty">說明資料載入中…</p>';curView='';loadSH().then(route);return}if(curView!=='guide'){curView='guide';vGuide()}if(id){const el=$('g-'+id);if(el)el.scrollIntoView({block:'start'})}else scrollTo(0,0);return}
+ if(v==='event'){curView='';vEvent();scrollTo(0,0);return}
  if(v==='log'){curView='log';vLog(id);scrollTo(0,0);return}
  const V=VIEWS[v];
  if(!V){curView='';vHome();scrollTo(0,0);return}
