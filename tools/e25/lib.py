@@ -48,7 +48,7 @@ def conv(sc):
     if None in parts:raise ValueError('ab '+body)
     code=''.join(p+';' for p in parts)
     fl=rest[2] if len(rest)>2 else ''
-    k='hit' if kind=='autobonus2' else ('sk:'+fl.strip('"') if kind=='autobonus3' else ('mag' if 'BF_MAGIC' in fl and 'BF_WEAPON' not in fl else 'atk'))
+    k='hurt' if kind=='autobonus2' else ('sk:'+fl.strip('"') if kind=='autobonus3' else ('mag' if 'BF_MAGIC' in fl and 'BF_WEAPON' not in fl else 'hit'))
     code=re.sub(r'\[([^\[\]]*)\]',lambda q:'['+','.join((f"'+({a})+'" if re.search(r'\.@|\br\b|\bbl\b|grd|gsl|grf|getequip',a) and not a.startswith('"') else a) for a in split(q[1]))+']',code)
     return f'\x01abon\x02["{k}",{rest[0]},{rest[1]},\'{code}\']\x03'
   sc=re.sub(r'\b(autobonus[23]?)\s+"\{(.*?)\}"\s*,((?:[^;"]|"\w+")*?)(?:,\s*"\{.*?\}")?\s*;',lambda m:ab(m),sc,flags=re.S)

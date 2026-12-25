@@ -174,7 +174,7 @@ def ex(t,mul,slot):
       o+=[b('bSkillCooldown',q(e),V(m[2]+str(int(round(float(m[3])*1000))))) for e in c]
     return o
   m=re.match(r'^(.+?)的?詠唱時間([+\-]\d+)%$',t)
-  if m and sk(m[1]):return [b('bSkillVariableCast',q(sk(m[1])[0]),V(m[2]))]
+  if m and sk(m[1]):return [b('bVariableCastrate',q(sk(m[1])[0]),V(m[2]))]
   m=re.match(r'^(.+?)固定詠唱([+\-])(\d+(?:\.\d+)?)秒$',t)
   if m and sk(m[1]):return [b('bSkillFixedCast',q(sk(m[1])[0]),V(m[2]+str(int(float(m[3])*1000))))]
   m=re.match(r'^(.+?)SP-(\d+)%$',t)
@@ -253,7 +253,7 @@ def sentence(s,R,slot,unk,preC=(),preM=None):
           L+=z
         if L:
           code=''.join(L).replace("'",'"')
-          out.append(C([f"B('abon',[\"{k}\",{r*10},{int(y[2])*1000},'{code}']);" for k in (['atk','mag'] if both else [mode])]))
+          out.append(C([f"B('abon',[\"{k}\",{r*10},{int(y[2])*1000},'{code}']);" for k in (['hit','mag'] if both else [{'atk':'hit','hit':'hurt'}.get(mode,mode)])]))
         i=nx;continue
       y=re.search(r'(?:以)?(\d+)%(?:的)?機率(?:在)?每(?:(\d+(?:\.\d+)?))?秒(?:恢復)?(.*)$',rest)
       if y and re.search('HP|SP',y[3]):
@@ -261,7 +261,7 @@ def sentence(s,R,slot,unk,preC=(),preM=None):
         a=re.search(r'(\d+)\s?HP|HP恢復(\d+)',y[3]);b_=re.search(r'(\d+)\s?SP|SP恢復(\d+)',y[3])
         if a:L.append(f'B("bHPRegenRate",[{a[1] or a[2]},1000]);')
         if b_:L.append(f'B("bSPRegenRate",[{b_[1] or b_[2]},1000]);')
-        out.append(C([f"B('abon',[\"{mode}\",{int(y[1])*10},5000,'{''.join(L)}']);"]));i=nx;continue
+        out.append(C([f"B('abon',[\"{'hit' if mode=='atk' else 'hurt' if mode=='hit' else mode}\",{int(y[1])*10},5000,'{''.join(L)}']);"]));i=nx;continue
       seg=rest.split('，') if rest else [];ok=[]
       if '使受到對象的物理' in rest:pass
       for g in seg:
