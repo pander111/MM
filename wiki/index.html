@@ -79,6 +79,7 @@ details.npc summary{cursor:pointer;font-weight:700;font-size:17px}details.npc{ma
 .subnav{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 4px;font-weight:500}
 .res h3{margin-top:18px}
 footer{max-width:1280px;margin:0 auto;padding:20px 16px 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--ln)}
+mark{background:#e8cf7a;color:#15131c;border-radius:3px;padding:0 1px}
 @media (max-width:860px){.top .w{flex-wrap:wrap;height:auto;padding-block:8px;row-gap:4px}.top .r{margin-inline-start:auto}#nav{order:3;flex:1 0 100%;display:flex;gap:4px 16px;flex-wrap:wrap;overflow:visible}#nav a{white-space:nowrap;padding:4px 0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -197,8 +198,16 @@ function vMaps(){const regions=[...new Set(Object.values(DB.maps).map(m=>m.r))];
 
 /* ===== 更新紀錄（changelog.json，新的在最前面；t＝[分類, 內容]） ===== */
 let LOG=null;const LC={'新增':'#7fd1c3','調整':'#8fb6ff','修正':'#e8cf7a'};
-const logUl=e=>`<ul style="margin:6px 0 10px;padding-inline-start:0;list-style:none;display:grid;gap:6px">${e.t.map(([c,x])=>`<li><span class="tag" style="background:${LC[c]||'var(--mut)'}">${esc(c)}</span> ${esc(x)}</li>`).join('')}</ul>`;
-function vLog(){app.innerHTML=`<h1>更新紀錄</h1><p class="mut">每次更新改了什麼都寫在這裡，最新的在最上面。遊戲沒出現新內容時，重新整理一次頁面就會換成新版。</p>${(LOG||[]).map(e=>`<section class="card" style="margin:0 0 12px"><h2 style="margin:0;font-size:19px">${esc(e.v)}　<span class="mut" style="font-weight:400;font-size:14px">${esc(e.d)}</span></h2>${logUl(e)}</section>`).join('')||'<p class="empty">更新紀錄載入失敗，請重新整理</p>'}`;document.title='更新紀錄｜小百科｜放置小黑窗'}
+const logUl=(e,ws)=>`<ul style="margin:6px 0 10px;padding-inline-start:0;list-style:none;display:grid;gap:6px">${e.t.map(([c,x])=>`<li><span class="tag" style="background:${LC[c]||'var(--mut)'}">${esc(c)}</span> ${logHl(x,ws||[])}</li>`).join('')}</ul>`;
+const logHl=(x,ws)=>{const t=String(x),lo=t.toLowerCase(),m=new Array(t.length).fill(0);for(const w of ws){let i=-1;while((i=lo.indexOf(w,i+1))>=0)m.fill(1,i,i+w.length)}let o='',on=0;for(let i=0;i<t.length;i++){if(m[i]!==on){o+=on?'</mark>':'<mark>';on=m[i]}o+=esc(t[i])}return o+(on?'</mark>':'')};
+function vLog(q0){app.innerHTML=`<h1>更新紀錄</h1><p class="mut">每次更新改了什麼都寫在這裡，最新的在最上面。遊戲沒出現新內容時，重新整理一次頁面就會換成新版。</p>
+ <div class="tools"><input type="search" id="lq" placeholder="搜尋更新內容，例如：戰死頭、附魔、v565" aria-label="搜尋更新紀錄"><select id="lc" aria-label="分類"><option value="">全部分類</option>${Object.keys(LC).map(c=>`<option>${c}</option>`).join('')}</select></div><p class="mut" id="ln" aria-live="polite"></p><div id="ll"></div>`;
+ const draw=()=>{const ws=$('lq').value.trim().toLowerCase().split(/\s+/).filter(Boolean),c=$('lc').value;let n=0;
+  const R=(LOG||[]).map(e=>{const head=(e.v+' '+e.d).toLowerCase();const t=e.t.filter(([k,x])=>(!c||k===c)&&ws.every(w=>(head+' '+k+' '+x).toLowerCase().includes(w)));n+=t.length;return{...e,t}}).filter(e=>e.t.length);
+  $('ln').textContent=ws.length||c?(n?`${R.length} 個版本、${n} 項更新符合`:''):'';
+  $('ll').innerHTML=R.map(e=>`<section class="card" style="margin:0 0 12px"><h2 style="margin:0;font-size:19px">${logHl(e.v,ws)}　<span class="mut" style="font-weight:400;font-size:14px">${logHl(e.d,ws)}</span></h2>${logUl(e,ws)}</section>`).join('')||(LOG?'<p class="empty">找不到符合的更新，換個關鍵字試試（可以用空格分開多個關鍵字）</p>':'<p class="empty">更新紀錄載入失敗，請重新整理</p>');
+  try{history.replaceState(null,'','#/log'+($('lq').value.trim()?'/'+encodeURIComponent($('lq').value.trim()):''))}catch(e){}};
+ $('lq').value=q0||'';$('lq').oninput=draw;$('lc').onchange=draw;draw();document.title='更新紀錄｜小百科｜放置小黑窗'}
 
 /* ===== 首頁 ===== */
 function vHome(){const c=f=>Object.values(DB.items).filter(f).length;
@@ -221,7 +230,7 @@ function vHome(){const c=f=>Object.values(DB.items).filter(f).length;
   const mp=Object.keys(DB.maps).filter(k=>(DB.maps[k].n+' '+DB.maps[k].c).toLowerCase().includes(q)).slice(0,20);
   $('gres').innerHTML=(it.length?`<h3>道具・裝備・卡片</h3><div class="chips">${it.map(k=>`<a class="chip" href="#/${catOf(k)}/${encodeURIComponent(k)}">${esc(F(k)[0])}</a>`).join('')}</div>`:'')+
    (mo.length?`<h3>怪物</h3><div class="chips">${mo.map(id=>`<a class="chip" href="#/mobs/${id}">${esc(DB.mobs[id].n)}<small>Lv${DB.mobs[id].lv}</small></a>`).join('')}</div>`:'')+
-   (mp.length?`<h3>地圖</h3><div class="chips">${mp.map(k=>`<a class="chip" href="#/maps/${encodeURIComponent(k)}">${esc(DB.maps[k].n)}</a>`).join('')}</div>`:'')||'<p class="mut">找不到符合的資料</p>'};
+   (mp.length?`<h3>地圖</h3><div class="chips">${mp.map(k=>`<a class="chip" href="#/maps/${encodeURIComponent(k)}">${esc(DB.maps[k].n)}</a>`).join('')}</div>`:'')+(()=>{const L=(LOG||[]).map(e=>({...e,t:e.t.filter(([k,x])=>x.toLowerCase().includes(q))})).filter(e=>e.t.length);return L.length?`<h3>更新紀錄</h3>${L.slice(0,5).map(e=>`<div><b>${esc(e.v)}</b> <span class="mut">${esc(e.d)}</span>${logUl(e,[q])}</div>`).join('')}<a href="#/log/${encodeURIComponent(q)}">在更新紀錄看全部 ${L.length} 個版本 →</a>`:''})()||'<p class="mut">找不到符合的資料</p>'};
  $('gq').oninput=run;$('gq').focus()}
 
 /* ===== 影子與附魔說明 ===== */
@@ -278,7 +287,7 @@ let curView='',redraw=null;
 function route(){const parts=location.hash.replace(/^#\/?/,'').split('/');const v=parts[0]||'',id=decodeURIComponent(parts[1]||'');
  for(const a of $('nav').querySelectorAll('a'))a.setAttribute('aria-current',a.getAttribute('href')==='#/'+v?'page':'false');
  if(v==='guide'){if(!SH){app.innerHTML='<p class="empty">說明資料載入中…</p>';curView='';loadSH().then(route);return}if(curView!=='guide'){curView='guide';vGuide()}if(id){const el=$('g-'+id);if(el)el.scrollIntoView({block:'start'})}else scrollTo(0,0);return}
- if(v==='log'){curView='log';vLog();scrollTo(0,0);return}
+ if(v==='log'){curView='log';vLog(id);scrollTo(0,0);return}
  const V=VIEWS[v];
  if(!V){curView='';vHome();scrollTo(0,0);return}
  if(curView!==v){curView=v;redraw=V[0]();scrollTo(0,0)}else redraw();

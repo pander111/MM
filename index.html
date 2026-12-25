@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612250937";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612250948";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -679,7 +679,7 @@ const GLWEN=__RD.GLWEN,SNOW_ORE='i1000811',SNOW_UP=[['i1000811','i1000812'],['i1
  for(const t in NIA.ty)EN_TY[t]={pos:[4,3,2],pool:NIA.ty[t],p:{4:[1,0,0],3:[1,0,0],2:[1,0,0]}};
  for(const k in NIA.it)EN_IT[k]={n:NIA.it[k][0],t:NIA.it[k][1]};
  for(const k in NIA.en){const s=NIA.en[k];EN_ST[k]={n:s.sn,t:0,e:s.d.replace(/\n/g,''),nd:1,glw:1};BASE[k]={n:s.n,sn:s.sn,w:0,sell:0,buy:0,t:'etc',glw:1,d:s.d+(s.a?'\n附魔：「附魔」分頁選全自動裝備（麗莎），每次霸肋門德餐券 25 張。':'\n附魔：「附魔」分頁選幻象裝備（RS26），每次神秘零件 15 個＋核心元件 5 個，或 100 萬 Zeny。')}}}
-const LHZ={m:'i23016',sp:['i29051','i29061','i29071','i29081','i29091','i29101','i29111'],pick:[200,5000000],up:[20,40,50,70,100,150,250,500,1000],sure:[[100,3500000],[200,5000000],[250,8000000],[350,14000000]],w:{}};
+const LHZ={m:'i23016',sp:['i29051','i29061','i29071','i29081','i29091','i29101','i29111'],pick:[200,5000000],up:[20,40,50,70,100,150,250,500,1000],rt:[.5,.5,.5,.5,.5,.45,.45,.4,.4],sure:[[100,3500000],[200,5000000],[250,8000000],[350,14000000]],w:{}};
 {const st=[4700,4710,4720,4730,4740,4750].flatMap(b=>[5,4,3,2,1].map((w,i)=>['en'+(b+i),w]));LHZ.w={4:st,3:st,2:[...st,...LHZ.sp.map(k=>[k,6])]};const pl=p=>LHZ.w[p].map(x=>x[0]);
  EN_NPC.lhz={n:'徘徊的邪念',town:'戰死者之墓',cost:0,reset:0,rb:0,rndS:()=>[LHZ.m,10],wtS:p=>LHZ.w[p],resetMat:[LHZ.m,10],note:'戰死頭（神秘○○）的附魔，順序第 4 → 3 → 2 洞，每次咒怨碎片 10 個，一定附得上，效果隨機。第 4、3 洞：六種素質 +1～5。第 2 洞：素質 +1～5，或不屈、霸氣、魔精、銳氣、精弓、金剛、博愛 1；也可以付咒怨碎片 200 個＋500 萬 Zeny 直接指定。特殊附魔可以用咒怨碎片升到 10 階，失敗會退 1 階；1～4 階可以多付材料和 Zeny 找附魔機器人必定升階。材料數量照台版整理文；各結果的機率、升階成功率官方沒公開，是暫定值。清除附魔台版用邪念碎片 10 個，這裡用咒怨碎片 10 個代替。咒怨碎片打「戰死者之墓」的魔物。'};
  EN_TY.lhz={pos:[4,3,2],pool:{4:pl(4),3:pl(3),2:pl(2)},p:{4:[1,0,0],3:[1,0,0],2:[1,0,0]}};for(const q of CZR.qrec)EN_IT[q.k]={n:'lhz',t:'lhz'}}
@@ -6392,7 +6392,7 @@ function lhzPick(k,st){const f=enInfo(k);if(!f||f.I.n!=='lhz'||f.p!==2||!LHZ.sp.
 function lhzPickBox(k,f){if(f.I.n!=='lhz'||f.p!==2)return'';const no=qHave(LHZ.m)<LHZ.pick[0]||S.zeny<LHZ.pick[1];return`<div class="note" style="margin-top:6px"><b>指定附魔</b>（咒怨碎片 ${LHZ.pick[0]}＋${fmt(LHZ.pick[1])}z，一定附上選的那種）：</div><div class="btns" style="flex-wrap:wrap">${LHZ.sp.map(x=>`<button type="button" class="sm" data-a="lhzp" data-k="${esc(k)}" data-st="${x}" ${no?'disabled':''}>${esc(enName(x))}</button>`).join('')}</div>`}
 /* v563：霸氣、魔精、銳氣、精弓、金剛、博愛升階（失敗退 1 階；成功率照非官方整理） */
 const TIM_UP=[[4,.5],[6,.35],[8,.2],[10,.1],[12,.07],[16,.05],[20,.02],[28,.01],[40,.01]];
-const timUpI=k=>{const I=EN_IT[baseOf(k)];if(!I||(I.n!=='osc'&&I.n!=='lhz'))return null;const c=enchOf(k)[2],n=c&&+c.slice(1);if(!(n>=29051&&n<=29120))return null;const l=(n-29051)%10+1,z=I.n==='lhz',t=TIM_UP[l-1];return{c,n,l,z,m:z?LHZ.m:'i25866',r:t&&[z?LHZ.up[l-1]:t[0],t[1]],sure:z?LHZ.sure[l-1]:null}};
+const timUpI=k=>{const I=EN_IT[baseOf(k)];if(!I||(I.n!=='osc'&&I.n!=='lhz'))return null;const c=enchOf(k)[2],n=c&&+c.slice(1);if(!(n>=29051&&n<=29120))return null;const l=(n-29051)%10+1,z=I.n==='lhz',t=TIM_UP[l-1];return{c,n,l,z,m:z?LHZ.m:'i25866',r:t&&(z?[LHZ.up[l-1],LHZ.rt[l-1]]:t),sure:z?LHZ.sure[l-1]:null}};
 function timUpBox(k){const u=timUpI(k);if(!u)return'';if(!u.r)return`<div class="note good">${esc(enName(u.c))}：已經是最高階。</div>`;const h=qHave(u.m),mn=ITEMS[u.m].n;return`<div class="row"><button type="button" class="sm pri" data-a="timup" data-k="${esc(k)}" ${h>=u.r[0]?'':'disabled'}>${esc(enName(u.c))} 升階（${mn} ${fmt(u.r[0])}，有 ${fmt(h)}；成功 ${pct(u.r[1])}）</button></div>${u.sure?`<div class="row"><button type="button" class="sm" data-a="timup" data-k="${esc(k)}" data-st="sure" ${h>=u.sure[0]&&S.zeny>=u.sure[1]?'':'disabled'}>附魔機器人必定升階（${mn} ${u.sure[0]}＋${fmt(u.sure[1])}z）</button></div>`:''}<div class="note">成功 → ${esc(enName('i'+(u.n+1)))}：${esc(enEff('i'+(u.n+1)))}　失敗${u.l>1?'退 1 階':'不變'}，裝備不會損壞。</div>`}
 function timUp(k,sure){const u=timUpI(k);if(!u||!u.r||!(S.inv[k]>0)||(sure&&!u.sure))return;const need=sure?u.sure[0]:u.r[0];if(qHave(u.m)<need){toast(`${ITEMS[u.m].n}不夠`);return}if(sure&&S.zeny<u.sure[1]){toast('Zeny 不夠');return}ROOT.stor=ROOT.stor||{};qTake(u.m,need);if(sure){S.zeny-=u.sure[1];zOut('附魔',u.sure[1])}const ok=sure||R()<u.r[1],nx='i'+(ok?u.n+1:u.l>1?u.n-1:u.n),es=enchOf(k).slice();es[2]=nx;const nk=mkKey(baseOf(k),cardsOf(k),refineOf(k),es,gradeOf(k),roOf(k));
   if(nk!==k)enSwap(k,nk);EN_UI.item=nk;log(ok?'lvl':'warn',`${ITEMS[baseOf(k)].n} 升階${ok?'成功':'失敗'}：${enName(u.c)} → ${enName(nx)}`);toast(ok?`升階成功：${enName(nx)}`:`升階失敗：${enName(nx)}`);dirty=true;save()}
