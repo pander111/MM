@@ -295,7 +295,7 @@ function route(){const parts=location.hash.replace(/^#\/?/,'').split('/');const 
  if(id){showDetail(V[1](id));const t=v==='mobs'?(DB.mobs[id]||{}).n:v==='maps'?(DB.maps[id]||{}).n:(F(id)||[])[0];document.title=(t?t+'｜':'')+'小百科｜放置小黑窗'}
  else{showDetail(`<h3>從清單選一筆資料</h3><p class="mut">可以看詳細數值和相關資料，點名字可以在道具、怪物、地圖之間跳轉。</p>`);document.title=tag+'｜小百科｜放置小黑窗'}}
 let shP=null;const loadSH=()=>shP||(shP=fetch('shadow.json').then(r=>r.json()).then(d=>{SH=d}));
-const logP=fetch('changelog.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{LOG=d}).catch(()=>{});
+const logP=fetch('changelog.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{LOG=d.map(e=>({...e,t:e.t.map(x=>Array.isArray(x)?x:[(/^(新增|調整|修正)/.exec(x)||['新增'])[0],String(x).replace(/^(新增|調整|修正)[：:]?\s*/,'')])}))}).catch(()=>{});
 Promise.all([fetch('db.json').then(r=>{if(!r.ok)throw 0;return r.json()}),logP]).then(([d])=>{DB=d;
  for(const mk in DB.maps)for(const [id,c] of DB.maps[mk].m)(MOBMAP[id]=MOBMAP[id]||[]).push([mk,c]);
  DB.combos.forEach(([ids],i)=>{for(const k of ids)(comboOf[k]=comboOf[k]||[]).push(i)});
