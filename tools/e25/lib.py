@@ -58,7 +58,7 @@ def conv(sc):
 JB={'Swordman':['sword'],'Knight':['knight'],'Crusader':['crusader'],'Mage':['mage'],'Wizard':['wizard'],'Sage':['sage'],'Archer':['archer'],'Hunter':['hunter'],'BardDancer':['bard','dancer'],'Acolyte':['acolyte'],'Priest':['priest'],'Monk':['monk'],'Merchant':['merch'],'Blacksmith':['smith'],'Alchemist':['alchemist'],'Thief':['thief'],'Assassin':['assassin'],'Rogue':['rogue'],'Novice':['novice'],'SuperNovice':['super_novice'],'Taekwon':['taekwon'],'StarGladiator':['star_gladiator','star_emperor'],'SoulLinker':['soul_linker','soul_reaper'],'Ninja':['ninja'],'KagerouOboro':['kagerou','oboro'],'Gunslinger':['gunslinger'],'Rebellion':['rebellion'],'Summoner':['summoner'],'Spirit_Handler':['summoner']}
 ALL=[j for k in JB for j in JB[k]]
 WC={'Dagger':('dagger',0),'1hSword':('sword',0),'2hSword':('two',1),'1hSpear':('spear',0),'2hSpear':('spear',1),'1hAxe':('axe',0),'2hAxe':('axe',1),'Mace':('mace',0),'Staff':('staff',0),'2hStaff':('staff',1),'Bow':('bow',1),'Knuckle':('knuckle',0),'Musical':('instrument',0),'Whip':('whip',0),'Book':('book',0),'Katar':('katar',1),'Revolver':('gun',1),'Rifle':('gun',1),'Gatling':('gun',1),'Shotgun':('gun',1),'Grenade':('gun',1),'Huuma':('huuma',1)}
-SL={'Head_Top':'head','Armor':'armor','Garment':'garment','Shoes':'shoes','Left_Accessory':'acc','Right_Accessory':'acc','Both_Accessory':'acc'}
+SL={'Head_Top':'head','Head_Mid':'head','Head_Low':'head','Armor':'armor','Garment':'garment','Shoes':'shoes','Left_Accessory':'acc','Right_Accessory':'acc','Both_Accessory':'acc'}
 def jobs(x):
   J=x.get('Jobs')
   if not J or list(J)==['All']:return None
@@ -88,7 +88,10 @@ def have():
     o=subprocess.run(['python3','/home/claude/mm/tools/e25/gt.py','/tmp/_h.js'],capture_output=True,text=True).stdout
     HAVE=json.loads(o.split('\nERR')[0])
   return HAVE
+# 遊戲裡用自訂代號的裝備
+AL={'Temporal_Cape_TW':'timecape','Ultio_Cape_TW':'ulti','Devil_Flame_Manteau_TW':'dfire','Battle_Aura_Manteau_TW':'aura'}
 def key(aeg,extra=()):
+  if aeg in AL:return AL[aeg]
   i=AE.get(aeg)
   if i is None:return None
   H=have()
