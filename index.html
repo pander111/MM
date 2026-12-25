@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612250217";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612250937";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -700,6 +700,14 @@ function iceDraw(n){const can=Math.floor(qHave(ICE_PETAL)/ICE_DRAW);n=Math.min(n
   const L=Object.entries(got).sort((a,b)=>ICEST[a[0]].p-ICEST[b[0]].p),rare=L.some(([k])=>ICEST[k].p<=0.5);
   log(rare?'lvl':'drop',`冰花魔石提煉 ×${n}（雪花的花葉 -${fmt(n*ICE_DRAW)}）：${L.map(([k,c])=>`${ITEMS[k].n}${c>1?'×'+c:''}（${ICEST[k].p}%）`).join('、')}`);
   toast(n>1?`抽了 ${n} 顆冰花魔石`:`得到 ${ITEMS[L[0][0]].n}`);dirty=true;save()}
+/* v568：重組自動填入／一次全部重組。只拿機率 ≥ 設定值的魔石，每種保留設定的顆數，多的先用 */
+const iceOpt=()=>({p:ui.iceP==null?2.5:+ui.iceP,keep:ui.iceK==null?1:+ui.iceK});
+function iceSpare(){const {p,keep}=iceOpt(),o={};for(const k in ICEST)if(ICEST[k].p>=p){const n=qHave(k)-keep;if(n>0)o[k]=n}return o}
+function iceTake(o,n){const a=[];while(a.length<n){let b=null;for(const k in o)if(o[k]>0&&(!b||o[k]>o[b]||(o[k]===o[b]&&ICEST[k].p>ICEST[b].p)))b=k;if(!b)break;o[b]--;a.push(b)}return a}
+function iceFill(q){const a=iceTake(iceSpare(),ICE_RE);if(a.length<ICE_RE){ui.iceR=['','',''];if(!q)toast('多餘的冰花魔石不到 3 顆（可以改保留顆數或可用範圍）');return false}ui.iceR=a;return true}
+function iceReAll(){const o=iceSpare(),t=Math.floor(Object.values(o).reduce((a,b)=>a+b,0)/ICE_RE);if(t<1){toast('多餘的冰花魔石不到 3 顆');return}
+  ROOT.stor=ROOT.stor||{};const got={};let used=0;for(let i=0;i<t;i++){for(const k of iceTake(o,ICE_RE)){qTake(k,1);used++}const g=icePick();got[g]=(got[g]||0)+1}for(const k in got)S.inv[k]=(S.inv[k]||0)+got[k];ui.iceR=['','',''];
+  const L=Object.entries(got).sort((a,b)=>ICEST[a[0]].p-ICEST[b[0]].p);log(L.some(([k])=>ICEST[k].p<=0.5)?'lvl':'drop',`冰花魔石重組 ×${t}（用掉 ${used} 顆）：${L.map(([k,c])=>`${ITEMS[k].n}${c>1?'×'+c:''}（${ICEST[k].p}%）`).join('、')}`);toast(`重組了 ${t} 次`);dirty=true;save()}
 function iceRe(a){a=a.filter(k=>ICEST[k]);if(a.length!==ICE_RE){toast(`要選 ${ICE_RE} 顆冰花魔石`);return}const need={};for(const k of a)need[k]=(need[k]||0)+1;
   for(const k in need)if(qHave(k)<need[k]){toast(`${ITEMS[k].n} 不夠（要 ${need[k]}，有 ${qHave(k)}）`);return}
   ROOT.stor=ROOT.stor||{};for(const k in need)qTake(k,need[k]);const g=icePick();S.inv[g]=(S.inv[g]||0)+1;
@@ -6350,15 +6358,16 @@ function enAsk(k,st){const err=enCheck(k,st);if(err){toast(err);return}const f=e
   o.querySelector('#enYes').onclick=()=>{const cb=o.querySelector('#enProtM'),p2=!!(cb&&cb.checked);close();enDo(k,st,p2);renderTab()}}
 function iceBox(){const pt=qHave(ICE_PETAL),can=Math.floor(pt/ICE_DRAW);ui.iceR=ui.iceR||['','',''];
   const mine=Object.keys(ICEST).filter(k=>qHave(k)>0).sort((a,b)=>ICEST[b].p-ICEST[a].p||ITEMS[a].n.localeCompare(ITEMS[b].n));
-  const used={};const sel=i=>{const v=ui.iceR[i];return`<select data-a2="icer" data-k="${i}" style="max-width:100%"><option value="">（選擇）</option>${mine.map(k=>`<option value="${k}" ${k===v?'selected':''}>${esc(ITEMS[k].n)}（${qHave(k)}）</option>`).join('')}</select>`};
+  const spare=Math.floor(Object.values(iceSpare()).reduce((a,b)=>a+b,0)/ICE_RE);const sel=i=>{const v=ui.iceR[i];return`<select data-a2="icer" data-k="${i}" style="max-width:100%"><option value="">（選擇）</option>${mine.map(k=>`<option value="${k}" ${k===v?'selected':''}>${esc(ITEMS[k].n)}（${qHave(k)}）</option>`).join('')}</select>`};
   const grp={};for(const k in ICEST)(grp[ICEST[k].p]=grp[ICEST[k].p]||[]).push(ICEST[k].sn);
   const odds=Object.keys(grp).map(Number).sort((a,b)=>b-a).map(p=>`<b>${p}%</b>（${grp[p].length} 種）：${esc(grp[p].join('、'))}`).join('<br>');
   const PN={snA:'鎧甲、外袍',snG:'斗篷、圍巾',snS:'戰靴、長靴',snR:'墜子、項鍊',snL:'戒指、耳環'};
   const where=Object.keys(PN).map(t=>`<b>${PN[t]}</b>：${[4,3,2].map(q=>`第 ${q} 洞 ${EN_TY[t].pool[q].length} 種`).join('・')}`).join('<br>');
   return box('冰花魔石（雪花裝備附魔）',`<div class="note">雪花的花葉 ${ICE_DRAW} 個抽 1 顆冰花魔石（背包＋倉庫有 <b>${fmt(pt)}</b> 個，可以抽 ${fmt(can)} 次）。抽到的冰花魔石在上面「裝備附魔」選雪花裝備鑲上去：照部位鑲第 4 → 3 → 2 洞，一定成功、不用 Zeny，大多數效果在裝備精煉 +7／+9／+11 時加強。</div>
    <div class="btns"><button type="button" class="sm pri" data-a="icedraw" data-k="1" ${can<1?'disabled':''}>抽 1 次（${ICE_DRAW} 個）</button><button type="button" class="sm" data-a="icedraw" data-k="10" ${can<10?'disabled':''}>抽 10 次（${ICE_DRAW*10} 個）</button>${can>10?`<button type="button" class="sm" data-a="icedraw" data-k="${can}">全部抽（${fmt(can)} 次）</button>`:''}</div>
-   <div class="note" style="margin-top:8px"><b>重組</b>：放 ${ICE_RE} 顆不要的冰花魔石，換 1 顆新的（照上面的機率重抽）。</div>
-   ${mine.length?`<div class="row" style="flex-wrap:wrap;gap:4px">${sel(0)}${sel(1)}${sel(2)}</div><div class="btns"><button type="button" class="sm" data-a="icere">重組</button></div>`:'<div class="note">還沒有冰花魔石。</div>'}
+   <div class="note" style="margin-top:8px"><b>重組</b>：放 ${ICE_RE} 顆不要的冰花魔石，換 1 顆新的（機率和抽的一樣）。「自動填入」會從背包＋倉庫挑多餘的，重組後自動填下一組。</div>
+   ${mine.length?`<div class="row" style="flex-wrap:wrap;gap:8px"><label>可以用掉 <select data-a2="icep">${[[5,'只用六圍、DEF、MDEF（5%）'],[2.5,'再加 MHP、MSP、Heal（2.5% 以上）'],[1,'再加精力旺盛、名弓等（1% 以上）'],[.75,'0.75% 以上'],[0,'全部（包含 0.5% 稀有的）']].map(([v,n])=>`<option value="${v}" ${iceOpt().p===v?'selected':''}>${n}</option>`).join('')}</select></label><label>每種保留 <select data-a2="icek">${[0,1,2,3,5].map(v=>`<option value="${v}" ${iceOpt().keep===v?'selected':''}>${v} 顆</option>`).join('')}</select></label></div>
+   <div class="row" style="flex-wrap:wrap;gap:4px">${sel(0)}${sel(1)}${sel(2)}</div><div class="btns"><button type="button" class="sm pri" data-a="icefill" ${spare<1?'disabled':''}>自動填入</button><button type="button" class="sm" data-a="icere">重組</button><button type="button" class="sm" data-a="icereall" ${spare<1?'disabled':''}>多餘的全部重組（${fmt(spare)} 次）</button></div>`:'<div class="note">還沒有冰花魔石。</div>'}
    <details><summary class="note">抽到的機率（100 種）</summary><div class="note">${odds}</div></details>
    <details><summary class="note">各部位能鑲的洞</summary><div class="note">${where}</div></details>
    <div class="note">官方抽一次幾個花葉、附魔費用、能不能拆，公開資料沒寫；目前照韓版 ${ICE_DRAW} 個、免費附魔、免費清除（待遊戲內確認）。</div>`)+box('雪花魔石（冰晶武器附魔材料）',`<div class="note">冰晶武器的附魔用雪花魔石：在上面「裝備附魔」選冰晶武器，直接挑要的效果付材料。這裡可以 5 個換 1 個升級（背包＋倉庫都算）。</div>${SNOW_UP.map(([a,b],i)=>{const n=Math.floor(qHave(a)/5);return`<div class="row" style="align-items:center;gap:6px;flex-wrap:wrap"><span>${ITEMS[a].n} ${fmt(qHave(a))} → ${ITEMS[b].n}（有 ${fmt(qHave(b))}）</span><button type="button" class="sm" data-a="snowup" data-k="${i}" data-n="1" ${n<1?'disabled':''}>換 1 個</button>${n>1?`<button type="button" class="sm" data-a="snowup" data-k="${i}" data-n="${n}">全換（${fmt(n)} 個）</button>`:''}</div>`}).join('')}<div class="note">取得：副本「破壞飛空艇作戰」（阿奎拉）、「巴格的研究室」（仿真蓉可兒）掉雪花魔力原石和各種雪花魔石，通關另給原石；終極青翅巨鳥（冰鱗冰川的 MVP）掉雪花魔石 50%、閃爍 30%、耀眼 10%。</div>`)}
@@ -6480,6 +6489,7 @@ panel.addEventListener('change',e=>{const el=e.target;
   if(el.dataset.a2==='rfbb'){ui.rfBB=el.checked;armed=null;renderTab();return}
   if(el.dataset.a2==='wmobadd'&&el.value){const c=C();c.wsw=c.wsw||{};c.wsw.mob=c.wsw.mob||{};c.wsw.mob[el.value]=S.eq.weapon||'';save();renderTab();return}
   if(el.dataset.a2==='amobadd'&&el.value){const c=C();c.arrows.mob=c.arrows.mob||{};c.arrows.mob[el.value]=c.arrows.type;save();renderTab();return}
+  if(el.dataset.a2==='icep'||el.dataset.a2==='icek'){ui[el.dataset.a2==='icep'?'iceP':'iceK']=+el.value;ui.iceR=['','',''];renderTab();return}
   if(el.dataset.a2==='icer'){ui.iceR=ui.iceR||['','',''];ui.iceR[+el.dataset.k]=el.value;renderTab();return}
   if(el.dataset.a2==='crmsrc'){ui.crmSrc=el.value;ui.crmCi=0;renderTab();return}if(el.dataset.a2==='crmci'){ui.crmCi=+el.value;renderTab();return}if(el.dataset.a2==='crmm'){ui.crmM=el.value;renderTab();return}
   if(el.dataset.a2==='rsadd'&&el.value){C().restock[el.value]={on:true,min:5,to:20};save();renderTab();return}
@@ -7425,6 +7435,7 @@ fun(){return funView()},
 gacha(){return gachaView()},
 inst(){return instView()},
 help(){return box('說明',`<div class="note" style="font-size:14px">
+  <p style="font-size:15px">🆕 <a href="https://pander111.github.io/MM/wiki/#/log" target="_blank" rel="noopener"><b>更新紀錄</b></a>：每次更新改了什麼，都寫在這裡。</p>
   <p style="font-size:15px">📖 <a href="https://pander111.github.io/MM/wiki/" target="_blank" rel="noopener"><b>小百科</b></a>：道具、裝備、卡片、影子裝備、怪物、地圖都查得到，有掉落、出沒地圖、商店、套裝效果，還有影子裝備取得方式、精煉與附魔、打洞說明（會開新分頁，不用登入）。</p>
   <p>這是仿 RO 的放置文字遊戲（單機版）。角色會自動尋怪、戰鬥、撿東西、喝藥水、回城賣存。</p>
   <p><b>角色數量</b>：每個存檔最多可以建立 ${MAXC} 個角色（按畫面最下面狀態列的「換角色」按鈕建立和切換）。一個隊伍最多 ${MAXP} 人，同一隊的角色會在同一張地圖一起掛機。</p>
@@ -8094,7 +8105,9 @@ panel.addEventListener('click',e=>{
   case'dcvt':dCvt(+k,+b.dataset.n||1);break;
   case'dburn':dBurn(+k||1);break;
   case'dgup':dglwUp(k);break;
-  case'icere':{iceRe((ui.iceR||[]).slice());ui.iceR=['','',''];}break;
+  case'icere':{const full=(ui.iceR||[]).filter(Boolean).length===ICE_RE;iceRe((ui.iceR||[]).slice());if(full)iceFill(true)}break;
+  case'icefill':iceFill();break;
+  case'icereall':iceReAll();break;
   case'sock':rr=false;skAsk(k);break;
   case'enx':rr=false;enX(EN_UI.xf,EN_UI.xt);renderTab();break;
   case'purify':{const [a,b2]=k.split('|');purify(a,b2)}break;

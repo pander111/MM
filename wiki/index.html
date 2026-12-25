@@ -79,6 +79,7 @@ details.npc summary{cursor:pointer;font-weight:700;font-size:17px}details.npc{ma
 .subnav{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 4px;font-weight:500}
 .res h3{margin-top:18px}
 footer{max-width:1280px;margin:0 auto;padding:20px 16px 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--ln)}
+@media (max-width:860px){.top .w{flex-wrap:wrap;height:auto;padding-block:8px;row-gap:4px}.top .r{margin-inline-start:auto}#nav{order:3;flex:1 0 100%;display:flex;gap:4px 16px;flex-wrap:wrap;overflow:visible}#nav a{white-space:nowrap;padding:4px 0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -86,7 +87,7 @@ footer{max-width:1280px;margin:0 auto;padding:20px 16px 40px;color:var(--mut);fo
 <header class="top"><div class="w">
  <a class="brand" href="#/">放置小黑窗・小百科</a>
  <nav id="nav" aria-label="分類">
-  <a href="#/items">道具</a><a href="#/equip">裝備</a><a href="#/cards">卡片</a><a href="#/shadow">影子裝備</a><a href="#/mobs">怪物</a><a href="#/maps">地圖</a><a href="#/guide">影子與附魔說明</a>
+  <a href="#/items">道具</a><a href="#/equip">裝備</a><a href="#/cards">卡片</a><a href="#/shadow">影子裝備</a><a href="#/mobs">怪物</a><a href="#/maps">地圖</a><a href="#/guide">影子與附魔說明</a><a href="#/log">更新紀錄</a>
  </nav>
  <div class="r"><button type="button" id="theme" aria-label="切換日間／夜間">☀️</button><a href="../">回遊戲 ↗</a></div>
 </div></header>
@@ -194,11 +195,17 @@ function vMaps(){const regions=[...new Set(Object.values(DB.maps).map(m=>m.r))];
  return dbView('maps',{title:'地圖',ph:'搜尋地圖名稱或代碼',filters:`<select data-k="f" aria-label="區域"><option value="">全部區域</option>${regions.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('')}</select>`,
  rows:s=>Object.keys(DB.maps).filter(k=>!s.f||DB.maps[k].r===s.f).map(k=>{const m=DB.maps[k];const lv=m.m.map(([id])=>DB.mobs[id]?DB.mobs[id].lv:0).filter(Boolean);return{id:k,h:esc(m.n),s:lv.length?`Lv${Math.min(...lv)}～${Math.max(...lv)}`:'',t:(m.n+' '+m.c+' '+m.r).toLowerCase()}})})}
 
+/* ===== 更新紀錄（changelog.json，新的在最前面；t＝[分類, 內容]） ===== */
+let LOG=null;const LC={'新增':'#7fd1c3','調整':'#8fb6ff','修正':'#e8cf7a'};
+const logUl=e=>`<ul style="margin:6px 0 10px;padding-inline-start:0;list-style:none;display:grid;gap:6px">${e.t.map(([c,x])=>`<li><span class="tag" style="background:${LC[c]||'var(--mut)'}">${esc(c)}</span> ${esc(x)}</li>`).join('')}</ul>`;
+function vLog(){app.innerHTML=`<h1>更新紀錄</h1><p class="mut">每次更新改了什麼都寫在這裡，最新的在最上面。遊戲沒出現新內容時，重新整理一次頁面就會換成新版。</p>${(LOG||[]).map(e=>`<section class="card" style="margin:0 0 12px"><h2 style="margin:0;font-size:19px">${esc(e.v)}　<span class="mut" style="font-weight:400;font-size:14px">${esc(e.d)}</span></h2>${logUl(e)}</section>`).join('')||'<p class="empty">更新紀錄載入失敗，請重新整理</p>'}`;document.title='更新紀錄｜小百科｜放置小黑窗'}
+
 /* ===== 首頁 ===== */
 function vHome(){const c=f=>Object.values(DB.items).filter(f).length;
  app.innerHTML=`<section class="hero"><h1>放置小黑窗 小百科</h1><p>想查掉落、出沒地圖、裝備效果、影子裝備怎麼拿？在下面搜尋，或從分類找。每一筆資料都能直接複製網址分享。</p>
  <div class="tools"><input type="search" id="gq" placeholder="輸入道具、裝備、卡片、怪物或地圖名稱" aria-label="全站搜尋"></div></section>
  <div id="gres" class="res"></div>
+ ${LOG&&LOG[0]?`<div class="card" style="margin:14px 0"><h2 style="margin:0 0 6px;font-size:18px">最新更新：${esc(LOG[0].v)}　<span class="mut" style="font-weight:400;font-size:14px">${esc(LOG[0].d)}</span></h2>${logUl(LOG[0])}<a href="#/log">看全部更新紀錄 →</a></div>`:''}
  <div class="tiles">
   <a class="tile" href="#/items"><b>道具</b><span>${c(it=>it[1]!=='eq'&&it[1]!=='card')} 筆</span></a>
   <a class="tile" href="#/equip"><b>裝備</b><span>${c(it=>it[1]==='eq'&&!SHS.has(it[2]))} 筆</span></a>
@@ -271,6 +278,7 @@ let curView='',redraw=null;
 function route(){const parts=location.hash.replace(/^#\/?/,'').split('/');const v=parts[0]||'',id=decodeURIComponent(parts[1]||'');
  for(const a of $('nav').querySelectorAll('a'))a.setAttribute('aria-current',a.getAttribute('href')==='#/'+v?'page':'false');
  if(v==='guide'){if(!SH){app.innerHTML='<p class="empty">說明資料載入中…</p>';curView='';loadSH().then(route);return}if(curView!=='guide'){curView='guide';vGuide()}if(id){const el=$('g-'+id);if(el)el.scrollIntoView({block:'start'})}else scrollTo(0,0);return}
+ if(v==='log'){curView='log';vLog();scrollTo(0,0);return}
  const V=VIEWS[v];
  if(!V){curView='';vHome();scrollTo(0,0);return}
  if(curView!==v){curView=v;redraw=V[0]();scrollTo(0,0)}else redraw();
@@ -278,7 +286,8 @@ function route(){const parts=location.hash.replace(/^#\/?/,'').split('/');const 
  if(id){showDetail(V[1](id));const t=v==='mobs'?(DB.mobs[id]||{}).n:v==='maps'?(DB.maps[id]||{}).n:(F(id)||[])[0];document.title=(t?t+'｜':'')+'小百科｜放置小黑窗'}
  else{showDetail(`<h3>從清單選一筆資料</h3><p class="mut">可以看詳細數值和相關資料，點名字可以在道具、怪物、地圖之間跳轉。</p>`);document.title=tag+'｜小百科｜放置小黑窗'}}
 let shP=null;const loadSH=()=>shP||(shP=fetch('shadow.json').then(r=>r.json()).then(d=>{SH=d}));
-fetch('db.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DB=d;
+const logP=fetch('changelog.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{LOG=d}).catch(()=>{});
+Promise.all([fetch('db.json').then(r=>{if(!r.ok)throw 0;return r.json()}),logP]).then(([d])=>{DB=d;
  for(const mk in DB.maps)for(const [id,c] of DB.maps[mk].m)(MOBMAP[id]=MOBMAP[id]||[]).push([mk,c]);
  DB.combos.forEach(([ids],i)=>{for(const k of ids)(comboOf[k]=comboOf[k]||[]).push(i)});
  addEventListener('hashchange',route);route()}).catch(()=>{app.innerHTML='<p class="empty">資料載入失敗，請重新整理</p>'});
