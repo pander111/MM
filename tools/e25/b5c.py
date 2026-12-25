@@ -102,6 +102,10 @@ E['loc']={k:'m' for k in('i400002','i410017','i410080','i19118','i410233')}|{k:'
 for k,v in E['loc'].items():
   e=E['eq'][k]
   if '位置' not in e['d']:e['d']=e['d'].replace('\n重量 : ','\n位置 : '+{'m':'頭中','l':'頭下'}[v]+'\n重量 : ',1)
+E['combo']=[c for c in E['combo'] if set(c['i'])!={'i480312','i470183'}]
+for c in E['combo']:
+  if set(c['i'])=={'timecape','i22202'}:c['d']=['斗篷和靴子精煉合計 22 以上時，依六種素質（各 108 以上）追加能力：STR 是 ATK +50、AGI 是 ASPD +1、VIT 是技能後延遲 -5%、INT 是 MATK +50、DEX 是遠距離物理傷害 +7%、LUK 是爆擊傷害 +7%']
+print({'eq':len(E['eq']),'items':len(E['items']),'en':len(E['xen']['en'])})
 E['gift']={'gnight':{'gefcert':[20,40,60],'moonpw':[2,4,6]}}
 E['cj']['i32288']+=f' B(\'abon\',["sk:{sk("羅剎破凰擊")[0]}",1000,5000,\'B("bMaxHPrate",[20]);\']);' if sk('羅剎破凰擊') else ''
 print(E['cj']['i32288'][-120:])
