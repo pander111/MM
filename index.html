@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612260325";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612261036";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3225,6 +3225,13 @@ const songB=id=>{const b=S.buffs[id];return b&&b.until>S.clock?{lv:b.lv,ps:b.ps|
 const songBC=c=>{for(const id of (SKBY[c]||[])){const b=songB(id);if(b)return b}return null};
 const songRaw=c=>{for(const id of (SKBY[c]||[])){const b=S.buffs[id];if(b&&b.until>S.clock)return {lv:b.lv,ps:b.ps||PS0}}return null};
 
+/* v593：四屬性靈礦石、靈原石在所有城鎮道具商人上架（召喚精靈用）；原石 6,000z（低於 5,800z 時，折扣買＋元素分析拆成礦石賣會無限賺錢） */
+const ELORE=['i994','i995','i996','i997','i990','i991','i992','i993'];
+{for(const k of ELORE){const b=BASE[k];if(!b)continue;b.w=0;if(['i994','i995','i996','i997'].includes(k))b.buy=6000;if(!SHOP.tool.includes(k))SHOP.tool.push(k);for(const T of GD.towns){const w=T.s.tool;if(w&&!w.includes(k))w.push(k)}}}
+/* 商店「元素・符咒」分頁：只是把道具商人賣的同類東西集中列出來 */
+const ELSH=[['契靈士（獵靈士四轉）的符咒技能',['i1000563']],['妖術師召喚精靈',ELORE],['紋章、屬性附加',['i6360','i6361','i6362','i6363']],['元素支配者召喚元素',['i1000293','i1000295','i1000291','i1000292','i1000294']],['忍者系列',['x1','x2','x3','x4','i1000566','i1000567','i1000569','i1000568','i1000565']]];
+const SHALIAS={i1000563:' 符文 獵靈士 獵靈師 契靈士'};for(const k of ELORE)SHALIAS[k]=' 妖術師 屬性原石 屬性礦石';
+
 const SLC=c=>{const ids=SKBY[c];if(!ids)return 0;let v=0;for(let i=0;i<ids.length;i++){const x=SL(ids[i]);if(x>v)v=x}return v};
 const cartW=()=>Object.entries(S.cart||{}).reduce((s,[k,n])=>s+(ITEMS[k]?ITEMS[k].w*n:0),0);
 const shuriPick=()=>{const ok=k=>ITEMS[k]&&ITEMS[k].t==='shuri'&&(S.inv[k]||0)>0&&S.lv>=(ITEMS[k].lv||1);const pf=C().shuri;if(pf&&ok(pf))return pf;let b=null;for(const k in S.inv)if(ok(k)&&(!b||ITEMS[k].atk>ITEMS[b].atk))b=k;return b||pf||'i13250'};
@@ -3954,7 +3961,13 @@ const ocCell=k=>ocPct()?`<span class="note">${fmt(ITEMS[k].sell)}⇒</span><b cl
 const keepDef=k=>{const c=C(),it=ITEMS[k],r=c.restock[k];if(typeof craftMat==='function'&&craftMat(k))return 999999;if(r&&r.on)return r.to;if(c.potList.includes(k)||c.spList.includes(k))return 30;if(c.cure&&c.cure[k]&&c.cure[k].on)return 10;return 0};
 /* v589：cfg.enKeep＝清除附魔後變回素裝的裝備，回城整理時固定留 1 件；ihR＝玩家自己的設定 */
 const ih=k=>{const o=ihR(k);if((C().enKeep||{})[k]){if(o.act==='sell')o.keep=Math.max(1,o.keep);else if(o.act==='store'&&(S.inv[k]||0)<=1)o.act='none'}return o};
-const ihR=k=>{const it=ITEMS[k];const d=String(k).includes('|')||it.t==='box'||it.keep?'none':(it.t==='etc'||it.t==='eq'||it.t==='hp'||it.t==='sp'||it.t==='card')?'store':'none';const o=Object.assign({pick:true,act:d,keep:keepDef(k)},C().ih[k]||{});o.keep=Math.max(0,Math.floor(Number(o.keep)||0));return o};
+/* v593：掉落時就帶隨機能力、還沒精煉／插卡／附魔的裝備（每件代碼都不同），撿取和回城處理照原型裝備的設定。穿過、手動從倉庫拿出來的（ih 有自己的設定）和裝備組合、自動換武器用到的不動 */
+const rndDrop=k=>{k=String(k);if(!k.includes('|'))return false;const b=baseOf(k);return !!(E24.ero[b]||VIVSET.has(b))&&roOf(k).length>0&&!refineOf(k)&&!gradeOf(k)&&!cardsOf(k).length&&!enchOf(k).length};
+const gearUse=k=>{const c=C(),g=(c.gear&&c.gear.sets)||{},w=c.wsw||{};for(const n in g)for(const s in g[n]||{})if(g[n][s]===k)return true;return [w.def,w._back,w._sh,...Object.values(w.ele||{}),...Object.values(w.mob||{})].includes(k)};
+const rdMine=k=>{if(k&&rndDrop(k))C().ih[k]=Object.assign(C().ih[k]||{},{act:'none'})};
+/* 整理後清掉數量 0 的代碼和已經不在身上的設定，存檔才不會一直變大 */
+function rdClean(){const e=new Set(Object.values(S.eq));for(const k in S.inv)if(!(S.inv[k]>0)&&k.includes('|'))delete S.inv[k];const h=C().ih;for(const k in h)if(k.includes('|')&&!(S.inv[k]>0)&&!e.has(k)&&!gearUse(k)&&rndDrop(k))delete h[k]}
+const ihR=k=>{if(!C().ih[k]&&rndDrop(k)){if(gearUse(k))return{pick:true,act:'none',keep:0};const b=baseOf(k),o=ihR(b);return{pick:o.pick,act:o.act==='sell'&&VIVSET.has(b)?'store':o.act,keep:0}}const it=ITEMS[k];const d=String(k).includes('|')||it.t==='box'||it.keep?'none':(it.t==='etc'||it.t==='eq'||it.t==='hp'||it.t==='sp'||it.t==='card')?'store':'none';const o=Object.assign({pick:true,act:d,keep:keepDef(k)},C().ih[k]||{});o.keep=Math.max(0,Math.floor(Number(o.keep)||0));return o};
 const sellQty=k=>{const h=ih(k);if(h.act!=='sell'||!(S.inv[k]>0))return 0;const r=C().restock[k];return Math.max(0,S.inv[k]-Math.max(h.keep,r&&r.on?r.to:0))};
 
 /* ================= 戰鬥訊息與聊天 ================= */
@@ -5880,7 +5893,7 @@ function townStep(){
     if(need>0&&(ITEMS[k].buy||edenPr(k))){const ep=edenPr(k),p=ep||priceBuy(k);const can=Math.max(0,Math.min(need,Math.floor((S.zeny-c.keepZeny)/p)));
       if(can>0){S.zeny-=can*p;zOut(ITEMS[k].t==='arrow'||ITEMS[k].t==='bullet'||ITEMS[k].t==='shuri'?'箭矢／子彈／飛鏢':'回城補給：'+ITEMS[k].n,can*p);S.inv[k]=(S.inv[k]||0)+can;log('sys',ep?`在伊甸園市集購買 ${ITEMS[k].n} ×${can}（-${fmt(can*p)}z）。`:`購買 ${ITEMS[k].n} ×${can}（-${dcZ(ITEMS[k].buy*can,can*p)}）。`)}
       if(craftHave(k)<r.min)fail=true}}
-  autoCraft();autoAmmo();
+  rdClean();autoCraft();autoAmmo();
   if(fail){S.restockCD=S.clock+600000;log('warn','Zeny 不夠，補給沒有補滿，10 分鐘後再試。')}else S.restockCD=0;
   {const w=wPct(),th=Math.min(c.sellAt,c.storeOn?c.storeAt:999);S.townW=w;
     if(w>=th){const hv=Object.keys(S.inv).filter(k=>S.inv[k]>0&&ITEMS[k]).map(k=>[k,ITEMS[k].w*S.inv[k]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v])=>`${ITEMS[k].n} ×${S.inv[k]}（${fmt(v)}）`).join('、');
@@ -6773,7 +6786,7 @@ const SHOPCN={tool:'道具商人',weapon:'武器商人',armor:'防具商人',j3:
 function buyCtl(k,pre){const it=ITEMS[k],p=priceBuy(k),max=p>0?Math.floor(S.zeny/p):0,qs=it.t==='arrow'||it.t==='shuri'||it.t==='bullet'?[100,1000]:it.t==='eq'?[]:[10,100];
   return `<div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px"><input type="number" id="${pre}${k}" inputmode="numeric" min="1" max="99999" value="1" style="width:4.2em" aria-label="購買數量"><button type="button" class="sm pri" data-a="buy" data-k="${k}" data-in="${pre}${k}" ${max<1?'disabled':''}>購買</button>${qs.map(q=>`<button type="button" class="sm" data-a="buy" data-k="${k}" data-n="${q}" ${max<q?'disabled':''}>×${q}</button>`).join('')}<span class="note ${max>0?'':'bad'}">${max>0?`最多 ${fmt(Math.min(max,99999))}`:'錢不夠'}</span></div>`}
 function shopQHtml(){const q=(ui.shopQ||'').trim().toLowerCase();if(!q)return'';const hit={};
-  for(const t of GD.towns)for(const c in SHOPCN)for(const k of (t.s[c]||[])){const it=ITEMS[k];if(!it||!it.n.toLowerCase().includes(q))continue;(hit[k]=hit[k]||[]).push([t.n,c])}
+  for(const t of GD.towns)for(const c in SHOPCN)for(const k of (t.s[c]||[])){const it=ITEMS[k];if(!it||!(it.n+(SHALIAS[k]||'')).toLowerCase().includes(q))continue;(hit[k]=hit[k]||[]).push([t.n,c])}
   const ks=Object.keys(hit).sort((a,b)=>ITEMS[a].n.length-ITEMS[b].n.length).slice(0,30);
   if(!ks.length)return'<div class="note">沒有商店賣名稱含「'+esc(ui.shopQ.trim())+'」的道具（可能只能打怪或製作取得）。</div>';
   return `<div>${ks.map(k=>`<div style="padding:6px 0;border-bottom:1px dashed rgba(0,0,0,.15)"><div style="display:flex;justify-content:space-between;gap:6px;align-items:center">${IN(k)}<span class="note">${dcCell(k)}／個</span></div><div class="note" style="display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin-top:3px">在 ${hit[k].slice(0,5).map(([tn,c])=>`<button type="button" class="sm" data-a="shopgo" data-k="${esc(tn+'|'+c)}" style="padding:1px 6px">${esc(tn)}・${SHOPCN[c]}</button>`).join('')}${hit[k].length>5?`<span>等 ${hit[k].length} 個商店</span>`:''} 有賣</div>${buyCtl(k,'bqs_')}</div>`).join('')}</div>${Object.keys(hit).length>30?'<div class="note">只列前 30 項，請再打詳細一點。</div>':''}<div class="note">輸入數量按「購買」就能直接買；按城鎮名稱會切到那間商店。</div>`}
@@ -6785,6 +6798,13 @@ function mapMonQHtml(){const q=(ui.mapMonQ||'').trim().toLowerCase();if(!q)retur
   if(!ns.length)return'<div class="note">沒有地圖出現名稱含「'+esc(ui.mapMonQ.trim())+'」的怪物。</div>';
   return ns.map(n=>{const o=by[n];return `<div style="margin:4px 0"><b>${esc(n)}</b> <span class="note">Lv ${o.lv}${o.boss?'・'+o.boss:''}・${o.maps.length} 張地圖</span><div class="btns" style="margin-top:3px">${o.maps.sort((a,b)=>b[1]-a[1]).map(([i,cnt])=>`<button type="button" class="sm ${i===c.map?'on':''}" data-a="map" data-k="${i}">${esc(MAPS[i].n)} <small>×${cnt}</small></button>`).join('')}</div></div>`}).join('')+(Object.keys(by).length>20?'<div class="note">只列前 20 種怪物，請再打詳細一點。</div>':'')+'<div class="note">按地圖按鈕就會換到那張圖掛機；×後面是那張圖的怪物數量。</div>'}
 function mapMonQUpd(){const b=$('mapMonRes');if(b)b.innerHTML=mapMonQHtml()}
+/* v593：倉庫裡「同一種裝備、隨機能力不同」的收成一行，按「展開」才一件一件列 */
+const rdOf=(w,b)=>Object.keys(w==='s'?ROOT.stor:S.inv).filter(k=>(w==='s'?ROOT.stor:S.inv)[k]>0&&baseOf(k)===b&&rndDrop(k)&&(w==='s'||!C().ih[k]));
+function rdRows(L,w){const g={},o=[];for(const [k,n] of L){if(!rndDrop(k)||w==='b'&&C().ih[k]){o.push([k,n]);continue}const b=baseOf(k);if(!g[b]){g[b]=[];o.push([b,0,g[b]])}g[b].push([k,n])}
+  return o.flatMap(r=>{if(!r[2])return[r];if(r[2].length<2)return[r[2][0]];r[1]=r[2].reduce((a,x)=>a+x[1],0);return(ui.rdO||{})[w+r[0]]?[r,...r[2]]:[r]})}
+const rdNote=k=>rndDrop(k)?`<div class="note">${roOf(k).map(roTxt).join('；')}</div>`:'';
+function rdHead(b,n,g,w){const op=(ui.rdO||{})[w+b],ak='rdx_'+b,sell=priceSell(b)*n,bt=(a,t)=>`<button type="button" class="sm" data-a="${a}" data-k="${b}" data-g="${w}">${t}</button>`;
+  return `<tr data-sn="${esc(ITEMS[b].n)}"><td>${IN(b)}<div class="note">隨機能力不同的共 ${fmt(n)} 件</div></td><td class="r">${fmt(n)}</td><td class="r"><span class="btns" style="justify-content:flex-end">${bt('rdtog',op?'收起':'展開')}${w==='s'?bt('rdwd','全取')+bt('rddel',armed===ak?`<span class="bad">確定${sell?`全賣？+${zShort(sell)}`:`丟掉 ${fmt(n)} 件？`}</span>`:sell?'全賣':'全丟'):bt('rddep','全存')}</span></td></tr>`}
 function storFilter(){const q=(ui.storQ||'').trim().toLowerCase();panel.querySelectorAll('tr[data-sn]').forEach(tr=>{tr.hidden=!!q&&!tr.dataset.sn.toLowerCase().includes(q)})}
 function lockH(){const pn=panel;if(tab!=='main'){if(pn.style.minHeight)pn.style.minHeight='';return}
   const sig=[ROOT.ui.arena!==false,partyOn()?P().members.length:0,JSON.stringify(ROOT.ui.fold||{}),ROOT.cur,!!S.hom].join('|');if(sig!==ui.mainSig){ui.mainSig=sig;ui.mainH=0;pn.style.minHeight=''}const h=pn.scrollHeight;if(h>(ui.mainH||0))ui.mainH=h;pn.style.boxSizing='border-box';pn.style.minHeight=ui.mainH+'px'}
@@ -7004,10 +7024,18 @@ const QREC=__RD.QREC;QREC.push(...CZR.qrec,...GWC.qrec);QREC.push({k:'i100130',g
 for(const [k,g] of E22.qr){const i=BASE[k];if(!i||i.t==='etc'||String(i.d||'').includes('工匠 → '+g))continue;if(/來源：/.test(i.d||''))i.d=i.d.replace(/(來源：[^\n]*)$/,(m)=>m.includes('工匠')?m:m+'、工匠 → '+g+'兌換');else i.d=(i.d||'')+'\n來源：工匠 → '+g+'兌換'}}
 /* v577：過時說明 */{const I=GD.items,R=(k,a,b)=>{for(const o of [I[k],BASE[k]])if(o&&typeof o.d==='string')o.d=o.d.replace(a,b)};R('i450388','（小可愛卡片這裡還沒開放）\n','');R('i450387','（卡利斯格騎士團、變異卡利斯格卡片這裡還沒開放）\n','');R('i450389','（驚駭森靈幼蟲卡片這裡還沒開放）\n','');for(const k of ['i450390','i450391'])R(k,'（大型蛋黃波利卡片這裡還沒開放）\n','');R('i19162','（部分搭配裝備這裡還沒開放）\n','');R('i13337','（幻影蘋果頭飾遊戲裡還沒有）','');for(let i=490044;i<=490066;i++)R('i'+i,/（這套搭配的鎧甲、披風、鞋子遊戲裡還沒有，暫時不會生效）/g,'');R('kiwi','凱薩鎧甲-LT、','熾天使花冠等頭中裝備、凱薩鎧甲-LT、');R('i491015','風應狩獵者','風鷹狩獵者');R('card_300265',/\n*（遊戲裡單手杖、雙手杖不分[^）]*）\n*/,'\n')}
 /* v576 */QREC.push(...E22.qr.map(([k,g,z,req,c])=>({k,g,z,req,...(c?{c}:{})})).filter(r=>ITEMS[r.k]));
+/* v593：兌換共用：輸入數量、全換（要再按一次確認）；一次扣完材料，不用一個一個換 */
+const exMax=(req,z)=>{let m=Infinity;for(const [k,n] of req)m=Math.min(m,Math.floor(qHave(k)/n));if(z>0)m=Math.min(m,Math.floor(S.zeny/z));return Number.isFinite(m)?Math.max(0,m):0};
+function exCtl(a,i,req,z,g){const m=exMax(req,z),id='xq_'+a+(g||'')+'_'+i,ak='xa_'+id,dis=m<1?'disabled':'',at=`data-a="${a}" data-k="${i}"${g?` data-g="${g}"`:''}`;
+  return `<div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px"><button type="button" class="sm" ${at} ${dis}>換 1</button><input type="number" id="${id}" inputmode="numeric" min="1" max="${Math.max(1,m)}" value="${Math.max(1,Math.min(m,(ui.xq||{})[id]||10))}" style="width:5.2em" aria-label="兌換數量" ${dis}><button type="button" class="sm pri" ${at} data-in="${id}" ${dis}>換</button><button type="button" class="sm" ${at} data-all="${id}" data-m="${m}" ${m<2?'disabled':''}>${armed===ak?`<span class="bad">確定換 ${fmt(m)} 個${z?`？花 ${fmt(z*m)}z`:'？'}</span>`:`全換${m>1?' '+fmt(m):''}`}</button></div>`}
+/* 回傳要換的數量；'arm'＝全換第一次按，等確認；0＝沒填數量 */
+function exQ(b){if(b.dataset.all){const ak='xa_'+b.dataset.all;if(armed!==ak){armed=ak;return'arm'}return Math.max(1,+b.dataset.m||1)}
+  if(!b.dataset.in)return 1;const e=document.getElementById(b.dataset.in),q=Math.floor(Number(e&&e.value)||0);if(q<1){toast('請輸入要換的數量');return 0}(ui.xq=ui.xq||{})[b.dataset.in]=q;return q}
+function exDo(o,req,z,n,src,c){ROOT.stor=ROOT.stor||{};const m=Math.min(n,exMax(req,z));if(m<1)return 0;for(const [k,q] of req)qTake(k,q*m);if(z){S.zeny-=z*m;zOut(src,z*m)}addItem(o,(c||1)*m);dirty=true;return m}
 const qHave=k=>(S.inv[k]||0)+((ROOT.stor||{})[k]||0);
 function qTake(k,n){const a=Math.min(S.inv[k]||0,n);if(a){S.inv[k]-=a;if(!S.inv[k])delete S.inv[k]}const b=n-a;if(b){ROOT.stor[k]-=b;if(!ROOT.stor[k])delete ROOT.stor[k]}}
-function qMake(i){const r=QREC[i];if(!r)return;for(const [k,n] of r.req)if(qHave(k)<n){toast(`材料不夠：${ITEMS[k]?ITEMS[k].n:k}`);return}if(S.zeny<r.z){toast('Zeny 不夠');return}
-  ROOT.stor=ROOT.stor||{};for(const [k,n] of r.req)qTake(k,n);if(r.z){S.zeny-=r.z;zOut(r.g,r.z)}addItem(r.k,r.c||1);log('drop',`🎩 ${r.g}：做出 ${ITEMS[r.k].n}${r.c>1?' ×'+r.c:''}！`);toast(`得到 ${ITEMS[r.k].n}`);dirty=true}
+function qMake(i,n){const r=QREC[i];if(!r)return;for(const [k,q] of r.req)if(qHave(k)<q){toast(`材料不夠：${ITEMS[k]?ITEMS[k].n:k}`);return}if(S.zeny<r.z){toast('Zeny 不夠');return}
+  const c=exDo(r.k,r.req,r.z,n||1,r.g,r.c||1),t=(r.c||1)*c;if(!c)return;log('drop',`🎩 ${r.g}：做出 ${ITEMS[r.k].n}${t>1?' ×'+fmt(t):''}！`);toast(`得到 ${ITEMS[r.k].n}${t>1?' ×'+fmt(t):''}`)}
 /* ===== 神器工匠（照 rAthena 封印任務的材料） ===== */
 const GODREC=[
  {k:'i1530',req:[['i7074',2],['i7075',4],['i7078',5],['i7089',5],['i7091',5],['i984',20],['i985',5],['i969',40],['i1522',1]]},
@@ -7056,8 +7084,8 @@ function fourBox(){const ser=ui.t4s||T4S[0],tab=ui.t4t||'eq';const tk=qHave('t4t
   else if(tab==='ilu')body=iluBody();
   else if(tab==='tim')body=timBody();
   else if(tab==='card'){body=`<div class="note">這些卡的怪物只出現在台版副本或活動裡，遊戲還沒有那個怪物，先照規則放兌換券。</div><div class="tw"><table><tbody>${Object.keys(T4C).filter(k=>ITEMS[k]).map(k=>`<tr><td>${IN(k)}</td><td class="r">${fmt(T4P(k))} 張</td><td class="r"><button type="button" class="sm" data-a="t4buy" data-k="${k}" ${tk>=T4P(k)?'':'disabled'}>兌換</button></td></tr>`).join('')}</tbody></table></div>`}
-  else if(tab==='tha'){body=`<div class="note">照台版 &lt;達納托斯塔獎勵發送&gt;小籮芙：同系列碎片 5 個換 1 個雕塑；惡行雕塑 50 個換 1 件撒旦系列飾品，善行雕塑 50 個換 1 件聖光系列飾品。碎片在達納托斯塔台上層 9～12F 的怪物和達納托斯塔副本掉落，雕塑也會從副本 BOSS 掉落。</div><div class="tw" style="max-height:24em;overflow-y:auto"><table><tbody>${BARTHA.map(([o,z,req],i)=>{const ok=req.every(([k,n])=>qHave(k)>=n);return `<tr><td>${IN(o)}</td><td class="note">${req.map(([k,n])=>`${MN(k)}×${n}（有 ${fmt(qHave(k))}）`).join('、')}</td><td class="r"><button type="button" class="sm" data-a="t4bar" data-g="tha" data-k="${i}" ${ok?'':'disabled'}>換 1</button><button type="button" class="sm" data-a="t4bar" data-g="tha" data-k="${i}" data-n="10" ${ok?'':'disabled'}>換 10</button></td></tr>`}).join('')}</tbody></table></div>`}
-  else{body=`<div class="tw"><table><tbody>${BAR4.map(([o,z,req],i)=>{const ok=req.every(([k,n])=>qHave(k)>=n)&&S.zeny>=z;return `<tr><td>${IN(o)}</td><td class="note">${req.map(([k,n])=>`${MN(k)}×${n}（有 ${fmt(qHave(k))}）`).join('、')}${z?`＋${fmt(z)}z`:''}</td><td class="r"><button type="button" class="sm" data-a="t4bar" data-k="${i}" ${ok?'':'disabled'}>換 1</button><button type="button" class="sm" data-a="t4bar" data-k="${i}" data-n="10" ${ok?'':'disabled'}>換 10</button></td></tr>`}).join('')}</tbody></table></div>`}
+  else if(tab==='tha'){body=`<div class="note">照台版 &lt;達納托斯塔獎勵發送&gt;小籮芙：同系列碎片 5 個換 1 個雕塑；惡行雕塑 50 個換 1 件撒旦系列飾品，善行雕塑 50 個換 1 件聖光系列飾品。碎片在達納托斯塔台上層 9～12F 的怪物和達納托斯塔副本掉落，雕塑也會從副本 BOSS 掉落。</div><div class="tw" style="max-height:24em;overflow-y:auto"><table><tbody>${BARTHA.map(([o,z,req],i)=>{const ok=req.every(([k,n])=>qHave(k)>=n);return `<tr><td>${IN(o)}<div class="note">${req.map(([k,n])=>`${MN(k)}×${n}（有 ${fmt(qHave(k))}）`).join('、')}</div>${exCtl('t4bar',i,req,z,'tha')}</td></tr>`}).join('')}</tbody></table></div>`}
+  else{body=`<div class="tw"><table><tbody>${BAR4.map(([o,z,req],i)=>{const ok=req.every(([k,n])=>qHave(k)>=n)&&S.zeny>=z;return `<tr><td>${IN(o)}<div class="note">${req.map(([k,n])=>`${MN(k)}×${n}（有 ${fmt(qHave(k))}）`).join('、')}${z?`＋${fmt(z)}z`:''}</div>${exCtl('t4bar',i,req,z)}</td></tr>`}).join('')}</tbody></table></div>`}
   return box('四轉裝備兌換員',`<div class="note">兌換券：<b>${fmt(tk)}</b> 張（背包＋倉庫）。Lv175 以上魔物 1%、BOSS 5%、MVP 必掉。狂怒、善惡和部分影子裝備照台版放在轉蛋；其他影子裝備在台版是商城轉蛋、影子精靈合成箱，這裡可以用兌換券換（每件 100 張），轉蛋也抽得到。乙太材料照官方 NPC 兌換（乙太星塵：Lv215 以上魔物 1.5%）。</div>
    <div class="btns" style="margin:6px 0">${tb('eq','四轉裝備')}${tb('bar','乙太材料')}${tb('tha','達納托斯塔飾品')}${tb('grace','恩典系列')}${tb('ilu','幻象／全自動')}${tb('tim','時光／超時空')}${tb('card','卡片')}</div>${body}`)}
 /* v563：時光斗篷／超時空頭冠 */
@@ -7094,8 +7122,8 @@ function graceTargets(){const rf=[],cv=[];const add=(w,k)=>{const b=baseOf(k);if
 function graceSwap(src,fn,tkItem,msg){const [w,k]=src.split(/:(.+)/);if(qHave(tkItem)<1){toast(`沒有${ITEMS[tkItem].n}`);return}const sl=w==='eq'?Object.keys(S.eq).find(x=>S.eq[x]===k):null;if(w==='eq'?!sl:!(S.inv[k]>0))return;const nk=fn(k);ROOT.stor=ROOT.stor||{};qTake(tkItem,1);
   if(w==='eq')S.eq[sl]=nk;else enSwap(k,nk);log('lvl',`${msg}：${ITEMS[k].n} → ${ITEMS[nk].n}`);toast(ITEMS[nk].n);dirty=true;save();return true}
 function t4Buy(k){const p=T4P(k);if(!(T4L.includes(k)||T4C[k]||GRACE.tk[k])||qHave('t4tk')<p){toast('兌換券不夠');return}ROOT.stor=ROOT.stor||{};qTake('t4tk',p);addItem(k,1);log('lvl',`🎫 用 ${p} 張兌換券換到「${ITEMS[k].n}」。`);toast(`得到 ${ITEMS[k].n}`);dirty=true}
-function t4Bar(i,n,g){const r=(g==='tha'?BARTHA:BAR4)[i];if(!r)return;let c=0;ROOT.stor=ROOT.stor||{};for(;c<n;c++){if(!r[2].every(([k,m])=>qHave(k)>=m)||S.zeny<r[1])break;for(const [k,m] of r[2])qTake(k,m);S.zeny-=r[1];if(r[1])zOut('兌換',r[1]);addItem(r[0],1)}
-  if(!c){toast('材料或 Zeny 不夠');return}log('sys',`換到 ${ITEMS[r[0]].n}×${c}。`);toast(`換到 ${ITEMS[r[0]].n}×${c}`);dirty=true}
+function t4Bar(i,n,g){const r=(g==='tha'?BARTHA:BAR4)[i];if(!r)return;const c=exDo(r[0],r[2],r[1],n,'兌換');
+  if(!c){toast('材料或 Zeny 不夠');return}log('sys',`換到 ${ITEMS[r[0]].n}×${fmt(c)}。`);toast(`換到 ${ITEMS[r[0]].n}×${fmt(c)}`)}
 /* ===== 階級強化（照 rAthena enchantgrade.yml：精煉 +9 以上的 Lv5 武器／Lv2 防具） ===== */
 const grG=k=>{const it=ITEMS[k];if(!it||it.t!=='eq'||it.sh)return null;return it.slot==='weapon'&&it.wl===5?'W5':it.al===2&&it.slot!=='weapon'?'A2':null};
 function gradeBox(){const L=[];for(const s in S.eq){const k=S.eq[s];if(k&&grG(k))L.push(['eq:'+s,k,'身上'])}for(const k in S.inv)if(grG(k))L.push(['inv:'+k,k,'背包'])
@@ -7190,7 +7218,7 @@ function varmBox(){const tab=ui.vmT==='烙印那迦'?'烙印裝備':(ui.vmT||'�
   return box('霸肋門德符文兌換',`<div class="note">照台版生物圈的兌換：符文碎片 10 個＋20,000z 換 1 個符文；霸肋門德符文鎧甲／肩甲／重靴（生物圈標本環境的魔物掉）加上對應符文 30／20／15 個和 30／20／15 萬 Zeny，換成元素版本。「烙印裝備」照台版配方：原本的裝備＋對應符文＋材料＋Zeny。符文、碎片在生物圈深層打怪會掉。深層能量 10 個＋3 萬換結晶體；結晶體 5 個＋5 萬換深層符文、10 個＋10 萬換深層精華（深層能量在生物圈深層打怪會掉）。</div>
    <div class="btns" style="margin:6px 0">${tabs.map(tb).join('')}</div>
    <div class="tw" style="max-height:26em;overflow-y:auto"><table><tbody>${VARM_R.map((r,i)=>[r,i]).filter(([r])=>r[3]===tab).map(([[o,z,req],i])=>{const ok=req.every(([k,n])=>qHave(k)>=n)&&S.zeny>=z;
-     return `<tr><td>${IN(o)}<div class="note">${req.map(([k,n])=>`${MN(k)}×${n}（有 ${fmt(qHave(k))}）`).join('、')}＋${fmt(z)}z</div></td><td class="r"><button type="button" class="sm" data-a="vmbuy" data-k="${i}" ${ok?'':'disabled'}>換 1</button>${tab==='符文'||tab==='深層材料'?`<button type="button" class="sm" data-a="vmbuy" data-k="${i}" data-n="10" ${ok?'':'disabled'}>換 10</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`)}
+     return `<tr><td>${IN(o)}<div class="note">${req.map(([k,n])=>`${MN(k)}×${n}（有 ${fmt(qHave(k))}）`).join('、')}＋${fmt(z)}z</div>${tab==='符文'||tab==='深層材料'?exCtl('vmbuy',i,req,z):''}</td>${tab==='符文'||tab==='深層材料'?'':`<td class="r"><button type="button" class="sm" data-a="vmbuy" data-k="${i}" ${ok?'':'disabled'}>換 1</button></td>`}</tr>`}).join('')}</tbody></table></div>`)}
 /* 升級：+7 以上的霸肋門德(元素)符文裝備 → (元素)符文裝備（照台版：防具強化石(頂級)100、符文 20、精華 50、鍺金石 300、霸肋門德餐券 500；保留精煉、插卡、附魔、階級） */
 const VUP_REQ=(b)=>{const [o,r,e]=VARM_UP[b];return [['i1000437',100],[r,20],[e,50],['i25731',300],['i1000103',500]]};
 function vupList(){const L=[];for(const s in S.eq){const k=S.eq[s];if(k&&VARM_UP[baseOf(k)])L.push(['eq:'+s,k,'身上'])}for(const k in S.inv)if(VARM_UP[baseOf(k)])L.push(['inv:'+k,k,'背包']);return L}
@@ -7205,8 +7233,8 @@ function varmUp(){const L=vupList(),sel=L.find(x=>x[0]===ui.vuSel)||L[0];if(!sel
   const nk=mkKey(VARM_UP[b][0],cardsOf(k),rf,enchOf(k),gradeOf(k),roOf(k));
   if(sel[0].startsWith('eq:'))S.eq[sel[0].slice(3)]=nk;else{useI(k,1);if(!S.inv[k])delete S.inv[k];S.inv[nk]=(S.inv[nk]||0)+1;ui.vuSel='inv:'+nk}EBV++;
   log('lvl',`🔥 符文防具升級完成：${ITEMS[nk].n}`);toast('升級完成');dirty=true;save()}
-function varmDo(i,n){const r=VARM_R[i];if(!r)return;let c=0;ROOT.stor=ROOT.stor||{};for(;c<n;c++){if(!r[2].every(([k,m])=>qHave(k)>=m)||S.zeny<r[1])break;for(const [k,m] of r[2])qTake(k,m);S.zeny-=r[1];zOut('兌換',r[1]);addItem(r[0],1)}
-  if(!c){toast('材料或 Zeny 不夠');return}log('lvl',`🔥 霸肋門德符文兌換：${ITEMS[r[0]].n}×${c}`);toast(`換到 ${ITEMS[r[0]].n}×${c}`);dirty=true}
+function varmDo(i,n){const r=VARM_R[i];if(!r)return;const c=exDo(r[0],r[2],r[1],n,'兌換');
+  if(!c){toast('材料或 Zeny 不夠');return}log('lvl',`🔥 霸肋門德符文兌換：${ITEMS[r[0]].n}×${fmt(c)}`);toast(`換到 ${ITEMS[r[0]].n}×${fmt(c)}`)}
 /* ===== 塔諾斯武器改造（台版：精煉 +9 以上塔諾斯武器 → 塔諾斯武器-AD）＋礦石研究員 ===== */
 /* ===== 取得方式／用途查詢：把各種製作、兌換、改造配方整理成一份索引 ===== */
 let ACQ=null;
@@ -7273,7 +7301,7 @@ function thBox(){const L=thList(),sel=L.find(x=>x[0]===ui.thSel)||L[0];let body=
   if(sel){const k=sel[1],b=baseOf(k),rf=refineOf(k);
     body=`<div>${IN(k)} → <b>${ITEMS[THAD[b]]?ITEMS[THAD[b]].n:THAD[b]}</b>${rf<9?'<span class="bad">（要精煉 +9 以上）</span>':''}</div><div class="tw"><table><tbody>${THR.map((R0,i)=>{const ok=rf>=9&&R0.req.every(([x,n])=>qHave(x)>=n);
       return `<tr><td><b>${R0.n}</b>（精煉 −${R0.dn}，變成 +${Math.max(0,rf-R0.dn)}）<div class="note">${R0.req.map(([x,n])=>`${MN(x)}×${n}（有 ${fmt(qHave(x))}）`).join('、')}</div></td><td class="r"><button type="button" class="sm" data-a="thdo" data-k="${i}" ${ok?'':'disabled'}>改造</button></td></tr>`}).join('')}</tbody></table></div>`}
-  const ore=ORE.map(([o,r,z],i)=>{const ok=qHave(r)>=5&&S.zeny>=z;return `<tr><td>${IN(o)}<div class="note">${MN(r)}×5（有 ${fmt(qHave(r))}）＋${fmt(z)}z</div></td><td class="r"><button type="button" class="sm" data-a="thore" data-k="${i}" ${ok?'':'disabled'}>換 1</button><button type="button" class="sm" data-a="thore" data-k="${i}" data-n="10" ${ok?'':'disabled'}>換 10</button></td></tr>`}).join('');
+  const ore=ORE.map(([o,r,z],i)=>{const ok=qHave(r)>=5&&S.zeny>=z;return `<tr><td>${IN(o)}<div class="note">${MN(r)}×5（有 ${fmt(qHave(r))}）＋${fmt(z)}z</div>${exCtl('thore',i,[[r,5]],z)}</td></tr>`}).join('');
   return box('塔諾斯武器改造',`<div class="note">照台版：精煉 +9 以上的塔諾斯武器，加上黃土碎片和武器強化石，改造成塔諾斯武器-AD。下級改造精煉 −5、中級改造精煉 −1，卡片和附魔保留。官方還要一個塔諾斯武器改造箱（商城道具），這裡省略。黃土碎片在幽靈宮殿打怪會掉；武器強化原石在活體實驗研究所 3、4 樓和戰死者之墓打怪會掉（官方取得方式查不到，暫訂）。</div>
    ${L.length?`<div class="btns" style="margin:6px 0;flex-wrap:wrap">${L.map(([id,k,w])=>`<button type="button" class="sm ${sel&&id===sel[0]?'on':''}" data-a="thsel" data-k="${esc(id)}">${esc(ITEMS[k].n)}（${w}）</button>`).join('')}</div>`:''}${body}
    <div style="margin-top:8px"><b>礦石研究員</b>（原石 5 個精製成 1 個強化石）</div><div class="tw"><table><tbody>${ore}</tbody></table></div>`)}
@@ -7289,7 +7317,7 @@ function osDo(){const L=osList(),sel=L.find(x=>x[0]===ui.osSel)||L[0];if(!sel)re
   const nk=mkKey(OSAD[b],cardsOf(k),rf,enchOf(k),gradeOf(k),[]);
   if(sel[0].startsWith('eq:'))S.eq[sel[0].slice(3)]=nk;else{useI(k,1);if(!S.inv[k])delete S.inv[k];S.inv[nk]=(S.inv[nk]||0)+1;ui.osSel='inv:'+nk}EBV++;
   log('lvl',`⚙️ OS 武器改造完成：${ITEMS[nk].n}！`);toast(`改造完成：${ITEMS[nk].n}`);dirty=true;save()}
-function thOre(i,n){const [o,r,z]=ORE[i];let c=0;ROOT.stor=ROOT.stor||{};for(;c<n;c++){if(qHave(r)<5||S.zeny<z)break;qTake(r,5);S.zeny-=z;zOut('兌換',z);addItem(o,1)}if(!c){toast('原石或 Zeny 不夠');return}toast(`換到 ${ITEMS[o].n}×${c}`);dirty=true}
+function thOre(i,n){const [o,r,z]=ORE[i],c=exDo(o,[[r,5]],z,n,'兌換');if(!c){toast('原石或 Zeny 不夠');return}toast(`換到 ${ITEMS[o].n}×${fmt(c)}`)}
 function thDo(i){const L=thList(),sel=L.find(x=>x[0]===ui.thSel)||L[0];if(!sel)return;const k=sel[1],b=baseOf(k),rf=refineOf(k),R0=THR[i];if(!R0||rf<9){toast('要精煉 +9 以上');return}
   if(!R0.req.every(([x,n])=>qHave(x)>=n)){toast('材料不夠');return}ROOT.stor=ROOT.stor||{};for(const [x,n] of R0.req)qTake(x,n);
   const nk=mkKey(THAD[b],cardsOf(k),Math.max(0,rf-R0.dn),enchOf(k),gradeOf(k),roOf(k));
@@ -7302,11 +7330,11 @@ function mocBox(){const tab=ui.mcT||'莫卡迪斯製作';const tabs=['材料合�
   if(tab==='精煉 +1'){const L=mocList(),sel=L.find(x=>x[0]===ui.mcSel)||L[0],req=[['i1001201',150],['i1001202',150]];
     body=L.length?`<div class="btns" style="margin:6px 0;flex-wrap:wrap">${L.map(([id,k,w])=>`<button type="button" class="sm ${sel&&id===sel[0]?'on':''}" data-a="mcsel" data-k="${esc(id)}">${esc(ITEMS[k].n)}（${w}）</button>`).join('')}</div><div class="note">${req.map(([x,n])=>`${MN(x)}×${n}（有 ${fmt(qHave(x))}）`).join('、')}</div><div class="row"><button type="button" class="sm pri" data-a="mcup" ${req.every(([x,n])=>qHave(x)>=n)?'':'disabled'}>精煉 +1（必定成功）</button></div>`:'<div class="note">（身上和背包沒有 +9 或 +10 的莫卡迪斯武器）</div>'}
   else body=`<div class="tw" style="max-height:26em;overflow-y:auto"><table><tbody>${MOC_R.map((r,i)=>[r,i]).filter(([r])=>r[3]===tab).map(([[o,z,req],i])=>{const ok=req.every(([k,n])=>qHave(k)>=n)&&S.zeny>=z;
-     return `<tr><td>${IN(o)}<div class="note">${req.map(([k,n])=>`${MN(k)}×${n}（有 ${fmt(qHave(k))}）`).join('、')}${z?'＋'+fmt(z)+'z':''}</div></td><td class="r"><button type="button" class="sm" data-a="mcbuy" data-k="${i}" ${ok?'':'disabled'}>換 1</button>${tab==='材料合成'?`<button type="button" class="sm" data-a="mcbuy" data-k="${i}" data-n="10" ${ok?'':'disabled'}>換 10</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`;
+     return `<tr><td>${IN(o)}<div class="note">${req.map(([k,n])=>`${MN(k)}×${n}（有 ${fmt(qHave(k))}）`).join('、')}${z?'＋'+fmt(z)+'z':''}</div>${tab==='材料合成'?exCtl('mcbuy',i,req,z):''}</td>${tab==='材料合成'?'':`<td class="r"><button type="button" class="sm" data-a="mcbuy" data-k="${i}" ${ok?'':'disabled'}>換 1</button></td>`}</tr>`}).join('')}</tbody></table></div>`;
   return box('鐵匠習內松',`<div class="note">照台版拉赫武器店的鐵匠習內松：在魔力扭曲平原打怪會掉污染的根源、碎片、結晶和莫卡迪斯石板（官方只說「一定機率」，機率暫訂）。碎片 10 個＋2 萬 z 合成結晶；神官的聖物、聖水用結晶和根源合成（官方每日／每週任務也會給，這裡沒有任務）。莫卡迪斯石板＋神官的聖物 100＋聖水 100＋污染的結晶 100 做成莫卡迪斯武器（短劍石板是各 50）。+9、+10 的莫卡迪斯武器可以用聖物 150＋聖水 150 必定精煉 +1。</div>
    <div class="btns" style="margin:6px 0">${tabs.map(tb).join('')}</div>${body}`)}
-function mocDo(i,n){const r=MOC_R[i];if(!r)return;let c=0;ROOT.stor=ROOT.stor||{};for(;c<n;c++){if(!r[2].every(([k,m])=>qHave(k)>=m)||S.zeny<r[1])break;for(const [k,m] of r[2])qTake(k,m);if(r[1]){S.zeny-=r[1];zOut('兌換',r[1])}addItem(r[0],1)}
-  if(!c){toast('材料或 Zeny 不夠');return}log('lvl',`⚒️ 鐵匠習內松：${ITEMS[r[0]].n}×${c}`);toast(`換到 ${ITEMS[r[0]].n}×${c}`);dirty=true}
+function mocDo(i,n){const r=MOC_R[i];if(!r)return;const c=exDo(r[0],r[2],r[1],n,'兌換');
+  if(!c){toast('材料或 Zeny 不夠');return}log('lvl',`⚒️ 鐵匠習內松：${ITEMS[r[0]].n}×${fmt(c)}`);toast(`換到 ${ITEMS[r[0]].n}×${fmt(c)}`)}
 function mocUp(){const L=mocList(),sel=L.find(x=>x[0]===ui.mcSel)||L[0];if(!sel)return;const req=[['i1001201',150],['i1001202',150]];if(!req.every(([x,n])=>qHave(x)>=n)){toast('材料不夠');return}
   ROOT.stor=ROOT.stor||{};for(const [x,n] of req)qTake(x,n);const k=sel[1],nk=mkKey(baseOf(k),cardsOf(k),refineOf(k)+1,enchOf(k),gradeOf(k),roOf(k));
   if(sel[0].startsWith('eq:'))S.eq[sel[0].slice(3)]=nk;else{useI(k,1);if(!S.inv[k])delete S.inv[k];S.inv[nk]=(S.inv[nk]||0)+1;ui.mcSel='inv:'+nk}EBV++;log('lvl',`✨ ${ITEMS[nk].n} 精煉成功！`);toast('精煉 +1 成功');dirty=true;save()}
@@ -7361,7 +7389,7 @@ function gboxOpen(all){const k='gbox';ROOT.stor=ROOT.stor||{};const have=(S.inv[
   if(gm.length){log('lvl',`✨ 開到神器材料：${gm.map(x=>BASE[x].n).join('、')}！`);toast('開到神器材料！')}dirty=true}
 function qBox(){const g=ui.qG||'頭飾製作',q=(ui.qQ||'').trim();const gs=[...new Set(['頭飾製作','戰死頭','灰狼','任務','打洞','幻想叢書','研究錄製作','封印卡片','王卡卡冊',...QREC.map(r=>r.g)])];
   const rows=QREC.map((r,i)=>[r,i]).filter(([r])=>ITEMS[r.k]&&(q?lfHit(ITEMS[r.k].n,q):r.g===g)).map(([r,i])=>{const can=r.req.every(([k,n])=>qHave(k)>=n)&&S.zeny>=r.z;
-    return `<tr><td>${IN(r.k)}${r.c>1?` ×${r.c}`:''}<div class="note">${r.req.map(([k,n])=>`<span class="${qHave(k)>=n?'good':'bad'}">${MN(k)} ${fmt(qHave(k))}/${fmt(n)}</span>`).join('、')}${r.z?`、${fmt(r.z)}z`:''}</div></td><td class="r" style="white-space:nowrap"><button type="button" class="sm pri" data-a="qmake" data-k="${i}" ${can?'':'disabled'}>製作</button></td></tr>`}).join('');
+    return `<tr><td>${IN(r.k)}${r.c>1?` ×${r.c}`:''}<div class="note">${r.req.map(([k,n])=>`<span class="${qHave(k)>=n?'good':'bad'}">${MN(k)} ${fmt(qHave(k))}/${fmt(n)}</span>`).join('、')}${r.z?`、${fmt(r.z)}z`:''}</div>${ITEMS[r.k].t!=='eq'?exCtl('qmake',i,r.req,r.z):''}</td>${ITEMS[r.k].t!=='eq'?'<td></td>':`<td class="r" style="white-space:nowrap"><button type="button" class="sm pri" data-a="qmake" data-k="${i}" ${can?'':'disabled'}>製作</button></td>`}</tr>`}).join('');
   return box('任務兌換・頭飾製作',`<div class="note">照官方任務需要的材料直接換，不用跑劇情。材料可以在背包或倉庫（帳號共用）。做好的裝備放進目前角色「${esc(S.name)}」的背包。</div>
    <div class="btns" style="margin:6px 0">${gs.map(x=>`<button type="button" class="sm ${g===x?'on':''}" data-a="qg" data-k="${x}">${x}（${QREC.filter(r=>r.g===x).length}）</button>`).join('')}</div>
    <div class="row"><input type="search" id="qQ" placeholder="🔍 搜尋裝備名稱（所有分類一起找）" value="${esc(ui.qQ||'')}" style="flex:1;min-width:8em"></div>
@@ -7593,14 +7621,14 @@ bag(){const d=D();
    craftBox()+`<div style="height:10px"></div>`+box('裝備品',t(eq))+`<div style="height:10px"></div>`+box('卡片',`${ct}<div class="note">卡片插進有空洞的裝備後就拿不出來。插好的裝備不會被自動賣掉。</div>`)},
 shop(){
   const towns=GD.towns;let tw=towns.find(t=>t.n===ui.town)||towns[0];ui.town=tw.n;
-  const cats=[['tool','道具商人'],['weapon','武器商人'],['armor','防具商人'],['j3','三轉裝備商人']].filter(([c])=>(tw.s[c]||[]).length);
+  const cats=[['tool','道具商人'],['weapon','武器商人'],['armor','防具商人'],['j3','三轉裝備商人'],['elem','元素・符咒']].filter(([c])=>c==='elem'||(tw.s[c]||[]).length);
   if(!cats.some(([c])=>c===ui.shopTab))ui.shopTab=cats[0][0];const st=ui.shopTab;const disc=SL('discount');
-  const SLN={weapon:0,shield:1,armor:2,head:3,garment:4,shoes:5,acc:6};const srcList=st==='j3'?tw.s.j3.filter(k=>ITEMS[k]&&canWield(Object.assign({},ITEMS[k],{lv:0}))).sort((a,b)=>(SLN[ITEMS[a].slot]-SLN[ITEMS[b].slot])||((ITEMS[a].lv||0)-(ITEMS[b].lv||0))):tw.s[st];
-  const list=srcList.map(k=>{const it=ITEMS[k],p=priceBuy(k);const info=itemInfo(k)+(it.t==='eq'&&!canWield(it)?' <span class="bad">（目前職業或等級不能用）</span>':'');
+  const SLN={weapon:0,shield:1,armor:2,head:3,garment:4,shoes:5,acc:6};const srcList=st==='j3'?tw.s.j3.filter(k=>ITEMS[k]&&canWield(Object.assign({},ITEMS[k],{lv:0}))).sort((a,b)=>(SLN[ITEMS[a].slot]-SLN[ITEMS[b].slot])||((ITEMS[a].lv||0)-(ITEMS[b].lv||0))):st==='elem'?ELSH.flatMap(([h,L])=>[{h},...L.filter(k=>ITEMS[k])]):tw.s[st];
+  const list=srcList.map(k=>{if(k.h)return `<tr><td colspan="2"><b>${k.h}</b></td></tr>`;const it=ITEMS[k],p=priceBuy(k);const info=itemInfo(k)+(it.t==='eq'&&!canWield(it)?' <span class="bad">（目前職業或等級不能用）</span>':'');
     return `<tr><td>${IN(k)}<div class="note">${info}</div>${buyCtl(k,'bq_')}</td><td class="r" style="vertical-align:top">${dcCell(k)}</td></tr>`}).join('');
   return box('商店與 NPC',`<div class="row"><input type="search" id="shopQ" placeholder="🔍 搜尋道具：查哪個城鎮的商店有賣" value="${esc(ui.shopQ||'')}" style="flex:1;min-width:10em" autocomplete="off" autocorrect="off" spellcheck="false"></div><div id="shopQRes">${shopQHtml()}</div>
     <div class="row"><label class="chk">城鎮 <select id="townSel">${towns.map(t=>`<option ${t.n===tw.n?'selected':''}>${t.n}</option>`).join('')}</select></label><span>Zeny <b>${fmt(S.zeny)}</b></span></div>
-    <div class="btns">${cats.map(([c,n])=>`<button type="button" class="sm ${st===c?'on':''}" data-a="stab" data-k="${c}">${n}（${c==='j3'?'你能用的':tw.s[c].length}）</button>`).join('')}</div>${st==='j3'?'<div class="note">三轉與擴充職業的專屬裝備（新版官方資料）。只列出目前職業能穿的。</div>':''}
+    <div class="btns">${cats.map(([c,n])=>`<button type="button" class="sm ${st===c?'on':''}" data-a="stab" data-k="${c}">${n}（${c==='j3'?'你能用的':c==='elem'?ELSH.reduce((a,x)=>a+x[1].length,0):tw.s[c].length}）</button>`).join('')}</div>${st==='j3'?'<div class="note">三轉與擴充職業的專屬裝備（新版官方資料）。只列出目前職業能穿的。</div>':''}
     ${dcPct()?`<div class="note good">🏷️ ${dcSrc()} 生效中：在 NPC 商店購買便宜 ${dcPct()}%（價錢欄顯示 原價⇒實付）。</div>`:''}<div class="tw"><table><tbody>${list}</tbody></table></div>
     <div class="note">各城鎮商人賣的東西照官方 NPC 商店資料，只能打怪取得的裝備不會出現在商店。掛機時「回城補」會從有賣該道具的城鎮買。</div>`)+`<div style="height:10px"></div>`+box('重置技能・屬性',(()=>{let sp=0;for(const k in S.st)for(let v=1;v<S.st[k];v++)sp+=statCost(v);let kp=0;for(const k in S.sk)if(SK[k]&&!SK[k].quest&&(k!=='basic'||S.job==='novice'))kp+=S.sk[k];
     const rc=resetCost();return `<div class="note">把點錯的點數全部退回來重新分配。${GHM?'初心者和一轉免費；二轉以後每次重置（屬性或技能各算一次）收 1,000,000z。':'免費，可以重複使用。'}</div>
@@ -7616,8 +7644,8 @@ stor(){const sf=ui.storF||'all',rowsA=storSort(Object.entries(ROOT.stor).filter(
    <div class="row"><button type="button" class="sm" data-a="zdep" data-all="1" ${S.zeny>0?'':'disabled'}>身上全部存入</button><button type="button" class="sm" data-a="zwd" data-all="1" ${(ROOT.storZ||0)>0?'':'disabled'}>倉庫全部取出</button></div>
    <div class="note">倉庫的錢所有角色共用，存取免費，可以用來把錢轉給別的角色。</div>`)+`<div style="height:10px"></div>`+box('倉庫',`<div class="note">倉庫是<b>所有角色共用</b>的（跟官方一樣），一隻角色存進去，換別隻也拿得到。倉庫不算負重。手動隨時可以存取；自動回城存倉每次收 40z。</div>
    <div class="row"><input type="search" id="storQ" placeholder="🔍 輸入關鍵字搜尋倉庫和背包的道具" value="${esc(ui.storQ||'')}" style="flex:1;min-width:10em" autocomplete="off" autocorrect="off" spellcheck="false"></div>
-   ${storTabs(rowsA)}${ocPct()?`<div class="note good">💰 ${esc(S.name)} 的高價賣出 Lv ${SL('overcharge')} 生效中：從倉庫賣給 NPC +${ocPct()}%（賣價顯示 原價⇒實拿）。</div>`:''}<div class="tw"><table><thead><tr><th>倉庫內</th><th class="r">數量</th><th></th></tr></thead><tbody>${rows.length?rows.map(([k,n])=>`<tr data-sn="${esc(ITEMS[k].n)}"><td>${IN(k)}${ITEMS[k].sell>0?`<div class="note">賣價 ${ocCell(k)}${ocPct()?'':'z'}</div>`:''}</td><td class="r">${n}</td><td class="r"><span class="btns" style="justify-content:flex-end">${n>1?`<input type="number" id="sw_${esc(k)}" min="1" max="${n}" value="1" inputmode="numeric" aria-label="數量（取出或賣出）" style="width:4.6em;padding:3px 4px"><button type="button" class="sm" data-a="wd" data-k="${k}" data-q="1">取</button>`:`<button type="button" class="sm" data-a="wd" data-k="${k}" data-n="1">取 1</button>`}<button type="button" class="sm" data-a="wd" data-k="${k}" data-n="${n}">全取</button>${ITEMS[k].t==='box'||PACKF[k]?`<button type="button" class="sm" data-a="sopen" data-k="${k}" data-q="1">${n>1?'開':'開 1'}</button>${n>1?`<button type="button" class="sm" data-a="sopen" data-k="${k}" data-all="1">${armed==='so_'+k?`確定全開 ${fmt(n)} 個？`:'全部打開'}</button>`:''}`:''}${ITEMS[k].sell>0?`<button type="button" class="sm" data-a="ssell" data-k="${k}" data-q="1" title="每個 ${ocPct()?fmt(ITEMS[k].sell)+'⇒':''}${fmt(priceSell(k))}z">${n>1?'賣':'賣 1'}</button><button type="button" class="sm" data-a="ssell" data-k="${k}" data-all="1">${armed==='ss_'+k?`確定全賣？+${zShort(priceSell(k)*n)}`:'全賣'}</button>`:''}</span></td></tr>`).join(''):`<tr><td class="note" colspan="3">${rowsA.length?'這一類沒有東西。':'倉庫是空的。'}</td></tr>`}</tbody></table></div>`)+
-  `<div style="height:10px"></div>`+box('從背包存入',`<div class="note">${sf==='all'?'':'只顯示「'+STORCAT.find(x=>x[0]===sf)[1]+'」類，切換上面的分類按鈕看其他道具。'}</div><div class="tw"><table><tbody>${inv.length?inv.map(([k,n])=>`<tr data-sn="${esc(ITEMS[k].n)}"><td>${IN(k)}</td><td class="r">${n}</td><td class="r"><span class="btns" style="justify-content:flex-end">${n>1?`<input type="number" id="sd_${esc(k)}" min="1" max="${n}" value="1" inputmode="numeric" aria-label="存入數量" style="width:4.6em;padding:3px 4px"><button type="button" class="sm" data-a="dep" data-k="${k}" data-q="1">存</button>`:`<button type="button" class="sm" data-a="dep" data-k="${k}" data-n="1">存 1</button>`}<button type="button" class="sm" data-a="dep" data-k="${k}" data-n="${n}">全存</button></span></td></tr>`).join(''):`<tr><td class="note">${invA.length?'這一類沒有東西。':'背包是空的。'}</td></tr>`}</tbody></table></div>`)},
+   ${storTabs(rowsA)}${ocPct()?`<div class="note good">💰 ${esc(S.name)} 的高價賣出 Lv ${SL('overcharge')} 生效中：從倉庫賣給 NPC +${ocPct()}%（賣價顯示 原價⇒實拿）。</div>`:''}<div class="tw"><table><thead><tr><th>倉庫內</th><th class="r">數量</th><th></th></tr></thead><tbody>${rows.length?rdRows(rows,'s').map(([k,n,g])=>g?rdHead(k,n,g,'s'):`<tr data-sn="${esc(ITEMS[k].n)}"><td>${IN(k)}${rdNote(k)}${ITEMS[k].sell>0?`<div class="note">賣價 ${ocCell(k)}${ocPct()?'':'z'}</div>`:''}</td><td class="r">${n}</td><td class="r"><span class="btns" style="justify-content:flex-end">${n>1?`<input type="number" id="sw_${esc(k)}" min="1" max="${n}" value="1" inputmode="numeric" aria-label="數量（取出或賣出）" style="width:4.6em;padding:3px 4px"><button type="button" class="sm" data-a="wd" data-k="${k}" data-q="1">取</button>`:`<button type="button" class="sm" data-a="wd" data-k="${k}" data-n="1">取 1</button>`}<button type="button" class="sm" data-a="wd" data-k="${k}" data-n="${n}">全取</button>${ITEMS[k].t==='box'||PACKF[k]?`<button type="button" class="sm" data-a="sopen" data-k="${k}" data-q="1">${n>1?'開':'開 1'}</button>${n>1?`<button type="button" class="sm" data-a="sopen" data-k="${k}" data-all="1">${armed==='so_'+k?`確定全開 ${fmt(n)} 個？`:'全部打開'}</button>`:''}`:''}${ITEMS[k].sell>0?`<button type="button" class="sm" data-a="ssell" data-k="${k}" data-q="1" title="每個 ${ocPct()?fmt(ITEMS[k].sell)+'⇒':''}${fmt(priceSell(k))}z">${n>1?'賣':'賣 1'}</button><button type="button" class="sm" data-a="ssell" data-k="${k}" data-all="1">${armed==='ss_'+k?`確定全賣？+${zShort(priceSell(k)*n)}`:'全賣'}</button>`:''}</span></td></tr>`).join(''):`<tr><td class="note" colspan="3">${rowsA.length?'這一類沒有東西。':'倉庫是空的。'}</td></tr>`}</tbody></table></div>`)+
+  `<div style="height:10px"></div>`+box('從背包存入',`<div class="note">${sf==='all'?'':'只顯示「'+STORCAT.find(x=>x[0]===sf)[1]+'」類，切換上面的分類按鈕看其他道具。'}</div><div class="tw"><table><tbody>${inv.length?rdRows(inv,'b').map(([k,n,g])=>g?rdHead(k,n,g,'b'):`<tr data-sn="${esc(ITEMS[k].n)}"><td>${IN(k)}${rdNote(k)}</td><td class="r">${n}</td><td class="r"><span class="btns" style="justify-content:flex-end">${n>1?`<input type="number" id="sd_${esc(k)}" min="1" max="${n}" value="1" inputmode="numeric" aria-label="存入數量" style="width:4.6em;padding:3px 4px"><button type="button" class="sm" data-a="dep" data-k="${k}" data-q="1">存</button>`:`<button type="button" class="sm" data-a="dep" data-k="${k}" data-n="1">存 1</button>`}<button type="button" class="sm" data-a="dep" data-k="${k}" data-n="${n}">全存</button></span></td></tr>`).join(''):`<tr><td class="note">${invA.length?'這一類沒有東西。':'背包是空的。'}</td></tr>`}</tbody></table></div>`)},
 query(){const q=ui.q.trim();let res='';
   const mapsOf=id=>{const out=[];MAPS.forEach((m,i)=>{if(i>=MAPNB)return;const x=m.mons.find(y=>y.id===+id);if(x)out.push([i,x.count])});return out.sort((a,b)=>b[1]-a[1])};
   const mapTxt=(id,lim)=>{const ms=mapsOf(id);if(!ms.length)return TOMB.mvp.includes(+id)||TOMB.mid.includes(+id)?'戰死者之墓<span class="note">（打倒魔物累積數量後出現）</span>':'<span class="note">沒有固定出沒地圖（MVP 召喚、枯樹枝等）</span>';const sh=lim?ms.slice(0,lim):ms;return sh.map(([i,n])=>`${MAPS[i].n}<b>（${n} 隻）</b>`).join('、')+(lim&&ms.length>lim?`<span class="note"> 等 ${ms.length} 張</span>`:'')};
@@ -8086,8 +8114,8 @@ function autoView(){
     return `<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:6px">${cC(`bpot.${k}.on`,`<b>${it.n}</b>`)}<span class="note">攻速固定 +${potAF(it.aspd)}・${Math.round(it.dur/60)} 分鐘・${fmt(priceBuy(k))}z・身上 ${S.inv[k]||0}${why?`・<span class="bad">${why}</span>`:''}</span>${rsCtl(k)}</div>`}).join('');
   const escOpts=[['none','不處理'],['fly','蒼蠅翅膀（瞬移）'],['bwing','蝴蝶翅膀（回城）']];
   // 道具處理
-  const known=[...new Set([...Object.keys(S.inv).filter(k=>S.inv[k]>0),...mapMonsX(map).flatMap(m=>m.drops.map(x=>x[0]))])].filter(k=>ITEMS[k].t!=='tool');
-  const ihRows=known.map(k=>{const h=ihR(k);return `<tr><td>${IN(k)}</td><td class="c"><input type="checkbox" data-ih="${k}|pick" ${h.pick?'checked':''} aria-label="撿"></td><td><select data-ih="${k}|act"><option value="none" ${h.act==='none'?'selected':''}>不處理</option><option value="sell" ${h.act==='sell'?'selected':''}>賣 ${ocPct()?fmt(ITEMS[k].sell)+'⇒':''}${fmt(priceSell(k))}z</option><option value="store" ${h.act==='store'?'selected':''}>存</option></select></td><td><input type="number" min="0" inputmode="numeric" data-ih="${k}|keep" value="${h.keep}" aria-label="保留數量" style="width:4.2em;padding:3px 4px"></td></tr>`}).join('');
+  const known=[...new Set([...Object.keys(S.inv).filter(k=>S.inv[k]>0),...mapMonsX(map).flatMap(m=>m.drops.map(x=>x[0]))].map(k=>rndDrop(k)&&!c.ih[k]?baseOf(k):k))].filter(k=>ITEMS[k].t!=='tool');
+  const ihRows=known.map(k=>{const h=ihR(k);return `<tr><td>${IN(k)}${E24.ero[k]||VIVSET.has(k)?'<div class="note">掉落的不管附加什麼能力，都照這一行處理</div>':''}</td><td class="c"><input type="checkbox" data-ih="${k}|pick" ${h.pick?'checked':''} aria-label="撿"></td><td><select data-ih="${k}|act"><option value="none" ${h.act==='none'?'selected':''}>不處理</option><option value="sell" ${h.act==='sell'?'selected':''}>賣 ${ocPct()?fmt(ITEMS[k].sell)+'⇒':''}${fmt(priceSell(k))}z</option><option value="store" ${h.act==='store'?'selected':''}>存</option></select></td><td><input type="number" min="0" inputmode="numeric" data-ih="${k}|keep" value="${h.keep}" aria-label="保留數量" style="width:4.2em;padding:3px 4px"></td></tr>`}).join('');
   const allocRows=c.alloc.rules.map((r,i)=>`<tr><td>${i+1}</td><td>${cS(`alloc.rules.${i}.st`,[...STN.map(s=>[s,s.toUpperCase()]),...(is4th()||TRAITS.includes(r.st)?TRAITS.map(s=>[s,TRN[s]+'（特性）']):[])])}</td><td>${cN(`alloc.rules.${i}.to`,60)}</td><td class="r"><span class="btns" style="justify-content:flex-end"><button type="button" class="sm" data-a="amv" data-k="${i}" data-n="-1">▲</button><button type="button" class="sm" data-a="amv" data-k="${i}" data-n="1">▼</button><button type="button" class="sm" data-a="adel" data-k="${i}">✕</button></span></td></tr>`).join('');
   return `${syncSelHtml()}<div class="cfgNav"><div class="cfgNavIn"><button type="button" class="sm" data-a="cfgjump" data-k="掛機地圖">地圖</button><button type="button" class="sm" data-a="cfgjump" data-k="選怪">選怪</button><button type="button" class="sm" data-a="cfgjump" data-k="怪物控制">怪物控制</button><button type="button" class="sm" data-a="cfgjump" data-k="攻擊方式">攻擊方式</button><button type="button" class="sm" data-a="cfgjump" data-k="自動製作">自動製作</button><button type="button" class="sm" data-a="cfgjump" data-k="掛機技能">技能</button><button type="button" class="sm" data-a="cfgjump" data-k="藥水與補給">藥水補給</button><button type="button" class="sm" data-a="cfgjump" data-k="坐下休息">坐下休息</button><button type="button" class="sm" data-a="cfgjump" data-k="解除異常狀態">解除異常</button><button type="button" class="sm" data-a="cfgjump" data-k="組隊行為">組隊</button><button type="button" class="sm" data-a="cfgjump" data-k="撿取與負重">撿取負重</button><button type="button" class="sm" data-a="cfgjump" data-k="逃生">逃生</button><button type="button" class="sm" data-a="cfgjump" data-k="回城處理">整理</button><button type="button" class="sm" data-a="cfgjump" data-k="屬性武器切換">屬性武器</button><button type="button" class="sm" data-a="cfgjump" data-k="裝備組合">裝備組合</button><button type="button" class="sm" data-a="cfgjump" data-k="箭矢與子彈">箭矢子彈</button><button type="button" class="sm" data-a="cfgjump" data-k="自動配點">配點</button><button type="button" class="sm" data-a="cfgjump" data-k="匯入">匯入匯出</button><button type="button" class="sm" data-a="openall">▼全開</button><button type="button" class="sm" data-a="closeall">▲全收</button></div></div><div class="note" style="margin:-4px 0 8px">上方分類框固定在畫面頂端，點一下直接跳到那個設定；設定修改後立即生效。</div>`+
   (GHM?'':card('掉寶倍率（測試用）',`<label class="chk">掉寶率 <select data-a2="droprate">${[1,2,5,10].map(x=>`<option value="${x}" ${DROPM()===x?'selected':''}>×${x}${x===1?'（官方）':''}</option>`).join('')}</select></label><div class="note">全部角色一起套用，卡片也一樣變多。測試完記得改回 ×1。</div>`))+
@@ -8291,8 +8319,8 @@ panel.addEventListener('click',e=>{
   case'lsit':ui.lookSit=!ui.lookSit;break;
   case'savelook':if(armed==='look'){Object.assign(c.look,ui.look,{saved:true,hv2:1});delete c.look.lockG;ui.look=null;log('sys','形象已儲存。')}else{armed='look';keepArm=true}break;
   case'relook':if(armed==='relook'){Object.assign(c.look,{saved:false,lockG:true,hv2:1});ui.look=null;log('sys','髮型改版了：這次可以免費重選髮型、髮色，預覽好再按儲存。')}else{armed='relook';keepArm=true}break;
-  case'uneq':{const it=S.eq[k];if(it){S.inv[it]=(S.inv[it]||0)+1;S.eq[k]=null}}break;
-  case'equip':{const it=ITEMS[k];if(!it||!canWield(it)||!(S.inv[k]>0))break;let sl=it.slot;if(sl==='acc')sl=!S.eq.acc1?'acc1':!S.eq.acc2?'acc2':'acc1';if(sl==='head'){const ps=hlSlots(k);sl=ps[0];for(const s2 of ['head','headm','headl']){const o=S.eq[s2];if(o&&s2!==sl&&hlSlots(o).some(x=>ps.includes(x))){S.inv[o]=(S.inv[o]||0)+1;S.eq[s2]=null}}}const old=S.eq[sl];S.inv[k]--;if(old)S.inv[old]=(S.inv[old]||0)+1;S.eq[sl]=k;
+  case'uneq':{const it=S.eq[k];if(it){rdMine(it);S.inv[it]=(S.inv[it]||0)+1;S.eq[k]=null}}break;
+  case'equip':{const it=ITEMS[k];if(!it||!canWield(it)||!(S.inv[k]>0))break;let sl=it.slot;if(sl==='acc')sl=!S.eq.acc1?'acc1':!S.eq.acc2?'acc2':'acc1';if(sl==='head'){const ps=hlSlots(k);sl=ps[0];for(const s2 of ['head','headm','headl']){const o=S.eq[s2];if(o&&s2!==sl&&hlSlots(o).some(x=>ps.includes(x))){S.inv[o]=(S.inv[o]||0)+1;S.eq[s2]=null}}}const old=S.eq[sl];rdMine(k);rdMine(old);S.inv[k]--;if(old)S.inv[old]=(S.inv[old]||0)+1;S.eq[sl]=k;
     if(it.slot==='weapon'&&it.two&&S.eq.shield){S.inv[S.eq.shield]=(S.inv[S.eq.shield]||0)+1;S.eq.shield=null;log('sys','雙手武器不能拿盾牌，已卸下盾牌。')}
     if(it.slot==='shield'&&W()&&W().two){S.inv[S.eq.weapon]=(S.inv[S.eq.weapon]||0)+1;S.eq.weapon=null;log('sys','拿盾牌需要卸下雙手武器。')}
     log('sys',`裝備 ${it.n}。`)}break;
@@ -8344,7 +8372,7 @@ panel.addEventListener('click',e=>{
   case'crsk':ui.craftSk=k;break;
   case'rebirth3':if(armed==='rebirth3'&&rbFreeOk()){armed='';doRebirth(true);tab='job'}else{armed='rebirth3';keepArm=true}break;
   case'rebirth':if(armed==='rebirth'&&!S.trans&&S.lv>=99&&S.jlv>=50&&S.zeny>=REBIRTH_Z&&TNAME[S.job]){doRebirth();tab='job'}else{armed='rebirth';keepArm=true}break;
-  case'equipL':{const it=ITEMS[k];if(!it||!(S.inv[k]>0)||!(job2(S.job)==='assassin'||S.job==='kagerou'||S.job==='oboro')||W()&&W().two){if(W()&&W().two)toast('右手是雙手武器（例如拳刃）時不能雙手拿');break}const old=S.eq.shield;S.inv[k]--;if(!S.inv[k])delete S.inv[k];if(old)S.inv[old]=(S.inv[old]||0)+1;S.eq.shield=k;log('sys',`左手裝上 ${it.n}。`)}break;
+  case'equipL':{const it=ITEMS[k];if(!it||!(S.inv[k]>0)||!(job2(S.job)==='assassin'||S.job==='kagerou'||S.job==='oboro')||W()&&W().two){if(W()&&W().two)toast('右手是雙手武器（例如拳刃）時不能雙手拿');break}const old=S.eq.shield;rdMine(k);rdMine(old);S.inv[k]--;if(!S.inv[k])delete S.inv[k];if(old)S.inv[old]=(S.inv[old]||0)+1;S.eq.shield=k;log('sys',`左手裝上 ${it.n}。`)}break;
   case'petfeed':petFeed(false);break;
   case'petevo':petEvo(+k);break;
   case'ifsbuy':ifsBuy(k);break;
@@ -8432,8 +8460,12 @@ panel.addEventListener('click',e=>{
   case'buy':{let n=Math.floor(Number(b.dataset.n)||1);if(b.dataset.in){const qi=document.getElementById(b.dataset.in);n=qi?Math.floor(Number(qi.value)||0):1;if(n<1){toast('請輸入要買的數量');rr=false;break}n=Math.min(n,99999)}const pe=priceBuy(k);if(pe>0&&S.zeny<pe*n){const mx=Math.floor(S.zeny/pe);toast(mx>0?`錢不夠，最多只能買 ${fmt(mx)} 個`:'錢不夠');rr=false;break}const p=pe*n;if(S.zeny>=p){S.zeny-=p;zOut('手動購買',p);S.inv[k]=(S.inv[k]||0)+n;S.restockCD=0;log('sys',`購買 ${ITEMS[k].n} ×${n}（-${dcZ(ITEMS[k].buy*n,p)}）。`);if(ITEMS[k].t==='eq'&&!C().ih[k]){C().ih[k]={act:'none'};log('sys',`${ITEMS[k].n} 是剛買的裝備，已設定成「回城不存倉」，會留在背包裡（要改到「掛機設定 → 回城處理」）。`)}/* v529 */if(dcPct())toast(`${fmt(ITEMS[k].buy*n)}z ⇒ ${fmt(p)}z（${dcSrc()} −${dcPct()}%）`)}}break;
   case'ssell':{const have=ROOT.stor[k]||0;if(!have||!(ITEMS[k].sell>0))break;let q;if(b.dataset.all){if(armed!=='ss_'+k){armed='ss_'+k;keepArm=true;break}q=have}else{const qi=document.getElementById('sw_'+k);q=qi?Math.floor(Number(qi.value)||0):1;if(q<1){toast('請輸入要賣的數量');rr=false;break}q=Math.min(q,have)}
     const pz=priceSell(k)*q;ROOT.stor[k]-=q;if(!ROOT.stor[k])delete ROOT.stor[k];S.zeny+=pz;zIn('倉庫賣出',pz);if(ocPct())toast(`${fmt(ITEMS[k].sell*q)}z ⇒ ${fmt(pz)}z（高價賣出 +${ocPct()}%）`);log('sys',`從倉庫賣出 ${ITEMS[k].n} ×${q}（+${ocZ(ITEMS[k].sell*q,pz)}）。`)}break;
-  case'wd':{const qn=b.dataset.q?Math.floor(Number((document.getElementById('sw_'+k)||{}).value)||0):n;if(qn<1){toast('請輸入數量');rr=false;break}const m=Math.min(qn,ROOT.stor[k]||0);ROOT.stor[k]-=m;if(!ROOT.stor[k])delete ROOT.stor[k];S.inv[k]=(S.inv[k]||0)+m}break;
-  case'dep':{const qn=b.dataset.q?Math.floor(Number((document.getElementById('sd_'+k)||{}).value)||0):n;if(qn<1){toast('請輸入數量');rr=false;break}const m=Math.min(qn,S.inv[k]||0);S.inv[k]-=m;ROOT.stor[k]=(ROOT.stor[k]||0)+m}break;
+  case'wd':{const qn=b.dataset.q?Math.floor(Number((document.getElementById('sw_'+k)||{}).value)||0):n;if(qn<1){toast('請輸入數量');rr=false;break}const m=Math.min(qn,ROOT.stor[k]||0);ROOT.stor[k]-=m;if(!ROOT.stor[k])delete ROOT.stor[k];if(m>0)rdMine(k);S.inv[k]=(S.inv[k]||0)+m}break;
+  case'rdtog':{ui.rdO=ui.rdO||{};const x=b.dataset.g+k;ui.rdO[x]=!ui.rdO[x]}break;
+  case'rddep':for(const x of rdOf('b',k)){ROOT.stor[x]=(ROOT.stor[x]||0)+S.inv[x];delete S.inv[x]}break;
+  case'rdwd':for(const x of rdOf('s',k)){rdMine(x);S.inv[x]=(S.inv[x]||0)+ROOT.stor[x];delete ROOT.stor[x]}break;
+  case'rddel':{if(armed!=='rdx_'+k){armed='rdx_'+k;keepArm=true;break}let q=0;for(const x of rdOf('s',k)){q+=ROOT.stor[x];delete ROOT.stor[x]}const pz=priceSell(k)*q;if(pz){S.zeny+=pz;zIn('倉庫賣出',pz)}log('sys',`從倉庫${pz?'賣出':'丟掉'} ${ITEMS[k].n} ×${fmt(q)}${pz?`（+${fmt(pz)}z）`:''}。`)}break;
+  case'dep':{const qn=b.dataset.q?Math.floor(Number((document.getElementById('sd_'+k)||{}).value)||0):n;if(qn<1){toast('請輸入數量');rr=false;break}const m=Math.min(qn,S.inv[k]||0);S.inv[k]-=m;ROOT.stor[k]=(ROOT.stor[k]||0)+m;rdClean()}break;
   case'b2c':{const m=S.inv[k]||0,cw=Object.entries(S.cart).reduce((s,[x,y])=>s+ITEMS[x].w*y,0);const fit=Math.min(m,Math.floor((8000-cw)/Math.max(.1,ITEMS[k].w)));if(fit>0){S.inv[k]-=fit;S.cart[k]=(S.cart[k]||0)+fit}else toast('手推車放不下了')}break;
   case'bsadd':{const kk=($('bsK')||{}).value,pp=Math.floor(Number(($('bsP')||{}).value)||0),nn=Math.floor(Number(($('bsN')||{}).value)||0);if(!kk||pp<1||nn<1){toast('請填單價和數量');rr=false;break}S.vend.buy=S.vend.buy||{};S.vend.buy[kk]={p:pp,n:nn};toast(`收購 ${ITEMS[kk].n} ×${nn}，單價 ${fmt(pp)}`)}break;
   case'bsdel':if(S.vend.buy)delete S.vend.buy[k];break;
@@ -8470,7 +8502,7 @@ panel.addEventListener('click',e=>{
   case'fairhave':ui.fairHave=!ui.fairHave;break;
   case'fairbuy':{const el=$('fn_'+k);const n=el?Number(el.value)||1:1;if(armed==='fb'+k){fairBuy(k,n)}else{armed='fb'+k;keepArm=true}}break;
   case'fairsell':{const el=$('fn_'+k);const n=el?Number(el.value)||1:1;if(armed==='fs'+k){fairSell(k,n)}else{armed='fs'+k;keepArm=true}}break;
-  case'qmake':qMake(+k);break;
+  case'qmake':{const Q=exQ(b);if(Q==='arm'){keepArm=true;break}if(Q)qMake(+k,Q);else rr=false}break;
   case'godsel':ui.godSel=+k;dirty=true;break;
   case'godmake':godMake();break;
   case't4t':ui.t4t=k;dirty=true;break;
@@ -8487,13 +8519,13 @@ panel.addEventListener('click',e=>{
   case'engacha':einGacha();break;
   case'enup':einUp();break;
   case'mcsel':ui.mcSel=k;dirty=true;break;
-  case'mcbuy':mocDo(+k,+(b.dataset.n||1));break;
+  case'mcbuy':{const Q=exQ(b);if(Q==='arm'){keepArm=true;break}if(Q)mocDo(+k,Q);else rr=false}break;
   case'mcup':mocUp();break;
   case'thdo':thDo(+k);break;
   case'osdo':osDo();break;
   case'ossel':ui.osSel=k;dirty=true;break;
-  case'thore':thOre(+k,+(b.dataset.n||1));break;
-  case'vmbuy':varmDo(+k,+(b.dataset.n||1));break;
+  case'thore':{const Q=exQ(b);if(Q==='arm'){keepArm=true;break}if(Q)thOre(+k,Q);else rr=false}break;
+  case'vmbuy':{const Q=exQ(b);if(Q==='arm'){keepArm=true;break}if(Q)varmDo(+k,Q);else rr=false}break;
   case'vusel':ui.vuSel=k;dirty=true;break;
   case'vupdo':varmUp();break;
   case'isgbuy':isgBuy(k);break;
@@ -8512,7 +8544,7 @@ panel.addEventListener('click',e=>{
   case't4buy':t4Buy(k);break;
   case'grctk':graceSwap(k,x=>mkKey(baseOf(x),cardsOf(x),9,enchOf(x),gradeOf(x),roOf(x)),'i100130','使用恩典精煉券');break;
   case'grcen':{const lic=b.dataset.g,L=GRACE_LIC[lic],k0=k.split(/:(.+)/)[1];if(!L||!k0||!GRACE_BASE.has(baseOf(k0))||ITEMS[k0].slot!==(L[1]==='a'?'armor':'garment'))break;const ro=roRoll(L[0]);if(graceSwap(k,x=>mkKey(baseOf(x),cardsOf(x),refineOf(x),enchOf(x),gradeOf(x),ro),lic,'使用'+ITEMS[lic].n)){log('lvl','✦ 附魔：'+ro.map(roTxt).join('；'));toast(ro.map(roTxt).join('；'))}}break;
-  case't4bar':t4Bar(+k,+(b.dataset.n||1),b.dataset.g);break;
+  case't4bar':{const Q=exQ(b);if(Q==='arm'){keepArm=true;break}if(Q)t4Bar(+k,Q,b.dataset.g);else rr=false}break;
   case'grsel':ui.grSel=k;dirty=true;break;
   case'grup':gradeUp(+k);break;
   case'upgsel':ui.upS=k;break;case'upgdo':upgDo(k,+b.dataset.n);break;case'gtox':gtoxDo(k,b.dataset.r);break;
@@ -9956,15 +9988,15 @@ function offlineRun(gap){
       const dd=S.stats.deaths-b.deaths;if(dd>0)S.stats.deaths+=sr(dd*k);
       /* 一般道具：依抽樣期間的淨增減放大（含消耗、自動賣出） */
       const keys=new Set([...Object.keys(S.inv),...Object.keys(b.inv)]);
-      for(const it of keys){if(!ITEMS[it]||ITEMS[it].t==='card')continue;const d=(S.inv[it]||0)-(b.inv[it]||0);if(!d)continue;
+      for(const it of keys){if(!ITEMS[it]||ITEMS[it].t==='card'||rndDrop(it))continue;const d=(S.inv[it]||0)-(b.inv[it]||0);if(!d)continue;
         if(d>0){const n=sr(d*k);if(n>0)S.inv[it]=(S.inv[it]||0)+n}else if(!(S.cfg.restock&&S.cfg.restock[it]&&S.cfg.restock[it].on)){/* v469：有開回城補給的東西不放大消耗（推算期間當作有照常補貨，花的 Zeny 已經一起推算） */const n=Math.min(S.inv[it]||0,sr(-d*k));if(n>0){S.inv[it]-=n;if(!S.inv[it])delete S.inv[it]}}}
-      for(const it in S.stats.items){if(!ITEMS[it]||ITEMS[it].t==='card')continue;const d=S.stats.items[it]-(b.items[it]||0);if(d>0)S.stats.items[it]+=sr(d*k)}
+      for(const it in S.stats.items){if(!ITEMS[it]||ITEMS[it].t==='card'||E24.ero[it])continue;const d=S.stats.items[it]-(b.items[it]||0);if(d>0)S.stats.items[it]+=sr(d*k)}
       S.stats.used=S.stats.used||{};for(const it in S.stats.used){const d=S.stats.used[it]-(b.used[it]||0);if(d>0)S.stats.used[it]+=sr(d*k)}
       S.stats.zout=S.stats.zout||{};for(const z in S.stats.zout){const d=S.stats.zout[z]-(b.zout[z]||0);if(d>0)S.stats.zout[z]+=Math.round(d*k)}
       /* 卡片：照推算出的擊殺數，用實際掉落率重新擲，不放大抽樣期間的運氣 */
       const mons=(MAPS[S.cfg.map]||{}).mons||[],luk=1+((D().st||{}).luk||0)*.005,db=DROPB();
       for(const [n,v] of kd){const m=mons.find(x=>x.n===n)||Object.values(MON).find(x=>x.n===n);if(!m||!Array.isArray(m.drops))continue;const kn=sr(v*k);
-        for(const [it,r] of m.drops){if(!ITEMS[it]||ITEMS[it].t!=='card'||!ih(it).pick)continue;let c=binom(kn,Math.min(1,r*luk*db/100));{S.pity=S.pity||{};if(c>0)delete S.pity[it];else{let a=(S.pity[it]||0)+kn*r/100;while(a>=PITY_N){c++;a-=PITY_N}if(a>0)S.pity[it]=a;else delete S.pity[it]}}if(c>0){addItem(it,c);if(FF.hl.length<40)FF.hl.push(`${partyOn()&&inParty(CUR)?`[${S.name}] `:''}撿取物品：${ITEMS[it].n} ×${c}（推算）`)}}}
+        for(const [it,r] of m.drops){if(E24.ero[it]){const h=ih(it);if(!h.pick||!S.cfg.loot.on)continue;const c=binom(kn,Math.min(1,r*luk*db/100));if(!c)continue;LOOT_ID=m.id;if(h.act==='sell'){S.stats.items[it]=(S.stats.items[it]||0)+c;const z=priceSell(it)*c;if(z){S.zeny+=z;zIn('回城賣東西',z)}}else{const had=new Set(Object.keys(S.inv));addItem(it,c);if(h.act==='store'&&S.cfg.storeOn)for(const x of Object.keys(S.inv))if(!had.has(x)&&rndDrop(x)){ROOT.stor=ROOT.stor||{};ROOT.stor[x]=(ROOT.stor[x]||0)+S.inv[x];delete S.inv[x]}}continue}if(!ITEMS[it]||ITEMS[it].t!=='card'||!ih(it).pick)continue;let c=binom(kn,Math.min(1,r*luk*db/100));{S.pity=S.pity||{};if(c>0)delete S.pity[it];else{let a=(S.pity[it]||0)+kn*r/100;while(a>=PITY_N){c++;a-=PITY_N}if(a>0)S.pity[it]=a;else delete S.pity[it]}}if(c>0){addItem(it,c);if(FF.hl.length<40)FF.hl.push(`${partyOn()&&inParty(CUR)?`[${S.name}] `:''}撿取物品：${ITEMS[it].n} ×${c}（推算）`)}}}
       const dz=S.zeny-b.zeny;S.zeny=Math.max(0,S.zeny+Math.round(dz*k));const dsz=(S.stats.zeny||0)-b.sz;if(dsz>0)S.stats.zeny=(S.stats.zeny||0)+Math.round(dsz*k);
       S.stats.play+=skip;
       if(acc&&(acc.be||acc.je)){gainExp(Math.round(acc.be*k),Math.round(acc.je*k));if(acc.be>0&&typeof homOut==='function'&&homOut())homGain(Math.max(1,Math.round(acc.be*k*.1)))}});/* v424：離線推算的經驗也分 10% 給生命體 */
