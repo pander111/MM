@@ -108,3 +108,9 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 3. **台版技能數字可以直接讀**：仙境全書 https://ro.ntome.com/skill/sk_職業.js（pr、mo、su、kg、ob、bs、am、sl、kn、cr、wz、sa、as、rg、ht、ba、dc、sg、gs、snv…），curl 下載後 `python3 -I tools/e25/twsk.py sk_pr.js 技能代碼…`。data：FC 固定詠唱、VC 變動詠唱、SD 冷卻、GD 共同延遲、R 距離。只當 JSON 解析，不要執行。
 4. 燦爛聖光「每位隊員 +2.5%」是 rAthena 的數字（台版只寫會隨隊員數增加）。博愛治癒的台版「恢復倍率 10%～40%」還沒對過，遊戲目前每級都一樣。
 5. `shell.py 來源index.html 輸出檔 '</body></html>'`＝包上 Claude 版外殼；只給來源時列出 sha256，用上一版比對線上檔。測試瀏覽器不再關沙箱。
+
+# v602 補充（b22i.py，只改 index.html，不能重跑兩次；素材由 fxkey.py 從綠底圖做出來）
+1. 動畫共用 fxShow({t,label,html,steps,len,end,auto,btns})：結果先算好、存檔後才播，跳過＝直接執行 end。種類 t：box 開禮盒、rf 精煉；關掉記在 ROOT.ui.noFx[t]，畫面上用 fxChk(t,文字) 放開關。手機設定「減少動態效果」時直接顯示結果。
+2. fxGift(數量,[[代碼,數量,機率%]])＝開禮盒；fxRef({r:'ok'|'dn'|'bk'|'sv',k,b,ttl,sub,by,stay})＝精煉。別的箱子要用動畫就呼叫 fxGift（標題文字寫死聖誕禮盒，要先改成參數）。
+3. 樣式全部寫在 #fxPop 底下，不要用 .bar 之類遊戲已經有的 class。測試：`python3 tools/e25/fxshot.py`（真的按按鈕，截圖在 /tmp/fx_*.png）。
+4. 沒用到的素材：發光武器（圖上寫死 +10，改用玩家自己的裝備圖示＋實際精煉值）。
