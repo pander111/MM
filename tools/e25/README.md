@@ -78,3 +78,9 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 1. 寫 localStorage 的主存檔一律用 putSave(文字)：滿了會先刪「最佳進度」備份（-best）再試；失敗記在 SV（why＝full 空間滿／block 瀏覽器不給存），svWarn() 跳紅色警告（連續 2 次失敗、而且雲端存檔也沒作用才跳）。不要再直接 localStorage.setItem(KEY,…)。
 2. SVCAP＝250 萬字，是保守的上限（實測 Chrome 一個網站約 520 萬字；iPhone 沒實測）。70%、90% 會寫一行紀錄。
 3. rdScore＝隨機能力裝備排名（每條能力 ÷ 可能的最大值後加總；最大值由 rdMax 從 ER_P／RO_G 算）。以後新增會自動帶隨機能力的裝備種類，rdMax 也要認得它的能力池。
+
+# v597 補充（b17i.py，只改 index.html，不能重跑兩次）
+1. 存檔變大的原因不是倉庫：是每個角色的 stats.items（撿到的道具統計）、背包裡數量 0 的代碼、cfg.ih（v3xx 的 ihMig 幫每種道具寫了一筆）。slimSave() 載入後第一次存檔和之後每分鐘清一次；格式沒變，舊版也讀得懂。不要為了省空間改存檔格式：舊版快取頁讀不懂會變成新角色，把存檔蓋掉。
+2. svParts()＝各部分佔多少，倉庫頁直接列出來。玩家說存檔大，先看這行。
+3. 倉庫多選：ui.sm／ui.smS，勾選只改畫面、不重畫。smSafe＝「全選」會跳過的規則。清單列有 data-rk，賣光後用下一列對齊，畫面不會跳。
+4. 忍者符咒 CHMAT 照 rAthena 新版 src/map/skills/ninja/*.cpp；台版說明沒找到數字。還沒做：滿 10 張時對特定鎧甲屬性的 ATK +30%。
