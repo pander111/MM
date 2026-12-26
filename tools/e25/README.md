@@ -84,3 +84,8 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 2. svParts()＝各部分佔多少，倉庫頁直接列出來。玩家說存檔大，先看這行。
 3. 倉庫多選：ui.sm／ui.smS，勾選只改畫面、不重畫。smSafe＝「全選」會跳過的規則。清單列有 data-rk，賣光後用下一列對齊，畫面不會跳。
 4. 忍者符咒 CHMAT 照 rAthena 新版 src/map/skills/ninja/*.cpp；台版說明沒找到數字。還沒做：滿 10 張時對特定鎧甲屬性的 ATK +30%。
+
+# v598 補充（b18i.py，只改 index.html，不能重跑兩次）
+1. 忍者四種符咒補齊：每張同屬性抗性 +2%（官網只寫「增加耐性」沒有數字，2% 來自日本玩家的傷害計算機 roratorio 的 resist-heal.js）；滿 10 張對被剋屬性敵人的物理傷害 +30%（kRO 2019/2/27 更新公告、rAthena、台版巴哈心得都一致），加在 E.ele，和裝備的「對○屬性敵人」相加。
+2. CHMAT 的忍術加成已經和台版巴哈心得（4212 版 425074、420434）、kRO 公告、rAthena 對過，不用再改。
+3. 查不到台版技能數字時，可以 clone github.com/roratorio-hub/ratorio（日版計算機原始碼，engine/ 底下）來對。

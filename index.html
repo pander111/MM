@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612262113";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612262131";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1598,6 +1598,7 @@ const stOk=c=>buffOnC(c)||buffOnC('SJ_UNIVERSESTANCE');
 const soulMax=()=>5+3*SLC('SP_SOULENERGY');
 const soulAdd=n=>{if(!SLC('SP_SOULENERGY')&&!SLC('SP_SOULCOLLECT')&&!SLC('SP_SOULREAPER'))return;const b=S.souls||0;S.souls=Math.min(soulMax(),b+n);if(S.souls>b)log('skill',`收集到靈魂（${S.souls}／${soulMax()}）。`)};
 const charmOf=()=>S.charm&&S.charm.n>0?S.charm:null;
+/* 符滿 10 張時，物理傷害 +30% 的敵人屬性 */const CHWIN={火:'地',水:'火',風:'水',地:'風'};
 const CHARME={KO_KAHU_ENTEN:'火',KO_HYOUHU_HUBUKI:'水',KO_KAZEHU_SEIRAN:'風',KO_DOHU_KOUKAI:'地'};
 const SOULLINK=['SP_SOULGOLEM','SP_SOULSHADOW','SP_SOULFALCON','SP_SOULFAIRY'];
 const TJC={};
@@ -2002,10 +2003,10 @@ const SKI={
  KO_KYOUGAKU:{k:'passive',fd:()=>'幻術－驚恐：只能對玩家使用（本遊戲沒有效果）'},
  KO_JYUSATSU:{k:'passive',fd:()=>'幻術－咒死：只能對玩家使用（本遊戲沒有效果）'},
  KO_GENWAKU:{k:'debuff',st:'confuse',rng:L=>4+L,chance:(L,t)=>45+5*L-(t.int||0)/10,dur:()=>30000,sp:xsp('KO_GENWAKU'),cast:xct('KO_GENWAKU'),fd:L=>`幻術－迷惑：和怪物交換位置，${45+5*L}% − INT/10 機率讓怪物混亂（自己 25% 也會混亂）`},
- KO_KAHU_ENTEN:{k:'buff',charm:1,items:[['x1',1]],sp:xsp('KO_KAHU_ENTEN'),cast:xct('KO_KAHU_ENTEN'),dur:()=>300,fd:()=>'火符：疊 1 張火屬性符（最多 10 張，換屬性會重來）；每張強化火炎花、火炎陣、爆炎龍；10 張時武器變成火屬性；消耗火符 1 張'},
- KO_HYOUHU_HUBUKI:{k:'buff',charm:1,items:[['x2',1]],sp:xsp('KO_HYOUHU_HUBUKI'),cast:xct('KO_HYOUHU_HUBUKI'),dur:()=>300,fd:()=>'冰符：疊 1 張水屬性符；每張強化冰閃槍、冰晶落；10 張時武器變成水屬性；消耗冰符 1 張'},
- KO_KAZEHU_SEIRAN:{k:'buff',charm:1,items:[['x3',1]],sp:xsp('KO_KAZEHU_SEIRAN'),cast:xct('KO_KAZEHU_SEIRAN'),dur:()=>300,fd:()=>'風符：疊 1 張風屬性符；每張強化風刃、雷擊碎、朔風；10 張時武器變成風屬性；消耗風符 1 張'},
- KO_DOHU_KOUKAI:{k:'buff',charm:1,items:[['x4',1]],sp:xsp('KO_DOHU_KOUKAI'),cast:xct('KO_DOHU_KOUKAI'),dur:()=>300,fd:()=>'地符：疊 1 張地屬性符；每張物理傷害 +15%、裝備 DEF +10%；10 張時武器變成地屬性；消耗地符 1 張'},
+ KO_KAHU_ENTEN:{k:'buff',charm:1,items:[['x1',1]],sp:xsp('KO_KAHU_ENTEN'),cast:xct('KO_KAHU_ENTEN'),dur:()=>300,fd:()=>'火符：疊 1 張火屬性符（最多 10 張，換屬性會重來）；每張 MATK：火炎花每下 +10%、火炎陣每下 +20%、爆炎龍合計 +100%；每張火屬性抗性 +2%；10 張時武器變成火屬性、對地屬性敵人的物理傷害 +30%；消耗火符 1 張'},
+ KO_HYOUHU_HUBUKI:{k:'buff',charm:1,items:[['x2',1]],sp:xsp('KO_HYOUHU_HUBUKI'),cast:xct('KO_HYOUHU_HUBUKI'),dur:()=>300,fd:()=>'冰符：疊 1 張水屬性符；每張 MATK：冰閃槍每下 +20%、冰晶落 +100%；每張水屬性抗性 +2%；10 張時武器變成水屬性、對火屬性敵人的物理傷害 +30%；消耗冰符 1 張'},
+ KO_KAZEHU_SEIRAN:{k:'buff',charm:1,items:[['x3',1]],sp:xsp('KO_KAZEHU_SEIRAN'),cast:xct('KO_KAZEHU_SEIRAN'),dur:()=>300,fd:()=>'風符：疊 1 張風屬性符；每張 MATK：風刃每下 +10%、雷擊碎合計 +20%、朔風 +100%；每張風屬性抗性 +2%；10 張時武器變成風屬性、對水屬性敵人的物理傷害 +30%；消耗風符 1 張'},
+ KO_DOHU_KOUKAI:{k:'buff',charm:1,items:[['x4',1]],sp:xsp('KO_DOHU_KOUKAI'),cast:xct('KO_DOHU_KOUKAI'),dur:()=>300,fd:()=>'地符：疊 1 張地屬性符；每張物理傷害 +15%、裝備 DEF +10%；每張地屬性抗性 +2%；10 張時武器變成地屬性、對風屬性敵人的物理傷害 +30%；消耗地符 1 張'},
  KO_KAIHOU:{k:'magic',hits:()=>1,ele:'無',vs:()=>!!charmOf(),mul:()=>{const c=charmOf();return c?LVM(200*c.n):0},onHit:()=>{},sp:()=>10,cast:()=>0,fd:()=>'法術－釋放：把身上所有的符打出去，MATK (200 × 符數)% × Base Lv/100，屬性和符一樣'},
  KO_ZENKAI:{k:'buff',vs:()=>!!charmOf(),sp:()=>30,dur:()=>30,eff:()=>({atk:200}),onCast:()=>{const c=charmOf();const id=(SKBY.KO_ZENKAI||[]).find(i=>S.buffs[i]);if(c&&id){S.buffs[id].ele=c.ele;log('skill',`法術－施展：用掉 ${c.n} 張${c.ele}符。`)}S.charm=null},fd:()=>'法術－施展：用掉所有符，30 秒內武器屬性和符相同時 ATK +200'},
  KO_IZAYOI:{k:'buff',sp:xsp('KO_IZAYOI'),cast:xct('KO_IZAYOI'),dur:xdu('KO_IZAYOI'),eff:L=>({matk:25*L,castP:50}),fd:L=>`十六夜：MATK +${25*L}，詠唱時間 −50%；持續 ${[30,45,60,75,90][L-1]} 秒`},
@@ -3863,7 +3864,7 @@ function PE(){const e={};
   if(L=buffLv('impo'))addEff(e,{matk:5*L});
   if(L=SL('mlesson')||SL('dlesson'))addEff(e,{spP:L})}
   for(const id in S.sk){const s=SK[id];if(s&&s.peff&&S.sk[id])addEff(e,s.peff(S.sk[id]))}
-  {const x=charmOf();if(x&&x.ele==='地')addEff(e,{atkP:15*x.n,defP:10*x.n})}
+  {const x=charmOf();if(x){if(x.ele==='地')addEff(e,{atkP:15*x.n,defP:10*x.n});/* v598 */addEff(e,{resEle:{[x.ele]:2*x.n}});if(x.n>=10)addEff(e,{ele:{[CHWIN[x.ele]]:30}})}}
   if(S.rb)addEff(e,runeEff());if(S.st4)addEff(e,st4Eff());
   {const id=(SKBY.SC_BLOODYLUST||[]).find(buffOn);if(id&&S.buffs[id].by!==CUR)addEff(e,{atkP:200,aspdBz:1,bzk:1})}
   if(S.pet&&S.pet.int>=910&&PETS[S.pet.mob])addEff(e,PETS[S.pet.mob].e);
