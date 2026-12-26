@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612270101";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612270135";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -201,7 +201,7 @@ canvas{image-rendering:pixelated}
 
 <script src="data/db1.js?v=49b12c3e50" onerror="window.__RDERR=1"></script>
 <script src="data/db2.js?v=a365c6d10d" onerror="window.__RDERR=1"></script>
-<script src="data/db3.js?v=9d1ae49314" onerror="window.__RDERR=1"></script>
+<script src="data/db3.js?v=6232fc7d56" onerror="window.__RDERR=1"></script>
 <script src="data/db4.js?v=425c32c82d" onerror="window.__RDERR=1"></script>
 <script src="data/db5.js?v=54578bbade" onerror="window.__RDERR=1"></script>
 <script src="data/db6.js?v=54cff58c36" onerror="window.__RDERR=1"></script>
@@ -1888,9 +1888,9 @@ const SKI={
  SR_LIGHTNINGWALK:{k:'buff',sp:xsp('SR_LIGHTNINGWALK'),cast:xct('SR_LIGHTNINGWALK'),dur:xdu('SR_LIGHTNINGWALK'),fd:L=>`閃電步：${Math.floor(S.jlv/2)+40+5*L}% 機率閃開遠距離攻擊`},
  SR_KNUCKLEARROW:{k:'atk',rng:L=>[7,7,8,8,9,9,10,10,11,11][L-1],mul:L=>LVM(500+100*L),mulT:(t,L)=>t.boss||t.mvp?(600+200*L)/(500+100*L):1,charge:1,sp:xsp('SR_KNUCKLEARROW'),cast:xct('SR_KNUCKLEARROW'),fd:L=>`修羅身彈：衝到遠處 ATK ${500+100*L}% × Base Lv/100（BOSS ${600+200*L}%）`},
  SR_WINDMILL:{k:'atk',aoe:1,rng:()=>2,mul:()=>LVM(S.lv+D().st.dex),after:t=>monSt(t,'stun'),sp:xsp('SR_WINDMILL'),cast:xct('SR_WINDMILL'),fd:()=>'旋風腿：周圍 ATK (Base Lv + DEX)% × Base Lv/100，暈眩'},
- SR_RAISINGDRAGON:{k:'buff',sp:xsp('SR_RAISINGDRAGON'),cast:xct('SR_RAISINGDRAGON'),dur:xdu('SR_RAISINGDRAGON'),eff:L=>({aspdP:L}),fd:L=>`潛龍昇天：可以多蓄 ${L} 顆氣彈、攻擊速度提升（官方每秒扣 HP）`},
- SR_ASSIMILATEPOWER:{k:'passive',fd:()=>'吸氣攻：吸收周圍的氣彈回復 SP（本遊戲用吸氣代替）'},
- SR_POWERVELOCITY:{k:'buff',sup:1,pvel:1,sp:xsp('SR_POWERVELOCITY'),cast:xct('SR_POWERVELOCITY'),dur:()=>1,fd:()=>'全氣注入：隊伍裡的武僧／修羅氣彈少於 5 顆時，把他補到 5 顆，自己的氣彈全部用掉（在「輔助技能」勾「也幫隊友放」）'},
+ SR_RAISINGDRAGON:{k:'buff',sp:xsp('SR_RAISINGDRAGON'),cast:xct('SR_RAISINGDRAGON'),dur:xdu('SR_RAISINGDRAGON'),eff:L=>({aspdP:L}),fd:L=>`潛龍昇天：狂蓄氣、點穴－球、全氣注入的氣彈上限多 ${L} 顆，攻擊速度提升（官方每秒扣 HP）`},
+ SR_ASSIMILATEPOWER:{k:'passive',fd:()=>'吸氣攻：吸收身上全部氣彈，每顆回復 1% Max SP（潛龍昇天 Lv10＋狂蓄氣 15 顆＝15%）；SP 10、冷卻 5 秒。不會拿走隊友的氣彈。預設不會自動施放，要用請在「掛機設定 → 掛機技能 → 自動施放的技能」打勾，並設定 SP 低於幾 % 時施放'},
+ SR_POWERVELOCITY:{k:'buff',sup:1,pvel:1,sp:xsp('SR_POWERVELOCITY'),cast:xct('SR_POWERVELOCITY'),dur:()=>1,fd:()=>'全氣注入：把自己的氣彈全部給 1 位隊友。自己有 5 顆以上、隊友少於 5 顆時施放，優先給武僧系；對方最多 5 顆，有潛龍昇天時每級再 +1（在「輔助技能」勾「也幫隊友放」，可以選對象）'},
  SR_GATEOFHELL:{k:'atk',rng:()=>7,mul:L=>LVM((S.feT>S.clock?800:500)*L)*(buffOnC('SR_GENTLETOUCH_REVITALIZE')?1.3:1),flat:()=>D().maxHp-S.hp,sp:xsp('SR_GATEOFHELL'),cast:xct('SR_GATEOFHELL'),fd:L=>`羅剎破凰擊：ATK ${500*L}% × Base Lv/100 + 損失的 HP；大纏崩墜之後 ${800*L}%`},
  SR_GENTLETOUCH_QUIET:{k:'atk',rng:()=>2,mul:L=>LVM(100*L+D().st.dex),after:(t,L)=>{if(R()*100<5*L+(D().st.dex+S.lv)/10)t.deb.silence=1},sp:xsp('SR_GENTLETOUCH_QUIET'),cast:xct('SR_GENTLETOUCH_QUIET'),fd:L=>`點穴－默：ATK (${100*L} + DEX)% × Base Lv/100，機率沉默`},
  SR_GENTLETOUCH_CURE:{k:'passive',sp:xsp('SR_GENTLETOUCH_CURE'),fd:L=>`點穴－快：自己或隊友 HP 低於「回復技能」設定時補 ${120*L} + ${L}% Max HP；有異常狀態時 (${5*L} + (DEX+Base Lv)/4 − 1～10)% 機率解除石化、冰凍、暈眩、中毒、沉默、黑暗、混亂、出血`},
@@ -2223,8 +2223,8 @@ const SKI={
  CH_PALMSTRIKE:{k:'passive',fd:L=>`連段：猛龍誇強後接猛虎硬爬山，ATK ${200+100*L}%`},
  CH_TIGERFIST:{k:'passive',fd:L=>`連段：猛龍誇強後接伏虎拳，ATK ${40+100*L}%，消耗氣彈 1 顆`},
  CH_CHAINCRUSH:{k:'passive',fd:L=>`連段：伏虎拳後接連柱崩擊，ATK ${400+100*L}%，消耗氣彈 2 顆`},
- CH_SOULCOLLECT:{k:'passive',fd:()=>'氣彈不足 5 顆時，一次蓄滿 5 顆（SP 20）'},
- PF_HPCONVERSION:{k:'passive',fd:L=>`自動施放，不用設定：SP 低於 30%、HP 高於 50% 時，把 10% Max HP 轉成 SP（轉換率 ${10*L}%）`},
+ CH_SOULCOLLECT:{k:'passive',fd:()=>'狂蓄氣：氣彈不足 5 顆時自動施放，一次蓄滿 5 顆；有潛龍昇天時每級再多 1 顆（Lv10 共 15 顆）；SP 20'},
+ PF_HPCONVERSION:{k:'passive',fd:L=>`自動施放：SP 低於 30%（可以改）、HP 高於 50% 時，把 10% Max HP 轉成 SP（轉換率 ${10*L}%）`},
  PF_SOULCHANGE:{k:'passive',fd:()=>'靈魂轉換：和隊友交換目前的 SP。設定在「掛機設定 → 掛機技能 → 輔助技能」（要先組隊才會出現），並勾「對隊友施放輔助 / 回復技能」；SP 5、詠唱 3 秒'},
  PF_SOULBURN:{k:'passive',fd:()=>'（本遊戲的怪物沒有 SP，用不到）'},
  PF_MINDBREAKER:{k:'debuff',st:'mdefdown',chance:()=>100,dur:()=>0,sp:L=>8+4*L,cast:()=>700,fd:L=>`精神衝擊：怪物 MDEF -${12*L}%`},
@@ -2263,7 +2263,7 @@ const SKI={
  PR_SLOWPOISON:{k:'buff',sp:L=>4+2*L,dur:L=>10*L,fd:L=>`${10*L} 秒內中毒不扣血；SP ${4+2*L}`},
  PR_TURNUNDEAD:{k:'magic',ele:'聖',vs:t=>eleOf(t.ele)==='不死',tu:1,hits:()=>1,mul:()=>1,sp:()=>20,cast:()=>1000,fd:L=>`只對不死屬性：有機率直接消滅（BOSS 無效），失敗也會造成 (Base Lv + INT + ${10*L}) 點聖屬性傷害；SP 20`},
  MO_CALLSPIRITS:{k:'sphere',sp:()=>8,fd:L=>`召喚 1 顆氣彈，最多 ${L} 顆，每顆 ATK +3；武僧很多技能要消耗氣彈；SP 8`},
- MO_ABSORBSPIRITS:{k:'passive',fd:()=>'SP 低於 20% 時，把身上的氣彈吸收回 SP（每顆 7 SP）'},
+ MO_ABSORBSPIRITS:{k:'passive',fd:()=>'吸氣：吸收身上全部氣彈，每顆回復 7 SP；SP 5。預設不會自動施放，要用請在「掛機設定 → 掛機技能 → 自動施放的技能」打勾，並設定 SP 低於幾 % 時施放'},
  MO_BODYRELOCATION:{k:'passive',fd:()=>'跟怪物距離太遠時，消耗 1 顆氣彈和 14 SP 瞬間移動到牠面前'},
  MO_STEELBODY:{k:'buff',sp:()=>200,dur:L=>30*L,spheres:5,eff:()=>({steel:1,aspdP:-25}),fd:L=>`金剛不壞：受到的所有傷害變成 1/10（新版官方），攻擊速度 -25%；消耗氣彈 5 顆；持續 ${30*L} 秒；SP 200`},
  MO_BLADESTOP:{k:'buff',react:1,max:5,sp:()=>10,dur:()=>0,fd:L=>`勾選後，被近身攻擊時自動擋下並和怪物互相鎖住 ${10+10*L} 秒：怪物不能動也不能攻擊（BOSS 無效），你只能用 ${L>=2?['彈指神通',L>=3?'浸透勁':'',L>=5?'阿修羅霸凰拳':''].filter(Boolean).join('、'):'（Lv1 不能用技能）'}，不能普通攻擊（攻擊技能裡要有這些技能才會發動）；消耗氣彈 1 顆`},
@@ -4184,9 +4184,9 @@ function supStep(d,c){
 function weighted(list){let t=list.reduce((s,m)=>s+m.count,0),r=R()*t;for(const m of list){r-=m.count;if(r<=0)return m}return list[0]}
 const MHIDE={"1056": 500, "1086": 1000, "1119": 2000, "1120": 2000, "1127": 2000, "1145": 2000, "1159": 2000, "1165": 2000, "1179": 2000, "1207": 2000, "1256": 2000, "1380": 2000, "1386": 2000, "1387": 2000, "1389": 2000, "1401": 500, "1614": 500, "1615": 500, "1628": 2000, "1630": 2000, "1635": 2000, "1641": 2000, "1706": 500, "1711": 500, "1752": 2000, "1761": 2000};
 function revealHid(d,t){if(!(t.hid>S.clock))return 0;
-  if(SLC('AL_RUWACH')&&S.sp>=10&&!hasS('silence')){S.sp-=10;t.hid=0;const v=magDmg(d,t,1.45,'聖');hitT(t,v);log('skill',`施放 光獵！揭穿躲起來的 ${t.n}，造成 ${v} 點聖屬性傷害。`);return 1}
-  if(SLC('HT_DETECTING')&&SLC('HT_FALCON')&&S.sp>=8){S.sp-=8;t.hid=0;log('skill',`施放 獵鷹尋敵，找到躲起來的 ${t.n}！`);return 1}
-  if(SLC('MG_SIGHT')&&S.sp>=10&&!hasS('silence')){S.sp-=10;t.hid=0;log('skill',`施放 火狩，把躲起來的 ${t.n} 照了出來！`);return 1}
+  if(SLA('AL_RUWACH')&&S.sp>=10&&!hasS('silence')){S.sp-=10;t.hid=0;const v=magDmg(d,t,1.45,'聖');hitT(t,v);log('skill',`施放 光獵！揭穿躲起來的 ${t.n}，造成 ${v} 點聖屬性傷害。`);return 1}
+  if(SLA('HT_DETECTING')&&SLC('HT_FALCON')&&S.sp>=8){S.sp-=8;t.hid=0;log('skill',`施放 獵鷹尋敵，找到躲起來的 ${t.n}！`);return 1}
+  if(SLA('MG_SIGHT')&&S.sp>=10&&!hasS('silence')){S.sp-=10;t.hid=0;log('skill',`施放 火狩，把躲起來的 ${t.n} 照了出來！`);return 1}
   if(!t.hidLog){t.hidLog=1;log('battle',`${t.n} 躲起來了，看不到牠……（光獵、火狩、獵鷹尋敵可以揭穿）`)}return 2}
 /* ===== BOSS／MVP：受傷保留＋戰鬥紀錄 ===== */
 /* 只算真正的 MVP／小王：同張圖 5 隻以上的 BOSS 屬性怪（火蜥蜴、火鳥…）只是 BOSS 屬性的普通怪 */
@@ -4313,12 +4313,32 @@ function escape(act,quiet){
 function devoter(){if(!partyOn()||!inParty(CUR))return null;const ms=P().members;
   for(const j of ms){if(j===CUR)continue;const o=ROOT.chars[j];if(!o||o.hp<=1||o.cfg.map!==C().map)continue;const L=Math.max(0,...(SKBY.CR_DEVOTION||[]).map(i=>o.sk[i]||0));if(!L)continue;
     const pk=o.cfg.devoPick||{},any=Object.values(pk).some(v=>v===true);const prot=ms.filter(x=>x!==j&&ROOT.chars[x]&&(!any||pk[bKey(ROOT.chars[x].name)]===true)).slice(0,L);if(prot.includes(CUR))return j}return null}
-function careRes(d){
-  if(SLC('CH_SOULCOLLECT')&&(S.spheres||0)<5&&S.sp>=20&&!hasS('silence')){S.sp-=20;S.spheres=5;log('skill','狂氣爆發，一次蓄滿 5 顆氣彈。');return true}
-  {const hL=SLC('PF_HPCONVERSION');if(hL&&S.sp<d.maxSp*.3&&S.hp>d.maxHp*.5){const h=Math.floor(d.maxHp*.1);S.hp-=h;const g=Math.floor(h*hL/10);S.sp=Math.min(d.maxSp,S.sp+g);log('skill',`生命轉換：用 ${h} HP 換到 ${g} SP。`);return true}}
-  const sL=SLC('MO_CALLSPIRITS');if(sL&&(S.spheres||0)<sL&&S.sp>=8&&!hasS('silence')){S.sp-=8;S.spheres=(S.spheres||0)+1;log('skill',`蓄氣（氣彈 ${S.spheres} 顆）。`);return true}
-  if(SLC('MO_ABSORBSPIRITS')&&(S.spheres||0)>0&&S.sp<d.maxSp*.2){const g=7*S.spheres;S.sp=Math.min(d.maxSp,S.sp+g);log('skill',`吸氣，吸收 ${S.spheres} 顆氣彈回復 ${g} SP。`);S.spheres=0;return true}
-  const gL=SLC('GS_GLITTERING');if(gL&&(S.coins||0)<10&&S.sp>=2){S.sp-=2;if(R()*100<50+5*gL){S.coins=(S.coins||0)+1;log('skill',`裝滿硬幣（硬幣 ${S.coins} 枚）。`)}return true}
+/* v603 會自己施放的技能：每一招都能關（cfg.autoSk[代碼]={on,pct}）。吸氣、吸氣攻預設關閉。
+   新增會自動施放的技能：加進 AUTOS，施放的地方用 SLA(代碼) 取等級（關掉時是 0），不要用 SLC */
+const AUTOS=[['CH_SOULCOLLECT','氣彈少於 5 顆時，一次蓄滿'],['MO_CALLSPIRITS','氣彈沒滿時，一次蓄 1 顆'],['MO_ABSORBSPIRITS','用掉身上全部氣彈，每顆回 7 SP；至少隔 5 秒才放一次',20],['SR_ASSIMILATEPOWER','用掉身上全部氣彈，每顆回 1% Max SP；會狂蓄氣時先蓄滿再吸',50],['PF_HPCONVERSION','HP 高於 50% 時，把 10% Max HP 換成 SP',30],['GS_GLITTERING','硬幣少於 10 枚時'],
+  ['MO_CHAINCOMBO','六合拳之後自動接'],['MO_COMBOFINISH','連環全身掌之後自動接'],['CH_TIGERFIST','猛龍誇強之後自動接'],['CH_CHAINCRUSH','猛龍誇強或伏虎拳之後自動接'],['CH_PALMSTRIKE','爆氣中，猛龍誇強之後自動接'],
+  ['TK_READYSTORM','普通攻擊打中時自動接迴旋踢'],['TK_READYDOWN','普通攻擊打中時自動接砸踢'],['TK_READYTURN','普通攻擊打中時自動接轉身踢'],['TK_READYCOUNTER','普通攻擊打中時自動接還擊'],['TK_JUMPKICK','落法閃開攻擊後自動接'],
+  ['MO_BODYRELOCATION','離怪物太遠時，瞬間移動過去'],['NJ_SHADOWJUMP','離怪物太遠時，瞬間移動過去'],['TF_BACKSLIDING','用遠距離武器被貼身時，往後拉開'],
+  ['AL_RUWACH','怪物躲起來時揭穿'],['HT_DETECTING','怪物躲起來時揭穿'],['MG_SIGHT','怪物躲起來時揭穿'],
+  ['NV_TRICKDEAD','HP 低於逃生設定時躲避'],['TF_HIDING','HP 低於逃生設定時躲避'],['AS_CLOAKING','HP 低於逃生設定時躲避'],['ST_CHASEWALK','HP 低於逃生設定時躲避'],
+  ['ALL_RESURRECTION','隊友倒下時'],['PR_REDEMPTIO','2 位以上隊友倒下時；自己會剩 1 HP、SP 0']];
+const AUTOD=Object.fromEntries(AUTOS.map(x=>[x[0],{on:x[0]!=='MO_ABSORBSPIRITS'&&x[0]!=='SR_ASSIMILATEPOWER',pct:x[2]}]));
+const asO=c=>{const o=(C().autoSk||{})[c]||{},f=AUTOD[c]||{on:true};return {on:o.on==null?f.on:!!o.on,pct:o.pct==null?f.pct:o.pct}};
+const SLA=c=>asO(c).on?SLC(c):0;
+const sphCap=()=>5+buffLvC('SR_RAISINGDRAGON');/* 狂蓄氣、全氣注入的上限：5 顆，潛龍昇天每級 +1 */
+function autoUI(){const c=C(),A=AUTOS.filter(x=>SLC(x[0]));if(!A.length)return '';const m=c.autoSk||(c.autoSk={});
+  return `<b>自動施放的技能</b>${A.map(([k,t,p])=>{m[k]=asO(k);if(p==null)delete m[k].pct;return `<div class="row">${cC(`autoSk.${k}.on`,`<b>${hsk(k).n}</b>`)}${p==null?'':`<label class="chk">SP 低於 ${cN(`autoSk.${k}.pct`,56)}% 時施放</label>`}<span class="note">${t}</span></div>`}).join('')}<div class="note">這些技能學會後會自己施放，不想用就取消勾選。</div>`}
+function careRes(d){const mute=hasS('silence'),cap=sphCap(),low=k=>S.sp<d.maxSp*asO(k).pct/100,cdOk=k=>!(S.cdU&&S.cdU[k]>S.clock),setCd=(k,ms)=>{S.cdU=S.cdU||{};S.cdU[k]=S.clock+ms};
+  const zen=()=>{S.sp-=20;S.spheres=Math.max(S.spheres||0,cap);log('skill',`狂蓄氣，一次蓄滿 ${S.spheres} 顆氣彈。`);return true};
+  /* 吸氣攻：每顆 1% Max SP（台版說明沒寫比例，照 rAthena，和玩家實測 15 顆 ≒ 15% 一致），冷卻 5 秒 */
+  if(SLA('SR_ASSIMILATEPOWER')&&low('SR_ASSIMILATEPOWER')&&!mute&&cdOk('SR_ASSIMILATEPOWER')){const cost=spc({c:'SR_ASSIMILATEPOWER',sp:()=>10},1),n=S.spheres||0,g=x=>Math.floor(d.maxSp*x/100);
+    if(SLA('CH_SOULCOLLECT')&&n<cap&&S.sp>=20+cost&&g(cap-n)>20&&g(cap)>cost)return zen();
+    if(n>0&&S.sp>=cost&&g(n)>cost){const v=g(n);S.sp=Math.min(d.maxSp,S.sp-cost+v);S.spheres=0;skAbon('SR_ASSIMILATEPOWER');setCd('SR_ASSIMILATEPOWER',Math.max(0,5000+((d.E.cdSk||{}).SR_ASSIMILATEPOWER||0)));log('skill',`吸氣攻，吸收 ${n} 顆氣彈回復 ${v} SP。`);return true}}
+  if(SLA('CH_SOULCOLLECT')&&(S.spheres||0)<5&&S.sp>=20&&!mute)return zen();
+  {const hL=SLA('PF_HPCONVERSION');if(hL&&low('PF_HPCONVERSION')&&S.hp>d.maxHp*.5){const h=Math.floor(d.maxHp*.1);S.hp-=h;const g=Math.floor(h*hL/10);S.sp=Math.min(d.maxSp,S.sp+g);log('skill',`生命轉換：用 ${h} HP 換到 ${g} SP。`);return true}}
+  const sL=SLA('MO_CALLSPIRITS');if(sL&&(S.spheres||0)<sL&&S.sp>=8&&!mute){S.sp-=8;S.spheres=(S.spheres||0)+1;log('skill',`蓄氣（氣彈 ${S.spheres} 顆）。`);return true}
+  if(SLA('MO_ABSORBSPIRITS')&&(S.spheres||0)>0&&low('MO_ABSORBSPIRITS')&&!mute&&cdOk('MO_ABSORBSPIRITS')){const n=S.spheres,g=7*n,cost=spc({c:'MO_ABSORBSPIRITS',sp:()=>5},1);if(S.sp>=cost&&g>cost){S.sp=Math.min(d.maxSp,S.sp-cost+g);S.spheres=0;setCd('MO_ABSORBSPIRITS',5000);log('skill',`吸氣，吸收 ${n} 顆氣彈回復 ${g} SP。`);return true}}
+  const gL=SLA('GS_GLITTERING');if(gL&&(S.coins||0)<10&&S.sp>=2){S.sp-=2;if(R()*100<50+5*gL){S.coins=(S.coins||0)+1;log('skill',`裝滿硬幣（硬幣 ${S.coins} 枚）。`)}return true}
   return false}
 const iaMate=()=>{if(!partyOn()||!inParty(CUR))return null;const c=C();let best=null,bv=1e9;for(const j of P().members){if(j===CUR)continue;const o=ROOT.chars[j];if(!o||o.hp<=0||o.cfg.map!==c.map)continue;const mx=withChar(j,()=>D().maxAp||0);if(!mx||(o.ap||0)>=mx/2)continue;if((o.ap||0)<bv){bv=o.ap||0;best=j}}return best};
 /* v433：二轉歌曲／合奏是地面演奏（官方 rAthena：站在範圍內持續套用），隊友被驅散後只要演奏者還在唱，就會重新吃到 */
@@ -4759,7 +4779,7 @@ function fight(d){if(target)S.lastStep=['戰鬥中：'+target.n,S.clock];
   // 逃生
   if(c.esc.hpAct!=='none'&&S.hp<d.maxHp*c.esc.hp/100&&!incap()&&c.hpPot.on&&!hasS('confusion')){for(let i=0;i<3&&S.hp<d.maxHp*Math.max(c.esc.hp,c.hpPot.pct)/100;i++){const k=c.potList.find(x=>(S.inv[x]||0)>0);if(!k)break;useI(k,1);if(!S.inv[k])delete S.inv[k];dirty=true;const g=potGain(k,d);log('skill',`HP 危險，先喝 ${ITEMS[k].n}，恢復 ${g}。`)}}
   if(c.esc.hpAct!=='none'&&S.hp<d.maxHp*c.esc.hp/100){
-    const hide=S.job==='novice'&&SLC('NV_TRICKDEAD')?['裝死',0]:SLC('ST_CHASEWALK')&&S.sp>=10?['追蹤隱匿',10]:SLC('AS_CLOAKING')&&S.sp>=15?['偽裝',15]:SLC('TF_HIDING')&&S.sp>=10?['隱匿',10]:null;
+    const hide=S.job==='novice'&&SLA('NV_TRICKDEAD')?['裝死',0]:SLA('ST_CHASEWALK')&&S.sp>=10?['追蹤隱匿',10]:SLA('AS_CLOAKING')&&S.sp>=15?['偽裝',15]:SLA('TF_HIDING')&&S.sp>=10?['隱匿',10]:null;
     if(hide&&!(t.boss||t.mvp)){S.sp-=hide[1];log('skill',`HP 低於 ${c.esc.hp}%，使用${hide[0]}，${t.n} 找不到你離開了。`);target=null;mode='search';return schedule(step,SLC('RG_TUNNELDRIVE')?500:1500)}
     log('warn',`HP 低於 ${c.esc.hp}%，逃生！`);return escape(c.esc.hpAct)}
   let el=d.interval,acted=false;const inc=incap(),sil=hasS('silence')||buffOnC('SC_INVISIBILITY');
@@ -4859,8 +4879,8 @@ function fight(d){if(target)S.lastStep=['戰鬥中：'+target.n,S.clock];
   const kg=Math.min(5,Math.max(goal,c.atk.rules.some(r=>SK[r.sk]&&SK[r.sk].k==='magic'&&SL(r.sk))?5:0));
   if(!acted&&!c.atk.kiteOff&&kg>=4&&t.rng<=2&&!(t.boss||t.mvp)&&(t.dist||0)<kg-.01&&!incap()){const left=Math.max(t.stop>0?t.stop:0,t.frozen>0?t.frozen:0);
     if(left>0&&left<=1500){const mv=Math.max(el,400)/150*(1+(d.E.speedP||0)/100);t.dist=Math.min(kg,(t.dist||0)+mv);t.arrived=0;acted=true;el=Math.max(el,400);log('battle',`趁 ${t.n} 還不能動，往後拉開距離（${Math.ceil(t.dist)} 格）。`)}}
-  if(!acted&&SLC('TF_BACKSLIDING')&&goal>=4&&t.dist<=1.01&&t.rng<=2&&S.sp>=7&&(t.bsN||0)<3&&!(t.stop>0)&&!(t.frozen>0)&&!incap()){S.sp-=7;t.bsN=(t.bsN||0)+1;t.dist+=5;t.arrived=0;acted=true;el=500;log('skill',`後退迴避！拉開和 ${t.n} 的距離。`)}
-  if(!acted&&t.dist>goal+.01&&goal<=2&&t.dist>4){const gc=SLC('MO_BODYRELOCATION')&&(S.spheres||0)>0&&S.sp>=14?['弓身彈影',14,1]:SLC('NJ_SHADOWJUMP')&&S.sp>=10?['影子跳躍',10,0]:null;
+  if(!acted&&SLA('TF_BACKSLIDING')&&goal>=4&&t.dist<=1.01&&t.rng<=2&&S.sp>=7&&(t.bsN||0)<3&&!(t.stop>0)&&!(t.frozen>0)&&!incap()){S.sp-=7;t.bsN=(t.bsN||0)+1;t.dist+=5;t.arrived=0;acted=true;el=500;log('skill',`後退迴避！拉開和 ${t.n} 的距離。`)}
+  if(!acted&&t.dist>goal+.01&&goal<=2&&t.dist>4){const gc=SLA('MO_BODYRELOCATION')&&(S.spheres||0)>0&&S.sp>=14?['弓身彈影',14,1]:SLA('NJ_SHADOWJUMP')&&S.sp>=10?['影子跳躍',10,0]:null;
     if(gc){S.sp-=gc[1];if(gc[2])S.spheres--;t.dist=goal;acted=true;el=500;log('skill',`${gc[0]}！瞬間來到 ${t.n} 面前。`)}}
   if(!acted&&t.dist>goal+.01){const mv=Math.max(el,400)/(SLC('KN_RIDING')||buffOnC('WS_CARTBOOST')||buffOnC('SN_WINDWALK')||buffOn('hom_avoid')?100:150)*(1+(d.E.speedP||0)/100);const was=t.dist;t.dist=Math.max(goal,t.dist-mv);acted=true;el=Math.max(el,400);
     if(!t.walked||was-t.dist>=3){t.walked=1;log('battle',`走向 ${t.n}（距離 ${Math.ceil(t.dist)} 格）。`)}}
@@ -4884,10 +4904,10 @@ function fight(d){if(target)S.lastStep=['戰鬥中：'+target.n,S.clock];
       if(r2.miss)log('battle',`攻擊 ${t.n} 落空（Miss）。`);
       else{anyHit=true;let dmg=t.plant?1:r2.dmg;if(LW&&!t.plant)dmg=Math.max(1,Math.round(dmg*(job2(S.job)==='ninja'?70+10*SLC('KO_RIGHT'):50+10*SLC('AS_RIGHT'))/100));
         if(SL('triple')&&R()*100<30-SL('triple')){dmg=Math.round(dmg*(1+.2*SL('triple')));log('skill',`三段掌！對 ${t.n} 造成 ${dmg} 點傷害。`);
-          const cL=SLC('MO_CHAINCOMBO');if(cL&&S.sp>=mkSp(10+cL)){S.sp-=mkSp(10+cL);const r4=physDmg(d,t,1.5+.5*cL);if(!r4.miss){hitT(t,r4.dmg);log('skill',`連環全身掌！對 ${t.n} 造成 ${r4.dmg} 點傷害。`)}
-            const fL=SLC('MO_COMBOFINISH');if(fL&&t.cur>0&&(S.spheres||0)>0&&S.sp>=mkSp(10+fL)){S.sp-=mkSp(10+fL);S.spheres--;const r5=physDmg(d,t,2.4+.6*fL);if(!r5.miss){hitT(t,r5.dmg);log('skill',`猛龍誇強！對 ${t.n} 造成 ${r5.dmg} 點傷害。`)}
+          const cL=SLA('MO_CHAINCOMBO');if(cL&&S.sp>=mkSp(10+cL)){S.sp-=mkSp(10+cL);const r4=physDmg(d,t,1.5+.5*cL);if(!r4.miss){hitT(t,r4.dmg);log('skill',`連環全身掌！對 ${t.n} 造成 ${r4.dmg} 點傷害。`)}
+            const fL=SLA('MO_COMBOFINISH');if(fL&&t.cur>0&&(S.spheres||0)>0&&S.sp>=mkSp(10+fL)){S.sp-=mkSp(10+fL);S.spheres--;const r5=physDmg(d,t,2.4+.6*fL);if(!r5.miss){hitT(t,r5.dmg);log('skill',`猛龍誇強！對 ${t.n} 造成 ${r5.dmg} 點傷害。`)}
               /* 官方：猛龍誇強之後只能接一條路線 → 伏虎拳 → 連柱崩擊，或直接連柱崩擊，或（爆氣中）猛虎硬爬山 */
-              const tL=SLC('CH_TIGERFIST'),cL2=SLC('CH_CHAINCRUSH'),pL=SLC('CH_PALMSTRIKE');
+              const tL=SLA('CH_TIGERFIST'),cL2=SLA('CH_CHAINCRUSH'),pL=SLA('CH_PALMSTRIKE');
               const crush=()=>{if(cL2&&t.cur>0&&(S.spheres||0)>=2&&S.sp>=mkSp(2+2*cL2)){S.sp-=mkSp(2+2*cL2);S.spheres-=2;const c3=physDmg(d,t,4+cL2);if(!c3.miss){hitT(t,c3.dmg);log('skill',`連柱崩擊！對 ${t.n} 造成 ${c3.dmg} 點傷害。`)}}};
               if(tL&&t.cur>0&&(S.spheres||0)>=1&&S.sp>=mkSp(2+2*tL)){S.sp-=mkSp(2+2*tL);S.spheres--;const b2=physDmg(d,t,.4+tL);if(!b2.miss){hitT(t,b2.dmg);log('skill',`伏虎拳！對 ${t.n} 造成 ${b2.dmg} 點傷害。`)}crush()}
               else if(cL2&&t.cur>0&&(S.spheres||0)>=2&&S.sp>=mkSp(2+2*cL2))crush();
@@ -4994,7 +5014,7 @@ const mkSp=v=>buffOnC('SL_MONK')?2:v;
 function tkKick(d,t){if(bjob(S.job)==='soul_linker')return 0;if(hasS('silence'))return 0;
   const fr=SLC('SG_FRIEND')&&partyOn()&&inParty(CUR)&&P().members.some(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].cfg.map===C().map&&['monk'].includes(bjobO(ROOT.chars[j])))?SLC('SG_FRIEND'):0;
   const K=[['TK_READYSTORM','TK_STORMKICK',15],['TK_READYDOWN','TK_DOWNKICK',15],['TK_READYTURN','TK_TURNKICK',15],['TK_READYCOUNTER','TK_COUNTER',Math.min(100,20*(1+fr))]];
-  for(const [rd,kc,rate] of K){if(!SLC(rd))continue;if(R()*100>=rate)continue;const L=SLC(kc);if(!L)return 0;
+  for(const [rd,kc,rate] of K){if(!SLA(rd))continue;if(R()*100>=rate)continue;const L=SLC(kc);if(!L)return 0;
     const sp=(kc==='TK_DOWNKICK'?[14,12,10,8,6,4,2]:[14,12,10,8,6,4])[Math.min(kc==='TK_DOWNKICK'?7:6,L)-1];if(S.sp<sp)return 0;S.sp-=sp;
     const mul=kc==='TK_STORMKICK'||kc==='TK_DOWNKICK'?1.6+.2*L:1.9+.3*L,fl=wcls()==='fist'?10*SLC('TK_RUN'):0,nm=(SK[(SKBY[kc]||[])[0]]||{}).n||kc;
     const r=physDmg(d,t,mul,undefined,fl,{sure:kc==='TK_COUNTER'||buffOnC('SG_FUSION')});
@@ -5014,7 +5034,7 @@ function tkDodge(d,t,melee){
   if(melee&&buffOnC('KO_ZANZOU')){log('skill',`${t.n} 打到了殘影。`);return 1}
   {const id=(SKBY.SL_KAUPE||[]).find(buffOn);if(id){const L=S.buffs[id].lv,ch=[33,66,100][Math.min(3,L)-1];if(R()*100<ch){delete S.buffs[id];EBV++;log('skill',`凱誣僕閃開了 ${t.n} 的攻擊（效果消失）。`);return 1}}}
   if(SLC('TK_DODGE')&&bjob(S.job)!=='soul_linker'&&(!melee||buffOnC('TK_RUN')&&SLC('TK_RUN')>=7)&&R()*100<20){S.tkJump=S.clock+2000;log('skill',`落法！完美閃開 ${t.n} 的攻擊。`);
-    const L=SLC('TK_JUMPKICK');const sp=L?[70,60,50,40,30,20][Math.min(6,L)-1]:0;if(L&&S.sp>=sp&&!hasS('silence')){S.sp-=sp;const r=physDmg(d,t,4*S.lv/100,undefined,0,{sure:buffOnC('SG_FUSION')});if(!r.miss){hitT(t,r.dmg);t.dist=1;log('skill',`接飛腳踢！對 ${t.n} 造成 ${fmt(r.dmg)} 點傷害（ATK ${4*S.lv}%）。`)}}
+    const L=SLA('TK_JUMPKICK');const sp=L?[70,60,50,40,30,20][Math.min(6,L)-1]:0;if(L&&S.sp>=sp&&!hasS('silence')){S.sp-=sp;const r=physDmg(d,t,4*S.lv/100,undefined,0,{sure:buffOnC('SG_FUSION')});if(!r.miss){hitT(t,r.dmg);t.dist=1;log('skill',`接飛腳踢！對 ${t.n} 造成 ${fmt(r.dmg)} 點傷害（ATK ${4*S.lv}%）。`)}}
     return 1}
   return 0}
 /* 拳聖：溫暖（怪物靠近就被打並彈開） */
@@ -5209,10 +5229,10 @@ function healMates(d,cap){const c=C();if(partyOn()&&inParty(CUR)&&c.partySupport
 const supFit=(sk,o)=>sk.souls&&(S.souls||0)<sk.souls?false:sk.spirit?spiritOk(sk,o):sk.ka?(buffOnC('SL_SOULLINKER')||bjobO(o)==='soul_linker'):true;
 /* 復活：不需開「協助隊友」，休息、找怪、戰鬥中都會優先檢查 */
 function reviveMates(d){const c=C();if(!partyOn()||!inParty(CUR)||hasS('silence')||incap())return false;
-  {const rdL=SLC('PR_REDEMPTIO');if(rdL&&S.sp>=400&&!hasS('silence')){const dead=P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].hp<=0&&ROOT.chars[j].cfg.map===c.map&&rtOf(j).mode==='dead'&&!ROOT.chars[j].revived);
+  {const rdL=SLA('PR_REDEMPTIO');if(rdL&&S.sp>=400&&!hasS('silence')){const dead=P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].hp<=0&&ROOT.chars[j].cfg.map===c.map&&rtOf(j).mode==='dead'&&!ROOT.chars[j].revived);
     if(dead.length>=2){for(const j of dead){const o=ROOT.chars[j];o.hp=Math.max(1,Math.floor(withChar(j,()=>D().maxHp)*.5));o.sp=Math.floor(withChar(j,()=>D().maxSp)*.5);o.revived=true}
       const loss=Math.floor(nextBase(S.lv)*Math.max(0,1-.2*dead.length)/100);S.exp=Math.max(0,S.exp-loss);S.sp=0;S.hp=1;log('skill',`施放 捨身取義！${dead.length} 位隊友復活（HP 50%），自己只剩 1 HP${loss?`，損失 ${loss} Base EXP`:''}。`);return true}}}
-  {const rL=SLC('ALL_RESURRECTION');if(rL&&S.sp>=60)for(const j of P().members){if(j===CUR)continue;const o=ROOT.chars[j];if(!o||o.hp>0||o.cfg.map!==c.map||rtOf(j).mode!=='dead'||o.revived)continue;
+  {const rL=SLA('ALL_RESURRECTION');if(rL&&S.sp>=60)for(const j of P().members){if(j===CUR)continue;const o=ROOT.chars[j];if(!o||o.hp>0||o.cfg.map!==c.map||rtOf(j).mode!=='dead'||o.revived)continue;
       if(!buffOnC('BD_INTOABYSS')){if(!(S.inv.i717>0)){skItemWarn({n:'復活術'},'i717');break}useI('i717',1);if(!S.inv.i717)delete S.inv.i717}
       S.sp-=60;const mx=withChar(j,()=>D().maxHp);o.hp=Math.max(1,Math.floor(mx*[.1,.3,.5,.8][rL-1]));o.revived=true;log('skill',`對 ${o.name} 施放 復活術，他站起來了！`);return true}}
   /* 天地樹葉子（官方：使用後對倒地的隊友施放 Lv1 復活術，HP 10%） */
@@ -5237,7 +5257,9 @@ function supportMates(d){
       if(o.hp<mx*c.healSk.pct/100){S.sp-=cost;const v=healAmt(d,L,{j});o.hp=Math.min(mx,o.hp+v);log('skill',`對 ${o.name} 施放 治癒術，恢復 ${v} HP。`);return true}}}
   for(const id of Object.keys(c.buffs)){const b=c.buffs[id];if(!b||!b.on||!SK[id]||!SK[id].sup||typeof SK[id].sp!=='function'||b.party===false||!SL(id)||!needOk(SK[id]))continue;
     const sk=SK[id],lv=Math.min(b.lv||SL(id),SL(id)),cost=spc(sk,lv);if(S.sp<cost||S.sp<d.maxSp*(b.spMin||0)/100)continue;
-    if(sk.pvel){const j=mates.find(j=>buffTo(b,ROOT.chars[j])&&['monk','sura'].includes(bjobO(ROOT.chars[j]))&&(ROOT.chars[j].spheres||0)<5);if(j==null)continue;const o=ROOT.chars[j];S.sp-=cost;const had=S.spheres||0;S.spheres=0;o.spheres=5;log('skill',`全氣注入：把氣彈灌給 ${o.name}（他現在 5 顆${had?`，自己的 ${had} 顆用掉了`:''}）。`);return true}
+    /* 全氣注入：要有 5 顆以上才放；優先給武僧系。對方自己也開著全氣注入時不給，不然兩個人會互相灌個不停 */
+    if(sk.pvel){const had=S.spheres||0;if(had<5)continue;const J=mates.filter(j=>{const o=ROOT.chars[j];return buffTo(b,o)&&(o.spheres||0)<5&&!(SKBY.SR_POWERVELOCITY||[]).some(i=>((o.cfg.buffs||{})[i]||{}).on)}),mk=j=>['monk','sura'].includes(bjobO(ROOT.chars[j]))?0:1;J.sort((x,y)=>mk(x)-mk(y));const j=J[0];if(j==null)continue;
+      const o=ROOT.chars[j],n0=o.spheres||0,mx=withChar(j,sphCap);S.sp-=cost;S.spheres=0;o.spheres=Math.min(mx,n0+had);log('skill',`全氣注入：把自己的 ${had} 顆氣彈全部給 ${o.name}（他現在 ${o.spheres} 顆）。`);return true}
     if(sk.kitrans){if((S.spheres||0)<1)continue;const j=mates.find(j=>buffTo(b,ROOT.chars[j])&&(ROOT.chars[j].spheres||0)<5);if(j==null)continue;const o=ROOT.chars[j];S.sp-=cost;S.spheres--;o.spheres=(o.spheres||0)+1;log('skill',`振氣注入：把 1 顆氣彈送給 ${o.name}（他現在 ${o.spheres} 顆）。`);return true}
     if(sk.mario){if(mates.some(j=>{const x=ROOT.chars[j].buffs[id];return x&&x.by===CUR&&x.until>ROOT.chars[j].clock+(b.early||0)*1000}))continue;
       const j=mates.find(j=>buffTo(b,ROOT.chars[j])&&!(ROOT.chars[j].buffs[id]&&ROOT.chars[j].buffs[id].until>ROOT.chars[j].clock&&ROOT.chars[j].buffs[id].by!==CUR));if(j==null)continue;const o=ROOT.chars[j];
@@ -8212,7 +8234,7 @@ function realPop(){const by={};const put=(u,mc)=>{if(!by[u])by[u]=mc};
   for(const r of NET.rank||[]){if(!r.uid||r.uid===NET.uid||Date.now()-(r.at||0)>OFF_CAP)continue;if(r.mc)put(r.uid,r.mc);else if(r.maps)put(r.uid,Object.fromEntries(Object.keys(r.maps).map(k=>[k,1])))}
   const o={};for(const mc of Object.values(by))for(const [i,n] of Object.entries(mc||{}))o[i]=(o[i]||0)+(+n||0);return o}
 /* 掛機設定：把這一區的設定同步到同隊伍的其他角色 */
-const SYNCX={'掛機地圖':['map'],'選怪':['white'],'怪物控制（每隻怪物的打法）':['mc'],'自動製作':['craft'],'掛機技能':['atk.rules','buffs','healSk'],'藥水與補給':['hpPot','spPot','potList','spList','restock','bpot','food','boostAuto','wingBuy'],'解除異常狀態（技能）':['cure','cureSk'],'撿取與負重':['ih','loot'],'回城處理（回城賣、存倉）':['ih'],'屬性武器切換':['wsw'],'箭矢與子彈':['arrows'],'自動配點':['alloc']};
+const SYNCX={'掛機地圖':['map'],'選怪':['white'],'怪物控制（每隻怪物的打法）':['mc'],'自動製作':['craft'],'掛機技能':['atk.rules','buffs','healSk','autoSk'],'藥水與補給':['hpPot','spPot','potList','spList','restock','bpot','food','boostAuto','wingBuy'],'解除異常狀態（技能）':['cure','cureSk'],'撿取與負重':['ih','loot'],'回城處理（回城賣、存倉）':['ih'],'屬性武器切換':['wsw'],'箭矢與子彈':['arrows'],'自動配點':['alloc']};
 const SYNCJOB=new Set(['掛機技能','自動配點']);
 /* 同步對象：可以只選部分隊友（例如只同步給同職業的） */
 const syncMates=()=>partyOn()&&inParty(CUR)?P().members.filter(j=>j!==CUR&&ROOT.chars[j]):[];
@@ -8288,6 +8310,7 @@ function autoView(){
     <div class="note">依順序選第一條符合的設定；專用規則放前面，通用規則放最後。</div>
     <b>輔助技能（自動維持）</b>${SLC('BD_ADAPTATION')?'<div class="row"><button type="button" class="sm" data-a="adapt">臨機應變：停止演奏</button><span class="note">停掉自己所有的歌舞並取消勾選</span></div>':''}${buffs||(SLC('MG_SAFETYWALL')?'':'<div class="note">還沒有學會輔助技能。</div>')}${swallUI()}${soulUI()}${sgUI()}${runeUI()}${poisonUI()}${bookUI()}
     <b>回復技能</b>${healUI()}
+    ${autoUI()}
     <div class="note">判斷順序：逃生 → 藥水 → 回復技能 → 輔助 → 攻擊技能（依清單順序）→ 普通攻擊。</div>`)+
   card('藥水與補給',syncBtn('藥水與補給')+`<div class="row">${cC('hpPot.on','HP 低於')} ${cN('hpPot.pct',56)}% 喝 HP 回復道具</div><div class="row">${cC('spPot.on','SP 低於')} ${cN('spPot.pct',56)}% 喝 SP 回復道具</div>
     ${potRows}

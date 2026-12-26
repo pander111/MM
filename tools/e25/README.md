@@ -114,3 +114,11 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 2. fxGift(數量,[[代碼,數量,機率%]])＝開禮盒；fxRef({r:'ok'|'dn'|'bk'|'sv',k,b,ttl,sub,by,stay})＝精煉。別的箱子要用動畫就呼叫 fxGift（標題文字寫死聖誕禮盒，要先改成參數）。
 3. 樣式全部寫在 #fxPop 底下，不要用 .bar 之類遊戲已經有的 class。測試：`python3 tools/e25/fxshot.py`（真的按按鈕，截圖在 /tmp/fx_*.png）。
 4. 沒用到的素材：發光武器（圖上寫死 +10，改用玩家自己的裝備圖示＋實際精煉值）。
+
+# v603 補充（b23i.py，改 index.html 和 data/db3.js，不能重跑兩次）
+1. **會自己施放的技能一律可以關**：清單在 AUTOS（代碼、說明、預設 SP%），設定存 cfg.autoSk[代碼]={on,pct}，施放的地方用 SLA(代碼) 取等級（關掉＝0），不要用 SLC。吸氣、吸氣攻預設關閉（AUTOD）。以後新增會自動施放的技能要加進 AUTOS；補血的加 HEALS、輔助的本來就有開關。
+2. 吸氣關不掉的原因：careRes 裡「狂蓄氣 → 吸氣」每次只淨賺 10～15 SP，SP 低於 20% 時會一直循環、不打怪。現在吸氣至少隔 5 秒（遊戲自己的設定，官方沒有冷卻），也會扣 5 SP。
+3. 吸氣攻＝每顆 1% Max SP（台版說明沒寫比例；rAthena 和使用者提供的 15 顆 ≒ 15% 一致），SP 10、冷卻 5 秒，只吸自己的（rAthena：一般地圖不吸隊友）。狂蓄氣上限 sphCap()＝5＋潛龍昇天等級。
+4. 全氣注入＝自己的氣彈全部給 1 位隊友（自己要有 5 顆以上；以前 0 顆也能憑空補滿 5 顆）。
+5. 還沒做：潛龍昇天的台版效果「MaxHP、MaxSP +技能等級%、維持爆氣狀態」，遊戲目前只有攻速和氣彈上限。三轉以上約 780 個技能在 data/db3.js 的 d（台版說明）是空的，遊戲畫面顯示的是 index.html 的 fd，所以玩家看得到說明。
+6. 測試：`gt.py tools/e25/autot.js`，每行最後要是 OK。台版三轉說明可以查 ro567.com/tw/re/skill/技能ID（用 WebFetch）。
