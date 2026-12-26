@@ -73,3 +73,8 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 
 # v595 補充（b15i.py，只改 index.html，不能重跑兩次）
 角色健檢的危險難度篩選：ui.advRk（0 全部、1 低、2 中、3 高），advRkLv 是分級標準（0.25／0.6，和表格「危險」欄一樣）。advCalc／advDropCalc 的 top 現在存全部地圖，要顯示幾名用 advRkPick(清單, 名次數) 取，不要直接用 A.top 畫表格。
+
+# v596 補充（b16i.py，只改 index.html，不能重跑兩次）
+1. 寫 localStorage 的主存檔一律用 putSave(文字)：滿了會先刪「最佳進度」備份（-best）再試；失敗記在 SV（why＝full 空間滿／block 瀏覽器不給存），svWarn() 跳紅色警告（連續 2 次失敗、而且雲端存檔也沒作用才跳）。不要再直接 localStorage.setItem(KEY,…)。
+2. SVCAP＝250 萬字，是保守的上限（實測 Chrome 一個網站約 520 萬字；iPhone 沒實測）。70%、90% 會寫一行紀錄。
+3. rdScore＝隨機能力裝備排名（每條能力 ÷ 可能的最大值後加總；最大值由 rdMax 從 ER_P／RO_G 算）。以後新增會自動帶隨機能力的裝備種類，rdMax 也要認得它的能力池。
