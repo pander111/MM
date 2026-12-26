@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612261036";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612261046";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -5886,10 +5886,10 @@ function townStep(){
   if(sn){S.zeny+=sold;S.stats.zeny+=sold;zIn('回城賣東西',sold);log('sys',`賣出 ${sn} 件物品，獲得 ${ocZ(soldB,sold)}。`)}
   const toStore=Object.keys(S.inv).filter(k=>S.inv[k]>0&&ih(k).act==='store');
   if(toStore.length&&(c.storeOn||townQ.includes('存倉')||townQ.includes('死亡'))){
-    if(S.zeny>=40){S.zeny-=40;zOut('倉庫費',40);let n=0;toStore.forEach(k=>{const l=(c.enKeep||{})[k]?1:0,q=S.inv[k]-l;ROOT.stor[k]=(ROOT.stor[k]||0)+q;n+=q;S.inv[k]=l});log('sys',`存入倉庫 ${n} 件物品（倉庫費 40z）。`)}}
+    if(S.zeny>=40){S.zeny-=40;zOut('倉庫費',40);let n=0;toStore.forEach(k=>{const l=(c.enKeep||{})[k]?1:0,q=S.inv[k]-l;ROOT.stor[k]=(ROOT.stor[k]||0)+q;n+=q;S.inv[k]=l;if(FF&&FF.st)FF.st[k]=(FF.st[k]||0)+q});log('sys',`存入倉庫 ${n} 件物品（倉庫費 40z）。`)}}
   skItemsAutoAll();let fail=false;
   for(const [k,r] of Object.entries(c.restock)){if(!r.on)continue;let need=r.to-craftHave(k);if(need<=0)continue;
-    if(ROOT.stor[k]>0){const n=Math.min(need,ROOT.stor[k]);ROOT.stor[k]-=n;S.inv[k]=(S.inv[k]||0)+n;need-=n;log('sys',`從倉庫補給 ${ITEMS[k].n} ×${n}。`)}
+    if(ROOT.stor[k]>0){const n=Math.min(need,ROOT.stor[k]);ROOT.stor[k]-=n;S.inv[k]=(S.inv[k]||0)+n;need-=n;if(FF&&FF.st)FF.st[k]=(FF.st[k]||0)-n;log('sys',`從倉庫補給 ${ITEMS[k].n} ×${n}。`)}
     if(need>0&&(ITEMS[k].buy||edenPr(k))){const ep=edenPr(k),p=ep||priceBuy(k);const can=Math.max(0,Math.min(need,Math.floor((S.zeny-c.keepZeny)/p)));
       if(can>0){S.zeny-=can*p;zOut(ITEMS[k].t==='arrow'||ITEMS[k].t==='bullet'||ITEMS[k].t==='shuri'?'箭矢／子彈／飛鏢':'回城補給：'+ITEMS[k].n,can*p);S.inv[k]=(S.inv[k]||0)+can;log('sys',ep?`在伊甸園市集購買 ${ITEMS[k].n} ×${can}（-${fmt(can*p)}z）。`:`購買 ${ITEMS[k].n} ×${can}（-${dcZ(ITEMS[k].buy*can,can*p)}）。`)}
       if(craftHave(k)<r.min)fail=true}}
@@ -9979,16 +9979,19 @@ function offlineRun(gap){
   FF={now:0,q:[],hl:[],t0:Date.now()-gap,sk:0,sk0:0};
   /* 長時間離線抽樣：超過 6 小時時，每 4 小時實際模擬 1 小時，其餘 3 小時依這 1 小時的收益推算（擺攤中不抽樣） */
   const BL=4*3600000,SM=3600000,SAMP=g>6*3600000&&!runners.some(i=>ROOT.chars[i].vend&&ROOT.chars[i].vend.on);let blk=0;
-  const snapB=()=>{FF.sk0=FF.sk;FF.acc={};FF.coin0=ROOT.coin||0;FF.bs=runners.map(i=>{const c=ROOT.chars[i];return{i,zeny:c.zeny,sz:c.stats.zeny||0,inv:{...c.inv},kills:{...c.stats.kills},items:{...c.stats.items},used:{...(c.stats.used||{})},zout:{...(c.stats.zout||{})},deaths:c.stats.deaths}})};
+  const snapB=()=>{FF.sk0=FF.sk;FF.acc={};FF.st={};FF.coin0=ROOT.coin||0;FF.bs=runners.map(i=>{const c=ROOT.chars[i];return{i,zeny:c.zeny,sz:c.stats.zeny||0,inv:{...c.inv},kills:{...c.stats.kills},items:{...c.stats.items},used:{...(c.stats.used||{})},zout:{...(c.stats.zout||{})},deaths:c.stats.deaths}})};
   const extra=skip=>{const k=skip/SM,sr=x=>{const f=Math.floor(x);return f+(R()<x-f?1:0)};
-    const AC=FF.acc||{};FF.acc=null;{const dc=(ROOT.coin||0)-(FF.coin0||0);if(dc>0)ROOT.coin+=sr(dc*k)}/* v561：離線推算的時段也要算商城幣（以前漏掉，離線超過 6 小時只拿到約 1/4） */
+    const AC=FF.acc||{};FF.acc=null;const ST=FF.st||{};FF.st=null;
+    /* v594：自動存倉過的道具用「所有角色背包＋倉庫」的淨增加推算，推算出來的直接進倉庫（以前只看背包，存倉的東西少算約 3/4）；背包搬到倉庫、倉庫補給到背包都不算收益 */
+    for(const it in ST){if(!ITEMS[it]||ITEMS[it].t==='card'||rndDrop(it))continue;let d=ST[it];for(const b of FF.bs)d+=(ROOT.chars[b.i].inv[it]||0)-(b.inv[it]||0);const n=d>0?sr(d*k):0;if(n>0){ROOT.stor=ROOT.stor||{};ROOT.stor[it]=(ROOT.stor[it]||0)+n}}
+{const dc=(ROOT.coin||0)-(FF.coin0||0);if(dc>0)ROOT.coin+=sr(dc*k)}/* v561：離線推算的時段也要算商城幣（以前漏掉，離線超過 6 小時只拿到約 1/4） */
     for(const b of FF.bs)withChar(b.i,()=>{const acc=AC[b.i];
       const kd=Object.entries(S.stats.kills).map(([n,v])=>[n,v-(b.kills[n]||0)]).filter(([,v])=>v>0);
       for(const [n,v] of kd)S.stats.kills[n]+=sr(v*k);
       const dd=S.stats.deaths-b.deaths;if(dd>0)S.stats.deaths+=sr(dd*k);
       /* 一般道具：依抽樣期間的淨增減放大（含消耗、自動賣出） */
       const keys=new Set([...Object.keys(S.inv),...Object.keys(b.inv)]);
-      for(const it of keys){if(!ITEMS[it]||ITEMS[it].t==='card'||rndDrop(it))continue;const d=(S.inv[it]||0)-(b.inv[it]||0);if(!d)continue;
+      for(const it of keys){if(!ITEMS[it]||ITEMS[it].t==='card'||rndDrop(it)||it in ST)continue;const d=(S.inv[it]||0)-(b.inv[it]||0);if(!d)continue;
         if(d>0){const n=sr(d*k);if(n>0)S.inv[it]=(S.inv[it]||0)+n}else if(!(S.cfg.restock&&S.cfg.restock[it]&&S.cfg.restock[it].on)){/* v469：有開回城補給的東西不放大消耗（推算期間當作有照常補貨，花的 Zeny 已經一起推算） */const n=Math.min(S.inv[it]||0,sr(-d*k));if(n>0){S.inv[it]-=n;if(!S.inv[it])delete S.inv[it]}}}
       for(const it in S.stats.items){if(!ITEMS[it]||ITEMS[it].t==='card'||E24.ero[it])continue;const d=S.stats.items[it]-(b.items[it]||0);if(d>0)S.stats.items[it]+=sr(d*k)}
       S.stats.used=S.stats.used||{};for(const it in S.stats.used){const d=S.stats.used[it]-(b.used[it]||0);if(d>0)S.stats.used[it]+=sr(d*k)}
