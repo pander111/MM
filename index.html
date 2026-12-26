@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612262131";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612262218";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1598,6 +1598,9 @@ const stOk=c=>buffOnC(c)||buffOnC('SJ_UNIVERSESTANCE');
 const soulMax=()=>5+3*SLC('SP_SOULENERGY');
 const soulAdd=n=>{if(!SLC('SP_SOULENERGY')&&!SLC('SP_SOULCOLLECT')&&!SLC('SP_SOULREAPER'))return;const b=S.souls||0;S.souls=Math.min(soulMax(),b+n);if(S.souls>b)log('skill',`收集到靈魂（${S.souls}／${soulMax()}）。`)};
 const charmOf=()=>S.charm&&S.charm.n>0?S.charm:null;
+/* v599：每張符 5 分鐘到期。q＝每張的到期時間，由早到晚 */const CHDUR=300000;
+function charmTick(){const c=S.charm;if(!c||!(c.n>0))return;if(!Array.isArray(c.q)||c.q.length!==c.n)c.q=Array(c.n).fill(S.clock+CHDUR);if(c.q[0]>S.clock)return;c.q=c.q.filter(x=>x>S.clock);c.n=c.q.length;EBV++;if(!c.n){log('skill',`${c.ele}符全部到期了。`);S.charm=null}}
+/* 地符：武器＋裝備 ATK 每張 +15% */const charmAtk=()=>{const c=charmOf();return c&&c.ele==='地'?1+.15*c.n:1};
 /* 符滿 10 張時，物理傷害 +30% 的敵人屬性 */const CHWIN={火:'地',水:'火',風:'水',地:'風'};
 const CHARME={KO_KAHU_ENTEN:'火',KO_HYOUHU_HUBUKI:'水',KO_KAZEHU_SEIRAN:'風',KO_DOHU_KOUKAI:'地'};
 const SOULLINK=['SP_SOULGOLEM','SP_SOULSHADOW','SP_SOULFALCON','SP_SOULFAIRY'];
@@ -2003,10 +2006,10 @@ const SKI={
  KO_KYOUGAKU:{k:'passive',fd:()=>'幻術－驚恐：只能對玩家使用（本遊戲沒有效果）'},
  KO_JYUSATSU:{k:'passive',fd:()=>'幻術－咒死：只能對玩家使用（本遊戲沒有效果）'},
  KO_GENWAKU:{k:'debuff',st:'confuse',rng:L=>4+L,chance:(L,t)=>45+5*L-(t.int||0)/10,dur:()=>30000,sp:xsp('KO_GENWAKU'),cast:xct('KO_GENWAKU'),fd:L=>`幻術－迷惑：和怪物交換位置，${45+5*L}% − INT/10 機率讓怪物混亂（自己 25% 也會混亂）`},
- KO_KAHU_ENTEN:{k:'buff',charm:1,items:[['x1',1]],sp:xsp('KO_KAHU_ENTEN'),cast:xct('KO_KAHU_ENTEN'),dur:()=>300,fd:()=>'火符：疊 1 張火屬性符（最多 10 張，換屬性會重來）；每張 MATK：火炎花每下 +10%、火炎陣每下 +20%、爆炎龍合計 +100%；每張火屬性抗性 +2%；10 張時武器變成火屬性、對地屬性敵人的物理傷害 +30%；消耗火符 1 張'},
- KO_HYOUHU_HUBUKI:{k:'buff',charm:1,items:[['x2',1]],sp:xsp('KO_HYOUHU_HUBUKI'),cast:xct('KO_HYOUHU_HUBUKI'),dur:()=>300,fd:()=>'冰符：疊 1 張水屬性符；每張 MATK：冰閃槍每下 +20%、冰晶落 +100%；每張水屬性抗性 +2%；10 張時武器變成水屬性、對火屬性敵人的物理傷害 +30%；消耗冰符 1 張'},
- KO_KAZEHU_SEIRAN:{k:'buff',charm:1,items:[['x3',1]],sp:xsp('KO_KAZEHU_SEIRAN'),cast:xct('KO_KAZEHU_SEIRAN'),dur:()=>300,fd:()=>'風符：疊 1 張風屬性符；每張 MATK：風刃每下 +10%、雷擊碎合計 +20%、朔風 +100%；每張風屬性抗性 +2%；10 張時武器變成風屬性、對水屬性敵人的物理傷害 +30%；消耗風符 1 張'},
- KO_DOHU_KOUKAI:{k:'buff',charm:1,items:[['x4',1]],sp:xsp('KO_DOHU_KOUKAI'),cast:xct('KO_DOHU_KOUKAI'),dur:()=>300,fd:()=>'地符：疊 1 張地屬性符；每張物理傷害 +15%、裝備 DEF +10%；每張地屬性抗性 +2%；10 張時武器變成地屬性、對風屬性敵人的物理傷害 +30%；消耗地符 1 張'},
+ KO_KAHU_ENTEN:{k:'buff',charm:1,items:[['x1',1]],sp:xsp('KO_KAHU_ENTEN'),cast:xct('KO_KAHU_ENTEN'),dur:()=>300,fd:()=>'火符：消耗火符 1 張，召喚 1 個火之靈氣，最多 10 個，每個持續 5 分鐘；每個火炎花、火炎陣 +20%，爆炎龍 +100%；每個火屬性抗性 +2%；召喚 10 個時，對地屬性敵人的物理傷害 +30%；不同屬性的靈氣不能同時存在'},
+ KO_HYOUHU_HUBUKI:{k:'buff',charm:1,items:[['x2',1]],sp:xsp('KO_HYOUHU_HUBUKI'),cast:xct('KO_HYOUHU_HUBUKI'),dur:()=>300,fd:()=>'冰符：消耗冰符 1 張，召喚 1 個水之靈氣，最多 10 個，每個持續 5 分鐘；每個冰閃槍 +20%，冰晶落 +100%；每個水屬性抗性 +2%；召喚 10 個時，對火屬性敵人的物理傷害 +30%；不同屬性的靈氣不能同時存在'},
+ KO_KAZEHU_SEIRAN:{k:'buff',charm:1,items:[['x3',1]],sp:xsp('KO_KAZEHU_SEIRAN'),cast:xct('KO_KAZEHU_SEIRAN'),dur:()=>300,fd:()=>'風符：消耗風符 1 張，召喚 1 個風之靈氣，最多 10 個，每個持續 5 分鐘；每個風刃、雷擊碎 +20%，朔風 +100%；每個風屬性抗性 +2%；召喚 10 個時，對水屬性敵人的物理傷害 +30%；不同屬性的靈氣不能同時存在'},
+ KO_DOHU_KOUKAI:{k:'buff',charm:1,items:[['x4',1]],sp:xsp('KO_DOHU_KOUKAI'),cast:xct('KO_DOHU_KOUKAI'),dur:()=>300,fd:()=>'地符：消耗地符 1 張，召喚 1 個地之靈氣，最多 10 個，每個持續 5 分鐘；每個武器和裝備的物理攻擊力 +15%、裝備 DEF +10%；每個地屬性抗性 +2%；召喚 10 個時，對風屬性敵人的物理傷害 +30%；不同屬性的靈氣不能同時存在'},
  KO_KAIHOU:{k:'magic',hits:()=>1,ele:'無',vs:()=>!!charmOf(),mul:()=>{const c=charmOf();return c?LVM(200*c.n):0},onHit:()=>{},sp:()=>10,cast:()=>0,fd:()=>'法術－釋放：把身上所有的符打出去，MATK (200 × 符數)% × Base Lv/100，屬性和符一樣'},
  KO_ZENKAI:{k:'buff',vs:()=>!!charmOf(),sp:()=>30,dur:()=>30,eff:()=>({atk:200}),onCast:()=>{const c=charmOf();const id=(SKBY.KO_ZENKAI||[]).find(i=>S.buffs[i]);if(c&&id){S.buffs[id].ele=c.ele;log('skill',`法術－施展：用掉 ${c.n} 張${c.ele}符。`)}S.charm=null},fd:()=>'法術－施展：用掉所有符，30 秒內武器屬性和符相同時 ATK +200'},
  KO_IZAYOI:{k:'buff',sp:xsp('KO_IZAYOI'),cast:xct('KO_IZAYOI'),dur:xdu('KO_IZAYOI'),eff:L=>({matk:25*L,castP:50}),fd:L=>`十六夜：MATK +${25*L}，詠唱時間 −50%；持續 ${[30,45,60,75,90][L-1]} 秒`},
@@ -3292,12 +3295,13 @@ const skItemMiss=(s,L)=>skItems(s,L).find(([k,n])=>(S.inv[k]||0)<Math.max(1,n));
 const skItemUse=(s,L)=>{for(const [k,n] of skItems(s,L)){if(!n)continue;useI(k,n);if(!S.inv[k])delete S.inv[k]}};
 /* v552：技能消耗品自動回城補：技能要用的道具商店有賣、又還沒設定回城補時，自動加進「其他補給」（少於 每次用量×10 就買到 ×50）；掛機技能卡片可以關掉 */
 const skItemBuyable=k=>!!(SHOP.tool.includes(k)||edenPr(k));
-function skItemAutoRs(s,L){const c=C();if(c.skNoAutoRs)return '';const add=[];for(const [k,n] of skItems(s,L)){if(!skItemBuyable(k)||c.restock[k])continue;c.restock[k]=n?{on:true,min:n*10,to:n*50}:{on:true,min:1,to:1};add.push(ITEMS[k].n)}
-  if(add.length){log('sys',`${s.n} 要用 ${add.join('、')}：已自動加進回城補給（少於每次用量 ×10 就買到 ×50，可在「藥水與補給 → 其他補給」調整）。`);S.restockCD=0}return add.join('、')}
+const rsTo=(k,n)=>/^x[1-4]$/.test(k)?300:n*50;/* v599：四種符每 5 分鐘就到期，多帶一點 */
+function skItemAutoRs(s,L){const c=C();if(c.skNoAutoRs)return '';const add=[];for(const [k,n] of skItems(s,L)){if(!skItemBuyable(k)||c.restock[k])continue;c.restock[k]=n?{on:true,min:n*10,to:rsTo(k,n)}:{on:true,min:1,to:1};add.push(`${ITEMS[k].n}（買到 ${c.restock[k].to} 個）`)}
+  if(add.length){log('sys',`${s.n} 要用 ${add.join('、')}：已自動加進回城補給（少於每次用量 ×10 就回城買，可在「藥水與補給 → 其他補給」調整）。`);S.restockCD=0}return add.join('、')}
 function skItemsAutoAll(){const c=C();if(c.skNoAutoRs)return;const ids=new Set();for(const k in c.buffs||{})if(c.buffs[k]&&c.buffs[k].on)ids.add(k);for(const r of (c.atk&&c.atk.rules)||[])if(r&&r.sk)ids.add(r.sk);
   for(const id of ids){const s=SK[id];if(s&&SL(id))skItemAutoRs(s,Math.max(1,Math.min(SL(id),(c.buffs[id]&&c.buffs[id].lv)||SL(id))))}}
 const skItemTxt=(s,L)=>skItems(s,L).filter(([k])=>ITEMS[k]).map(([k,n])=>n?`${ITEMS[k].n} ×${n}`:`${ITEMS[k].n}（身上要有，不會用掉）`).join('、');
-function skItemWarn(s,k){const c0=C();if(skItemBuyable(k)&&!c0.restock[k]&&!c0.skNoAutoRs){const m=Math.max(1,...(s.items||[]).filter(x=>x[0]===k).map(x=>x[1]||1));c0.restock[k]={on:true,min:m*10,to:m*50};S.restockCD=0;log('sys',`${s.n} 要用 ${ITEMS[k].n}：已自動加進回城補給（少於 ${m*10} 個就買到 ${m*50} 個，可在「藥水與補給 → 其他補給」調整）。`)}
+function skItemWarn(s,k){const c0=C();if(skItemBuyable(k)&&!c0.restock[k]&&!c0.skNoAutoRs){const m=Math.max(1,...(s.items||[]).filter(x=>x[0]===k).map(x=>x[1]||1));c0.restock[k]={on:true,min:m*10,to:rsTo(k,m)};S.restockCD=0;log('sys',`${s.n} 要用 ${ITEMS[k].n}：已自動加進回城補給（少於 ${m*10} 個就買到 ${rsTo(k,m)} 個，可在「藥水與補給 → 其他補給」調整）。`)}
   if(!(S.itemWarnAt>S.clock)){S.itemWarnAt=S.clock+60000;const r=C().restock[k];log('warn',`缺少 ${ITEMS[k]?ITEMS[k].n:k}，${s.n} 放不出來${r&&r.on?'（已設定回城補，下次回城會買）':skItemBuyable(k)?'（可在「掛機設定 → 藥水與補給 → 其他補給」設定回城自動買）':'（商店不賣，要自己打或做）'}。`)}}
 const skReqMiss=id=>{const s=SK[id],o=[];for(const [c,lv] of s.req||[]){const have=Math.max(0,...(SKBY[c]||[]).map(i=>S.sk[i]||0));if(have<lv){const nm=(SKBY[c]||[]).map(i=>SK[i]).find(Boolean);o.push(`${nm?nm.n:(GD.skn[c]||c)} Lv ${lv}（目前 ${have}）`)}}
   if(s.jl&&S.job===s.j&&S.jlv<s.jl)o.push(`Job Lv ${s.jl}`);return o};
@@ -3357,7 +3361,7 @@ function normalize(c){for(const k of ['cg_longingfreedom','cg_longingfreedom_t_d
   if(!c.cfg.spList.includes('blue_herb'))c.cfg.spList.splice(1,0,'blue_herb')}
   if(c.cfg.map>=MAPS.length||c.cfg.map<0)c.cfg.map=mapIdx('prt_fild08');
   c.cfg.cureSk=c.cfg.cureSk||{};for(const k in CURE_DEF)c.cfg.cureSk[k]=Object.assign({},CURE_DEF[k],c.cfg.cureSk[k]||{});
-  delete c.cfg.restock.wing;delete c.cfg.restock.bwing;for(const k in c.cfg.restock){const r=c.cfg.restock[k];if(BASE[k]&&BASE[k].t==='bpot'&&r.min===10&&r.to===50){r.min=2;r.to=5}}
+  delete c.cfg.restock.wing;delete c.cfg.restock.bwing;for(const k in c.cfg.restock){const r=c.cfg.restock[k];if(BASE[k]&&BASE[k].t==='bpot'&&r.min===10&&r.to===50){r.min=2;r.to=5}if(/^x[1-4]$/.test(k)&&r.min===10&&r.to===50)r.to=300}
   for(const k in c.inv)if(!ITEMS[k])delete c.inv[k];for(const k in c.stor)if(!ITEMS[k])delete c.stor[k];return c}
 ROOT.chars.forEach(normalize);migStor();instLoad();ROOT.ver=5;ROOT.ui.rate=1;
 let KICKED=false;
@@ -3864,7 +3868,7 @@ function PE(){const e={};
   if(L=buffLv('impo'))addEff(e,{matk:5*L});
   if(L=SL('mlesson')||SL('dlesson'))addEff(e,{spP:L})}
   for(const id in S.sk){const s=SK[id];if(s&&s.peff&&S.sk[id])addEff(e,s.peff(S.sk[id]))}
-  {const x=charmOf();if(x){if(x.ele==='地')addEff(e,{atkP:15*x.n,defP:10*x.n});/* v598 */addEff(e,{resEle:{[x.ele]:2*x.n}});if(x.n>=10)addEff(e,{ele:{[CHWIN[x.ele]]:30}})}}
+  {const x=charmOf();if(x){if(x.ele==='地')addEff(e,{defP:10*x.n});/* v598 */addEff(e,{resEle:{[x.ele]:2*x.n}});if(x.n>=10)addEff(e,{ele:{[CHWIN[x.ele]]:30}})}}
   if(S.rb)addEff(e,runeEff());if(S.st4)addEff(e,st4Eff());
   {const id=(SKBY.SC_BLOODYLUST||[]).find(buffOn);if(id&&S.buffs[id].by!==CUR)addEff(e,{atkP:200,aspdBz:1,bzk:1})}
   if(S.pet&&S.pet.int>=910&&PETS[S.pet.mob])addEff(e,PETS[S.pet.mob].e);
@@ -3958,7 +3962,7 @@ function D0(){
   let maxW=j.wt+st.str*30+200*SL('enlarge')+(SLC('RK_DRAGONTRAINING')?500+200*SLC('RK_DRAGONTRAINING'):SLC('KN_RIDING')?1000:0)+(S.wtPlus||0);if(SLC('SG_KNOWLEDGE')&&sgFeel().length)maxW+=Math.floor(maxW*SLC('SG_KNOWLEDGE')/10);
   return{st,atk:Math.max(1,Math.floor(atk)),sAtk:sAtk*2,wAtk,matkMin,matkMax,hMatk:[sMatk+wm-wv,sMatk+wm+wv],hardRaw,hard:Math.min(99,hard),soft:Math.floor(((S.lv+st.vit)/2+st.agi/5)*(1+(E.softP||0)/100))+Math.floor(Math.floor(st.vit/2)*5*buffLvC('AL_ANGELUS')/100)+(buffOnC('SG_SUN_COMFORT')?Math.floor((S.lv+st.dex+st.luk)/2):0),
     hit:175+S.lv+st.dex+Math.floor(st.luk/3)+SL('vulture')+2*SL('wres')+(E.hit||0)+SL('snake')+(wc==='gun'?2*SL('single'):0),flee:100+S.lv+st.agi+Math.floor(st.luk/5)+3*SL('imflee')+(E.flee||0)+(buffOnC('SG_MOON_COMFORT')?Math.floor((S.lv+st.dex+st.luk)/10):0),crit:Math.round((1+st.luk*.3+(E.crit||0)+(bow?(E.critLong||0):0))*10)/10,mdefRaw:Math.floor((E.mdef||0)*(1+(E.mdefP||0)/100)),mdef:RMDEFP(Math.floor((E.mdef||0)*(1+(E.mdefP||0)/100))),smdef:Math.floor(st.int+S.lv/4+(st.dex+st.vit)/5),E,
-    oref,refA,mastA,aspd,interval:Math.round(interval),maxHp,maxSp,maxW,wele:(()=>{for(const id in S.buffs){const s=SK[id];if(s&&s.eff&&buffOn(id)){const e=s.eff(S.buffs[id].lv);if(e&&e.wEle)return e.wEle}}if(S.charm&&S.charm.n>=10)return S.charm.ele;return ammoOk()&&ITEMS[S.ammo.id].ele!=='無'?ITEMS[S.ammo.id].ele:(E.wEle||'無')})()}
+    oref,refA,mastA,aspd,interval:Math.round(interval),maxHp,maxSp,maxW,wele:(()=>{for(const id in S.buffs){const s=SK[id];if(s&&s.eff&&buffOn(id)){const e=s.eff(S.buffs[id].lv);if(e&&e.wEle)return e.wEle}}return ammoOk()&&ITEMS[S.ammo.id].ele!=='無'?ITEMS[S.ammo.id].ele:(E.wEle||'無')})()}
 }
 /* 負重快取：背包包一層 Proxy，有增減就讓快取失效（存檔 JSON 不受影響） */
 const _WK=new Map(),_IV=new WeakMap(),_IP=new WeakSet();
@@ -4062,7 +4066,7 @@ function stepErr(err){try{console.error(err);const fns=String(err&&err.stack||''
   S.lastStep=['程式錯誤：'+msg,S.clock];if(!(S.errLogAt>S.clock)){S.errLogAt=S.clock+60000;log('warn',`⚠ 掛機流程出錯，已自動重新開始（請截圖給作者）：${esc(msg)}`)}
   if(S.auto&&!timer){if(mode!=='dead'&&mode!=='town'){mode='search';target=null}schedule(step,2000)}}catch(e2){console.error(e2)}}
 function hitT(t,x){if(t.plant&&x>0)x=1;if(x>0&&t.dt)x=Math.max(1,Math.round(x*t.dt));if(x>0&&t.mb){if(mbOn(t,'guard')&&R()*100<AG[Math.min(10,t.mb.guard.L)-1]){log('battle',`${t.n} 的自動防禦擋下了攻擊。`);return}if(mbOn(t,'assum'))x=Math.max(1,Math.round(x/2));if(mbOn(t,'defender')&&['bow','gun','instrument','whip'].includes(wcls()))x=Math.max(1,Math.round(x/8))}if(t.lex&&x>0){t.lex=0;x*=2;log('skill',`天使之怒發動，這一擊傷害加倍，實際造成 ${x} 點！`)}t.cur-=x;t.dmgBy[CUR]=(t.dmgBy[CUR]||0)+x;if(globalThis.__dm)globalThis.__dm[CUR]=(globalThis.__dm[CUR]||0)+Math.max(0,x);t.chase=true;if(t.stopK==='sleep'){t.stop=0;t.stopK=null}}
-function tick(ms){S.clock+=ms;S.stats.play+=ms;petTick(ms);rgnTick();mercTick(ms);homTick(ms);
+function tick(ms){S.clock+=ms;charmTick();S.stats.play+=ms;petTick(ms);rgnTick();mercTick(ms);homTick(ms);
   if(S.hp>0&&mode!=='dead'){let E=EB();for(const id in S.buffs)if(S.buffs[id].eff&&(S.buffs[id].eff.spRegen||S.buffs[id].eff.hpRegen)){E=D().E;break}if(E.hpRegen||E.spRegen||E.hpLoss){const d=D();for(const [v,iv] of E.hpRegen||[])S.hp=Math.min(d.maxHp,S.hp+v*ms/iv);for(const [v,iv] of E.spRegen||[])S.sp=Math.min(d.maxSp,S.sp+v*ms/iv);for(const [v,iv] of E.hpLoss||[])S.hp=Math.max(1,S.hp-v*ms/iv)}}
   if(S.hp>0&&buffOnC('PR_SANCTUARY')){const L=buffLvC('PR_SANCTUARY');S.hp=Math.min(D().maxHp,S.hp+[100,200,300,400,500,600,777][Math.min(6,L-1)]*ms/1000)}
   if(S.sts){for(const k in S.sts)if(S.sts[k]<=S.clock){delete S.sts[k];log('sys',`「${STN_[k]||MDBN[k]||k}」狀態解除了。`);dirty=true}
@@ -4335,7 +4339,7 @@ function maintainBuffs(d){
     if(!needOk(sk)){W(sk.spReq?'需要靈魂連結狀態':'目前武器不能用（需要：'+(sk.need||[]).map(x=>x==='shield'?'盾牌':x==='cart'?'手推車':WCLS[x]||x).join('／')+'）');continue}if(sk.c==='PR_SUFFRAGIUM'||sk.spirit||sk.react||sk.kitrans||sk.mario||sk.pvel)continue;
     if(sk.warm!=null&&!sgOnFeel(sk.warm))continue;if(sk.comfort!=null&&!(sgOnFeel(sk.comfort)&&sgDay(sk.comfort)))continue;if(sk.c==='SG_FUSION'&&!buffOnC('SL_STAR'))continue;if(sk.when&&!sk.when(d))continue;if(sk.vs&&sk.k==='buff'&&sk.vs.length===0&&!sk.vs())continue;if(sk.cd&&S.cdU&&S.cdU[sk.c]>S.clock)continue;if(sk.souls&&(S.souls||0)<sk.souls){W('靈魂不足');continue}if(sk.ammoN&&!(ammoOk()&&S.ammo.n>=sk.ammoN)){W(`箭矢／子彈不足（每次要 ${sk.ammoN} 發）`);continue}
     if(sk.stance&&STANCE.some(x=>x!==sk.c&&buffOnC(x)))continue;
-    if(sk.charm&&S.charm&&S.charm.ele===CHARME[sk.c]&&S.charm.n>=10)continue;if(sk.wlb&&(S.wlb||[]).length>=5)continue;if(sk.elem&&Object.keys(S.buffs).some(x=>x!==id&&SK[x]&&SK[x].elem&&buffOn(x)))continue;
+    if(sk.charm&&S.charm&&S.charm.n>0){if(S.charm.ele===CHARME[sk.c]){if(S.charm.n>=10)continue}else if(Object.keys(c.buffs).some(x=>x!==id&&c.buffs[x]&&c.buffs[x].on&&SL(x)&&SK[x]&&SK[x].charm&&CHARME[SK[x].c]===S.charm.ele)){W('不同屬性的符不能並存，目前維持'+S.charm.ele+'符');continue}}if(sk.wlb&&(S.wlb||[]).length>=5)continue;if(sk.elem&&Object.keys(S.buffs).some(x=>x!==id&&SK[x]&&SK[x].elem&&buffOn(x)))continue;
     if(sk.cult){if(S.cultQ||S.sp<10)continue;const it=lv>=2?'i905':'i921';if(!(S.inv[it]>0)){skItemWarn(sk,it);continue}useI(it,1);if(!S.inv[it])delete S.inv[it];S.sp-=10;
       if(R()<.5){const r=R()*100;S.cultQ=lv>=2?(r<30?1080:r<55?1078:r<80?1081:r<90?1082:r<98?1079:1083):(R()<.5?1084:1085);log('skill',`植物栽培成功！${MON[S.cultQ]?MON[S.cultQ].n:''} 長出來了，下一次搜尋就會遇到。`)}else log('skill','植物栽培失敗了。');return true}
     const left=S.buffs[id]?S.buffs[id].until-S.clock:0;
@@ -4351,7 +4355,7 @@ function maintainBuffs(d){
     if(sk.cnt)S.cnt=Object.assign(S.cnt||{},{[sk.c]:sk.cnt(lv)});
     if(sk.ap&&(S.ap||0)<sk.ap(lv))continue;S.sp-=cost;apUse(sk,lv);skAbon(sk.c);end4(sk.c);if(S.whyB)delete S.whyB[id];S.buffs[id]={lv,until:S.clock+sk.dur(lv)*1000,by:CUR};if(sk.onCast)sk.onCast(lv,d);if(sk.cd){S.cdU=S.cdU||{};S.cdU[sk.c]=S.clock+cdT(sk,lv)}if(sk.souls)S.souls-=sk.souls;if(sk.ammoN){S.ammo.n-=sk.ammoN;useC(S.ammo.id,sk.ammoN)}
     if(sk.wlb){S.wlb=S.wlb||[];if(S.wlb.length<5)S.wlb.push(sk.wlb);log('skill',`${sk.n}：元素球 ${S.wlb.length} 顆。`);if(S.wlb.length<5)S.buffs[id].until=S.clock+1;return true}
-    if(sk.charm){const e=CHARME[sk.c];if(!S.charm||S.charm.ele!==e)S.charm={ele:e,n:0};S.charm.n=Math.min(10,S.charm.n+1);log('skill',`${sk.n}：${e}符 ${S.charm.n} 張${S.charm.n>=10?'（武器變成'+e+'屬性）':''}。`);if(S.charm.n<10)S.buffs[id].until=S.clock+1;EBV++;return true}
+    if(sk.charm){const e=CHARME[sk.c];if(!S.charm||S.charm.ele!==e)S.charm={ele:e,n:0,q:[]};charmTick();if(!S.charm)S.charm={ele:e,n:0,q:[]};S.charm.q=[...(S.charm.q||[]),S.clock+CHDUR].slice(-10);S.charm.n=S.charm.q.length;log('skill',`${sk.n}：${e}符 ${S.charm.n} 張${S.charm.n>=10?'（對'+CHWIN[e]+'屬性敵人的物理傷害 +30%）':''}。`);S.buffs[id].until=S.charm.n<10?S.clock+1:S.charm.q[0];EBV++;return true}
     if(sk.song){const st=d.st;S.buffs[id].ps={agi:st.agi,dex:st.dex,luk:st.luk,int:st.int,vit:st.vit,les:(sk.c||'').startsWith('DC_')||bjob(S.job)==='dancer'?SLC('DC_DANCINGLESSON'):SLC('BA_MUSICALLESSON')}}
     if(sk.rnd){const G=[{atkP:100},{def:25},{hit:50,flee:50},{str:20,agi:20,vit:20,int:20,dex:20,luk:20},{hpP:100}];S.buffs[id].eff=pick(G);log('skill',`聖歌的祝福：${effText(S.buffs[id].eff)}。`)}
     if((sk.song||sk.ens||(sk.pw&&b.party!==false))&&partyOn()&&inParty(CUR)){const ms=P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].hp>0&&ROOT.chars[j].cfg.map===c.map);(S.gaveB=S.gaveB||{})[id]=[ms.length,P().members.length-1,S.clock];
@@ -4469,7 +4473,7 @@ function physDmg(d,t,mul,ele,flat,opt){opt=opt||{};
   const crS=opt.cc?R()*100<skCritP(opt.cc,opt.L||1,d,t):false;
   if(!crS&&R()*100>=hitc)return{miss:true};
   const pure=opt.pure,nocard=opt.pure||opt.nocard,em=eMul(ele||d.wele,t.ele);let dmg;
-  const eK=opt.noEdp?1:edpK();/* v506：致命塗毒照官方新版：只放大後段 ATK（武器＋精煉＋裝備），× (250+30×Lv)% */
+  const eK=(opt.noEdp?1:edpK())*charmAtk();/* v506：致命塗毒照官方新版：只放大後段 ATK（武器＋精煉＋裝備），× (250+30×Lv)% */
   if(opt.base){dmg=opt.base(d,t)*mul*em;if(eK>1){const eA0=Math.max(0,d.atk-d.sAtk-d.wAtk-(d.mastA||0)),bk=d.wAtk+eA0,all=bk+d.sAtk;if(all>0)dmg*=(d.sAtk+bk*eK)/all}}
   else{const wv=.05*((W()||{}).wl||1),wp=(d.wAtk-(pure?d.refA||0:0))*(buffOnC('BS_MAXIMIZE')?1+wv:(1-wv+R()*2*wv))*sizeMul(d,t),eA=Math.max(0,d.atk-d.sAtk-d.wAtk-(d.mastA||0));dmg=((wp+eA)*eK*em+d.sAtk*eMul('無',t.ele)+(pure?0:d.mastA||0))*mul}
   if(opt.nodef&&opt.vitdef)dmg-=buffOnC('BD_ETERNALCHAOS')?0:t.vdef;
@@ -9233,8 +9237,9 @@ function advSkTk(X,m,pmf){let best=null;const d=X.d;for(const o of X.sks||[]){co
         else{const smul=sk.mul(L)*(sk.mulT?sk.mulT(t2,L):1);ds+=magHits(d,t2,sk,L,smul,sk.hits(L,t2))}}ds=ds/N*pmf}catch(e){continue}
     if(!(ds>0))continue;const eff=o.el+Math.max(0,o.cost-X.spStand*o.el)/Math.max(1e-6,X.spSit),tk=Math.ceil(m.hp/ds)*eff/1000+1.5;if(!best||tk<best.tk)best={tk,n:sk.n}}
   return best}
-/* v597：身上的符強化同屬性忍術：[屬性, 每張 +MATK%（每次施放或每下，照官方算法）, 分成幾下]；地符每張物理傷害 +15%、裝備 DEF +10% */
-const CHMAT={NJ_KOUENKA:['火',10,1],NJ_KAENSIN:['火',20,1],NJ_BAKUENRYU:['火',100,3],NJ_HYOUSENSOU:['水',20,1],NJ_HYOUSYOURAKU:['水',100,1],NJ_HUUJIN:['風',10,1],NJ_RAIGEKISAI:['風',20,3],NJ_KAMAITACHI:['風',100,1]};
+/* v597：身上的符強化同屬性忍術：[屬性, 每張 +MATK%（每次施放或每下，照官方算法）, 分成幾下]；地符看 charmAtk */
+for(const c in CHARME)for(const id of SKBY[c]||[]){SK[id].cast=()=>2000;SK[id].fct=()=>0}/* v599：2 秒變動詠唱，沒有固定詠唱 */
+const CHMAT={NJ_KOUENKA:['火',20,1],NJ_KAENSIN:['火',20,1],NJ_BAKUENRYU:['火',100,3],NJ_HYOUSENSOU:['水',20,1],NJ_HYOUSYOURAKU:['水',100,1],NJ_HUUJIN:['風',20,1],NJ_RAIGEKISAI:['風',20,3],NJ_KAMAITACHI:['風',100,1]};
 for(const c in CHMAT)for(const id of SKBY[c]||[]){const s=SK[id],[e,v,h]=CHMAT[c],m0=s.mul,d0=s.d;s.mul=function(...a){const x=charmOf();return m0.apply(this,a)+(x&&x.ele===e?v*x.n/100/h:0)};s.d=function(...a){return d0.apply(this,a)+`；身上每張${e}符${h>1?'合計':s.hits&&s.hits(s.max,{})>1?'每下':''} MATK +${v}%（最多 10 張）`}}
 /* 練功估算：背包裡能裝的屬性武器、射手／槍手的屬性箭矢子彈（商店有賣或身上／倉庫有），每種攻擊屬性留一個，打怪時取最快的 */
 function advAlts(X){if(X.mag)return[];const d0=X.d,e0=d0.wele||'無',sv={w:S.eq.weapon,sh:S.eq.shield,am:S.ammo},seen={};
