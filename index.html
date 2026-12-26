@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612261046";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612261537";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -8395,6 +8395,7 @@ panel.addEventListener('click',e=>{
   case'advdq':{const el=document.getElementById('advDropQ');ui.advDQ=el?el.value.trim():'';ui.advDList=advDropSearch(ui.advDQ);ui.advDrop=null;if(ui.advDList.length===1)ui.advDrop=advDropCalc(ui.advDList[0])}break;
   case'advdrop':{const el=document.getElementById('advDropSel');if(el&&ITEMS[el.value])ui.advDrop=advDropCalc(el.value)}break;
   case'advpt':ui.advParty=+k;if(ui.adv&&ui.adv.ch===CUR)ui.adv=advCalc();if(ui.advDrop&&ui.advDrop.ch===CUR)ui.advDrop=advDropCalc(ui.advDrop.key);break;
+  case'advrk':ui.advRk=+k;break;
   case'advmvp':ui.advMvp=+k;if(ui.adv&&ui.adv.ch===CUR)ui.adv=advCalc();if(ui.advDrop&&ui.advDrop.ch===CUR)ui.advDrop=advDropCalc(ui.advDrop.key);break;
   case'advreb':ui.advReb=+k;ui.advReg=null;if(ui.adv&&ui.adv.ch===CUR)ui.adv=advCalc();break;
   case'advpick':{const el=document.getElementById('advMapSel'),mi=el?+el.value:NaN;if(MAPS[mi]){ui.advSel=mi;advPop(mi)}}break;
@@ -9213,12 +9214,16 @@ function advPartyExp(i,r,PI,pm){if(!PI||!PI.even||!r)return r;const K={};for(con
 function advPartyInfo(){if(!ui.advParty||!partyOn()||!inParty(CUR))return null;const mem=P().members.filter(j=>ROOT.chars[j]);if(mem.length<2)return null;
   const atk=mem.filter(j=>!ROOT.chars[j].cfg.supOnly),lv=mem.map(j=>ROOT.chars[j].lv);return{mem,atk,even:P().expMode==='even'&&Math.max(...lv)-Math.min(...lv)<=15}}
 const advReb=()=>ui.advReb??mapTier(C().map);
+/* v595：危險度 1 低、2 中、3 高；排行存全部地圖，顯示時才依選的危險度取前幾名，切換不用重算 */
+const advRkLv=r=>r<.25?1:r<.6?2:3,advRkPick=(L,n)=>L.filter(m=>!ui.advRk||advRkLv(m.risk)===ui.advRk).slice(0,n);
+function advRkBar(L){return`<div class="row" style="margin:8px 0;gap:4px;align-items:center;flex-wrap:nowrap"><span class="note" style="white-space:nowrap">危險難度</span>${['全部','低','中','高'].map((n,i)=>`<button type="button" class="sm ${(ui.advRk||0)===i?'on':''}" style="flex:1;padding-left:2px;padding-right:2px;white-space:nowrap" data-a="advrk" data-k="${i}">${n}${L?` ${i?L.filter(m=>advRkLv(m.risk)===i).length:L.length}`:''}</button>`).join('')}</div>`}
+const advRkNone=()=>`<div class="note bad" style="margin:6px 0">沒有危險難度「${['','低','中','高'][ui.advRk||0]}」的地圖，換一個難度或地圖版本看看。</div>`;
 function advCalc(){const PI=advPartyInfo(),X=advCtx(),maps=[],rb=advReb();X.pm=PI?Math.max(1,PI.atk.length):1;
   const pAdj=(i,r)=>advPartyExp(i,r,PI,X.pm);
   for(let i=0;i<MAPS.length;i++){if((MAPS[i].reb||0)!==rb||MAPS[i].inst)continue;const r=pAdj(i,advMap(i,X));if(r&&!r.slow&&r.eh>0){r.mobs=null;maps.push(r)}}
   maps.sort((a,b)=>b.eh-a.eh);
   const cur=pAdj(C().map,advMap(C().map,X));
-  return{alts:X.alts.map(a=>({lab:a.lab,ele:a.ele,kind:a.kind})),at:Date.now(),ch:CUR,rb,pt:PI?PI.mem.length:0,pe:PI?PI.even:false,mv:advMvp(),fp:advFP(),mag:X.mag,top:maps.slice(0,15),risky:[],sks:(X.sks||[]).map(o=>o.sk.n),cur,need:nextBase(S.lv)}}
+  return{alts:X.alts.map(a=>({lab:a.lab,ele:a.ele,kind:a.kind})),at:Date.now(),ch:CUR,rb,pt:PI?PI.mem.length:0,pe:PI?PI.even:false,mv:advMvp(),fp:advFP(),mag:X.mag,top:maps,risky:[],sks:(X.sks||[]).map(o=>o.sk.n),cur,need:nextBase(S.lv)}}
 let DROPIX=null;const dropIx=()=>{if(DROPIX)return DROPIX;DROPIX={};for(const id in MON)for(const [k,r] of MON[id].drops||[]){if(!ITEMS[k])continue;(DROPIX[k]=DROPIX[k]||[]).push([+id,r])}return DROPIX};
 function advDropSearch(q){q=String(q||'').trim();if(!q)return[];const ix=dropIx(),out=[];for(const k in ix){const n=ITEMS[k].n||'';if(n.includes(q))out.push(k)}out.sort((a,b)=>ITEMS[a].n.length-ITEMS[b].n.length);return out.slice(0,40)}
 function advDropOne(i,X,key){const r=advMap(i,X);if(!r||!r.tim)return null;let ph=0,src=[];const lf=1+r.luk*.005,db=DROPB();
@@ -9230,17 +9235,19 @@ function advDropCalc(key){const PI=advPartyInfo(),X=advCtx(),rb=advReb();X.pm=PI
     if(PI){ph=0;for(const j of PI.atk){const q=j===CUR?o:withChar(j,()=>advDropOne(i,{...advCtx(),pm:X.pm},key));if(q)ph+=q.ph}}
     const allSrc=M.mons.filter(m=>ids.has(m.id)).map(m=>({n:m.n,r:(ix.find(x=>x[0]===m.id)||[])[1],big:m.mvp||m.boss}));
     (ph>0?res:cant).push({swU:o.r.swU,i,n:M.n,r:M.r,ph,risk:o.r.risk,eh:o.r.eh,src:o.src.length?o.src:allSrc,lv:o.r.lv})}
-  res.sort((a,b)=>b.ph-a.ph);return{alts:X.alts.map(a=>({lab:a.lab,ele:a.ele,kind:a.kind})),mag:X.mag,at:Date.now(),ch:CUR,key,rb,pt:PI?PI.mem.length:0,mv:advMvp(),fp:advFP(),top:res.slice(0,10),cant:cant.slice(0,8)}}
+  res.sort((a,b)=>b.ph-a.ph);return{alts:X.alts.map(a=>({lab:a.lab,ele:a.ele,kind:a.kind})),mag:X.mag,at:Date.now(),ch:CUR,key,rb,pt:PI?PI.mem.length:0,mv:advMvp(),fp:advFP(),top:res,cant:cant.slice(0,8)}}
 function advDropHtml(){const L=ui.advDList||[],A=ui.advDrop&&ui.advDrop.ch===CUR?ui.advDrop:null;
   const per=h=>h>=1?`${h.toFixed(h>=10?0:1)} 個／時`:h>0?`約 ${(1/h).toFixed(1)} 小時 1 個`:'—';
   let h=`<div style="margin-top:6px"><div class="row" style="gap:6px"><input id="advDropQ" placeholder="輸入道具或卡片關鍵字，例如：天使、波利卡片" style="flex:1;min-width:160px" value="${esc(ui.advDQ||'')}"><button type="button" class="sm pri" data-a="advdq">搜尋</button></div>`;
   if(ui.advDQ&&!L.length)h+=`<div class="note">找不到會掉「${esc(ui.advDQ)}」的怪物。</div>`;
   if(L.length)h+=`<div class="row" style="gap:6px;margin-top:6px"><select id="advDropSel" style="flex:1;max-width:100%">${L.map(k=>`<option value="${k}" ${A&&A.key===k?'selected':''}>${esc(ITEMS[k].n)}（${(dropIx()[k]||[]).length} 種怪會掉）</option>`).join('')}</select><button type="button" class="sm pri" data-a="advdrop">計算</button></div>`;
   if(A){h+=`<div style="margin-top:8px"><b>${IN(A.key,20)}</b> ${A.pt?`<span class="note">（全隊 ${A.pt} 人合計）</span>`:''}</div>`;
-    if(A.top.length)h+=`<div class="tw"><table><thead><tr><th>地圖</th><th class="r">掉落</th><th>哪隻掉</th><th class="r">危險</th><th></th></tr></thead><tbody>${A.top.map(m=>`<tr><td>${esc(m.n)}<div class="note">${esc(m.r||'')}・怪 Lv ${m.lv[0]}～${m.lv[1]}・${fmt(Math.round(m.eh))} Base/時</div></td><td class="r"><b>${per(m.ph)}</b></td><td class="note">${m.src.map(x=>`${esc(x.n)}${x.big?'(MVP)':''} ${x.r}%`).join('、')}</td><td class="r">${m.risk<.25?'<span class="good">低</span>':m.risk<.6?'中':'<span class="bad"><b>高</b><br>容易死</span>'}</td><td><button type="button" class="sm" data-a="advsel" data-k="${m.i}">怪物</button> <button type="button" class="sm" data-a="map" data-k="${m.i}">去這張</button></td></tr>`).join('')}</tbody></table></div>`;
+    const T=advRkPick(A.top,10);if(A.top.length)h+=advRkBar(A.top);
+    if(A.top.length&&!T.length)h+=advRkNone();
+    else if(A.top.length)h+=`<div class="tw"><table><thead><tr><th>地圖</th><th class="r">掉落</th><th>哪隻掉</th><th class="r">危險</th><th></th></tr></thead><tbody>${T.map(m=>`<tr><td>${esc(m.n)}<div class="note">${esc(m.r||'')}・怪 Lv ${m.lv[0]}～${m.lv[1]}・${fmt(Math.round(m.eh))} Base/時</div></td><td class="r"><b>${per(m.ph)}</b></td><td class="note">${m.src.map(x=>`${esc(x.n)}${x.big?'(MVP)':''} ${x.r}%`).join('、')}</td><td class="r">${m.risk<.25?'<span class="good">低</span>':m.risk<.6?'中':'<span class="bad"><b>高</b><br>容易死</span>'}</td><td><button type="button" class="sm" data-a="advsel" data-k="${m.i}">怪物</button> <button type="button" class="sm" data-a="map" data-k="${m.i}">去這張</button></td></tr>`).join('')}</tbody></table></div>`;
     else h+=`<div class="note bad">這個版本的地圖裡，你目前打不到會掉這個的怪。</div>`;
     if(A.cant.length)h+=`<div class="note">也會出現但你現在打不動／沒算進去：${A.cant.map(m=>`${esc(m.n)}（${m.src.map(x=>esc(x.n)+(x.big?'(MVP)':'')).join('、')}）`).join('、')}</div>`;
-    h+=`<div class="note">掉落機率已含 LUK 加成和目前的掉寶加成；${A.mv?'MVP 有算（「會打」）。':'MVP 沒算（「不打」），MVP 才掉的東西請切到「會打」。'}${new Date(A.at).toLocaleTimeString()} 算的。</div>${advSwNote(A)}`}
+    h+=`<div class="note">掉落機率已含 LUK 加成和目前的掉寶加成；${A.mv?'MVP 有算（「會打」）。':'MVP 沒算（「不打」），MVP 才掉的東西請切到「會打」。'}${new Date(A.at).toLocaleTimeString()} 算的。</div>${advSwNote({...A,top:T})}`}
   return h+'</div>'}
 function advDetHtml(R){if(!R)return '';const f=n=>fmt(Math.round(n));
   const rows=R.mobs.slice().sort((a,b)=>(a.big-b.big)||b.share-a.share).map(x=>{
@@ -9273,13 +9280,13 @@ function advHtml(){const A=ui.adv&&ui.adv.ch===CUR?ui.adv:null,d=D(),st=d.st,tip
   const eq=[];for(const s of ['weapon','shield','armor','head','headm','headl','garment','shoes','acc1','acc2']){const k=S.eq[s];if(!k){if(s.startsWith('head')&&hlOcc(s))continue;if(s!=='shield'||!W()||!(W().two||/bow|gun|two|spear2|axe2|katar|huuma|rifle|gatling|shotgun|grenade|instrument|whip/.test(W().wc||'')))eq.push(`${SLOTS[s]}：<span class="bad">空著</span>`);continue}
     const it=ITEMS[baseOf(k)]||{},sl=it.slots||0,cs=cardsOf(k).length,r=refineOf(k)||0,p=[];if(sl>cs)p.push(`還有 ${sl-cs} 個洞沒插卡`);if(it.t==='eq'&&!/acc/.test(s)&&r<7)p.push(`精煉只有 +${r}`);if(p.length)eq.push(`${SLOTS[s]}（${esc(ITEMS[k]?ITEMS[k].n:it.n||'')}）：${p.join('、')}`)}
   let mapH='<div class="note">按「開始分析」會用你現在的素質、裝備，估算每張地圖每小時的經驗值。</div>';
-  if(A){const f=n=>fmt(Math.round(n)),row=m=>`<tr><td>${esc(m.n)}<div class="note">${esc(m.r||'')}・怪 Lv ${m.lv[0]}～${m.lv[1]}${m.hasB?`・<span class="${m.mvpBad&&A.mv?'bad':''}">有 MVP${A.mv?(m.mvpBad?'（打不動）':'（有算）'):''}</span>`:''}</div></td><td class="r">${f(m.eh)}<div class="note">${(m.eh/A.need*100).toFixed(1)}%/時</div>${m.swU&&m.swU.length&&m.eh0>0&&m.eh>m.eh0*1.03?`<div class="note good" title="${esc(m.swU.join('、'))}">換屬性 +${Math.round((m.eh/m.eh0-1)*100)}%</div>`:''}</td><td class="r">${f(m.jh)}</td><td class="r">${Math.round(m.hitL)}%</td><td class="r">${m.risk<.25?'<span class="good">低</span>':m.risk<.6?'中':'<span class="bad"><b>高</b><br>容易死</span>'}</td><td><button type="button" class="sm" data-a="advsel" data-k="${m.i}">怪物</button> <button type="button" class="sm" data-a="map" data-k="${m.i}">去這張</button></td></tr>`;
-    mapH=`<div class="tw"><table><thead><tr><th>地圖</th><th class="r">Base/時</th><th class="r">Job/時</th><th class="r">命中</th><th class="r">危險</th><th></th></tr></thead><tbody>${A.top.map(row).join('')}</tbody></table></div>
-    ${A.cur?`<div class="note" style="margin-top:6px">現在這張「${esc(A.cur.n)}」：約 ${f(A.cur.eh)} Base/時${A.top[0]&&A.top[0].eh>A.cur.eh*1.2?`，換到「${esc(A.top[0].n)}」大約快 <b>${(A.top[0].eh/Math.max(1,A.cur.eh)).toFixed(1)} 倍</b>`:'，已經是前段班'}。</div>`:''}
-    ${advSwNote(A)}
+  if(A){const T=advRkPick(A.top,15),f=n=>fmt(Math.round(n)),row=m=>`<tr><td>${esc(m.n)}<div class="note">${esc(m.r||'')}・怪 Lv ${m.lv[0]}～${m.lv[1]}${m.hasB?`・<span class="${m.mvpBad&&A.mv?'bad':''}">有 MVP${A.mv?(m.mvpBad?'（打不動）':'（有算）'):''}</span>`:''}</div></td><td class="r">${f(m.eh)}<div class="note">${(m.eh/A.need*100).toFixed(1)}%/時</div>${m.swU&&m.swU.length&&m.eh0>0&&m.eh>m.eh0*1.03?`<div class="note good" title="${esc(m.swU.join('、'))}">換屬性 +${Math.round((m.eh/m.eh0-1)*100)}%</div>`:''}</td><td class="r">${f(m.jh)}</td><td class="r">${Math.round(m.hitL)}%</td><td class="r">${m.risk<.25?'<span class="good">低</span>':m.risk<.6?'中':'<span class="bad"><b>高</b><br>容易死</span>'}</td><td><button type="button" class="sm" data-a="advsel" data-k="${m.i}">怪物</button> <button type="button" class="sm" data-a="map" data-k="${m.i}">去這張</button></td></tr>`;
+    mapH=`${advRkBar(A.top)}${!T.length&&A.top.length?advRkNone():`<div class="tw"><table><thead><tr><th>地圖</th><th class="r">Base/時</th><th class="r">Job/時</th><th class="r">命中</th><th class="r">危險</th><th></th></tr></thead><tbody>${T.map(row).join('')}</tbody></table></div>`}
+    ${A.cur?`<div class="note" style="margin-top:6px">現在這張「${esc(A.cur.n)}」：約 ${f(A.cur.eh)} Base/時${T[0]&&T[0].eh>A.cur.eh*1.2?`，換到「${esc(T[0].n)}」大約快 <b>${(T[0].eh/Math.max(1,A.cur.eh)).toFixed(1)} 倍</b>`:ui.advRk?'，這個危險難度裡沒有明顯更快的地圖':'，已經是前段班'}。</div>`:''}
+    ${advSwNote({...A,top:T})}
     ${A.risky.length?`<div class="note">經驗更高但很危險（容易被打死）：${A.risky.map(m=>`${esc(m.n)}（${f(m.eh)}/時）`).join('、')}</div>`:''}
-    <div class="note">${A.pt?(A.pe?`以目前隊伍 ${A.pt} 人計算：攻擊型隊員各自打怪，經驗平均分配（每多 1 人總經驗 +10%），MVP 用全隊火力估算。`:`以目前隊伍 ${A.pt} 人計算，但隊伍是「依傷害比例」或等級差超過 15，經驗各拿各的，所以只有 MVP 用全隊火力估算。`):'以單人計算。'}已套用新版等級差經驗規則和你身上的經驗加成。照經驗高低排序，危險度「高」的地圖也列出來（紅字，容易被打死，要自己評估補給和逃生設定）。${A.sks&&A.sks.length?`攻擊有算進掛機技能：${A.sks.map(esc).join('、')}（含 SP 不夠時坐下回魔的時間）。`:'掛機技能裡沒有可估算的攻擊技能，只算普通攻擊。'}${A.mv?'「會打」：MVP 照出現機率算進去（打一隻的時間和經驗）。':'「不打」：遇到 MVP 當作直接閃人，只扣一點時間。'}普通攻擊用${A.mag?'魔法':'物理'}傷害估算，沒算範圍技能的波及、走路和撿東西，實際數字會不同，主要看排名。${new Date(A.at).toLocaleTimeString()} 算的。</div>`;
-    const t0=A.top[0];if(t0){if(t0.hitL<95&&!A.mag)tips.push(`在「${esc(t0.n)}」最低命中只有 ${Math.round(t0.hitL)}%，加 DEX 或 HIT 裝備會直接變快。`);if(t0.avL<60)tips.push(`在「${esc(t0.n)}」閃避率最低 ${Math.round(t0.avL)}%，被打比較痛，可以補 AGI/Flee 或防禦。`)}}
+    <div class="note">${A.pt?(A.pe?`以目前隊伍 ${A.pt} 人計算：攻擊型隊員各自打怪，經驗平均分配（每多 1 人總經驗 +10%），MVP 用全隊火力估算。`:`以目前隊伍 ${A.pt} 人計算，但隊伍是「依傷害比例」或等級差超過 15，經驗各拿各的，所以只有 MVP 用全隊火力估算。`):'以單人計算。'}已套用新版等級差經驗規則和你身上的經驗加成。照經驗高低排序，每個危險難度各列前 15 名。危險難度看打倒一隻怪的時間裡會被打掉多少 HP：低＝不到 25%，中＝25%～60%，高＝60% 以上（容易被打死，要自己評估補給和逃生設定）。${A.sks&&A.sks.length?`攻擊有算進掛機技能：${A.sks.map(esc).join('、')}（含 SP 不夠時坐下回魔的時間）。`:'掛機技能裡沒有可估算的攻擊技能，只算普通攻擊。'}${A.mv?'「會打」：MVP 照出現機率算進去（打一隻的時間和經驗）。':'「不打」：遇到 MVP 當作直接閃人，只扣一點時間。'}普通攻擊用${A.mag?'魔法':'物理'}傷害估算，沒算範圍技能的波及、走路和撿東西，實際數字會不同，主要看排名。${new Date(A.at).toLocaleTimeString()} 算的。</div>`;
+    const t0=T[0];if(t0){if(t0.hitL<95&&!A.mag)tips.push(`在「${esc(t0.n)}」最低命中只有 ${Math.round(t0.hitL)}%，加 DEX 或 HIT 裝備會直接變快。`);if(t0.avL<60)tips.push(`在「${esc(t0.n)}」閃避率最低 ${Math.round(t0.avL)}%，被打比較痛，可以補 AGI/Flee 或防禦。`)}}
   tips.push(`暈眩抵抗：<b>${stun}%</b>（VIT ${st.vit}＋裝備 ${(d.E.resSt||{}).stun||0}%）${stun>=100?'，已經不會暈。':'，打中級以上無限塔建議拉高。'}`);
   return `<section class="card" data-advbox="1"><h3 style="margin:0">📋 角色健檢（升級效率建議）</h3>
     <div class="row" style="margin:8px 0;gap:6px;align-items:center"><span class="note">地圖版本：</span>${['一般','轉生','進階轉生'].map((n,i)=>`<button type="button" class="sm ${advReb()===i?'on':''}" data-a="advreb" data-k="${i}">${n}</button>`).join('')}${partyOn()&&inParty(CUR)&&P().members.filter(j=>ROOT.chars[j]).length>1?`<span class="note" style="margin-left:6px">組隊：</span><button type="button" class="sm ${ui.advParty?'':'on'}" data-a="advpt" data-k="0">單人</button><button type="button" class="sm ${ui.advParty?'on':''}" data-a="advpt" data-k="1">目前隊伍（${P().members.filter(j=>ROOT.chars[j]).length} 人）</button>`:''}<span class="note" style="margin-left:6px">MVP：</span><button type="button" class="sm ${advMvp()?'':'on'}" data-a="advmvp" data-k="0">不打</button><button type="button" class="sm ${advMvp()?'on':''}" data-a="advmvp" data-k="1">會打</button><button type="button" class="pri" data-a="advrun" style="margin-left:6px">${A?'重新分析':'開始分析'}</button></div>${A&&((A.rb||0)!==advReb()||A.fp!==advFP()||A.pt!==((advPartyInfo()||{}).mem||[]).length)?'<div class="note bad">裝備、素質或設定變了，按「重新分析」更新排名。</div>':''}

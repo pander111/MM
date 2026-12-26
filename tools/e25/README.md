@@ -70,3 +70,6 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 
 # v594 補充（b14i.py，只改 index.html，不能重跑兩次）
 離線超過 6 小時的推算：FF.st＝抽樣期間自動存倉（+）和倉庫補給（−）的帳本；有進出倉庫的道具用「所有角色背包＋倉庫」的淨增加 ×k，直接加進倉庫，不再放大背包。以後新增會自動把背包東西搬進倉庫的地方，也要記 FF.st，不然離線會少算。
+
+# v595 補充（b15i.py，只改 index.html，不能重跑兩次）
+角色健檢的危險難度篩選：ui.advRk（0 全部、1 低、2 中、3 高），advRkLv 是分級標準（0.25／0.6，和表格「危險」欄一樣）。advCalc／advDropCalc 的 top 現在存全部地圖，要顯示幾名用 advRkPick(清單, 名次數) 取，不要直接用 A.top 畫表格。
