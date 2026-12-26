@@ -1,7 +1,7 @@
 # tabs.py setup.js -> click all tabs, screenshot craft/ench/inst
 import sys;exec(open('/home/claude/mm/tools/e25/gt.py').read().split('with sync_playwright')[0])
 with sync_playwright() as p:
-  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);pg=b.new_context(service_workers='block',viewport={'width':420,'height':1000}).new_page();er=[]
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_context(service_workers='block',viewport={'width':420,'height':1000}).new_page();er=[]
   def h(r):
     s=open(ROOT+'/index.html',encoding='utf8').read();i=s.rindex('})();\n</script>');r.fulfill(body=s[:i]+'window.__T=c=>eval(c);'+s[i:],content_type='text/html; charset=utf-8')
   pg.route('**/index.html*',h);pg.on('pageerror',lambda e:er.append('PE '+str(e)));pg.on('console',lambda m:er.append('CE '+m.text) if m.type=='error' else None)

@@ -7,7 +7,7 @@ class H(http.server.SimpleHTTPRequestHandler):
   def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=ROOT));threading.Thread(target=srv.serve_forever,daemon=True).start()
 with sync_playwright() as p:
-  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);pg=b.new_context(service_workers='block',viewport={'width':420,'height':900}).new_page();er=[]
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_context(service_workers='block',viewport={'width':420,'height':900}).new_page();er=[]
   def h(r):
     s=open(ROOT+'/index.html',encoding='utf8').read();i=s.rindex('})();\n</script>')
     r.fulfill(body=s[:i]+'window.__T=c=>eval(c);'+s[i:],content_type='text/html; charset=utf-8')

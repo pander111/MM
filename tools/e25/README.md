@@ -101,3 +101,10 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 1. 「物理命中傷害 +%」（E.ncP）：普攻和物理技能都算，該下沒爆擊才加。不支援的 24 招＝NCX，照台版公告 218126（岩漿噴發只有固定傷害段不支援，沒放進去；投擲石頭只有 rAthena 有列，照台版不放）。呼叫 physDmg 打技能時要傳 opt.nc＝技能代碼。
 2. 職業頁「🔢 傷害公式」：fxCalc 照 physDmg／magDmg 的順序逐項列。**以後改傷害算法，fxCalc 要一起改**，改完跑 `gt.py tools/e25/fxt.js`，會逐招（約 450 招）比對公式和實際傷害；只有獵人 4 個陷阱會列出來（傷害本身有隨機加值），其他列出來就是有錯。
 3. fxSpec＝用特殊算法的招式，只顯示「看上面的說明」。
+
+# v601 補充（b21i.py，只改 index.html，不能重跑兩次）
+1. 回復技能全部由 hiHeal(d,cap,self) 處理（取代 j3Heal、heal4），清單在 HEALS（順序就是優先順序）、HEALX（藥水投擲、緊急治療）；設定存在 cfg.healSk.m[代碼]={on,pct}，沒設過的照 healSk.on／pct。治癒術本身還是用 healSk.on／pct。新增補血技能要加進 HEALS、HSP、healUI 的 NT。改完跑 `gt.py tools/e25/healt.js`。
+2. 以前治癒術永遠先放，高階治癒術、燦爛聖光、樞機主教的補血技能幾乎輪不到。被動技能（k:'passive'）不會出現在設定畫面，會自動施放的要另外做開關。
+3. **台版技能數字可以直接讀**：仙境全書 https://ro.ntome.com/skill/sk_職業.js（pr、mo、su、kg、ob、bs、am、sl、kn、cr、wz、sa、as、rg、ht、ba、dc、sg、gs、snv…），curl 下載後 `python3 -I tools/e25/twsk.py sk_pr.js 技能代碼…`。data：FC 固定詠唱、VC 變動詠唱、SD 冷卻、GD 共同延遲、R 距離。只當 JSON 解析，不要執行。
+4. 燦爛聖光「每位隊員 +2.5%」是 rAthena 的數字（台版只寫會隨隊員數增加）。博愛治癒的台版「恢復倍率 10%～40%」還沒對過，遊戲目前每級都一樣。
+5. `shell.py 來源index.html 輸出檔 '</body></html>'`＝包上 Claude 版外殼；只給來源時列出 sha256，用上一版比對線上檔。測試瀏覽器不再關沙箱。

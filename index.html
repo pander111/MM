@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612262243";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612270045";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -482,6 +482,7 @@ function effText(e){if(!e)return'';const o=[];for(const k in e){const v=e[k];
   else if(k==='fctP')o.push(`固定詠唱 -${v}%`);else if(k==='fctA')o.push(`固定詠唱 ${v<=0?'-':'+'}${Math.abs(v)/1000} 秒`)
   else if(k==='fctSk')for(const c in v)o.push(`${GD.skn[c]||c} 固定詠唱 -${v[c]}%`);else if(k==='fctSkA')for(const c in v)o.push(`${GD.skn[c]||c} 固定詠唱 ${v[c]<=0?'-':'+'}${Math.abs(v[c])/1000} 秒`)
   else if(k==='castSkA')for(const c in v)o.push(`${GD.skn[c]||c} 變動詠唱 ${v[c]<=0?'-':'+'}${Math.abs(v[c])/1000} 秒`);else if(k==='cdSk')for(const c in v)o.push(`${GD.skn[c]||c} 冷卻 ${v[c]<=0?'-':'+'}${Math.abs(v[c])/1000} 秒`)
+  else if(k==='skHealA')for(const c in v)o.push(`${GD.skn[c]||c} 治癒量 ${v[c]>=0?'+':''}${v[c]}%`);
   else if(k==='spSkA')for(const c in v)o.push(`${GD.skn[c]||c} SP 消耗 -${v[c]}`);else if(k==='spSkP')for(const c in v)o.push(`${GD.skn[c]||c} SP 消耗 -${v[c]}%`)
   else if(k==='mEle'){const ks=Object.keys(v);if(ks.length>=10)o.push(`所有屬性魔法傷害 +${v[ks[0]]}%`);else for(const r in v)o.push(`${r}屬性魔法傷害 +${v[r]}%`)}
   else if(k==='mEleT')for(const r in v)o.push(`魔法對${r}屬性怪物傷害 +${v[r]}%`);else if(k==='mSize')for(const r in v)o.push(`魔法對${r}型怪物傷害 +${v[r]}%`);else if(k==='ignMdefR'){const ks=Object.keys(v);if(ks.length>=10)o.push(`無視怪物魔防 ${v[ks[0]]}%`);else for(const r in v)o.push(`無視${r}型怪物魔防 ${v[r]}%`)}
@@ -1859,14 +1860,14 @@ const SKI={
  AB_ADORAMUS:{k:'magic',aoe:1,ele:'聖',hits:()=>1,mul:L=>LVM(300+250*L),onHit:(t,L)=>{if(R()*100<4*L+S.jlv/2){monSt(t,'blind');t.deb.slow=1}},items:[['i717',1]],sp:xsp('AB_ADORAMUS'),cast:xct('AB_ADORAMUS'),fd:L=>`謳歌：聖屬性範圍 MATK ${300+250*L}% × Base Lv/100，機率黑暗＋緩速；消耗藍色魔力礦石 1`},
  AB_CLEMENTIA:{k:'buff',pw:1,sp:xsp('AB_CLEMENTIA'),cast:xct('AB_CLEMENTIA'),dur:L=>60+60*L,eff:()=>{const L=Math.max(1,SLC('AL_BLESSING'));return {str:L,int:L,dex:L}},fd:L=>`慈悲術：全隊得到天使之賜福（等級 = 你學的天使之賜福）`},
  AB_CANTO:{k:'buff',pw:1,sp:xsp('AB_CANTO'),cast:xct('AB_CANTO'),dur:L=>60+60*L,eff:()=>({agi:2+Math.max(1,SLC('AL_INCAGI'))}),fd:L=>`純白百合花：全隊得到加速術（等級 = 你學的加速術）`},
- AB_CHEAL:{k:'passive',cheal:1,fd:L=>`燦爛聖光：隊伍裡有人 HP 低於「回復技能」設定時，全隊一起治癒（量 = 治癒術 × ${[1,1.1,1.2][L-1]}）；SP ${[200,220,240][L-1]}`},
+ AB_CHEAL:{k:'passive',cheal:1,fd:L=>`燦爛聖光：隊伍裡有兩人以上 HP 低於設定時，全隊一起補（治癒術的量，每位隊員再 +2.5%）；SP ${[200,220,240][L-1]}、冷卻 2 秒（在「掛機設定 → 技能 → 回復技能」開關）`},
  AB_EPICLESIS:{k:'buff',pw:1,items:[['i523',1],['i12333',1]],sp:xsp('AB_EPICLESIS'),cast:xct('AB_EPICLESIS'),dur:xdu('AB_EPICLESIS'),eff:L=>({hpP:5*L,hpRegP:100}),fd:L=>`聖靈降臨祈禱：全隊 Max HP +${5*L}%、HP 恢復提高；消耗聖水 1、安希拉 1`},
  AB_PRAEFATIO:{k:'buff',pw:1,sp:xsp('AB_PRAEFATIO'),cast:xct('AB_PRAEFATIO'),dur:()=>120,onCast:L=>{const id=(SKBY.AB_PRAEFATIO||[]).find(i=>S.buffs[i]);if(id)S.buffs[id].shield=Math.floor(D().maxHp*(18+2*L)/100)},fd:L=>`感恩歌：全隊得到霸邪之陣，擋下 Max HP ${18+2*L}% 的傷害`},
  AB_ORATIO:{k:'debuff',st:'oratio',aoeD:1,rng:()=>9,chance:()=>100,dur:()=>30000,sp:xsp('AB_ORATIO'),cast:xct('AB_ORATIO'),fd:L=>`祈禱文：周圍怪物受到的聖屬性傷害 +${2*L}%`},
  AB_LAUDAAGNUS:{k:'buff',pw:1,sp:xsp('AB_LAUDAAGNUS'),cast:xct('AB_LAUDAAGNUS'),dur:()=>60,eff:L=>({hpP:2+2*L}),onCast:()=>cureS(['freeze','stone','blind'],'羔羊歌頌'),fd:L=>`羔羊歌頌：全隊 Max HP +${2+2*L}%，解除冰凍、石化、黑暗`},
  AB_LAUDARAMUS:{k:'buff',pw:1,sp:xsp('AB_LAUDARAMUS'),cast:xct('AB_LAUDARAMUS'),dur:()=>60,eff:L=>({critAtk:5*L}),onCast:()=>cureS(['stun','sleep','silence'],'折枝讚頌'),fd:L=>`折枝讚頌：全隊爆擊傷害 +${5*L}%，解除暈眩、睡眠、沉默`},
  AB_RENOVATIO:{k:'buff',pw:1,sp:xsp('AB_RENOVATIO'),cast:xct('AB_RENOVATIO'),dur:xdu('AB_RENOVATIO'),tick:(L,ms)=>{const d=D();S.hp=Math.min(d.maxHp,S.hp+d.maxHp*.03*ms/5000)},fd:L=>`淨化：全隊每 5 秒恢復 3% HP`},
- AB_HIGHNESSHEAL:{k:'passive',hheal:1,fd:L=>`高階治癒術：補一個人 [(Base Lv + INT)/5 × 30] × ${(17+3*L)/10} 的 HP（用「回復技能」的 HP% 設定）`},
+ AB_HIGHNESSHEAL:{k:'passive',hheal:1,fd:L=>`高階治癒術：補一個人，治癒術的量（看你學的治癒術等級）× ${170+30*L}%；SP ${[70,100,130,160,190][L-1]}、冷卻 3 秒（在「掛機設定 → 技能 → 回復技能」開關）`},
  AB_CLEARANCE:{k:'passive',sp:xsp('AB_CLEARANCE'),fd:L=>`解除：自己或隊友有異常狀態時自動施放，${60+8*L}% 機率解除全部異常狀態（在「掛機設定 → 異常狀態」可以關掉）`},
  AB_EXPIATIO:{k:'buff',sup:1,sp:xsp('AB_EXPIATIO'),cast:xct('AB_EXPIATIO'),dur:xdu('AB_EXPIATIO'),eff:L=>{const v=5*L,o={};for(const r of ['無形','不死','動物','植物','昆蟲','魚貝','惡魔','人形','天使','龍族'])o[r]=v;return {ignDef:o}},fd:L=>`贖罪：無視目標 ${5*L}% 防禦`},
  AB_DUPLELIGHT:{k:'buff',sp:xsp('AB_DUPLELIGHT'),cast:xct('AB_DUPLELIGHT'),dur:xdu('AB_DUPLELIGHT'),fd:L=>`二道聖光：近身普通攻擊時各 ${10+2*L}% 機率追加一道物理光（ATK ${150+15*L}%）和一道魔法光（聖屬性 MATK ${400+40*L}%）`},
@@ -2942,14 +2943,6 @@ const heal4V=(c,L,d)=>{const base=Math.floor((S.lv+d.st.int)/5)*30;const T=trait
   else if(c==='SOA_TALISMAN_OF_PROTECTION')v=Math.floor((500+SLC('SOA_TALISMAN_MASTERY')*50)*L*S.lv/100)+Math.floor(base*T.crt/100);
   else if(c==='SH_KI_SUL_WATER_SPRAYING'){const M=SLC('SH_MYSTICAL_CREATURE_MASTERY'),cm=SLC('SH_COMMUNE_WITH_KI_SUL')>0||buffOnC('SH_TEMPORARY_COMMUNION');v=500*L+d.st.int*5+M*100+(cm?250*L+M*50:0);v=Math.floor(v*(100+T.crt)*S.lv/10000);return v}
   return Math.floor(v*(1+((d.E.healP||0)+(d.hplus||0))/100))};
-function heal4(d,js){const c=C();if(!c.healSk.on||hasS('silence'))return false;const pct=c.healSk.pct/100;const mx=j=>j===CUR?d.maxHp:withChar(j,()=>D().maxHp);
-  const low=js.filter(j=>{const o=ROOT.chars[j];return o&&o.hp>0&&o.hp<mx(j)*pct});if(!low.length)return false;
-  const use=(code,fn)=>{const id=(SKBY[code]||[]).find(i=>SL(i));if(!id)return false;const sk=SK[id],L=SL(id),cost=spc(sk,L);if(S.sp<cost)return false;if(sk.ap&&(S.ap||0)<sk.ap(L))return false;if(sk.cd&&S.cdU&&S.cdU[sk.c]>S.clock)return false;
-    const miss=skItemMiss(sk,L);if(miss){skItemWarn(sk,miss[0]);return false}skItemUse(sk,L);S.sp-=cost;apUse(sk,L);skAbon(sk.c);if(sk.cd){S.cdU=S.cdU||{};S.cdU[sk.c]=S.clock+cdT(sk,L)}fn(sk,L);return true};
-  /* 聖光治癒：單一目標補滿 */
-  {const j=low.sort((a,b)=>ROOT.chars[a].hp/mx(a)-ROOT.chars[b].hp/mx(b))[0];if(ROOT.chars[j].hp<mx(j)*.5&&use('CD_REPARATIO',(sk,L)=>{ROOT.chars[j].hp=mx(j);log('skill',`對 ${j===CUR?'自己':ROOT.chars[j].name} 施放 ${sk.n}，HP 全部補滿。`)}))return true}
-  for(const code of ['CD_DILECTIO_HEAL','SH_KI_SUL_WATER_SPRAYING'])if(use(code,(sk,L)=>{const v=heal4V(code,L,d);for(const j of js){const o=ROOT.chars[j];if(o&&o.hp>0)o.hp=Math.min(mx(j),o.hp+v)}log('skill',`施放 ${sk.n}，全隊恢復 ${fmt(v)} HP。`)}))return true;
-  return false}
 /* ----- 召喚：ABR 機器人與仿生植物（照 rAthena status_calc_mob 與 mob_skill_db） ----- */
 const SUM4={MT_SUMMON_ABR_BATTLE_WARIOR:{n:'ABR-決戰勇士',ad:432,sk:8000,skIv:5000,boost:{NC_POWERSWING:100}},MT_SUMMON_ABR_DUAL_CANNON:{n:'ABR-雙子加農砲',ad:384,sk:8000,skIv:5000,boost:{NC_VULCANARM:100,NC_BOOSTKNUCKLE:100,NC_ARMSCANNON:100}},
  MT_SUMMON_ABR_MOTHER_NET:{n:'ABR-天網聖母',ad:504,heal:1},MT_SUMMON_ABR_INFINITY:{n:'ABR-無限戰火',ad:864,sk:50000,skIv:5000,inf:1},
@@ -2982,7 +2975,7 @@ Object.assign(H4,{
  TR_AIN_RHAPSODY:{k:'debuff',st:'ain4',sc4:'SC_AIN_RHAPSODY',aoeD:1,chance:()=>100,dur:L=>d4a((DB4.TR_AIN_RHAPSODY||{}).d1,L)||30000,fd:L=>`礦工狂想曲：目標 RES −${10*L}；消耗喉糖 1`},
  TR_ROKI_CAPRICCIO:{k:'debuff',st:'roki4',aoeD:1,ms4:L=>[['confusion',4*L],['curse',5*L]],chance:()=>100,dur:()=>20000,fd:L=>`洛基奏鳴曲：周圍敵人 ${4*L}% 混亂、${5*L}% 陷入不幸（以詛咒計算）；消耗喉糖 1`},
  TR_NIPELHEIM_REQUIEM:{k:'debuff',st:'nip4',aoeD:1,ms4:L=>[['curse',4*L],['blind',5*L]],chance:()=>100,dur:()=>20000,fd:L=>`亡靈鎮魂歌：周圍敵人 ${4*L}% 詛咒、${5*L}% 陷入憂鬱（以黑暗計算）；消耗喉糖 1`},
- CD_REPARATIO:{k:'passive',heal4:1,fd:L=>'聖光治癒：隊伍裡有人 HP 低於 50% 時，把他的 HP 一次補滿（用「回復技能」的設定）'},
+ CD_REPARATIO:{k:'passive',heal4:1,fd:L=>'聖光治癒：有人 HP 低於設定（預設 50%）時，把他的 HP 一次補滿（在「回復技能」設定）'},
  CD_DILECTIO_HEAL:{k:'passive',heal4:1,fd:L=>'博愛治癒：隊伍裡有人 HP 低於「回復技能」設定時，全隊恢復 [(Base Lv + INT)/5] × 30 HP'},
  CD_MEDIALE_VOTUM:{k:'buff',pw:1,eff:L=>({healP:2*L}),tick:(L,ms)=>{S.med4=(S.med4||0)+ms;while(S.med4>=2000){S.med4-=2000;const d=D();S.hp=Math.min(d.maxHp,S.hp+heal4V('CD_MEDIALE_VOTUM',L,d))}},fd:L=>`治癒誓言：全隊每 2 秒恢復 [(Base Lv + INT)/5] × 30 HP，受到的治癒量 +${2*L}%`},
  SOA_TALISMAN_OF_PROTECTION:{k:'buff',sup:1,tick:(L,ms)=>{S.top4=(S.top4||0)+ms;while(S.top4>=3000){S.top4-=3000;const d=D();S.hp=Math.min(d.maxHp,S.hp+heal4V('SOA_TALISMAN_OF_PROTECTION',L,d))}},fd:L=>`護身符：每 3 秒恢復 (500 + 符咒研究×50) × ${L} × Base Lv/100 + [(Base Lv+INT)/5]×30 × CRT% HP；消耗符紙 1`},
@@ -3501,6 +3494,7 @@ function cardB(e,u,name,a){a=a.map(x=>typeof x==='number'?Math.trunc(x):x);const
     case'bSkillFixedCast':{const o=sub('fctSkA');o[a[0]]=(o[a[0]]||0)+v;return}
     case'bSkillVariableCast':{const o=sub('castSkA');o[a[0]]=(o[a[0]]||0)+v;return}
     case'bSkillCooldown':{const o=sub('cdSk');o[a[0]]=(o[a[0]]||0)+v;return}
+    case'bSkillHeal':{const o=sub('skHealA');o[a[0]]=(o[a[0]]||0)+v;return}
     case'bSkillUseSP':{const o=sub('spSkA');o[a[0]]=(o[a[0]]||0)+v;return}
     case'bSkillUseSPrate':{const o=sub('spSkP');o[a[0]]=(o[a[0]]||0)+v;return}
     case'bMagicAtkEle':{const o=sub('mEle'),el=a[0]==='Ele_All'?null:C_EL[a[0]];if(a[0]==='Ele_All')cAll(o,new Set(Object.values(C_EL)),v);else if(el)o[el]=(o[el]||0)+v;return}
@@ -4132,7 +4126,7 @@ function step(){
   if(cureStatus(d)){S.lastStep=['解除異常狀態',S.clock];return schedule(step,1000);}
   drinkBuffPot();
   if(!(S.craftAt>S.clock)){S.craftAt=S.clock+60000;autoCraft()}
-  if(c.healSk.on&&!hasS('silence')&&j3Heal(d,[CUR])){S.lastStep=['補血技能',S.clock];return schedule(step,1000);}
+  if(hiHeal(d,0,1)){S.lastStep=['補血技能',S.clock];return schedule(step,1000);}
   const needHp=c.rest.on&&S.hp<d.maxHp*c.rest.hp/100,needSp=c.rest.spOn&&S.sp<d.maxSp*c.rest.sp/100;
   if((needHp||needSp)&&wp<50&&!instBossOn()){
     sitting=true;mode='rest';setState('坐下休息');log('sys',`${needHp&&needSp?'HP、SP':needHp?'HP':'SP'} 偏低，坐下休息（回復速度 ×2）。`);return schedule(step,1000)}
@@ -4773,10 +4767,10 @@ function fight(d){if(target)S.lastStep=['戰鬥中：'+target.n,S.clock];
   if(inc){acted=true;el=1000;const k=['stun','sleep','freeze','stone'].find(hasS);if(S.incapK!==k){S.incapK=k;log('warn',`「${STN_[k]}」中，無法行動…`)}}else S.incapK=null;
   if(!acted&&hasS('confusion')&&R()<.3){acted=true;log('battle','混亂中，攻擊打歪了。')}
   // 回復技能
-  if(!acted&&!sil&&c.healSk.on&&!SL('heal')&&SLC('NV_FIRSTAID')&&S.sp>=3&&S.hp<d.maxHp*c.healSk.pct/100){S.sp-=3;S.hp=Math.min(d.maxHp,S.hp+5);log('skill','緊急治療，恢復 5 HP。');acted=true;el=1000}
+  if(!acted&&!sil&&hiHeal(d,0,1)){acted=true;el=1000}
   if(!acted&&!sil&&c.healSk.on&&SL('heal')&&S.hp<d.maxHp*c.healSk.pct/100){const L=SL('heal'),cost=spc(SK.heal,L);
     if(S.sp>=cost){S.sp-=cost;const v=healAmt(d,L,{j:CUR});S.hp=Math.min(d.maxHp,S.hp+v);log('skill',`施放 治癒術 Lv ${L}，恢復 ${v} HP。`);acted=true;el=1000}}
-  if(!acted&&!sil&&c.healSk.on&&j3Heal(d,[CUR])){acted=true;el=1000}
+  if(!acted&&!sil&&!SL('heal')&&hsOn('NV_FIRSTAID')&&S.sp>=3&&S.hp<d.maxHp*hsP('NV_FIRSTAID')){S.sp-=3;S.hp=Math.min(d.maxHp,S.hp+5);log('skill','緊急治療，恢復 5 HP。');acted=true;el=1000}
   if(!acted&&!inc&&(reviveMates(d)||healMates(d,35))){acted=true;el=1000}
   if(!acted){const w=swallStep(d);if(w){acted=true;el=w}}
   if(!acted&&!inc&&healMates(d)){acted=true;el=1000}/* 暗之障壁優先於一般增益 */
@@ -5044,16 +5038,48 @@ function fawAct(d,t,el){for(const [c,k] of [['NC_SILVERSNIPER','sn'],['NC_MAGICD
       else v=Math.max(1,Math.round((250+50*L)*(.9+R()*.2)*(100-(t.mdef||0))/100*eMul(b.el||'火',t.ele)));hitT(t,v);tot+=v;n++}
     if(n){S['fawLog'+k]=(S['fawLog'+k]||0)+tot;if(!(S['fawAt'+k]>S.clock)){S['fawAt'+k]=S.clock+3000;log('skill',`${SK[id].n}${k==='dc'?`（${b.el||'火'}）`:''} 攻擊 ${t.n}，共 ${fmt(S['fawLog'+k])} 點傷害。`);S['fawLog'+k]=0}}}}
 function fawDecoyEl(){const t=target;const have=Object.keys(PTS).filter(e=>(S.inv[PTS[e]]||0)>0);if(!have.length)return null;if(!t)return have[0];return have.sort((a,b)=>eMul(b,t.ele)-eMul(a,t.ele))[0]}
-/* 修復、點穴－快、單人時的高階治癒術／鮪魚肚肉 */
-function j3Heal(d,js){if(is4th()&&heal4(d,partyOn()&&inParty(CUR)&&C().partySupport?P().members.filter(j=>ROOT.chars[j]&&ROOT.chars[j].cfg.map===C().map):js))return true;const c=C(),pct=c.healSk.pct/100;const mx=j=>j===CUR?d.maxHp:withChar(j,()=>D().maxHp);const solo=js.length===1&&js[0]===CUR&&!(partyOn()&&inParty(CUR)&&c.partySupport&&P().members.some(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].hp>0&&ROOT.chars[j].cfg.map===c.map));
-  const low=js.map(j=>[j,ROOT.chars[j]||S,mx(j)]).filter(([j,o,m])=>o.hp>0&&o.hp<m*pct).sort((a,b)=>a[1].hp/a[2]-b[1].hp/b[2]);if(!low.length)return false;
-  const cdOk=code=>!(S.cdU&&S.cdU[code]>S.clock),setCd=(code,L)=>{const sk=SK[(SKBY[code]||[])[0]];if(sk&&sk.cd){S.cdU=S.cdU||{};S.cdU[code]=S.clock+sk.cd(L)}};
-  {const L=SLC('NC_REPAIR');if(L){const it=L<=2?'i12392':L<=4?'i12393':'i12394',cost=[25,30,35,40,45][L-1];const tg=low.find(([j])=>j===CUR?madoOn():withChar(j,()=>madoOn()));
-    if(tg&&S.sp>=cost){if(!(S.inv[it]>0))skItemWarn({n:'修復'},it);else{useI(it,1);if(!S.inv[it])delete S.inv[it];S.sp-=cost;const [j,o,m]=tg,v=Math.floor(m*[4,7,13,17,23][L-1]/100);o.hp=Math.min(m,o.hp+v);log('skill',`對 ${j===CUR?'自己':o.name} 施放 修復 Lv ${L}，恢復 ${fmt(v)} HP（消耗 ${ITEMS[it].n}）。`);return true}}}}
-  {const L=SLC('SR_GENTLETOUCH_CURE');if(L&&cdOk('SR_GENTLETOUCH_CURE')){const cost=[40,50,60,70,80][L-1];if(S.sp>=cost){const [j,o,m]=low[0];S.sp-=cost;setCd('SR_GENTLETOUCH_CURE',L);const v=120*L+Math.floor(m*L/100);o.hp=Math.min(m,o.hp+v);log('skill',`對 ${j===CUR?'自己':o.name} 施放 點穴－快 Lv ${L}，恢復 ${fmt(v)} HP。`);return true}}}
-  if(solo){const hL=SLC('AB_HIGHNESSHEAL');if(hL){const cost=[70,100,130,160,190][Math.min(5,hL)-1];if(S.sp>=cost){S.sp-=cost;const v=Math.floor(Math.floor((d.st.int+S.lv)/5)*30*(17+3*hL)/10*(1+(d.E.healP||0)/100)*HRV(CUR));S.hp=Math.min(d.maxHp,S.hp+v);log('skill',`施放 高階治癒術，恢復 ${fmt(v)} HP。`);return true}}
-    const tL=SLC('SU_TUNABELLY');if(tL){const cost=[20,30,40,50,60][Math.min(5,tL)-1];if(S.sp>=cost){S.sp-=cost;const v=Math.floor(d.maxHp*(2*tL-1)*10/100);S.hp=Math.min(d.maxHp,S.hp+v);log('skill',`施放 鮪魚肚肉，恢復 ${fmt(v)} HP。`);return true}}}
+/* v601 回復技能：每一招各自開關、各自的 HP%（cfg.healSk.m[代碼]；沒設過的照治癒術的設定，聖光治癒預設 50%）。
+   順序：聖光治癒 → 兩人以上要補用全隊技能 → 單補（修復、高階治癒術、鮪魚肚肉、點穴－快）→ 治癒術 */
+const HEALS=['CD_REPARATIO','AB_CHEAL','CD_DILECTIO_HEAL','SH_KI_SUL_WATER_SPRAYING','NC_REPAIR','AB_HIGHNESSHEAL','SU_TUNABELLY','SR_GENTLETOUCH_CURE'];
+const HEALX=['CR_SLIMPITCHER','AM_POTIONPITCHER','NV_FIRSTAID'];
+const HSP={AB_HIGHNESSHEAL:[70,100,130,160,190],AB_CHEAL:[200,220,240],SU_TUNABELLY:[20,30,40,50,60],SR_GENTLETOUCH_CURE:[40,50,60,70,80],NC_REPAIR:[25,30,35,40,45],CR_SLIMPITCHER:[30],AM_POTIONPITCHER:[1],NV_FIRSTAID:[3]};
+const hsk=c=>{const id=(SKBY[c]||[]).find(i=>SL(i))||(SKBY[c]||[])[0];return SK[id]};
+const hsO=c=>{const h=C().healSk,m=(h.m||{})[c]||{};return {on:m.on==null?!!h.on:!!m.on,pct:m.pct==null?(c==='CD_REPARATIO'?Math.min(50,h.pct):h.pct):m.pct}};
+const hsOn=c=>SLC(c)>0&&hsO(c).on,hsP=c=>hsO(c).pct/100;
+const hsCost=(c,L)=>{const a=HSP[c];return spc(a?{c,sp:()=>a[Math.min(L,a.length)-1]}:hsk(c),L)};
+const hsCd=(c,L)=>{const k=hsk(c);return k&&k.cd?cdT(k,L):0};
+/* cap：只補 HP 低於這個 % 的人；self：自己的 HP 低於設定時才放 */
+function hiHeal(d,cap,self){if(hasS('silence')||incap())return false;const ks=HEALS.filter(hsOn);if(!ks.length)return false;const c=C();
+  const js=partyOn()&&inParty(CUR)&&c.partySupport?P().members.filter(j=>j===CUR||(ROOT.chars[j]&&ROOT.chars[j].hp>0&&ROOT.chars[j].cfg.map===c.map)):[CUR];
+  const rows=js.map(j=>{const o=j===CUR?S:ROOT.chars[j],m=j===CUR?d.maxHp:withChar(j,()=>D().maxHp);return [j,o,m,o.hp/m]}).filter(r=>r[1].hp>0).sort((a,b)=>a[3]-b[3]);
+  const low=k=>{const p=Math.min(hsP(k),(cap||100)/100),L=rows.filter(r=>r[3]<p&&r[3]<1);return self?(L.some(r=>r[0]===CUR)?L:[]):L};
+  const one=k=>{const L=low(k);return self?L.find(r=>r[0]===CUR):L[0]};
+  const nm=j=>j===CUR?'自己':ROOT.chars[j].name,add=(r,v)=>{r[1].hp=Math.min(r[2],r[1].hp+Math.max(0,v))};
+  const go=(k,fn)=>{if(!ks.includes(k)||(S.cdU&&S.cdU[k]>S.clock))return false;const sk=hsk(k),L=SLC(k),cost=hsCost(k,L);if(S.sp<cost)return false;
+    if(sk.heal4){if(sk.ap&&(S.ap||0)<sk.ap(L))return false;const miss=skItemMiss(sk,L);if(miss){skItemWarn(sk,miss[0]);return false}skItemUse(sk,L)}
+    if(fn(L,sk)===false)return false;S.sp-=cost;if(sk.heal4)apUse(sk,L);skAbon(k);const cd=hsCd(k,L);if(cd>0){S.cdU=S.cdU||{};S.cdU[k]=S.clock+cd}return true};
+  const all=k=>go(k,(L,sk)=>{const v=heal4V(k,L,d);rows.forEach(r=>add(r,v));log('skill',`施放 ${sk.n}，${rows.length>1?'全隊':''}恢復 ${fmt(v)} HP。`)});
+  let r;
+  if((r=one('CD_REPARATIO'))&&go('CD_REPARATIO',(L,sk)=>{add(r,r[2]);log('skill',`對 ${nm(r[0])} 施放 ${sk.n}，HP 全部補滿。`)}))return true;
+  /* 燦爛聖光：台版說明「根據治癒量和隊員數量而增加」；數字照 rAthena，每位隊員 +2.5% */
+  if(low('AB_CHEAL').length>1&&go('AB_CHEAL',()=>{const L=Math.max(1,SL('heal')),n=rows.length;let t=0;rows.forEach(x=>{const v=healAmt(d,L,{j:x[0],sk:'AB_CHEAL',mul:1+n*.025});t+=v;add(x,v)});log('skill',`燦爛聖光！全隊每人恢復約 ${fmt(Math.round(t/n))} HP。`)}))return true;
+  for(const k of ['CD_DILECTIO_HEAL','SH_KI_SUL_WATER_SPRAYING'])if(low(k).length>1&&all(k))return true;
+  {const L=low('NC_REPAIR'),x=(self?L.filter(q=>q[0]===CUR):L).find(q=>q[0]===CUR?madoOn():withChar(q[0],()=>madoOn()));
+    if(x&&go('NC_REPAIR',l=>{const it=l<=2?'i12392':l<=4?'i12393':'i12394';if(!(S.inv[it]>0)){skItemWarn({n:'修復'},it);return false}useI(it,1);if(!S.inv[it])delete S.inv[it];const v=Math.floor(x[2]*[4,7,13,17,23][l-1]/100);add(x,v);log('skill',`對 ${nm(x[0])} 施放 修復 Lv ${l}，恢復 ${fmt(v)} HP（消耗 ${ITEMS[it].n}）。`)}))return true}
+  /* 高階治癒術：台版說明「根據治癒術等級、基本等級和 INT」，倍率 200%～320% */
+  if((r=one('AB_HIGHNESSHEAL'))&&go('AB_HIGHNESSHEAL',L=>{const v=healAmt(d,Math.max(1,SL('heal')),{j:r[0],sk:'AB_HIGHNESSHEAL',mul:(17+3*L)/10});add(r,v);log('skill',`對 ${nm(r[0])} 施放 高階治癒術 Lv ${L}，恢復 ${fmt(v)} HP。`)}))return true;
+  if((r=one('SU_TUNABELLY'))&&go('SU_TUNABELLY',L=>{const v=Math.floor(r[2]*(2*L-1)*10/100);add(r,v);log('skill',`對 ${nm(r[0])} 施放 鮪魚肚肉，恢復 ${fmt(v)} HP。`)}))return true;
+  if((r=one('SR_GENTLETOUCH_CURE'))&&go('SR_GENTLETOUCH_CURE',L=>{const v=120*L+Math.floor(r[2]*L/100);add(r,v);log('skill',`對 ${nm(r[0])} 施放 點穴－快 Lv ${L}，恢復 ${fmt(v)} HP。`)}))return true;
+  /* 只有一個人要補、又不能用治癒術時，才用全隊技能 */
+  if(!(c.healSk.on&&SL('heal')&&S.sp>=spc(SK.heal,SL('heal'))))for(const k of ['CD_DILECTIO_HEAL','SH_KI_SUL_WATER_SPRAYING'])if(low(k).length&&all(k))return true;
   return false}
+/* 掛機設定的「回復技能」清單 */
+function healUI(){const c=C(),h=c.healSk,row=(p,n,note)=>`<div class="row">${cC(p+'.on',`<b>${n}</b>`)}<label class="chk">HP 低於 ${cN(p+'.pct',56)}% 時施放</label><span class="note">${note}</span></div>`;
+  const NT={CD_REPARATIO:'一個人補滿',AB_CHEAL:'兩人以上要補時，全隊一起補',CD_DILECTIO_HEAL:'全隊一起補',SH_KI_SUL_WATER_SPRAYING:'全隊一起補',NC_REPAIR:'要騎魔導機甲，消耗補血丹',AB_HIGHNESSHEAL:'補 HP 最低的一個人',SU_TUNABELLY:'補 HP 最低的一個人',SR_GENTLETOUCH_CURE:'補 HP 最低的一個人',CR_SLIMPITCHER:'組隊時全隊一起補，消耗纖細藥水',AM_POTIONPITCHER:'組隊時才會丟，消耗藥水；會治癒術時不用',NV_FIRSTAID:'補 5 HP；會治癒術時不用'};
+  const f=k=>{const m=h.m||(h.m={}),o=hsO(k);m[k]={on:o.on,pct:o.pct};const L=SLC(k),cd=hsCd(k,L);return row('healSk.m.'+k,`${hsk(k).n} Lv ${L}`,`SP ${hsCost(k,L)}${cd>=1000?`・冷卻 ${fmt1(cd/1000)} 秒`:''}・${NT[k]}`)};
+  const A=HEALS.filter(k=>SLC(k)),X=HEALX.filter(k=>SLC(k)&&!(SL('heal')&&k!=='CR_SLIMPITCHER')),hL=SL('heal');
+  if(!A.length&&!X.length&&!hL)return '<div class="note">沒有已學會的回復技能。</div>';
+  return A.map(f).join('')+(hL?row('healSk',`治癒術 Lv ${hL}`,`SP ${spc(SK.heal,hL)}・${A.length?'上面的在冷卻、SP 不夠或沒勾時用':'補一個人'}`):'')+X.map(f).join('')+(A.length?'<div class="note">由上往下判斷，每次用第一個可以放的。想省 SP 就把貴的取消勾選，或把 HP% 調低，留到危急時才放。</div>':'')}
 /* 惡魔火焰還在燒的時候，火焰擴散才能放 */
 function fireExp(d,t,L){const tg=[t,...pileOf(t).filter(o=>o!==t)];let tot=0;const fin=()=>{for(const o of tg)if(o!==t&&o.cur<=0)winExtra(d,o)};
   if(L===1){S.dfire=S.clock+8000;for(const o of tg){for(let i=0;i<4&&o.cur>0;i++){const v=magDmg(d,o,1.3,'火');hitT(o,v);tot+=v}}fin();log('skill',`火焰擴散 Lv 1：火勢延續！${tg.length} 隻共 ${fmt(tot)} 點火屬性傷害。`);return 1500}
@@ -5171,9 +5197,9 @@ function supNeed(d){const c=C();if(!c.partySupport||!partyOn()||!inParty(CUR))re
    再加「治癒量 +%」（冥想、奉獻頌、裝備卡片等）與受治癒者的「受到治癒 +%」，最後加 MATK（只算素質 MATK + 武器 MATK，不含裝備技能加成）。
    o.base：高階治癒等技能自己的底數；o.mul：最後再乘的倍率 */
 function healAmt(d,L,o={}){let hp=o.base!=null?o.base:Math.floor(Math.floor((S.lv+d.st.int)/5)*30*L/10);if(o.off)hp=Math.floor(hp/2);
-  const b=(d.E.healP||0)+(o.j!=null?Math.round((HRV(o.j)-1)*100):0);hp+=Math.floor(hp*b/100);const m=d.hMatk||[0,0];hp+=Math.floor(m[0]+R()*Math.max(0,m[1]-m[0]));return Math.max(1,Math.floor(hp*(o.mul||1)))}
+  const b=(d.E.healP||0)+((d.E.skHealA||{})[o.sk||'AL_HEAL']||0)+(o.j!=null?Math.round((HRV(o.j)-1)*100):0);hp+=Math.floor(hp*b/100);const m=d.hMatk||[0,0];hp+=Math.floor(m[0]+R()*Math.max(0,m[1]-m[0]));return Math.max(1,Math.floor(hp*(o.mul||1)))}
 function HRV(j){try{const e=j===CUR?D().E:withChar(j,()=>D().E);return Math.max(0,1+((e&&e.healRecv)||0)/100)}catch(err){return 1}}
-function healMates(d,cap){const c=C();if(!c.healSk.on||!c.partySupport||!partyOn()||!inParty(CUR)||!SL('heal')||hasS('silence')||incap())return false;
+function healMates(d,cap){const c=C();if(partyOn()&&inParty(CUR)&&c.partySupport&&hiHeal(d,cap))return true;if(!c.healSk.on||!c.partySupport||!partyOn()||!inParty(CUR)||!SL('heal')||hasS('silence')||incap())return false;
   const L=SL('heal'),cost=spc(SK.heal,L);if(S.sp<cost)return false;
   let best=null,br=1;for(const j of P().members){const o=ROOT.chars[j];if(!o||o.hp<=0||o.cfg.map!==c.map)continue;const mx=j===CUR?d.maxHp:withChar(j,()=>D().maxHp);const r=o.hp/mx;if(r<Math.min(c.healSk.pct,cap||100)/100&&r<br){br=r;best=[j,o,mx]}}
   if(!best)return false;const [j,o,mx]=best;S.sp-=cost;const v=healAmt(d,L,{j});o.hp=Math.min(mx,o.hp+v);
@@ -5201,15 +5227,10 @@ function supportMates(d){
   const mates=P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].hp>0&&ROOT.chars[j].cfg.map===c.map);
 
 
-  if(c.healSk.on&&!hasS('silence')&&mates.length&&j3Heal(d,mates))return true;
-  {const hL=SLC('AB_HIGHNESSHEAL');if(hL&&c.healSk.on&&!hasS('silence')){const cost=[70,100,130,160,190][Math.min(5,hL)-1];if(S.sp>=cost){let best=null,br=1;for(const j of [CUR,...mates]){const o=ROOT.chars[j],mx=j===CUR?d.maxHp:withChar(j,()=>D().maxHp);const r=o.hp/mx;if(r<c.healSk.pct/100&&r<br){br=r;best=[j,o,mx]}}
-    if(best){const [j,o,mx]=best;S.sp-=cost;const v=healAmt(d,hL,{j,base:Math.floor((d.st.int+S.lv)/5)*30,mul:2+.3*(hL-1)});o.hp=Math.min(mx,o.hp+v);log('skill',`對 ${j===CUR?'自己':o.name} 施放 高階治癒術，恢復 ${fmt(v)} HP。`);return true}}}}
-  {const cL=SLC('AB_CHEAL');if(cL&&c.healSk.on&&!hasS('silence')){const cost=[200,220,240][Math.min(3,cL)-1];if(S.sp>=cost){const all=[CUR,...mates];const low=all.some(j=>{const o=ROOT.chars[j];return o.hp<(j===CUR?d.maxHp:withChar(j,()=>D().maxHp))*c.healSk.pct/100});
-    if(low&&all.length>=2){S.sp-=cost;const hl=Math.max(1,SL('heal'));const v=healAmt(d,hl,{mul:[1,1.1,1.2][cL-1]});all.forEach(j=>{const o=ROOT.chars[j];o.hp=Math.min(j===CUR?d.maxHp:withChar(j,()=>D().maxHp),o.hp+Math.floor(v*HRV(j)))});log('skill',`燦爛聖光！全隊恢復 ${fmt(v)} HP。`);return true}}}}
-  {const tL=SLC('SU_TUNABELLY');if(tL&&c.healSk.on){const cost=[20,30,40,50,60][Math.min(5,tL)-1];if(S.sp>=cost&&!hasS('silence'))for(const j of [CUR,...mates]){const o=ROOT.chars[j],mx=j===CUR?d.maxHp:withChar(j,()=>D().maxHp);if(o.hp<mx*c.healSk.pct/100){S.sp-=cost;const v=Math.floor(mx*(2*tL-1)*10/100);o.hp=Math.min(mx,o.hp+v);log('skill',`對 ${j===CUR?'自己':o.name} 施放 鮪魚肚肉，恢復 ${fmt(v)} HP。`);return true}}}}
-  {const sL2=SLC('CR_SLIMPITCHER');if(sL2&&c.healSk.on){const all=[CUR,...mates];const low=all.some(j=>{const o=ROOT.chars[j];return o.hp<withChar(j,()=>D().maxHp)*c.healSk.pct/100});
+  if(hiHeal(d))return true;
+  {const sL2=SLC('CR_SLIMPITCHER');if(sL2&&hsOn('CR_SLIMPITCHER')){const all=[CUR,...mates];const low=all.some(j=>{const o=ROOT.chars[j];return o.hp<withChar(j,()=>D().maxHp)*hsP('CR_SLIMPITCHER')});
     if(low){const pot=sL2>=10?'i547':sL2>=6?'i546':'i545';if(S.inv[pot]>0&&S.sp>=30){useI(pot,1);if(!S.inv[pot])delete S.inv[pot];S.sp-=30;const v=Math.round((ITEMS[pot].heal||200)*(1+.1*sL2));all.forEach(j=>{const o=ROOT.chars[j];o.hp=Math.min(withChar(j,()=>D().maxHp),o.hp+v)});log('skill',`丟出 ${ITEMS[pot].n}，全隊恢復 ${v} HP。`);return true}}}}
-  if(c.healSk.on&&!SL('heal')&&SLC('AM_POTIONPITCHER')){const pL=SLC('AM_POTIONPITCHER');for(const j of [CUR,...mates]){const o=ROOT.chars[j],mx=withChar(j,()=>D().maxHp);if(o.hp>=mx*c.healSk.pct/100)continue;
+  if(!SL('heal')&&hsOn('AM_POTIONPITCHER')){const pL=SLC('AM_POTIONPITCHER');for(const j of [CUR,...mates]){const o=ROOT.chars[j],mx=withChar(j,()=>D().maxHp);if(o.hp>=mx*hsP('AM_POTIONPITCHER'))continue;
       const pot=['white','yellow','orange','red'].find(k=>S.inv[k]>0);if(!pot)break;useI(pot,1);if(!S.inv[pot])delete S.inv[pot];const v=Math.round(ITEMS[pot].heal*(1+.1*pL));o.hp=Math.min(mx,o.hp+v);log('skill',`把 ${ITEMS[pot].n} 丟給 ${j===CUR?'自己':o.name}，恢復 ${v} HP。`);return true}}
   if(c.healSk.on&&SL('heal')){const L=SL('heal'),cost=spc(SK.heal,L);
     if(S.sp>=cost)for(const j of mates){const o=ROOT.chars[j],mx=withChar(j,()=>D().maxHp);
@@ -8198,7 +8219,7 @@ function autoView(){
       <label class="chk">施放 Lv <input type="number" id="rLv" value="10" style="width:52px"></label><select id="rOnce"><option value="0">持續施放</option><option value="1">每隻一次</option></select><label class="chk">SP ≥ <input type="number" id="rSp" value="0" style="width:52px">%</label><select id="rCond">${RCOND.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')}</select><button type="button" class="sm pri" data-a="radd">＋ 新增規則</button><span class="note">選好技能後要按「新增規則」才會存進上面的清單。</span></div><div class="note">連招：用「條件」讓技能接著放，例如巫師：①雷鳴術「怪物冰凍中才放」②冰凍術「怪物沒冰凍才放」——沒凍住就一直放冰凍術，凍住後接雷鳴術（冰凍的怪會變水屬性，風屬性魔法 1.75 倍，也不會走過來打斷你）。</div>`:'<div class="note">還沒有學會攻擊技能。</div>'}
     <div class="note">依順序選第一條符合的設定；專用規則放前面，通用規則放最後。</div>
     <b>輔助技能（自動維持）</b>${SLC('BD_ADAPTATION')?'<div class="row"><button type="button" class="sm" data-a="adapt">臨機應變：停止演奏</button><span class="note">停掉自己所有的歌舞並取消勾選</span></div>':''}${buffs||(SLC('MG_SAFETYWALL')?'':'<div class="note">還沒有學會輔助技能。</div>')}${swallUI()}${soulUI()}${sgUI()}${runeUI()}${poisonUI()}${bookUI()}
-    <b>回復技能</b>${SL('heal')?`<div class="row">${cC('healSk.on','治癒術')}<label class="chk">HP 低於 ${cN('healSk.pct',56)}% 時施放</label></div>`:'<div class="note">沒有已學會的回復技能。</div>'}
+    <b>回復技能</b>${healUI()}
     <div class="note">判斷順序：逃生 → 藥水 → 回復技能 → 輔助 → 攻擊技能（依清單順序）→ 普通攻擊。</div>`)+
   card('藥水與補給',syncBtn('藥水與補給')+`<div class="row">${cC('hpPot.on','HP 低於')} ${cN('hpPot.pct',56)}% 喝 HP 回復道具</div><div class="row">${cC('spPot.on','SP 低於')} ${cN('spPot.pct',56)}% 喝 SP 回復道具</div>
     ${potRows}

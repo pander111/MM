@@ -9,7 +9,7 @@ class H(http.server.SimpleHTTPRequestHandler):
   def end_headers(self):self.send_header('Cache-Control','no-store');super().end_headers()
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=srv.serve_forever,daemon=True).start()
 with sync_playwright() as p:
-  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);cx=b.new_context(service_workers='block');er=[]
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome');cx=b.new_context(service_workers='block');er=[]
   def h(r):
     s=open(cur['r']+'/index.html',encoding='utf8').read();i=s.rindex('})();\n</script>');r.fulfill(body=s[:i]+'window.__T=c=>eval(c);'+s[i:],content_type='text/html; charset=utf-8')
   def op():

@@ -25,7 +25,7 @@ def read():
   srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=ROOT));threading.Thread(target=srv.serve_forever,daemon=True).start()
   with sync_playwright() as p:
     exe=next((x for x in('/usr/bin/google-chrome','/usr/bin/chromium') if os.path.exists(x)),None)
-    b=p.chromium.launch(executable_path=exe,args=['--no-sandbox']);pg=b.new_context(service_workers='block').new_page();er=[]
+    b=p.chromium.launch(executable_path=exe);pg=b.new_context(service_workers='block').new_page();er=[]
     def h(r):
       s=open(os.path.join(ROOT,'index.html'),encoding='utf8').read();i=s.rindex('})();\n</script>')
       r.fulfill(body=s[:i]+'window.__T=c=>eval(c);'+s[i:],content_type='text/html; charset=utf-8')
