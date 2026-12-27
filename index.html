@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612270859";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612271259";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -6760,7 +6760,7 @@ function gtoxDo(id,r){r=r||'graytox';const sel=upgList().find(x=>x[0]===id),q=RO
 /* v579：符文石碑（每個角色分開）：S.rune={f 點亮的碎片,a 啟用的套組,lv 強化等級,x 累積失敗,on 裝備中,g 已領獎勵} */
 /* v582：副本通關獎勵 */for(const d in __RD.E25.gift)if(DUN[d])DUN[d].gift={...(DUN[d].gift||{}),...__RD.E25.gift[d]};
 /* v584：E25.relic 有資料的副本，通關開寶箱 */for(const d in __RD.E25.relic)if(DUN[d])DUN[d].relic=1;
-/* v585：附魔改成台版名稱、修正數字 */for(const k in __RD.E25.enfix){const f=__RD.E25.enfix[k],a=EN_ST[k],b=BASE[k];if(!a||!b)continue;a.n=f.n;b.sn=f.n;b.n=f.n;if(f.e){a.e=f.e;b.d=f.e}if(f.js){CARDJS[k]=f.js;delete _cfn[k]}}
+/* v585：附魔改成台版名稱、修正數字 */for(const k in __RD.E25.enfix){const f=__RD.E25.enfix[k],a=EN_ST[k],b=BASE[k];if(!a||!b)continue;if(b.d&&a.n!==f.n)b.d=b.d.split(a.n).join(f.n);a.n=f.n;b.sn=f.n;b.n=f.n;if(f.e){a.e=f.e;b.d=f.e}if(f.js){CARDJS[k]=f.js;delete _cfn[k]}}
 /* v580：英文名稱改成中文（資料來源分散，統一在這裡改） */for(const k in __RD.E25.nm){const o=BASE[k];if(o){o.n=__RD.E25.nm[k]+(o.slots>0?`[${o.slots}]`:'');if(__RD.E25.dsc[k]&&(!o.d||__RD.E25.cj[k]))o.d=__RD.E25.dsc[k];for(const q in BASE)if(q.startsWith(k+'|'))delete BASE[q]}}
 const RN=E24.rune,RNS=Object.fromEntries(RN.s.map(s=>[s.i,s])),RN_EP={17:'EP17',18:'EP18',19:'EP19',20:'EP20',c1:'CH1'};
 const rnO=()=>S.rune=S.rune||{f:{},a:{},lv:{},x:{},on:'',g:{}},rnLit=i=>{const s=RNS[i],r=S.rune;return s&&r?s.f.filter(x=>r.f[x]).length:0};
@@ -10288,6 +10288,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){AR.gAt=0;
 })();
 sknFix();cloudInit();netInit();
 window.__ro={RT,unpackSave,packSave,progScore,CLOUD,arChar,arMon,arWeapon,AR,arHero,arSpell,arField,arMonState,spfxKind,SKBY,drawSprite,SESS,CLOUD,woundPick,cardCtx,cardEff,get S(){return S},withChar,engage,bump:()=>EBV++,offlineRun,itemInfo,eMul,homD,homGain,homCall,homTick,HOMC,twilight,grafWrite,berserkPitch,get ROOT(){return ROOT},SK,JOBS,CRAFTBY,doCraft,craftRate,craftMax,craftOk,SLx:id=>SL(id),ih,protectedItem,wPct,step,D,P,MAPS,ITEMS,BASE,MON,effText,EQUIPS,SHOP,GD};
+/* v605：讀存檔時就組好的裝備名稱、說明，是資料改名前的舊內容；全部資料改完後清掉重組 */for(const k in BASE)if(k.includes('|')&&BASE[k].base)delete BASE[k];EBV++;dirty=true;
 })();
 </script>
 
