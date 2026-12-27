@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612271259";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612272146";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -8377,6 +8377,7 @@ const FXT=()=>({...T4D,id:0,n:'假人',ele:'無1',race:'無形',size:'中',boss:
 const fxSpec=sk=>!!(sk.custom||sk.hamm||sk.zg||sk.issen||sk.gc||sk.tu||sk.coin||sk.souls||sk.soulsL||sk.misc||sk.def50||sk.eb4||sk.ef4||SPHC.has(sk.c)||sk.c==='CR_GRANDCROSS');
 function fxCalc(sk,L){const d=D(),t=FXT(),E=d.E,h=Math.max(1,sk.hits?sk.hits(L,t):1),sa=skaM(d,sk.c),T=[];let v,base;const P1=x=>Math.round(x*1000)/10,x=(n,m)=>{if(Math.abs(m-1)>1e-9){T.push(`× ${n} ${fmt1(P1(m))}%`);v*=m}};
   if(sk.k==='magic'){const mul=sk.mul(L)*(sk.mulT?sk.mulT(t,L):1),mk=(d.matkMin+d.matkMax)/2,el=sk.ele||'無',me=1+((E.mEle||{})[el]||0)/100;v=mk*mul;base=`MATK ${fmt(d.matkMin)}～${fmt(d.matkMax)} × 技能倍率 ${fmt1(P1(mul))}%`;
+    if(sk.chm){const c=sk.chm,o=charmOf(),n=o&&o.ele===c.e?o.n:0,b=c.m0(L);base+=n?`<br>　（基本 ${fmt1(P1(b))}% ＋ ${c.e}符 ${n} 張 ${fmt1(P1(mul-b))}%）`:`<br>　（身上沒有${c.e}符；10 張時是 ${fmt1(P1(b+c.v/10/c.h))}%）`}
     x(`${el}屬性魔法傷害`,me);x('對無形、中型、一般怪的魔法傷害',mModMul(d,t,el)/me);x('領域',zoneMul(el));x('S.MATK',1+(d.smatk||0)/100);x('這招的技能傷害',sa);x(`${el}屬性打無屬性`,eMul(el,t.ele));return{v,h,T,base,mul}}
   const el=sk.ele||d.wele,em=eMul(el,t.ele),mul=(sk.mulD?sk.mulD(L,d,t):sk.mul(L))*(sk.mulT?sk.mulT(t,L):1)*skMulX(sk),pure=sk.pure,nc=pure||sk.nocard,eK=(EDPX.has(sk.c)?1:edpK())*charmAtk(),ma=d.mastA||0,eA=Math.max(0,d.atk-d.sAtk-d.wAtk-ma),sz=sizeMul(d,t);
   const ek=eK>1?` × 武器和裝備 ATK 倍率 ${fmt1(P1(eK))}%`:'';
@@ -9386,7 +9387,8 @@ function advSkTk(X,m,pmf){let best=null;const d=X.d;for(const o of X.sks||[]){co
 /* v597：身上的符強化同屬性忍術：[屬性, 每張 +MATK%（每次施放或每下，照官方算法）, 分成幾下]；地符看 charmAtk */
 for(const c in CHARME)for(const id of SKBY[c]||[]){SK[id].cast=()=>2000;SK[id].fct=()=>0}/* v599：2 秒變動詠唱，沒有固定詠唱 */
 const CHMAT={NJ_KOUENKA:['火',20,1],NJ_KAENSIN:['火',20,1],NJ_BAKUENRYU:['火',100,3],NJ_HYOUSENSOU:['水',20,1],NJ_HYOUSYOURAKU:['水',100,1],NJ_HUUJIN:['風',20,1],NJ_RAIGEKISAI:['風',20,3],NJ_KAMAITACHI:['風',100,1]};
-for(const c in CHMAT)for(const id of SKBY[c]||[]){const s=SK[id],[e,v,h]=CHMAT[c],m0=s.mul,d0=s.d;s.mul=function(...a){const x=charmOf();return m0.apply(this,a)+(x&&x.ele===e?v*x.n/100/h:0)};s.d=function(...a){return d0.apply(this,a)+`；身上每張${e}符${h>1?'合計':s.hits&&s.hits(s.max,{})>1?'每下':''} MATK +${v}%（最多 10 張）`}}
+for(const c in CHMAT)for(const id of SKBY[c]||[]){const s=SK[id],[e,v,h]=CHMAT[c],m0=s.mul,d0=s.d;s.chm={e,v,h,m0:L=>m0.call(s,L)};s.mul=function(...a){const x=charmOf();return m0.apply(this,a)+(x&&x.ele===e?v*x.n/100/h:0)};s.d=function(...a){return d0.apply(this,a)+`；身上每張${e}符${h>1?'合計':s.hits&&s.hits(s.max,{})>1?'每下':''} MATK +${v}%（最多 10 張）${chmTxt(s,a[0])}`}}
+/* v606：目前幾張符、每下加多少。上面的倍率已經含符 */function chmTxt(s,L){const {e,v,h,m0}=s.chm,x=charmOf(),n=x&&x.ele===e?x.n:0,p=y=>fmt1(y*100)+'%',ph=(s.hits?s.hits(L,{}):1)>1?'每下':'';return n?`；目前 ${n} 張${e}符，上面的倍率已經加進去（${ph}基本 ${p(m0(L))}＋${e}符 ${p(v*n/100/h)}）`:`；目前身上沒有${e}符，沒有加成`}
 /* 練功估算：背包裡能裝的屬性武器、射手／槍手的屬性箭矢子彈（商店有賣或身上／倉庫有），每種攻擊屬性留一個，打怪時取最快的 */
 function advAlts(X){if(X.mag)return[];const d0=X.d,e0=d0.wele||'無',sv={w:S.eq.weapon,sh:S.eq.shield,am:S.ammo},seen={};
   const add=(lab,kind,k)=>{const d=D(),e=d.wele||'無';if(e===e0)return;const sc=d.atk||0;if(seen[e]&&seen[e].sc>=sc)return;seen[e]={d,lab,kind,k,ele:e,sc,iv:Math.max(150,d.interval||1000)}};
