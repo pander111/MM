@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612280907";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612281745";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -9536,7 +9536,10 @@ function advHtml(){const A=ui.adv&&ui.adv.ch===CUR?ui.adv:null,d=D(),st=d.st,tip
   const stun=Math.min(100,st.vit+((d.E.resSt||{}).stun||0));
   /* 裝備 */
   const eq=[];for(const s of ['weapon','shield','armor','head','headm','headl','garment','shoes','acc1','acc2']){const k=S.eq[s];if(!k){if(s.startsWith('head')&&hlOcc(s))continue;if(s!=='shield'||!W()||!(W().two||/bow|gun|two|spear2|axe2|katar|huuma|rifle|gatling|shotgun|grenade|instrument|whip/.test(W().wc||'')))eq.push(`${SLOTS[s]}：<span class="bad">空著</span>`);continue}
-    const it=ITEMS[baseOf(k)]||{},sl=it.slots||0,cs=cardsOf(k).length,r=refineOf(k)||0,p=[];if(sl>cs)p.push(`還有 ${sl-cs} 個洞沒插卡`);if(it.t==='eq'&&!/acc/.test(s)&&r<7)p.push(`精煉只有 +${r}`);if(p.length)eq.push(`${SLOTS[s]}（${esc(ITEMS[k]?ITEMS[k].n:it.n||'')}）：${p.join('、')}`)}
+    const it=ITEMS[baseOf(k)]||{},sl=it.slots||0,cs=cardsOf(k).length,r=refineOf(k)||0,p=[];if(sl>cs)p.push(`還有 ${sl-cs} 個洞沒插卡`);if(it.t==='eq'&&!/acc/.test(s)&&r<7&&refRow(k))p.push(`精煉只有 +${r}`);if(p.length)eq.push(`${SLOTS[s]}（${esc(ITEMS[k]?ITEMS[k].n:it.n||'')}）：${p.join('、')}`)}
+  /* v610：影子裝備（沒有洞，只看有沒有穿、精煉） */
+  const shq=[],shE=[];for(const s of ['sw','ss','sa','sf','se','sn']){const k=S.eq[s];if(!k){shE.push(SLOTS[s]);continue}const r=refineOf(k)||0;if(r<7&&refRow(k))shq.push(`${SLOTS[s]}（${esc((ITEMS[k]||{}).n||'')}）：精煉只有 +${r}`)}
+  if(shE.length)shq.push(`${shE.length===6?'6 格':shE.join('、')}：<span class="bad">空著</span>（轉蛋、四轉裝備兌換員可以拿到影子裝備）`);
   let mapH='<div class="note">按「開始分析」會用你現在的素質、裝備，估算每張地圖每小時的經驗值。</div>';
   if(A){const T=advRkPick(A.top,15),f=n=>fmt(Math.round(n)),row=m=>`<tr><td>${esc(m.n)}<div class="note">${esc(m.r||'')}・怪 Lv ${m.lv[0]}～${m.lv[1]}${m.hasB?`・<span class="${m.mvpBad&&A.mv?'bad':''}">有 MVP${A.mv?(m.mvpBad?'（打不動）':'（有算）'):''}</span>`:''}</div></td><td class="r">${f(m.eh)}<div class="note">${(m.eh/A.need*100).toFixed(1)}%/時</div>${m.swU&&m.swU.length&&m.eh0>0&&m.eh>m.eh0*1.03?`<div class="note good" title="${esc(m.swU.join('、'))}">換屬性 +${Math.round((m.eh/m.eh0-1)*100)}%</div>`:''}</td><td class="r">${f(m.jh)}</td><td class="r">${Math.round(m.hitL)}%</td><td class="r">${m.risk<.25?'<span class="good">低</span>':m.risk<.6?'中':'<span class="bad"><b>高</b><br>容易死</span>'}</td><td><button type="button" class="sm" data-a="advsel" data-k="${m.i}">怪物</button> <button type="button" class="sm" data-a="map" data-k="${m.i}">去這張</button></td></tr>`;
     mapH=`${advRkBar(A.top)}${!T.length&&A.top.length?advRkNone():`<div class="tw"><table><thead><tr><th>地圖</th><th class="r">Base/時</th><th class="r">Job/時</th><th class="r">命中</th><th class="r">危險</th><th></th></tr></thead><tbody>${T.map(row).join('')}</tbody></table></div>`}
@@ -9552,7 +9555,8 @@ function advHtml(){const A=ui.adv&&ui.adv.ch===CUR?ui.adv:null,d=D(),st=d.st,tip
     ${ui.advMode==='drop'?advDropHtml():mapH}
     <div style="margin-top:10px"><b>查任一張地圖</b><div class="row" style="gap:6px;margin-top:4px"><select id="advRegSel" style="max-width:42%">${advRegOpts()}</select><select id="advMapSel" style="max-width:52%">${advMapOpts()}</select><button type="button" class="sm pri" data-a="advpick">計算這張</button></div></div>
     <div style="margin-top:8px"><b>素質與狀態</b><ul class="note" style="margin:4px 0;padding-left:20px">${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
-    <div><b>裝備</b>${eq.length?`<ul class="note" style="margin:4px 0;padding-left:20px">${eq.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<div class="note">每格都有裝、洞都插滿、精煉都 +7 以上。</div>'}</div></section>`}
+    <div><b>裝備</b>${eq.length?`<ul class="note" style="margin:4px 0;padding-left:20px">${eq.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<div class="note">每格都有裝、洞都插滿、精煉都 +7 以上。</div>'}</div>
+    <div style="margin-top:8px"><b>影子裝備</b>${shq.length?`<ul class="note" style="margin:4px 0;padding-left:20px">${shq.map(t=>`<li>${t}</li>`).join('')}</ul>`:'<div class="note">6 格都有穿、精煉都 +7 以上。</div>'}</div></section>`}
 {const _vc=VIEWS.char;VIEWS.char=function(){return advHtml()+_vc.apply(this,arguments)}}
 const PETIC={};function petImg(id){id=String(id);let src=PETIMG[id];if(!src&&typeof MONIMG!=='undefined'&&!MONIMG[id])for(let f=id;!src&&PETS[f]&&PETS[f].evo;){f=PETS[f].evo;src=PETIMG[f]}if(!src)return null;let im=PETIC[id];if(!im){im=PETIC[id]=new Image();im.src=src}return im.complete&&im.naturalWidth?im:null}
 /* 畫寵物圖：x,y 是腳底中心，h 是高度；圖都是朝右畫的，face=-1 時翻過來；呼吸時上下微微伸縮 */
