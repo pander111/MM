@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612280901";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612280907";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1876,7 +1876,7 @@ const SKI={
  AB_HIGHNESSHEAL:{k:'passive',hheal:1,fd:L=>`高階治癒術：補一個人，治癒術的量（看你學的治癒術等級）× ${170+30*L}%；SP ${[70,100,130,160,190][L-1]}、冷卻 3 秒（在「掛機設定 → 技能 → 回復技能」開關）`},
  AB_CLEARANCE:{k:'passive',sp:xsp('AB_CLEARANCE'),fd:L=>`解除：自己或隊友有異常狀態時自動施放，${60+8*L}% 機率解除全部異常狀態（在「掛機設定 → 異常狀態」可以關掉）`},
  AB_EXPIATIO:{k:'buff',sup:1,sp:xsp('AB_EXPIATIO'),cast:xct('AB_EXPIATIO'),dur:xdu('AB_EXPIATIO'),eff:L=>{const v=5*L,o={};for(const r of ['無形','不死','動物','植物','昆蟲','魚貝','惡魔','人形','天使','龍族'])o[r]=v;return {ignDef:o}},fd:L=>`贖罪：無視目標 ${5*L}% 防禦`},
- AB_DUPLELIGHT:{k:'buff',sp:xsp('AB_DUPLELIGHT'),cast:xct('AB_DUPLELIGHT'),dur:xdu('AB_DUPLELIGHT'),fd:L=>`二道聖光：近身普通攻擊時各 ${10+2*L}% 機率追加一道物理光（ATK ${150+15*L}%）和一道魔法光（聖屬性 MATK ${400+40*L}%）`},
+ AB_DUPLELIGHT:{k:'buff',sp:xsp('AB_DUPLELIGHT'),cast:xct('AB_DUPLELIGHT'),dur:xdu('AB_DUPLELIGHT'),fd:L=>`二道聖光：近身普通攻擊時各 ${10+2*L}% 機率追加一道物理光（ATK ${150+15*L}%）和一道魔法光（聖屬性 MATK ${400+40*L}%）；學會聖光打擊、拿鈍器或書時，近距離普攻有「聖光打擊等級×1%」機率自動施放（機率暫定）`},
  AB_SILENTIUM:{k:'debuff',st:'silence',aoeD:1,rng:L=>3+L,chance:()=>100,dur:L=>(10+10*L)*1000,sp:xsp('AB_SILENTIUM'),cast:xct('AB_SILENTIUM'),fd:L=>`靜寂：周圍怪物沉默`},
  AB_SECRAMENT:{k:'buff',sup:1,sp:xsp('AB_SECRAMENT'),cast:xct('AB_SECRAMENT'),dur:xdu('AB_SECRAMENT'),eff:L=>({castP:10*L}),fd:L=>`聖典：詠唱時間 −${10*L}%`},
  AB_OFFERTORIUM:{k:'buff',sp:xsp('AB_OFFERTORIUM'),cast:xct('AB_OFFERTORIUM'),dur:()=>90,eff:L=>({healP:30*L,spCostP:100+20*L}),fd:L=>`奉獻頌：治癒量 +${30*L}%，技能 SP 消耗 +${100+20*L}%`},
@@ -3013,7 +3013,7 @@ Object.assign(H4,{
  SS_FOUR_CHARM:{k:'buff',fd:()=>'四色符：依身上的符屬性，強化火焰砲、冷焰砲、雷電砲、金龍砲'},
  SS_SHINKIROU:{k:'buff',fd:()=>'海市蜃樓：召喚蜃氣樓分身 20 秒；期間施放飛刀 - 扭曲、詭影舞動、暗戰砲、詭影閃光時，分身會跟著放一次（傷害 2 倍）'},
  SHC_ENCHANTING_SHADOW:{k:'buff',fd:L=>`迷惑魅影：攻擊時 ${L}% 機率在目標身上留下 1 道影之傷痕，每道讓目標受到的傷害 +3%`},
- ABC_FROM_THE_ABYSS:{k:'buff',force:1,onCast:()=>{S.abb=5;S.abbT=0},tick:(L,ms)=>{const iv=d4a((DB4.ABC_FROM_THE_ABYSS||{}).d2,L)||2500;S.abbT=(S.abbT||0)+ms;while(S.abbT>=iv){S.abbT-=iv;S.abb=Math.min(5,(S.abb||0)+1)}},fd:L=>`來自深淵：召喚 5 顆深淵球，普通攻擊時 25% 機率消耗 1 顆追加「來自深淵攻擊」（MATK ${150+650*L}% + SPL×5，× Base Lv/100）`},
+ ABC_FROM_THE_ABYSS:{k:'buff',force:1,onCast:()=>{S.abb=5;S.abbT=0},tick:(L,ms)=>{const iv=d4a((DB4.ABC_FROM_THE_ABYSS||{}).d2,L)||2500;S.abbT=(S.abbT||0)+ms;while(S.abbT>=iv){S.abbT-=iv;S.abb=Math.min(5,(S.abb||0)+1)}},fd:L=>`來自深淵：召喚 5 顆深淵球，普通攻擊時 25% 機率消耗 1 顆追加「來自深淵攻擊」（MATK ${150+650*L}% + SPL×5，× Base Lv/100，打 5 下、範圍 9×9）；學會深淵墳場時，普通攻擊 10% 機率自動施放（機率暫定）`},
  ABC_STRIP_SHADOW:{k:'debuff',st:'sstrip4',sc4:'SC_SHADOW_STRIP',chance:L=>5*(L+3),dur:L=>d4a((DB4.ABC_STRIP_SHADOW||{}).d1,L)||10000,fd:L=>`卸除影子：${5*(L+3)}% 機率讓目標 RES、MRES −25%（失敗會再試，最多 3 次）`},
  MT_M_MACHINE:{k:'passive',fd:()=>'製造裝置：可以使用裝置類技能；身上要有裝置製作書'},
  BO_BIONIC_PHARMACY:{k:'passive',fd:()=>'仿生配藥：官方是製作生命締造者的瓶子；本遊戲的瓶子在道具商人買'},
@@ -3044,6 +3044,7 @@ const apUse=(sk,L)=>{if(sk.ap)S.ap=Math.max(0,(S.ap||0)-sk.ap(L));if(sk.gap)S.ap
 const bandN=()=>partyOn()&&inParty(CUR)?P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].hp>0&&ROOT.chars[j].cfg.map===C().map).length:0;
 const EB4={EM_ELEMENTAL_BUSTER_FIRE:['SO_SUMMON_AGNI','EM_SUMMON_ELEMENTAL_ARDOR','火'],EM_ELEMENTAL_BUSTER_WATER:['SO_SUMMON_AQUA','EM_SUMMON_ELEMENTAL_DILUVIO','水'],EM_ELEMENTAL_BUSTER_WIND:['SO_SUMMON_VENTUS','EM_SUMMON_ELEMENTAL_PROCELLA','風'],EM_ELEMENTAL_BUSTER_GROUND:['SO_SUMMON_TERA','EM_SUMMON_ELEMENTAL_TERREMOTUS','地'],EM_ELEMENTAL_BUSTER_POISON:['','EM_SUMMON_ELEMENTAL_SERPENS','毒']};
 const ebPick=()=>Object.keys(EB4).find(k=>buffOnC(EB4[k][1])||(EB4[k][0]&&buffOnC(EB4[k][0])))||'EM_ELEMENTAL_BUSTER_FIRE';
+const PETI_P=L=>L,SQUARE_P=10;/* 暫定：聖光打擊等級×1%、深淵墳場 10%（台版玩家實測） */
 /* v608：普攻觸發的範圍追擊（台版：目標和附近 9×9 格） */
 function procHit4(d,t,nm,f){const others=pileOf(t).filter(o=>o!==t);const v=f(t);if(v>0)hitT(t,v);let tot=0,kill=0;for(const o of others){const x=f(o);if(x>0)hitT(o,x);tot+=x;if(o.cur<=0){kill++;winExtra(d,o)}}
   log('skill',`${nm}追擊 ${t.n}，造成 ${fmt(v)} 點傷害${others.length?`；波及另外 ${others.length} 隻，共 ${fmt(tot)} 點${kill?`，擊倒 ${kill} 隻`:''}`:''}。`)}
@@ -3051,6 +3052,9 @@ function procHit4(d,t,nm,f){const others=pileOf(t).filter(o=>o!==t);const v=f(t)
 function proc4(d,t){let L;scarAdd4(t);
   if((L=buffLvC('DK_SERVANTWEAPON'))&&(S.svb||0)>0&&R()*100<5*L){S.svb--;procHit4(d,t,`死侍武器（剩 ${S.svb} 把）`,o=>{let v=0;const m=r4f('DK_SERVANTWEAPON_ATK',L,o,d)/100*skaM(d,'DK_SERVANTWEAPON');for(let i=0;i<3;i++){const r=physDmg(d,o,m,undefined,0,{lng:false,cc:'DK_SERVANTWEAPON_ATK',L});if(!r.miss)v+=r.dmg}return v})}
   if((L=buffLvC('ABC_FROM_THE_ABYSS'))&&(S.abb||0)>0&&t.cur>0&&R()<.25){S.abb--;procHit4(d,t,`來自深淵（剩 ${S.abb} 顆）`,o=>{let v=0;const m=r4f('ABC_FROM_THE_ABYSS_ATK',L,o,d)/100*skaM(d,'ABC_FROM_THE_ABYSS');for(let i=0;i<5;i++)v+=magDmg(d,o,m,(DB4.ABC_FROM_THE_ABYSS_ATK||{}).ele||'無');return v})}
+  /* v609：普攻自詠（機率暫定，台版只寫「有機率」）。用學會的等級、不恢復 AP */
+  if(t.cur>0&&(L=SLC('CD_PETITIO'))&&buffOnC('AB_DUPLELIGHT')&&!RANGED.has(wcls())&&['mace','book'].includes(wcls())&&R()*100<PETI_P(L))autoCast(d,t,'CD_PETITIO',L,'二道聖光：');
+  if(t.cur>0&&(L=SLC('ABC_ABYSS_SQUARE'))&&buffOnC('ABC_FROM_THE_ABYSS')&&R()*100<SQUARE_P)autoCast(d,t,'ABC_ABYSS_SQUARE',L,'萬丈深淵：');
   if(buffOnC('DK_CHARGINGPIERCE')&&wcls()==='spear')S.cp4=Math.min(10,(S.cp4||0)+1);
   if(buffOnC('NW_INTENSIVE_AIM'))S.aim4=Math.min(10,(S.aim4||0)+1);
   if((L=buffLvC('WH_WIND_SIGN'))&&wRange()>2&&R()*100<8+6*L+(L>=5?2:0))S.ap=Math.min(d.maxAp||0,(S.ap||0)+1);

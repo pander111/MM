@@ -36,4 +36,9 @@ T(`四轉範圍技 ${n} 招都打得到旁邊 3 隻`,{bad,slow},!bad.length&&n>1
  {st0();const t=pile(4);autoCast(D(),t,'MG_FIREBOLT',5,'');T('單體念咒不波及',t.pack.map(lost),lost(t)>0&&!t.pack.some(o=>lost(o)))}
  for(const [b,f] of [['DK_SERVANTWEAPON','svb'],['ABC_FROM_THE_ABYSS','abb'],['NW_AUTO_FIRING_LAUNCHER','']]){st0();know({[b]:5,NW_BASIC_GRENADE:5,NW_HASTY_FIRE_IN_THE_HOLE:5,NW_GRENADES_DROPPING:5});S.buffs[SKBY[b][0]]={lv:5,until:S.clock+1e6,by:CUR};EBV++;const t=pile(4);let e='';try{for(let i=0;i<200;i++){if(f)S[f]=5;proc4(D(),t)}}catch(x){e=String(x)}T('追擊 '+b,[lost(t),t.pack.map(lost),e],!e&&lost(t)>0&&t.pack.every(o=>lost(o)>lost(t)*.6))}
  {st0();const t=pile(4);t.pack.forEach(o=>o.cur=1);autoCast(D(),t,'WZ_STORMGUST',10,'');T('念咒擊倒有清掉',t.pack.map(o=>o.dead),t.pack.every(o=>o.dead))}}
+/* 9. v609 普攻自詠：機率、條件、範圍 */
+{const real=autoCast,W=w=>{S.eq.weapon=w?Object.keys(ITEMS).find(k=>ITEMS[k].wc===w):null;EBV++};const run=(bf,sk,L,w,n=20000)=>{st0();if(sk)know({[sk]:L});if(bf)S.buffs[SKBY[bf][0]]={lv:5,until:S.clock+1e9,by:CUR};W(w);S.abb=0;let k=0;const t=pile(1),d=D();autoCast=(a,b,c)=>{if(c==='CD_PETITIO'||c==='ABC_ABYSS_SQUARE')k++};for(let i=0;i<n;i++)proc4(d,t);autoCast=real;return Math.round(k/n*1000)/10};
+ const v=[run('AB_DUPLELIGHT','CD_PETITIO',10,'mace'),run('AB_DUPLELIGHT','CD_PETITIO',5,'book'),run('AB_DUPLELIGHT','CD_PETITIO',10,'dagger'),run(null,'CD_PETITIO',10,'mace'),run('AB_DUPLELIGHT',null,0,'mace'),run('ABC_FROM_THE_ABYSS','ABC_ABYSS_SQUARE',5,'dagger'),run(null,'ABC_ABYSS_SQUARE',5,'dagger'),run('ABC_FROM_THE_ABYSS',null,0,'dagger')];
+ T('自詠機率 %',v,Math.abs(v[0]-10)<1&&Math.abs(v[1]-5)<1&&Math.abs(v[5]-10)<1&&[2,3,4,6,7].every(i=>v[i]===0));
+ st0();W('dagger');const t=pile(4),ap=S.ap=3;autoCast(D(),t,'ABC_ABYSS_SQUARE',5,'萬丈深淵：');T('自詠墳場波及、不恢復 AP',[lost(t),t.pack.map(lost),S.ap],S.ap===ap&&t.pack.every(o=>lost(o)>lost(t)*.6))}
 return out.join('\n')})()
