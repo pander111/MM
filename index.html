@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612282035";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612290025";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1217,13 +1217,18 @@ function relicGive(I){const D0=DUN[I.id];if(!D0||!D0.relic)return;const rk=I.id=
   log('lvl',`🎁 打開 ${R.n} ×${I.mem.filter(j=>ROOT.chars[j]).length}：${got.length?got.join('、')+'（已放進倉庫）':'這次沒開到冰晶裝備'}。`);if(got.length)toast('開到 '+got.join('、'))}
 /* v587：開放日、幻想叢書獎勵（書籤、小卡、隨機一種紀念品，成長藥水看等級） */const dunDays=D0=>D0.days.slice().sort((a,b)=>(a||7)-(b||7)).map(d=>'週'+'日一二三四五六'[d]).join('、');
 function vrGive(I){const V=(DUN[I.id]||{}).vr;if(!V)return;ROOT.stor=ROOT.stor||{};const got={},g=(k,n)=>{ROOT.stor[k]=(ROOT.stor[k]||0)+n;got[k]=(got[k]||0)+n};for(const j of I.mem){const o=ROOT.chars[j];if(!o)continue;g('i1000924',1);g('i1000925',1);g(pick(V),1);g('i101404',o.lv>=170?5:o.lv>=150?2:1)}log('lvl',`🎁 讀完一本幻想叢書：${Object.keys(got).map(k=>`${ITEMS[k].n} ×${got[k]}`).join('、')}（已放進倉庫）。`)}
+/* v614：副本鑰匙＝倉庫＋全隊身上；先扣倉庫，不夠才扣隊員身上的 */
+const keyOf=(k,mem)=>{const l=[S.inv];for(const j of mem)if(j!==CUR&&ROOT.chars[j])l.push(ROOT.chars[j].inv||{});return l};
+const keyHave=(k,mem)=>((ROOT.stor||{})[k]||0)+keyOf(k,mem).reduce((a,v)=>a+(v[k]||0),0);
+function keyTake(k,n,mem){ROOT.stor=ROOT.stor||{};for(const v of [ROOT.stor,...keyOf(k,mem)]){const a=Math.min(v[k]||0,n);if(a>0){v[k]-=a;if(!v[k])delete v[k];n-=a}}}
+const keyTx=(D0,mem)=>`${ITEMS[D0.key].n}要 ${mem.length} 把（每人 1 把），倉庫和全隊身上共有 ${keyHave(D0.key,mem)} 把`;
 function dunStart(id,dv){if(ROOT.inst){toast('已經在副本裡了');return}const D0=DUN[id],mem=instMembers(),day=todayTW();
   const lo=mem.filter(j=>ROOT.chars[j].lv<D0.lv);if(lo.length){toast(`${lo.map(j=>ROOT.chars[j].name).join('、')} 等級不到 ${D0.lv}`);return}
   if(D0.max){const hi=mem.filter(j=>ROOT.chars[j].lv>D0.max);if(hi.length){toast(`${hi.map(j=>ROOT.chars[j].name).join('、')} 等級超過 ${D0.max}`);return}}
   if(D0.days&&!D0.days.includes(new Date(Date.now()+8*3600e3).getUTCDay())){toast(`${D0.n} 只在${dunDays(D0)}開放（台灣時間）`);return}
   const cd=mem.filter(j=>dunWait(id,j));if(cd.length){toast(`${cd.map(j=>ROOT.chars[j].name).join('、')} ${D0.cd?`還要等 ${Math.max(...cd.map(j=>dunWait(id,j)))} 天才能進`:'今天已經進過'}${D0.n}${D0.cd?'':'了'}`);return}
   const busy=mem.filter(j=>ROOT.chars[j].vend&&ROOT.chars[j].vend.on);if(busy.length){toast(`${busy.map(j=>ROOT.chars[j].name).join('、')} 正在擺攤，先收攤`);return}
-  if(D0.key){if(qHave(D0.key)<mem.length){toast(`每人需要 1 把 ${ITEMS[D0.key].n}（要 ${mem.length} 把，有 ${qHave(D0.key)} 把）`);return}ROOT.stor=ROOT.stor||{};qTake(D0.key,mem.length)}
+  if(D0.key){if(keyHave(D0.key,mem)<mem.length){toast(keyTx(D0,mem));return}keyTake(D0.key,mem.length,mem)}
   const I={k:'dun',id,dv,lead:CUR,mem,back:{},fl:1,kill:0,need:0,st:'resume',cp:0,t0:Date.now()};
   if(id==='wkd')I.wkb=WKB(ROOT.chars[CUR].lv);
   if(D0.rnd){const p=(D0.rnd.p==='wolf'?WOLFB:D0.rnd.p).filter(x=>MON[x]);I.wb=[];while(I.wb.length<D0.rnd.n&&p.length)I.wb.push(p.splice(Math.floor(Math.random()*p.length),1)[0]);if(D0.rnd.q)I.wb.push(pick(D0.rnd.q))}
@@ -1234,7 +1239,7 @@ function dunStart(id,dv){if(ROOT.inst){toast('已經在副本裡了');return}con
   ROOT.inst=I;instSetFloor();log('lvl',`🏰 進入副本「${D0.n}」（${IDIFF[dv].n}），成員：${mem.map(j=>ROOT.chars[j].name).join('、')}。`);save();dunPop()}
 function dunBox(){const mem=instMembers(),day=todayTW(),dv=ui.dvx||0;
   const rows=Object.entries(DUN).sort((a,b)=>a[1].lv-b[1].lv).map(([id,D0])=>{const cd=mem.filter(j=>dunWait(id,j)),lo=mem.filter(j=>ROOT.chars[j].lv<D0.lv),hi=D0.max?mem.filter(j=>ROOT.chars[j].lv>D0.max):[];
-    return `<tr><td><b>${D0.n}</b>${failTag('dun:'+id)}<div class="note">${D0.max?`Lv ${D0.lv}～${D0.max}`:`Lv ${D0.lv} 以上`}${D0.cd?`・<b>${dunCdTx(id)}</b>`:''}${D0.days?`・<b>${dunDays(D0)}開放</b>`:''}・${D0.st.length} 段・最後：${esc(D0.st[D0.st.length-1].n)}${cd.length?`・<span class="bad">${D0.cd?'冷卻中：':'今天已進：'}${cd.map(j=>esc(ROOT.chars[j].name)+(D0.cd?`（還要 ${dunWait(id,j)} 天）`:'')).join('、')}</span>`:''}${lo.length?`・<span class="bad">等級不足：${lo.map(j=>esc(ROOT.chars[j].name)).join('、')}</span>`:''}${hi.length?`・<span class="bad">等級超過 ${D0.max}：${hi.map(j=>esc(ROOT.chars[j].name)).join('、')}</span>`:''}</div>${D0.vr?`<div class="note">🎁 書籤、閱讀紀念小卡、成長藥水、紀念品隨機一種（${D0.vr.map(k=>MN(k)).join('、')}）（每人）</div>`:''}${D0.gift||D0.relic||D0.xp?`<div class="note">🎁 ${[...Object.entries(D0.gift||{}).map(([k,v])=>`${MN(k)} ${v[dv]||v[0]}`),...(D0.xp?['Bonus 經驗（看等級）']:[])].join('、')}${D0.gift&&Object.keys(D0.gift).length?'（每人）':''}${D0.relic?(D0.gift||D0.xp?'・':'')+'遺物':''}</div>`:''}</td>${D0.key?`<td class="note">需要${MN(D0.key)}（有 ${qHave(D0.key)}）</td>`:'<td></td>'}<td class="r" style="white-space:nowrap"><button type="button" class="sm pri" data-a="dungo" data-k="${id}" ${ROOT.inst||cd.length||lo.length||hi.length?'disabled':''}>進入</button></td></tr>`}).join('');
+    return `<tr><td><b>${D0.n}</b>${failTag('dun:'+id)}<div class="note">${D0.max?`Lv ${D0.lv}～${D0.max}`:`Lv ${D0.lv} 以上`}${D0.cd?`・<b>${dunCdTx(id)}</b>`:''}${D0.days?`・<b>${dunDays(D0)}開放</b>`:''}${D0.key?`・<span class="${keyHave(D0.key,mem)<mem.length?'bad':''}">${keyTx(D0,mem)}</span>`:''}・${D0.st.length} 段・最後：${esc(D0.st[D0.st.length-1].n)}${cd.length?`・<span class="bad">${D0.cd?'冷卻中：':'今天已進：'}${cd.map(j=>esc(ROOT.chars[j].name)+(D0.cd?`（還要 ${dunWait(id,j)} 天）`:'')).join('、')}</span>`:''}${lo.length?`・<span class="bad">等級不足：${lo.map(j=>esc(ROOT.chars[j].name)).join('、')}</span>`:''}${hi.length?`・<span class="bad">等級超過 ${D0.max}：${hi.map(j=>esc(ROOT.chars[j].name)).join('、')}</span>`:''}</div>${D0.vr?`<div class="note">🎁 書籤、閱讀紀念小卡、成長藥水、紀念品隨機一種（${D0.vr.map(k=>MN(k)).join('、')}）（每人）</div>`:''}${D0.gift||D0.relic||D0.xp?`<div class="note">🎁 ${[...Object.entries(D0.gift||{}).map(([k,v])=>`${MN(k)} ${v[dv]||v[0]}`),...(D0.xp?['Bonus 經驗（看等級）']:[])].join('、')}${D0.gift&&Object.keys(D0.gift).length?'（每人）':''}${D0.relic?(D0.gift||D0.xp?'・':'')+'遺物':''}</div>`:''}</td>${D0.key?`<td class="note">需要${MN(D0.key)}（有 ${qHave(D0.key)}）</td>`:'<td></td>'}<td class="r" style="white-space:nowrap"><button type="button" class="sm pri" data-a="dungo" data-k="${id}" ${ROOT.inst||cd.length||lo.length||hi.length?'disabled':''}>進入</button></td></tr>`}).join('');
   return box('副本',`<div class="note">分段推進：每段打完指定數量的怪或打倒 BOSS，會跳出劇情視窗，按「下一段」繼續。每個副本每個角色每天（台灣時間 0 點重置）一次，有寫「每 3 天」「每週」的照寫的；有進去的成員都算。獎勵是怪物掉落（含副本裝備），有寫「每人」的還有通關獎勵，寫「遺物」的通關時有機會再開到一件遺物；BOSS 和 MVP 有機會掉影子裝備（中級、高級機率更高）。其他規則和無限塔一樣：只在線上進行、離線暫停、死亡要等隊友救、全隊陣亡就失敗。</div>
    <div class="btns">${IDIFF.map((x,i)=>`<button type="button" class="sm ${dv===i?'on':''}" data-a="instdv" data-k="x" data-n="${i}">${x.n}</button>`).join('')}</div>
    <div class="tw"><table><tbody>${rows}</tbody></table></div><div class="note">成員：${mem.map(j=>esc(ROOT.chars[j].name)).join('、')}</div>`)}
@@ -1367,7 +1372,7 @@ function ibWhy(k,mem,day){const L=[];
   if(D0.max){const hi=mem.filter(j=>ROOT.chars[j].lv>D0.max);if(hi.length)L.push(`等級超過 ${D0.max}`)}
   if(D0.days&&!D0.days.includes(new Date(Date.now()+8*3600e3).getUTCDay()))L.push(`只在${dunDays(D0)}開放`);
   const cd=mem.filter(j=>dunWait(id,j));if(cd.length)L.push((D0.cd?`${dunCdTx(id)}，冷卻中：`:'今天已進：')+cd.map(j=>ROOT.chars[j].name).join('、'));
-  if(D0.key&&qHave(D0.key)<mem.length)L.push(`每人需要 1 把${ITEMS[D0.key].n}`);return L}
+  if(D0.key&&keyHave(D0.key,mem)<mem.length)L.push(keyTx(D0,mem));return L}
 function batchStart(){if(ROOT.inst){toast('已經在副本裡了，先打完或放棄');return}if(ROOT.ibatch){toast('批量攻略已經在進行中');return}
   const mem=instMembers(),day=todayTW(),sel=ui.ibSel||{};const q=ibKeys().filter(k=>sel[k]&&!ibWhy(k,mem,day).length);
   if(!q.length){toast('沒有勾選可以進入的副本');return}
