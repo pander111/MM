@@ -169,3 +169,6 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 1. HLOC 沒有 u（純頭中／頭下）的頭飾一律 nr=1，不能精煉。以前精煉過的保留精煉值和 DEF 加成：算能力用 refTab，能不能精煉用 refRow。測試：`gt.py tools/e25/nrt.js`。
 2. 小百科 db.json 道具第 20 格＝1 代表不能精煉（只有不能精煉的才有這格），道具頁會寫「不能精煉」。
 3. 還沒改：飾品 176 件左右、佔頭上的頭飾 34 件、鎧甲／鞋子／披肩／雷神之錘共 9 件，rAthena 也沒有標可精煉。
+
+# v612 補充（b32i.py，只改 index.html，不能重跑兩次）
+1. 加成道具自動續用抽成 autoBoost()，step 和 fight 都會叫。以前只在 fight 裡，純輔助、只協助等隊友、坐下休息的角色不會續用。測試：`gt.py tools/e25/boostt.js`。

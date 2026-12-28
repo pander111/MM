@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612281750";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612282008";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -4139,6 +4139,7 @@ function step(){
     if(!c.autoRevive)return stop('死亡後不自動恢復掛機');
     mode='search';setState('尋找怪物');return schedule(step,1500)}
   if(mode==='town')return townStep();
+  autoBoost();
   if(mode==='rest'){if(reviveMates(D())||healMates(D()))return schedule(step,1000);
     if(instBossOn()){S.restSup=0;sitting=false;mode='search';setState('尋找怪物');if(!(S.ibLog>S.clock)){S.ibLog=S.clock+15000;log('warn',`副本王 ${INST.boss.n} 還在場上，不坐下休息，站起來繼續打（喝水照設定）。`)}return schedule(step,300)}
     const hpOk=!c.rest.on||S.hp>=d.maxHp*c.rest.hpTo/100, spOk=(!c.rest.spOn||S.sp>=d.maxSp*c.rest.spTo/100)&&(!S.restSup||S.sp>=Math.min(d.maxSp*.95,S.restSup));
@@ -4437,8 +4438,10 @@ function potGain(k,d){const it=ITEMS[k],pm=1+(d.E.potP||0)/100;let hp=0,sp=0;if(
   return [hp?`${hp} HP`:'',sp?`${sp} SP`:''].filter(Boolean).join('、')}
 const WTMAX=20;/* 負重增加卷每隻角色暫定最多 20 次（+2000），之後再看要不要開放 */
 function useBoost(k){if(ITEMS[k]&&ITEMS[k].perm&&S.inv[k]>0){if((S.wtPlus||0)>=WTMAX*100){toast(`這隻角色已用滿 ${WTMAX} 次，目前上限 +${WTMAX*100}`);return false}S.inv[k]--;if(!S.inv[k])delete S.inv[k];S.wtPlus=(S.wtPlus||0)+100;EBV++;dirty=true;log('skill',`使用 ${ITEMS[k].n}：負重上限永久 +100（累計 +${S.wtPlus}）。`);return true}const b=BOOSTI[k];if(!b||!(S.inv[k]>0))return false;S.inv[k]--;if(!S.inv[k])delete S.inv[k];S.boost=S.boost||{};S.boost[b.k]=S.clock+b.dur;EBV++;dirty=true;log('skill',`使用 ${ITEMS[k].n}：${ITEMS[k].d}`);return true}
+/* v612：step 和 fight 都會叫（以前只有自己在打怪時才續用，純輔助、等隊友引怪的角色永遠不會用） */
+function autoBoost(){const c=C();if(c.boostAuto)for(const k in c.boostAuto)if(c.boostAuto[k]&&BOOSTI[k]&&(S.inv[k]||0)>0&&!boostOn(BOOSTI[k].k))useBoost(k);}
 function usePotions(d){
-  const c=C();if(c.boostAuto)for(const k in c.boostAuto)if(c.boostAuto[k]&&BOOSTI[k]&&(S.inv[k]||0)>0&&!boostOn(BOOSTI[k].k))useBoost(k);
+  const c=C();autoBoost();
   if(c.hpPot.on&&S.hp<d.maxHp*c.hpPot.pct/100){
     for(const k of c.potList){if((S.inv[k]||0)>0&&!(ITEMS[k].pcd&&S.pcd&&S.pcd[k]>S.clock)){useI(k,1);if(ITEMS[k].pcd)(S.pcd=S.pcd||{})[k]=S.clock+ITEMS[k].pcd;dirty=true;const g=potGain(k,d);log('skill',`使用 ${ITEMS[k].n}，恢復 ${g}。`);return}}
   }
@@ -6591,7 +6594,7 @@ ${SLOT.S.slice().reverse().map(x=>`<tr><td><img src="${(SLIMG[x[0]]||{}).src||''
    card('遊樂幣兌換',`<div class="tw"><table><thead><tr><th>道具</th><th class="r">遊樂幣</th><th class="r">背包</th><th></th></tr></thead><tbody>${FUNX.map(([k,cost])=>{const it=ITEMS[k];return `<tr><td>${IN(k)}<div class="note">${itemInfo(k)}</div></td><td class="r">${fmt(cost)}</td><td class="r">${S.inv[k]||0}</td><td class="r"><button type="button" class="sm" data-fun="x" data-k="${k}" ${F.coin<cost?'disabled':''}>換</button></td></tr>`}).join('')}</tbody></table></div>`)+
    enXCard()+card('加成道具（目前角色）',`${Object.entries(BOOSTI).map(([k,b])=>`<div class="row"><b style="min-width:7em">${ITEMS[k].n}</b>${bl(b.k)}<span class="note">背包 ${S.inv[k]||0}</span><button type="button" class="sm" data-a="use" data-k="${k}" ${(S.inv[k]||0)>0?'':'disabled'}>使用</button><label class="chk"><input type="checkbox" data-fun="ba" data-k="${k}" ${(c.boostAuto||{})[k]?'checked':''}> 效果結束自動續用</label></div>`).join('')}
     <div class="row"><b style="min-width:7em">負重增加卷</b><span class="note">已使用 ${(S.wtPlus||0)/100}／${WTMAX} 次（+${S.wtPlus||0}）　背包 ${S.inv.iwtup||0}</span><button type="button" class="sm" data-a="use" data-k="iwtup" ${(S.inv.iwtup||0)>0&&(S.wtPlus||0)<WTMAX*100?'':'disabled'}>使用</button></div>
-    <div class="note">戰鬥教範、泡泡糖用遊戲時間計算，離線掛機也會照常倒數；再用一次會重新計時（不會疊加時間）。負重增加卷是永久的，每隻角色分開算，<b>暫定每隻最多 20 次（+2000）</b>，之後會再看情況開放。</div>`)+
+    <div class="note">戰鬥教範、泡泡糖用遊戲時間計算，離線掛機也會照常倒數；再用一次會重新計時（不會疊加時間）。「自動續用」要在掛機中才會用，效果結束後才用下一個。負重增加卷是永久的，每隻角色分開算，<b>暫定每隻最多 20 次（+2000）</b>，之後會再看情況開放。</div>`)+
    card('統計',`<div class="kv"><div>總押注<b>${fmt(F.st.bet)}z</b></div><div>總共贏得<b>${fmt(F.st.coin)} 幣</b></div><div>轉轉樂次數<b>${fmt(F.st.spins)}</b></div><div>免費遊戲<b>${fmt(F.st.free)} 次</b></div><div>最大一次<b>${Math.round(F.st.best)} 倍</b></div></div>`,false)}
 
 
