@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612282008";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612282035";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -473,7 +473,7 @@ function effText(e){if(!e)return'';const o=[];for(const k in e){const v=e[k];
   else if(k==='unbrk'){const N={weapon:'武器',armor:'鎧甲',head:'頭盔',shield:'盾牌',garment:'披肩',shoes:'鞋子'};o.push(Object.keys(v).map(x=>N[x]||x).join('、')+'不會被破壞')}
    else if(k==='splash')o.push(`普通攻擊會打到同一群的其他怪物（範圍 ${v}）`);else if(k==='healRecv')o.push(`受到的治癒量 ${v>=0?'+':''}${v}%`);
    else if(k==='asSk')for(const [a,b,l,r] of v)o.push(`施放「${GD.skn[a]||a}」時有 ${r/10}% 機率自動施放「${GD.skn[b]||b}」Lv ${l}`);
-  else if(k==='brkW')o.push(`攻擊時 ${v}% 打壞怪物武器`);else if(k==='brkA')o.push(`攻擊時 ${v}% 打壞怪物鎧甲`);else if(k==='defRatio')o.push('無視防禦，對方防禦越高傷害越高')
+  else if(k==='brkW')o.push(`攻擊時 ${v}% 打壞怪物武器`);else if(k==='brkA')o.push(`攻擊時 ${v}% 打壞怪物鎧甲`);else if(k==='defRatio')o.push('無視全部 DEF，裝備 ATK 增加目標 DEF 的一半')
   else if(k==='coma'){if(v.n)o.push(`攻擊時 ${v.n}% 讓一般怪物只剩 1 HP`);if(v.b)o.push(`攻擊時 ${v.b}% 讓 BOSS 只剩 1 HP`)}
   else if(k==='hpRegen')for(const [a,b] of v)o.push(`每 ${b/1000} 秒 HP +${a}`);else if(k==='spRegen')for(const [a,b] of v)o.push(`每 ${b/1000} 秒 SP +${a}`);else if(k==='hpLoss')for(const [a,b] of v)o.push(`每 ${b/1000} 秒 HP -${a}`)
   else if(k==='mapA'||k==='mapM'||k==='mapR')for(const g in v)o.push(k==='mapR'?`受到${MGT[g]}魔物傷害 -${v[g]}%`:`對${MGT[g]}魔物${k==='mapA'?'物理':'魔法'}傷害 +${v[g]}%`);else if(k==='mNorm')o.push(`對一般怪物魔法傷害 +${v}%`)
@@ -546,7 +546,7 @@ const eMul=(a,d)=>{const m=String(d||'無').match(/^(\D+)(\d)?$/)||[0,'無'];con
   add('i2655',{n:'血跡鐵球',w:400,t:'eq',slot:'acc',slots:0,def:0,eff:{},jobs:ALLJ,lv:1,buy:50000,d:'沾著血跡的腳鐐鐵球，非常重。\n裝備: 初學者以外的全職業'});
   add('card_4276',{n:'死靈騎士卡片',w:1,t:'card',ctype:'weapon',eff:{},buy:20,d:'近身攻擊時 5% 機率讓目標暈眩、詛咒、沉默、中毒、出血；1% 機率讓一般怪物 HP 變 1（Coma）。'});
   add('card_4419',{n:'水晶龍卡片',w:1,t:'card',ctype:'armor',eff:{},buy:20,d:'對火屬性攻擊 +50%；被攻擊時 2% 機率自動施放冰凍術 Lv 10。'});
-  add('card_4399',{n:'魔劍士 達納托斯的記憶卡片',w:1,t:'card',ctype:'weapon',eff:{},buy:20,d:'目標 DEF 越高傷害越高（無視並轉換防禦）；每次攻擊 SP -1；DEF -30、FLEE -30。'});
+  add('card_4399',{n:'魔劍士 達納托斯的記憶卡片',w:1,t:'card',ctype:'weapon',eff:{},buy:20,d:'在武器上賦予浸透勁效果：無視目標全部 DEF，並增加目標 DEF 一半的裝備 ATK（插多張不會疊加）；每次攻擊 SP -1；DEF -30、FLEE -30。'});
   const M=GD.mobs,mk=(id,o)=>{if(!M[id])M[id]=Object.assign({beh:'主動',mvp:1,int:0},o)};
   mk('1373',{n:'死靈騎士',lv:94,hp:603383,atk:3831,def:77,vdef:30,mdef:73,flee:193,hit:194,exp:131343,jexp:43345,ele:'暗3',race:'惡魔',size:'大',aspd:1446,rng:3,ws:180,int:109,
     drops:[['i7108',53.35],['i1417',0.05],['i1230',0.1],['i2621',0.02],['i7109',0.1],['i1306',0.01],['i1529',0.02],['card_4276',0.01],['i607',55],['i732',50],['i617',50]],sk:[['NPC_STUNATTACK',3,10],['NPC_CURSEATTACK',3,10],['NPC_DARKNESSATTACK',5,10],['NPC_DARKBREATH',5,5]]});
@@ -2030,7 +2030,7 @@ const SKI={
  OB_AKAITSUKI:{k:'passive',fd:()=>'不祥的紅月：讓目標的治癒變成傷害（怪物不會補血，本遊戲沒有效果）'},
  /* ===== 反叛者 ===== */
  RL_RICHS_COIN:{k:'buff',sp:()=>10,dur:()=>600,onCast:()=>{S.coins=10;log('skill','富翁的財貨：硬幣一次裝滿 10 枚。')},vs:()=>(S.coins||0)<10,fd:()=>'富翁的財貨：硬幣一次裝滿 10 枚'},
- RL_MASS_SPIRAL:{k:'atk',need:['gun'],rng:()=>9,nodef:1,mul:L=>2*L,after:(t,L)=>{if(R()*100<30+10*L)monSt(t,'bleeding')},items:[['x7',1]],sp:xsp('RL_MASS_SPIRAL'),cast:xct('RL_MASS_SPIRAL'),fd:L=>`絕對貫穿：無視防禦 ATK ${200*L}%，${30+10*L}% 機率出血；消耗全金屬子彈 1 個（官方：步槍）`},
+ RL_MASS_SPIRAL:{k:'atk',need:['gun'],rng:()=>9,nodef:1,def50:1,mul:L=>2*L,after:(t,L)=>{if(R()*100<30+10*L)monSt(t,'bleeding')},items:[['x7',1]],sp:xsp('RL_MASS_SPIRAL'),cast:xct('RL_MASS_SPIRAL'),fd:L=>`絕對貫穿：ATK ${200*L}%，無視全部 DEF、裝備 ATK 增加目標 DEF 的一半，${30+10*L}% 機率出血；消耗全金屬子彈 1 個（官方：步槍）`},
  RL_BANISHING_BUSTER:{k:'atk',need:['gun'],rng:()=>9,mul:L=>LVM(1000+200*L),sp:xsp('RL_BANISHING_BUSTER'),cast:xct('RL_BANISHING_BUSTER'),fd:L=>`強制驅逐：ATK ${1000+200*L}% × Base Lv/100（官方：霰彈槍）`},
  RL_B_TRAP:{k:'atk',need:['gun'],rng:()=>4,mul:()=>0,coin:1,items:[['x8',1]],sp:xsp('RL_B_TRAP'),cast:xct('RL_B_TRAP'),custom:(d,t,L)=>{let v=d.st.dex*10+Math.floor(L*3*t.cur/100);if(t.boss||t.mvp)v=Math.floor(v/10);hitT(t,v);if(!(t.boss||t.mvp)){t.stop=Math.max(t.stop||0,10000);t.stopK='bind'}log('skill',`暗黑地獄：對 ${t.n} 造成 ${fmt(v)} 點傷害${t.boss||t.mvp?'':'並綁住 10 秒'}。`);return 1000},fd:L=>`暗黑地獄：DEX×10 + 目標目前 HP × ${3*L}% 的傷害並綁住目標（BOSS 傷害 1/10）；消耗硬幣 1、特殊合金陷阱 1`},
  RL_FLICKER:{k:'passive',fd:()=>'閃爍信號：引爆暗黑地獄、破壞怒吼（本遊戲直接在放的時候生效）'},
@@ -3117,7 +3117,7 @@ const skHook=()=>{for(const id in SK){const s=SK[id];
     s.d=L=>`官方：(素質 ATK + 4×盾牌精煉 + 盾牌重量) × ${100+30*L}%，再加 100～(0.7×盾牌重量 + (Lv+精煉)²) 的額外傷害，共 5 下，無屬性；SP ${spc(s,L)}`}
   if(s.c==='LK_SPIRALPIERCE'){s.base=(L,d,t)=>{const w=W();let v=Math.floor((w?w.w||0:0)*.8*(1+.5*L))+Math.pow(Math.floor(d.st.str/10),2);v*=t&&t.size==='小'?1.25:t&&t.size==='大'?.75:1;return v+(d.refA||0)};s.mul=()=>1;s.nodef=1;s.hits=()=>5;
     s.d=L=>`官方：(武器重量 × 0.8 × ${(1+.5*L).toFixed(1)} + (STR/10)²) × 體型（小 125%、中 100%、大 75%）+ 精煉，共 5 下，無視防禦；SP ${spc(s,L)}`}
-  if(s.c==='MO_INVESTIGATE'){s.nodef=0;s.def50=1;s.d=L=>`官方：ATK ${100+75*L}% × (怪物 DEF + VIT DEF) ÷ 50，必中，怪物防禦越高越痛；消耗氣彈 1 顆；SP ${spc(s,L)}`}
+  if(s.c==='MO_INVESTIGATE'){s.nodef=0;s.def50=1;s.d=L=>`官方：ATK ${100+75*L}% ，必中，無視全部 DEF，裝備 ATK 增加目標 DEF 的一半；消耗氣彈 1 顆；SP ${spc(s,L)}`}
   if(s.c==='HW_NAPALMVULCAN'){s.mul=()=>1.25;s.hits=L=>L;s.onHit=(t,L)=>{if(!(t.deb&&t.deb.curse)&&R()*100<5*L)monSt(t,'curse')};s.d=L=>`官方：${L} 下 MATK 125% 幽靈屬性，每下 ${5*L}% 機率詛咒；SP ${spc(s,L)}`}
   if(s.c==='WZ_WATERBALL'){s.hits=L=>[1,9,9,25,25][Math.min(5,L)-1];s.d=L=>`官方：${[1,9,9,25,25][Math.min(5,L)-1]} 下 MATK ${100+30*L}% 水屬性（官方要站在水上，本遊戲不用水也能打滿）；SP ${spc(s,L)}`}
   if(s.c==='HT_POWER'){s.mulD=(L,d)=>.5+.08*d.st.str;s.hits=()=>2;s.d=()=>`官方：只對動物、昆蟲型，弓 ATK (50 + STR×8)% × 2 下；SP 12`}
@@ -4529,6 +4529,8 @@ function skCritP(c,L,d,t){if(!SKCRIT.has(c))return 0;if(c==='NPC_CRITICALSLASH'|
 const skCritMul=d=>(1.4+(d.crate||0)/100)*(1+Math.max(0,(d.E.critAtk||0)-(d.crate||0))/200);
 /* v600：不吃「物理命中傷害 +%」的物理技能（台版公告 218126 的清單） */
 const NCX=new Set(['HT_LANDMINE','HT_BLASTMINE','HT_CLAYMORETRAP','HT_BLITZBEAT','CR_GRANDCROSS','PA_SACRIFICE','SN_FALCONASSAULT','NJ_ZENYNAGE','NJ_ISSEN','RK_DEATHBOUND','RA_WUGDASH','RA_WUGSTRIKE','RA_WUGBITE','GN_THORNS_TRAP','KO_MUCHANAGE','SR_TIGERCANNON','RK_DRAGONBREATH','RK_DRAGONBREATH_WATER','SO_SPELLFIST','DK_DRAGONIC_BREATH','HW_MAGICCRASHER','AB_DUPLELIGHT','RL_B_TRAP','IQ_THIRD_FLAME_BOMB']);
+/* v613：目標的裝備 DEF 數值。沒被改過就用原始值；被挑釁、破甲改過的從減傷 % 反推（最多算到 85%） */
+const hDef=t=>{if(t.rdef!=null&&t.def===RDEFP(t.rdef))return Math.max(0,t.rdef);const p=clamp((t.def||0)/100,0,.85);return 4000*p/(9-10*p)};
 function physDmg(d,t,mul,ele,flat,opt){opt=opt||{};
   /* 特殊攻擊（Misc，例如強酸火煙瓶）：只看公式，固定無屬性，不吃武器、卡片、防禦 */
   if(opt.misc){const m=opt.misc(d,t)*eMul('無',t.ele);return{dmg:Math.max(0,Math.floor(m))}}
@@ -4539,9 +4541,10 @@ function physDmg(d,t,mul,ele,flat,opt){opt=opt||{};
   const eK=(opt.noEdp?1:edpK())*charmAtk();/* v506：致命塗毒照官方新版：只放大後段 ATK（武器＋精煉＋裝備），× (250+30×Lv)% */
   if(opt.base){dmg=opt.base(d,t)*mul*em;if(eK>1){const eA0=Math.max(0,d.atk-d.sAtk-d.wAtk-(d.mastA||0)),bk=d.wAtk+eA0,all=bk+d.sAtk;if(all>0)dmg*=(d.sAtk+bk*eK)/all}}
   else{const wv=.05*((W()||{}).wl||1),wp=(d.wAtk-(pure?d.refA||0:0))*(buffOnC('BS_MAXIMIZE')?1+wv:(1-wv+R()*2*wv))*sizeMul(d,t),eA=Math.max(0,d.atk-d.sAtk-d.wAtk-(d.mastA||0));dmg=((wp+eA)*eK*em+d.sAtk*eMul('無',t.ele)+(pure?0:d.mastA||0))*mul}
-  if(opt.nodef&&opt.vitdef)dmg-=buffOnC('BD_ETERNALCHAOS')?0:t.vdef;
-  if(opt.def50)dmg=dmg*(t.def+(buffOnC('BD_ETERNALCHAOS')?0:t.vdef))/50;/* 浸透勁（官方前期）：× (DEF + VIT DEF) ÷ 50 */
-  else if(!opt.nodef){if(d.E.defRatio)dmg=dmg*(t.def+t.vdef)/100;else{const ig=Math.max(Math.min(100,((d.E.ignDef||{})[t.race]||0)+((d.E.ignDefC||{})[(t.boss||t.mvp)?'b':'n']||0))/100,((t.boss||t.mvp)?d.E.ignDefB:d.E.ignDefN)?1:0);dmg=dmg*(100-t.def*(1-ig))/100-(buffOnC('BD_ETERNALCHAOS')?0:t.vdef*(1-ig))}}
+  const dp=opt.def50||d.E.defRatio;/* v613：浸透勁、絕對貫穿、魔劍士 達納托斯的記憶卡片、破甲短錐（台版）：無視全部 DEF，裝備 ATK + 目標裝備 DEF ÷ 2 */
+  if(dp){if(opt.def50||!nocard)dmg+=hDef(t)/2*mul*em}
+  else if(opt.nodef&&opt.vitdef)dmg-=buffOnC('BD_ETERNALCHAOS')?0:t.vdef;
+  if(!dp&&!opt.nodef){{const ig=Math.max(Math.min(100,((d.E.ignDef||{})[t.race]||0)+((d.E.ignDefC||{})[(t.boss||t.mvp)?'b':'n']||0))/100,((t.boss||t.mvp)?d.E.ignDefB:d.E.ignDefN)?1:0);dmg=dmg*(100-t.def*(1-ig))/100-(buffOnC('BD_ETERNALCHAOS')?0:t.vdef*(1-ig))}}
   if(d.E.atkP)dmg*=1+d.E.atkP/100;
   {const ag=sgAnger(t,d);if(ag)dmg*=1+ag/100;const pL=SLC('TK_POWER');if(pL&&partyOn()&&inParty(CUR)){const n=P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].hp>0&&ROOT.chars[j].cfg.map===C().map).length;if(n)dmg*=1+2*pL*n/100}}
   {const lg=opt.lng!=null?opt.lng:RANGED.has(wcls());if(d.E.longP&&!nocard&&lg)dmg*=1+d.E.longP/100;if(d.E.shortP&&!nocard&&!lg)dmg*=1+d.E.shortP/100}
@@ -4648,7 +4651,7 @@ const RENEW={
  MG_THUNDERSTORM:{mul:()=>1,d:L=>`範圍 ${L} 次 MATK 100% 風屬性`},
  MO_BALKYOUNG:{mul:()=>8,d:()=>'ATK 800%'},
  MO_FINGEROFFENSIVE:{hits:()=>5,mul:L=>(6+2*L)/5,d:L=>`5 下合計 ATK ${600+200*L}%`},
- MO_INVESTIGATE:{mul:L=>L,d:L=>`ATK ${100*L}%（看目標 DEF）`},
+ MO_INVESTIGATE:{mul:L=>L,d:L=>`ATK ${100*L}%，必中；無視全部 DEF，裝備 ATK 增加目標 DEF 的一半；消耗氣彈 1 顆`},
  NJ_HUUJIN:{mul:()=>1.5},NJ_HYOUSENSOU:{mul:()=>.7},NJ_KASUMIKIRI:{mul:L=>1+.2*L},
  NJ_HUUMA:{hits:L=>[3,3,4,4,5][Math.min(5,L)-1],mul:L=>(2.5*L-.5)/[3,3,4,4,5][Math.min(5,L)-1],d:L=>`合計 ATK ${250*L-50}%`},
  NJ_KIRIKAGE:{hits:()=>3,mul:L=>(.5+1.5*L)/3,d:L=>`3 下合計 ATK ${50+150*L}%`},
@@ -8420,7 +8423,7 @@ function autoView(){
 /* ===== v600 技能的傷害公式：用現在的能力算給玩家看。順序和 physDmg／magDmg 一樣，改傷害算法時這裡要一起改（tools/e25/fxt.js 會逐招比對） ===== */
 const skMulX=sk=>(sk.c==='AS_SONICBLOW'&&SLC('AS_SONICACCEL')?1.1:1)*((sk.c==='AS_SONICBLOW'&&buffOnC('SL_ASSASIN'))||(sk.c==='CR_SHIELDBOOMERANG'&&buffOnC('SL_CRUSADER'))?2:1);
 const FXT=()=>({...T4D,id:0,n:'假人',ele:'無1',race:'無形',size:'中',boss:false,mvp:false,def:0,vdef:0,mdef:0,smdef:0,res:0,mres:0,flee:0,luk:0,lv:S.lv,hp:1e9,cur:1e9,deb:{},fld:{},used:{},dmgBy:{},tries:{}});
-const fxSpec=sk=>!!(sk.custom||sk.hamm||sk.zg||sk.issen||sk.gc||sk.tu||sk.coin||sk.souls||sk.soulsL||sk.misc||sk.def50||sk.eb4||sk.ef4||SPHC.has(sk.c)||sk.c==='CR_GRANDCROSS');
+const fxSpec=sk=>!!(sk.custom||sk.hamm||sk.zg||sk.issen||sk.gc||sk.tu||sk.coin||sk.souls||sk.soulsL||sk.misc||sk.eb4||sk.ef4||SPHC.has(sk.c)||sk.c==='CR_GRANDCROSS');
 function fxCalc(sk,L){const d=D(),t=FXT(),E=d.E,h=Math.max(1,sk.hits?sk.hits(L,t):1),sa=skaM(d,sk.c),T=[];let v,base;const P1=x=>Math.round(x*1000)/10,x=(n,m)=>{if(Math.abs(m-1)>1e-9){T.push(`× ${n} ${fmt1(P1(m))}%`);v*=m}};
   if(sk.k==='magic'){const mul=sk.mul(L)*(sk.mulT?sk.mulT(t,L):1),mk=(d.matkMin+d.matkMax)/2,el=sk.ele||'無',me=1+((E.mEle||{})[el]||0)/100;v=mk*mul;base=`MATK ${fmt(d.matkMin)}～${fmt(d.matkMax)} × 技能倍率 ${fmt1(P1(mul))}%`;
     if(sk.chm){const c=sk.chm,o=charmOf(),n=o&&o.ele===c.e?o.n:0,b=c.m0(L);base+=n?`<br>　（基本 ${fmt1(P1(b))}% ＋ ${c.e}符 ${n} 張 ${fmt1(P1(mul-b))}%）`:`<br>　（身上沒有${c.e}符；10 張時是 ${fmt1(P1(b+c.v/10/c.h))}%）`}

@@ -172,3 +172,8 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 
 # v612 補充（b32i.py，只改 index.html，不能重跑兩次）
 1. 加成道具自動續用抽成 autoBoost()，step 和 fight 都會叫。以前只在 fight 裡，純輔助、只協助等隊友、坐下休息的角色不會續用。測試：`gt.py tools/e25/boostt.js`。
+
+# v613 補充（b33i.py，只改 index.html，不能重跑兩次）
+1. 浸透勁類（魔劍士 達納托斯的記憶卡片、封印版、破甲短錐、浸透勁、絕對貫穿）改成復興後公式：無視全部 DEF，裝備 ATK ＋ 目標裝備 DEF ÷ 2（台版依據：巴哈 4212 版 424078；rAthena battle_calc_defense_reduction 一致）。以前是舊版「×（DEF＋VIT DEF）÷ 100 或 50」，進階轉生防禦 ×3，傷害也跟著 ×3 以上。
+2. hDef(t)＝目標的裝備 DEF 數值（t.def 是減傷 %，不要直接拿來加）。E.defRatio、sk.def50 都只當開關，插多張不疊加。
+3. 測試：`gt.py tools/e25/dpt.js`。
