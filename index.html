@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612272146";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612280854";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -2867,9 +2867,11 @@ function flush4(){const p=S.p4;if(!p)return;S.p4=null;const {c,L,t}=p,db=DB4[c]|
   if(c==='SKE_RISING_SUN'||c==='SKE_RISING_MOON'){const A=c==='SKE_RISING_SUN'?SUN4:MOON4;const n=!A.some(st4On)?A[0]:!st4On(A[1])&&!st4On(A[2])?A[1]:!st4On(A[2])?A[2]:null;if(n)st4Set(n,L,ms)}
   if(c==='SKE_TWINKLING_GALAXY')st4Set('SC_GALAXY4',L,d4a((U4[c]||{}).d1,L)||3500);
   if(c==='SS_FOUR_CHARM'&&S.charm){const m={'火':'SC_FIRE_CHARM_POWER','水':'SC_WATER_CHARM_POWER','地':'SC_GROUND_CHARM_POWER','風':'SC_WIND_CHARM_POWER'}[S.charm.ele];if(m)st4Set(m,L,ms)}
-  if(t){const tt=ST4T[c];if(tt){if(Array.isArray(tt))tSet4(t,tt[0],tt[1]==='d2'?ms2:ms,L);else tSet4(t,tt,ms,c==='SHC_FATAL_SHADOW_CROW'?Math.max(1,SLC('GC_DARKCROW')):L)}
+  if(t)tst4(c,L,t)}
+function tst4(c,L,t){const db=DB4[c]||{},ms=Math.max(1000,d4a(db.d1,L)||d4a(db.d2,L)||10000),ms2=Math.max(1000,d4a(db.d2,L)||ms);
+  const tt=ST4T[c];if(tt){if(Array.isArray(tt))tSet4(t,tt[0],tt[1]==='d2'?ms2:ms,L);else tSet4(t,tt,ms,c==='SHC_FATAL_SHADOW_CROW'?Math.max(1,SLC('GC_DARKCROW')):L)}
     if(buffLvC('AG_CLIMAX')===4){if(c==='AG_VIOLENT_QUAKE')tSet4(t,'SC_CLIMAX_EARTH',ms2,L);if(c==='AG_ALL_BLOOM')tSet4(t,'SC_CLIMAX_BLOOM',ms2,L)}
-    const te=ST4END[c];if(te&&t.sc4)delete t.sc4[te]}}
+    const te=ST4END[c];if(te&&t.sc4)delete t.sc4[te]}
 /* 目標身上的四轉狀態讓受到的傷害增加（照 rAthena battle.cpp） */
 function tMul4(t,ele,kind){let m=1;const on=n=>t.sc4[n]>S.clock;
   if(kind==='w'&&on('SC_RUSH_QUAKE1'))m*=1.5;
@@ -2917,6 +2919,11 @@ const HYUN4=['水','風','地','火','暗','聖'];
 const hyunEle=()=>{const L=buffLvC('SH_COLORS_OF_HYUN_ROK');return L>=1&&L<=6?HYUN4[L-1]:null};
 const grenEle=()=>{const L=buffLvC('NW_GRENADE_FRAGMENT');return L>=1&&L<=6?HYUN4[L-1]:null};
 const ELE4F={SH_HYUN_ROKS_BREEZE:hyunEle,SH_HYUN_ROK_CANNON:hyunEle,SH_HYUN_ROK_SPIRIT_POWER:hyunEle,NW_BASIC_GRENADE:grenEle,NW_HASTY_FIRE_IN_THE_HOLE:grenEle,NW_GRENADES_DROPPING:grenEle,NW_MISSION_BOMBARD:grenEle};
+/* v607：官方資料的範圍欄位和台版說明不同的：1＝台版寫範圍、0＝台版寫單一目標 */
+const AOE4X={AG_RAIN_OF_CRYSTAL:1,EM_ELEMENTAL_BUSTER:1,SKE_STAR_BURST:1,SS_KUNAIKAITEN:1,SS_SHIMIRU:0};
+/* v607：攻擊次數會變的範圍技（台版說明）。n＝這一下打到幾隻 */
+const HITS4={IG_OVERSLASH:(L,n)=>n>=4?7:n>=2?5:3,HN_DOUBLEBOWLINGBASH:(L,n)=>Math.min(5,2+n),MT_AXE_STOMP:()=>{const w=W();return w&&w.two&&w.wc==='axe'?3:1},MT_MIGHTY_SMASH:()=>scV('SC_AXE_STOMP')?7:5};
+const pileN4=t=>t&&t.id&&t.cur>0?Math.max(1,pileOf(t).length):1;
 /* 地面持續型技能：照官方 Unit 的間隔和持續時間計算打擊次數 */
 const DOT4=new Set(['AG_RAIN_OF_CRYSTAL','AG_MYSTERY_ILLUSION','AG_STRANTUM_TREMOR','AG_TORNADO_STORM','AG_FLORAL_FLARE_ROAD','IG_CROSS_RAIN','CD_PNEUMATICUS_PROCELLA','ABC_ABYSS_SQUARE','EM_LIGHTNING_LAND','EM_VENOM_SWAMP','EM_CONFLAGRATION','SH_HYUN_ROKS_BREEZE','NW_GRENADES_DROPPING','SKE_TWINKLING_GALAXY','SKE_STAR_CANNON','SS_FUUMASHOUAKU','SS_KUNAIWAIKYOKU','SS_KUNAIKAITEN','SS_KUNAIKUSSETSU','BO_ACIDIFIED_ZONE_WATER','BO_ACIDIFIED_ZONE_GROUND','BO_ACIDIFIED_ZONE_WIND','BO_ACIDIFIED_ZONE_FIRE','AG_VIOLENT_QUAKE','AG_ALL_BLOOM']);
 const ticks4=(c,L)=>{const u=U4[c];if(!u||!u.iv||u.iv<=0)return 1;return Math.max(1,Math.floor((d4a(Array.isArray(u.d1)?u.d1:[u.d1],L)||0)/u.iv))};
@@ -2930,11 +2937,16 @@ function rTot4(c,L,t,d){d=d||D();t=t||T4D;const f=R4[c];if(!f)return 0;
 const FOLLOW4={CD_ARBITRIUM:'CD_ARBITRIUM_ATK',AG_CRIMSON_ARROW:'AG_CRIMSON_ARROW_ATK',AG_CRYSTAL_IMPACT:'AG_CRYSTAL_IMPACT_ATK',ABC_ABYSS_FLAME:'ABC_ABYSS_FLAME_ATK',ABC_CHAIN_REACTION_SHOT:'ABC_CHAIN_REACTION_SHOT_ATK',TR_ROSEBLOSSOM:'TR_ROSEBLOSSOM_ATK',AG_ASTRAL_STRIKE:'AG_ASTRAL_STRIKE_ATK'};
 /* 魔力巔峰（官方 battle.cpp 的技能傷害加減） */
 const CLIMAX4=L=>({1:{AG_VIOLENT_QUAKE:-50},3:{AG_DESTRUCTIVE_HURRICANE:150,AG_VIOLENT_QUAKE:200,AG_ALL_BLOOM:300,AG_CRYSTAL_IMPACT:50},4:{AG_CRYSTAL_IMPACT:-50},5:{AG_DESTRUCTIVE_HURRICANE:-20}}[L]||{});
+function follow4(sk,L,t,d){const c=sk.c,fc=FOLLOW4[c];if(!fc||!R4[fc])return 0;const fdb=DB4[fc]||DB4[c]||{};const n=fc==='AG_ASTRAL_STRIKE_ATK'?ticks4(c,L):1;const mag=(fdb.type||(DB4[c]||{}).type)==='Magic';let tot=0;
+  for(let i=0;i<n&&t.cur-tot>0;i++){const m=r4f(fc,L,t,d)/100;if(mag)tot+=magDmg(d,t,m,fdb.ele||sk.ele||'無');else{const r=physDmg(d,t,m,fdb.ele||sk.ele);if(!r.miss)tot+=r.dmg}}
+  return Math.round(tot*skaM(d,fc))}
+/* v607：被波及的怪，追加攻擊、異常、烙印／噩夢等狀態都和主目標一樣算（狀態在傷害之後才給） */
+function side4(sk,L,o,d){if(!(o.cur>0))return 0;mst4();const c=sk.c;scarAdd4(o);const hc=HC4[c];if(hc&&R()*100<hc[1](L))monSt(o,hc[0]);
+  let v=follow4(sk,L,o,d);if(c==='AG_DESTRUCTIVE_HURRICANE'&&buffLvC('AG_CLIMAX')===1&&R4.AG_DESTRUCTIVE_HURRICANE_CLIMAX)v+=magDmg(d,o,r4f('AG_DESTRUCTIVE_HURRICANE_CLIMAX',L,o,d)/100,'風');
+  if(v>0)hitT(o,v);if(o.cur>0)tst4(c,L,o);return v}
 function after4(sk,L,t,d){if(!sk||!sk.c)return;mst4();const c=sk.c;if(t)scarAdd4(t);
   if(t&&t.cur>0){const hc=HC4[c];if(hc&&R()*100<hc[1](L))monSt(t,hc[0]);
-    const fc=FOLLOW4[c];if(fc&&R4[fc]){const fdb=DB4[fc]||DB4[c]||{};const n=fc==='AG_ASTRAL_STRIKE_ATK'?ticks4(c,L):1;const mag=(fdb.type||(DB4[c]||{}).type)==='Magic';let tot=0;
-      for(let i=0;i<n&&t.cur-tot>0;i++){const m=r4f(fc,L,t,d)/100;if(mag)tot+=magDmg(d,t,m,fdb.ele||sk.ele||'無');else{const r=physDmg(d,t,m,fdb.ele||sk.ele);if(!r.miss)tot+=r.dmg}}
-      tot=Math.round(tot*skaM(d,fc));if(tot>0){hitT(t,tot);log('skill',`${sk.n} 追加攻擊${n>1?` ${n} 下`:''}，對 ${t.n} 造成 ${fmt(tot)} 點傷害。`)}}
+    {const tot=follow4(sk,L,t,d);if(tot>0){hitT(t,tot);const n=FOLLOW4[c]==='AG_ASTRAL_STRIKE_ATK'?ticks4(c,L):1;log('skill',`${sk.n} 追加攻擊${n>1?` ${n} 下`:''}，對 ${t.n} 造成 ${fmt(tot)} 點傷害。`)}}
     if(c==='AG_DESTRUCTIVE_HURRICANE'&&buffLvC('AG_CLIMAX')===1&&R4.AG_DESTRUCTIVE_HURRICANE_CLIMAX&&t.cur>0){const v=magDmg(d,t,r4f('AG_DESTRUCTIVE_HURRICANE_CLIMAX',L,t,d)/100,'風');hitT(t,v);log('skill',`魔力巔峰：毀滅颶風追加一擊 ${fmt(v)}。`)}}
   if(c==='SKE_STAR_BURST'||c==='SKE_STAR_CANNON')st4End('SC_GALAXY4');
   if(c==='DK_MADNESS_CRUSHER')S.cp4=0;
@@ -3048,11 +3060,11 @@ function proc4(d,t){let L;scarAdd4(t);
     const needTxt=()=>NEED4TXT[c]?`；${NEED4TXT[c]}`:'';
     const itTxt=L=>base.items?'；消耗 '+base.items.map(([k,n])=>`${ITEMS[k]?ITEMS[k].n:k}${n?` ${n}`:'（要帶在身上）'}`).join('、'):'';
     if(rc){const dd=DB4[rc==='EB'?'EM_ELEMENTAL_BUSTER_FIRE':rc]||db;const magic=dd.type==='Magic'||db.type==='Magic';
-      const hraw=dd.hit||db.hit||1,hAt=L=>{let v=hraw;if(Array.isArray(hraw)){v=1;for(const e of hraw)if((e.Level||1)<=L)v=e.Count}return v>1?v:1},hits0=hAt(1),dot=DOT4.has(c),aoe=(dd.fl||[]).includes('Splash')||(db.fl||[]).includes('Splash')||d4a(dd.sa||db.sa,1)>0||db.tt==='Ground';
+      const hraw=dd.hit||db.hit||1,hAt=L=>{let v=hraw;if(Array.isArray(hraw)){v=1;for(const e of hraw)if((e.Level||1)<=L)v=e.Count}return v>1?v:1},hits0=hAt(1),dot=DOT4.has(c),aoe=AOE4X[c]!=null?!!AOE4X[c]:(dd.fl||[]).includes('Splash')||(db.fl||[]).includes('Splash')||d4a(dd.sa||db.sa,1)>0||db.tt==='Ground';
       const rc2=rc==='EB'?null:rc;const rf=(L,t,d)=>rc==='EB'?rTot4(ebPick(),L,t,d):rTot4(rc2,L,t,d);
-      const nh=L=>hAt(L)*(dot?ticks4(c,L):1);
-      const o=Object.assign(base,{k:magic?'magic':'atk',mul:()=>1,mulT:(t,L)=>CLX4.has(c)&&buffLvC('AG_CLIMAX')===4?0:rf(L,t,D())/100,hits:L=>c==='SHC_ETERNAL_SLASH'?Math.max(1,scV('SC_E_SLASH_COUNT')):nh(L),rng:L=>{const r=Math.abs(d4a(db.rng||dd.rng,L)||0);/* v515：官方射程負數＝會受鷹眼類技能加長的射程，數字本身就是射程（之前被當成 2 格） */return r>2?r:2}});
-      if(aoe)o.aoe=1;const el=rc==='EB'?null:dd.ele||db.ele;if(el&&E4[el])o.ele=E4[el];if(rc==='EB'){o.eb4=1;o.ele='火'}if(ELE4F[c]){o.ef4=ELE4F[c];o.ele0=o.ele}
+      const h4=HITS4[c],nh=(L,t)=>h4?h4(L,pileN4(t)):hAt(L)*(dot?ticks4(c,L):1);
+      const o=Object.assign(base,{k:magic?'magic':'atk',mul:()=>1,mulT:(t,L)=>CLX4.has(c)&&buffLvC('AG_CLIMAX')===4?0:rf(L,t,D())/100,hits:(L,t)=>c==='SHC_ETERNAL_SLASH'?Math.max(1,scV('SC_E_SLASH_COUNT')):nh(L,t),rng:L=>{const r=Math.abs(d4a(db.rng||dd.rng,L)||0);/* v515：官方射程負數＝會受鷹眼類技能加長的射程，數字本身就是射程（之前被當成 2 格） */return r>2?r:2}});
+      o.p4=1;if(h4)o.hitsN=h4;if(aoe)o.aoe=1;const el=rc==='EB'?null:dd.ele||db.ele;if(el&&E4[el])o.ele=E4[el];if(rc==='EB'){o.eb4=1;o.ele='火'}if(ELE4F[c]){o.ef4=ELE4F[c];o.ele0=o.ele}
       if((dd.fl||[]).includes('IgnoreDefense'))o.nodef=1;
       o.fd=L=>{let v=0;try{v=Math.round(rf(L,T4D,D()))}catch(e){}const n=nh(L);return `${nm}：${aoe?'範圍':''}${o.ele?o.ele+'屬性':''}${magic?'魔法':'物理'}攻擊，倍率約 ${fmt(v)}%${n>1?` × ${n} 下${dot?`（持續 ${(d4a((U4[c]||{}).d1,L)/1000).toFixed(1)} 秒）`:''}`:''}${FOLLOW4[c]?'，另有追加攻擊':''}${HC4[c]?`；${typeof HC4[c][1]==='function'?HC4[c][1](L):HC4[c][1]}% 讓目標${STN_[HC4[c][0]]||(HC4[c][0]==='burning'?'燃燒':HC4[c][0])}`:''}（照官方公式，依目前素質與 Base Lv 計算）${o.nodef?'；無視防禦':''}`+apTxt(L)+itTxt(L)+needTxt()};
       SKI[c]=o;continue}
@@ -4243,11 +4255,17 @@ function skaM(d,c){const o=d.E.skAtk;if(!o)return 1;c=c.replace(/_ATK$/,'');retu
 function pileOf(t){const out=[],add=o=>{if(o&&!o.dead&&o.cur>0&&!out.includes(o))out.push(o)};if(t){add(t);(t.pack||[]).forEach(add)}
   if(partyOn()&&inParty(CUR))for(const j of P().members){if(j===CUR||!ROOT.chars[j]||ROOT.chars[j].cfg.map!==C().map)continue;const o=(RT[j]||{}).target;if(o){add(o);(o.pack||[]).forEach(add)}}
   return out}
-const AOE=new Set(['HW_GRAVITATION','NC_VULCANARM','NC_FLAMELAUNCHER','NC_COLDSLOWER','NC_ARMSCANNON','NC_AXETORNADO','NC_MAGMA_ERUPTION','GN_CART_TORNADO','GN_CARTCANNON','GN_SPORE_EXPLOSION','GN_CRAZYWEED','GN_DEMONIC_FIRE','GN_HELLS_PLANT','GC_COUNTERSLASH','GC_PHANTOMMENACE','GC_ROLLINGCUTTER','SC_FATALMENACE','SC_FEINTBOMB','RA_ARROWSTORM','RA_SENSITIVEKEEN','WM_REVERBERATION','WM_SEVERE_RAINSTORM','WM_GREAT_ECHO','AB_JUDEX','AB_ADORAMUS','SR_SKYNETBLOW','SR_EARTHSHAKER','SR_TIGERCANNON','SR_RAMPAGEBLASTER','SR_WINDMILL','SR_HOWLINGOFLION','SR_RIDEINLIGHTNING','RK_WINDCUTTER','RK_IGNITIONBREAK','LG_CANNONSPEAR','LG_OVERBRAND','LG_MOONSLASHER','LG_RAYOFGENESIS','LG_EARTHDRIVE','WL_SOULEXPANSION','WL_FROSTMISTY','WL_JACKFROST','WL_CRIMSONROCK','WL_COMET','WL_CHAINLIGHTNING','WL_EARTHSTRAIN','SO_EARTHGRAVE','SO_DIAMONDDUST','SO_POISON_BUSTER','SO_PSYCHIC_WAVE','SO_CLOUD_KILL','SO_VARETYR_SPEAR','KO_BAKURETSU','KO_HAPPOKUNAI','KO_HUUMARANKA','KO_MAKIBISHI','RL_S_STORM','RL_FIREDANCE','RL_H_MINE','RL_R_TRIP','RL_D_TAIL','RL_FIRE_RAIN','SJ_NEWMOONKICK','SJ_FULLMOONKICK','SJ_PROMINENCEKICK','SJ_SOLARBURST','SJ_STAREMPEROR','SJ_BOOKOFCREATINGSTAR','SP_SWHOO','SP_CURSEEXPLOSION','SU_SCRATCH','SU_CN_METEOR','SU_LUNATICCARROTBEAT','SU_SVG_SPIRIT','WZ_STORMGUST','WZ_METEOR','WZ_VERMILION','MG_THUNDERSTORM','WZ_HEAVENDRIVE','MG_FIREBALL','WZ_FROSTNOVA','WZ_SIGHTRASHER','WZ_SIGHTBLASTER','AC_SHOWER','SM_MAGNUM','KN_BOWLINGBASH','KN_BRANDISHSPEAR','MC_CARTREVOLUTION','PR_MAGNUS','CR_GRANDCROSS','AS_GRIMTOOTH','AS_SPLASHER','HW_NAPALMVULCAN','NJ_HUUMA','NJ_BAKUENRYU','NJ_HYOUSYOURAKU','NJ_KAMAITACHI','NJ_RAIGEKISAI','NJ_KAENSIN','GS_SPREADATTACK','GS_DESPERADO','GS_GROUNDDRIFT','SN_SHARPSHOOTING','CG_ARROWVULCAN','HT_BLASTMINE','HT_CLAYMORETRAP','BA_DISSONANCE','PA_GOSPEL','LK_SPIRALPIERCE','MO_BALKYOUNG','TK_STORMKICK','SA_VOLCANO']);
+const AOE=new Set(['HW_GRAVITATION','NC_VULCANARM','NC_FLAMELAUNCHER','NC_COLDSLOWER','NC_ARMSCANNON','NC_AXETORNADO','NC_MAGMA_ERUPTION','GN_CART_TORNADO','GN_CARTCANNON','GN_SPORE_EXPLOSION','GN_CRAZYWEED','GN_DEMONIC_FIRE','GN_HELLS_PLANT','GC_COUNTERSLASH','GC_PHANTOMMENACE','GC_ROLLINGCUTTER','SC_FATALMENACE','SC_FEINTBOMB','RA_ARROWSTORM','RA_SENSITIVEKEEN','WM_REVERBERATION','WM_SEVERE_RAINSTORM','WM_GREAT_ECHO','AB_JUDEX','AB_ADORAMUS','SR_SKYNETBLOW','SR_EARTHSHAKER','SR_TIGERCANNON','SR_RAMPAGEBLASTER','SR_WINDMILL','SR_HOWLINGOFLION','SR_RIDEINLIGHTNING','RK_WINDCUTTER','RK_IGNITIONBREAK','LG_CANNONSPEAR','LG_OVERBRAND','LG_MOONSLASHER','LG_RAYOFGENESIS','LG_EARTHDRIVE','WL_SOULEXPANSION','WL_FROSTMISTY','WL_JACKFROST','WL_CRIMSONROCK','WL_COMET','WL_CHAINLIGHTNING','WL_EARTHSTRAIN','SO_EARTHGRAVE','SO_DIAMONDDUST','SO_POISON_BUSTER','SO_PSYCHIC_WAVE','SO_CLOUD_KILL','SO_VARETYR_SPEAR','KO_BAKURETSU','KO_HAPPOKUNAI','KO_HUUMARANKA','KO_MAKIBISHI','RL_S_STORM','RL_FIREDANCE','RL_H_MINE','RL_R_TRIP','RL_D_TAIL','RL_FIRE_RAIN','SJ_NEWMOONKICK','SJ_FULLMOONKICK','SJ_PROMINENCEKICK','SJ_SOLARBURST','SJ_STAREMPEROR','SJ_BOOKOFCREATINGSTAR','SP_SWHOO','SP_CURSEEXPLOSION','SU_SCRATCH','SU_CN_METEOR','SU_LUNATICCARROTBEAT','SU_SVG_SPIRIT','WZ_STORMGUST','WZ_METEOR','WZ_VERMILION','MG_THUNDERSTORM','WZ_HEAVENDRIVE','MG_FIREBALL','WZ_FROSTNOVA','WZ_SIGHTRASHER','WZ_SIGHTBLASTER','AC_SHOWER','SM_MAGNUM','KN_BOWLINGBASH','KN_BRANDISHSPEAR','MC_CARTREVOLUTION','PR_MAGNUS','CR_GRANDCROSS','AS_GRIMTOOTH','AS_SPLASHER','HW_NAPALMVULCAN','NJ_HUUMA','NJ_BAKUENRYU','NJ_HYOUSYOURAKU','NJ_KAMAITACHI','NJ_RAIGEKISAI','NJ_KAENSIN','GS_SPREADATTACK','GS_DESPERADO','GS_GROUNDDRIFT','SN_SHARPSHOOTING','CG_ARROWVULCAN','HT_BLASTMINE','HT_CLAYMORETRAP','BA_DISSONANCE','PA_GOSPEL','LK_SPIRALPIERCE','MO_BALKYOUNG','TK_STORMKICK','SA_VOLCANO','AM_DEMONSTRATION','NJ_TATAMIGAESHI']);
 const AOE_SINGLE=new Set(['MO_BALKYOUNG','CR_GRANDCROSS','CG_ARROWVULCAN','LK_SPIRALPIERCE','BA_DISSONANCE','PA_GOSPEL','SA_VOLCANO']);
-function aoeSplash(d,t,sk,L,kind,smul){if(!AOE.has(sk.c)||AOE_SINGLE.has(sk.c))return;const others=pileOf(t).filter(o=>o!==t);if(!others.length)return;let tot=0,kill=0;
-  for(const o of others){let v=0;if(kind==='magic'){const h=sk.hitsAoe?sk.hitsAoe(L):sk.hits(L,o);v=magHits(d,o,sk,L,smul,h)}else{const h=sk.hits?sk.hits(L,o):1;for(let i=0;i<h;i++){const r=physDmg(d,o,sk.mulAoe?sk.mulAoe(L):smul,sk.ele,sk.flat?sk.flat(L,d):0,{sure:sk.sure,nodef:sk.nodef,vitdef:sk.vitdef,pure:sk.pure,nocard:sk.nocard,misc:sk.misc,base:sk.base?((dd,tt)=>sk.base(L,dd,tt)):null,def50:sk.def50,nc:sk.c});if(!r.miss)v+=r.dmg}}
-    if(kind!=='magic')v=Math.round(v*skaM(d,sk.c));hitT(o,v);tot+=v;
+/* v607：技能是不是範圍技，實戰和說明的【範圍】標籤都看這裡（四轉以 sk.aoe 為準，不用再手動加進 AOE 名單） */
+const isAoe=sk=>!!(sk.aoe||AOE.has(sk.c))&&!AOE_SINGLE.has(sk.c);
+function aoeSplash(d,t,sk,L,kind,smul){if(!isAoe(sk)&&!(FOLLOW4[sk.c]&&sk.p4))return;let others=pileOf(t).filter(o=>o!==t);
+  if(sk.p4&&sk.c!=='DK_SERVANT_W_PHANTOM'&&NEED4T[sk.c])others=others.filter(NEED4T[sk.c]);/* 烙印、鐵虎咆哮、死侍標記：只打得到有標記的 */
+  if(!others.length)return;let tot=0,kill=0;const single=!isAoe(sk),n0=others.length+1;
+  if(sk.c==='WH_GALESTORM'&&n0>=3)S.ap=Math.min(d.maxAp||0,(S.ap||0)+10);/* 台版：打到 3 個以上恢復 AP 10 */
+  const opt={sure:sk.sure||buffOnC('SG_FUSION'),nodef:sk.nodef,vitdef:sk.vitdef,pure:sk.pure,nocard:sk.nocard,misc:sk.misc,def50:sk.def50,noEdp:EDPX.has(sk.c),lng:skLong(sk,L),hitP:HITP[sk.c]?HITP[sk.c](L):0,cc:sk.c,nc:sk.c,L,base:sk.base?((dd,tt)=>sk.base(L,dd,tt)):null};
+  for(const o of others){let v=0;const sm=sk.p4?sk.mul(L)*sk.mulT(o,L):smul,hN=sk.hitsN?sk.hitsN(L,n0):0;if(single);else if(kind==='magic'){const h=sk.hitsAoe?sk.hitsAoe(L):hN||sk.hits(L,o);v=magHits(d,o,sk,L,sm,h)}else{const h=hN||(sk.hits?sk.hits(L,o):1);for(let i=0;i<h;i++){const r=physDmg(d,o,sk.mulAoe?sk.mulAoe(L):sm,sk.ele,sk.flat?sk.flat(L,d):0,opt);if(!r.miss)v+=r.dmg}}
+    if(kind!=='magic')v=Math.round(v*skaM(d,sk.c));if(!single)hitT(o,v);tot+=v;if(sk.p4)tot+=side4(sk,L,o,d);
     if(o.cur>0&&sk.freeze&&eleOf(o.ele)!=='不死'&&o.race!=='不死'&&!(o.frozen>0)&&R()*100<freezeRate(sk.freeze(L),o))o.frozen=3000;
     if(o.cur>0&&sk.kb){o.dist=Math.min(14,(o.dist||1)+sk.kb)}
     if(o.cur<=0){kill++;winExtra(d,o)}}
@@ -4720,7 +4738,10 @@ for(const c of ['SL_STIN','SL_STUN','SL_SMA','SP_SPA','SP_SHA','SP_SWHOO'])for(c
 for(const c of ['HT_BLITZBEAT','KN_SPEARSTAB','RG_RAID','RK_HUNDREDSPEAR','ASC_METEORASSAULT','SP_SHA','WL_HELLINFERNO','WL_TETRAVORTEX','WZ_FIREPILLAR','RA_WUGDASH'])AOE.add(c);
 const AREA=__RD.AREA;
 /* 技能說明後面標註【單體】或【範圍】（範圍大小照新版官方） */
-{const tag=(s,L)=>{const ao=(s.aoe||AOE.has(s.c))&&!AOE_SINGLE.has(s.c);if(!ao)return '　【單體】';const sp={PR_MAGNUS:'指定地點 十字形 7×7 格',CR_GRANDCROSS:'自身周圍 十字形 5×5 格',NJ_TATAMIGAESHI:'自身周圍 十字形',NJ_KAENSIN:'指定地點 3×3 格',RL_FIRE_RAIN:'前方直線 3 格寬',GN_WALLOFTHORN:'指定地點 一道荊棘牆',WL_EARTHSTRAIN:'前方直線 5 格寬'}[s.c];if(sp)return `　【範圍：${sp}】`;const a=AREA[s.c];const n=a&&a[0]?a[0][Math.min(a[0].length,Math.max(1,L))-1]:0;const w={s:'自身周圍',g:'指定地點',t:'目標周圍'}[a?a[1]:'t'];return n?`　【範圍：${w} ${n}×${n} 格】`:'　【範圍】'};
+const area4=(s,L)=>{const m=[...String(s.tw||'').matchAll(/(\d+)\s*[xX×]\s*(\d+)(?!\d|%)/g)].map(x=>+x[1]===+x[2]?+x[1]:0).filter(Boolean),M=s.max||1,db=DB4[s.c]||{},i=Math.min(M,Math.max(1,L))-1;
+ if(s.c==='NW_THE_VIGILANTE_AT_NIGHT'&&m.length===2*M)return m[2*i+(gunT()==='gatling'?0:1)];if(s.c==='SH_HOWLING_OF_CHUL_HO'&&m.length===2*M)return m[2*i+(SLC('SH_COMMUNE_WITH_CHUL_HO')?1:0)];
+ if(m.length&&m.every(x=>x===m[0]))return m[0];if(M>1&&m.length>=M&&m.length<2*M)return m[m.length-M+i];const sa=Math.abs(d4a(db.sa,L)||0);return sa?2*sa+1:m.length?m[0]:0};
+{const tag=(s,L)=>{const ao=isAoe(s)||s.gc;if(!ao)return '　【單體】';if(s.c==='AG_STORM_CANNON')return '　【範圍：前方直線】';if(s.p4){const n=area4(s,L),w={Self:'自身周圍',Ground:'指定地點'}[(DB4[s.c]||{}).tt]||'目標周圍';return n?`　【範圍：${w} ${n}×${n} 格】`:'　【範圍】'}const sp={PR_MAGNUS:'指定地點 十字形 7×7 格',CR_GRANDCROSS:'自身周圍 十字形 5×5 格',NJ_TATAMIGAESHI:'自身周圍 十字形',NJ_KAENSIN:'指定地點 3×3 格',RL_FIRE_RAIN:'前方直線 3 格寬',GN_WALLOFTHORN:'指定地點 一道荊棘牆',WL_EARTHSTRAIN:'前方直線 5 格寬'}[s.c];if(sp)return `　【範圍：${sp}】`;const a=AREA[s.c];const n=a&&a[0]?a[0][Math.min(a[0].length,Math.max(1,L))-1]:0;const w={s:'自身周圍',g:'指定地點',t:'目標周圍'}[a?a[1]:'t'];return n?`　【範圍：${w} ${n}×${n} 格】`:'　【範圍】'};
  const sec=v=>(Math.round(v/100)/10).toString();
  const fixD=(s,t,L)=>{t=String(t).replace(/[；;，]\s*詠唱\s*[\d.]+\s*秒(（[^）]*）)?/g,'').replace(/(^|[；;])\s*SP\s*\d+(?=[；;。，]|$)/g,'$1').replace(/[；;]{2,}/g,'；').replace(/^[；;]+|[；;]+$/g,'');
   const ex=[];try{if(s.sp&&s.k!=='passive'){const v=s.sp(L);if(v>0)ex.push('SP '+v)}}catch(e){}
