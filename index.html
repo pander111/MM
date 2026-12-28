@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612281745";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612281750";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -426,7 +426,9 @@ const enchOf=k=>{const e=String(k).split('|')[3];return e&&e[0]==='e'?e.slice(1)
 const mkKey=(b,cards,r,en,g,ro)=>{ro=ro||[];const rs=r||g||ro.length?'r'+(r||0)+(g?'g'+g:'')+(ro.length?'o'+ro.join('_'):''):'';return en&&en.length?b+'|'+cards.join(',')+'|'+rs+'|e'+en.join('.'):cards.length||rs?b+'|'+cards.join(',')+(rs?'|'+rs:''):b};
 const freeSlots=k=>(ITEMS[k].slots||0)-cardsOf(k).length;
 const withCard=(k,c)=>mkKey(baseOf(k),[...cardsOf(k),c],refineOf(k),enchOf(k),gradeOf(k),roOf(k));
-const refRow=k=>{const it=ITEMS[k];if(!it||it.t!=='eq'||it.nr)return null;if(it.sh)return REFINE[it.slot==='sw'?'SW':'SA'];return REFINE[rfG(k)]};
+/* refTab＝算能力用的精煉表（以前精煉過的保留加成）；refRow＝能不能繼續精煉 */
+const refTab=k=>{const it=ITEMS[k];if(!it||it.t!=='eq')return null;if(it.sh)return REFINE[it.slot==='sw'?'SW':'SA'];return REFINE[rfG(k)]};
+const refRow=k=>{const it=ITEMS[k];return !it||it.nr?null:refTab(k)};
 const EN={str:'STR',agi:'AGI',vit:'VIT',int:'INT',dex:'DEX',luk:'LUK',atk:'ATK',def:'DEF',mdef:'MDEF',hp:'Max HP',sp:'Max SP',hit:'HIT',flee:'FLEE',crit:'CRI'};
 const EN4={pow:'POW',sta:'STA',wis:'WIS',spl:'SPL',con:'CON',crt:'CRT',patk:'P.ATK',smatk:'S.MATK',res:'RES',mres:'MRES',hplus:'H.PLUS',crate:'C.RATE'};
 function effText(e){if(!e)return'';const o=[];for(const k in e){const v=e[k];
@@ -3943,7 +3945,7 @@ function D0(){
   st.dex+=SL('owl');
   const w=W(),wc=wcls(),bow=RANGED.has(wc);
   let watk=w?w.atk:0; if(ammoOk())watk+=ITEMS[S.ammo.id].atk;
-  let oref=0,refA=0;if(w&&S.eq.weapon){const rr=refineOf(S.eq.weapon),tb=refRow(S.eq.weapon);if(rr&&tb){refA=Math.floor(tb[rr-1][1]/100);watk+=refA;oref=Math.floor(tb[rr-1][2]/100)}}
+  let oref=0,refA=0;if(w&&S.eq.weapon){const rr=refineOf(S.eq.weapon),tb=refTab(S.eq.weapon);if(rr&&tb){refA=Math.floor(tb[rr-1][1]/100);watk+=refA;oref=Math.floor(tb[rr-1][2]/100)}}
   const main=bow?st.dex:st.str, sub=bow?st.str:st.dex;
   /* 新版：素質 ATK = 主素質 + 副素質/5 + LUK/3 + Base Lv/4（打怪時 ×2）；武器 ATK × (1 + 主素質/200) */
   const sAtk=Math.floor(main+sub/5+st.luk/3+S.lv/4),wAtk=Math.floor((watk-refA)*(1+main/200))+refA;
@@ -3960,7 +3962,7 @@ function D0(){
   /* 新版：素質 MATK = INT + INT/2 + DEX/5 + LUK/3 + Base Lv/4；武器 MATK 是固定值（精煉也加），浮動 ±武器等級×10% */
   const matkp=1+(E.matkP||0)/100,sMatk=Math.floor(st.int+st.int/2+st.dex/5+st.luk/3+S.lv/4),wm=w?(w.matk||0)+refA:0,wv=Math.floor(wm*.1*(w?w.wl||1:1));
   const matkMin=Math.floor((sMatk+wm-wv+(E.matk||0))*matkp), matkMax=Math.floor((sMatk+wm+wv+(E.matk||0))*matkp);
-  let hard=E.def||0,rdef=0;for(const s in S.eq)if(s!=='weapon'&&S.eq[s]&&ITEMS[S.eq[s]]){hard+=ITEMS[S.eq[s]].def||0;const rr=refineOf(S.eq[s]),tb=refRow(S.eq[s]);if(rr&&tb)rdef+=tb[rr-1][1]}hard+=Math.floor(rdef/100);if(buffOnC('LK_CONCENTRATION'))hard=Math.floor(hard*(1-(5+2*buffLvC('LK_CONCENTRATION'))/100));if(E.defP)hard=Math.floor(hard*(1+E.defP/100));const hardRaw=hard;hard=RDEFP(Math.max(0,hard));
+  let hard=E.def||0,rdef=0;for(const s in S.eq)if(s!=='weapon'&&S.eq[s]&&ITEMS[S.eq[s]]){hard+=ITEMS[S.eq[s]].def||0;const rr=refineOf(S.eq[s]),tb=refTab(S.eq[s]);if(rr&&tb)rdef+=tb[rr-1][1]}hard+=Math.floor(rdef/100);if(buffOnC('LK_CONCENTRATION'))hard=Math.floor(hard*(1-(5+2*buffLvC('LK_CONCENTRATION'))/100));if(E.defP)hard=Math.floor(hard*(1+E.defP/100));const hardRaw=hard;hard=RDEFP(Math.max(0,hard));
   /* 新版 ASPD（rAthena 新版公式）：
      ASPD = √(DEX²/5 + AGI²/2)×0.25 + 196 + (固定加成)×AGI/200 − 職業武器基礎值；弓、樂器、鞭子、槍是 DEX²/7
      再 + (195 − ASPD) × 加成%（所有 % 先加總）；道具「ASPD +1」直接加；上限 190（三轉、擴充職業 193） */
@@ -4754,6 +4756,8 @@ for(const [c,o] of Object.entries(RENEW2))for(const id of SKBY[c]||[])if(SK[id])
 for(const c of ['SL_STIN','SL_STUN','SL_SMA','SP_SPA','SP_SHA','SP_SWHOO'])for(const id of SKBY[c]||[])if(SK[id])Object.defineProperty(SK[id],'ele',{get:()=>{try{return eleOf(D().wele||'無')}catch(e){return '無'}},configurable:true});
 for(const c of ['HT_BLITZBEAT','KN_SPEARSTAB','RG_RAID','RK_HUNDREDSPEAR','ASC_METEORASSAULT','SP_SHA','WL_HELLINFERNO','WL_TETRAVORTEX','WZ_FIREPILLAR','RA_WUGDASH'])AOE.add(c);
 for(const [c,g] of [['NW_THE_VIGILANTE_AT_NIGHT','gatling'],['NW_ONLY_ONE_BULLET','revolver']])for(const id of SKBY[c]||[])if(SK[id])Object.defineProperty(SK[id],'nodef',{get:()=>gunT()===g?1:0,configurable:true});
+/* v611：官方頭中、頭下（沒有佔頭上）的頭飾都不能精煉 */
+for(const k in HLOC)if(BASE[k]&&BASE[k].slot==='head'&&!HLOC[k].includes('u'))BASE[k].nr=1;
 const AREA=__RD.AREA;
 /* 技能說明後面標註【單體】或【範圍】（範圍大小照新版官方） */
 const area4=(s,L)=>{const m=[...String(s.tw||'').matchAll(/(\d+)\s*[xX×]\s*(\d+)(?!\d|%)/g)].map(x=>+x[1]===+x[2]?+x[1]:0).filter(Boolean),M=s.max||1,db=DB4[s.c]||{},i=Math.min(M,Math.max(1,L))-1;

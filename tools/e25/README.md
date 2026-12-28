@@ -163,4 +163,9 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 
 # v610 補充（b30i.py，只改 index.html，不能重跑兩次）
 1. 角色健檢多一區「影子裝備」：空著的格子合併成一行、精煉 +7 以下會列出來。不能精煉的裝備（refRow 為 null）不再提示精煉。測試：`gt.py tools/e25/advsh.js`。
-2. 發現但還沒改：有 51 件純頭中／頭下頭飾沒標 nr，遊戲裡可以精煉（例：深淵之耳，rAthena 沒有 Refineable）。
+2. 純頭中／頭下頭飾可以精煉的問題：v611 改好。
+
+# v611 補充（b31i.py，只改 index.html，不能重跑兩次）
+1. HLOC 沒有 u（純頭中／頭下）的頭飾一律 nr=1，不能精煉。以前精煉過的保留精煉值和 DEF 加成：算能力用 refTab，能不能精煉用 refRow。測試：`gt.py tools/e25/nrt.js`。
+2. 小百科 db.json 道具第 20 格＝1 代表不能精煉（只有不能精煉的才有這格），道具頁會寫「不能精煉」。
+3. 還沒改：飾品 176 件左右、佔頭上的頭飾 34 件、鎧甲／鞋子／披肩／雷神之錘共 9 件，rAthena 也沒有標可精煉。
