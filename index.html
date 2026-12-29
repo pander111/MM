@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612290920";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612291757";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -1856,7 +1856,7 @@ const SKI={
  WM_GLOOMYDAY:{k:'passive',fd:()=>'羞怯一天的憂鬱：讓玩家變慢（本遊戲沒有效果）'},
  WM_GREAT_ECHO:{k:'magic',aoe:1,ele:'無',hits:()=>1,mul:L=>LVM(250+500*L+50*SLC('WM_LESSON')),sp:xsp('WM_GREAT_ECHO'),cast:xct('WM_GREAT_ECHO'),fd:L=>`巨大共鳴：範圍 ATK (${250+500*L} + 課程×50)% × Base Lv/100（官方有搭檔時 ×2、需要防護喉糖）`},
  WM_SONG_OF_MANA:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('WM_SONG_OF_MANA'),cast:xct('WM_SONG_OF_MANA'),dur:()=>120,eff:L=>({spRegP:50*L}),onCast:L=>{const d=D();S.sp=Math.min(d.maxSp,S.sp+d.maxSp*(L<=2?10:L<=4?15:20)/100)},fd:L=>`魔力之歌：全隊立刻恢復 ${L<=2?10:L<=4?15:20}% SP，SP 自然恢復 +${50*L}%`},
- WM_DANCE_WITH_WUG:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('WM_DANCE_WITH_WUG'),cast:xct('WM_DANCE_WITH_WUG'),dur:()=>120,eff:L=>({aspdP:5*L}),fd:L=>`與狼共舞：全隊攻擊速度 +${5*L}%`},
+ WM_DANCE_WITH_WUG:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('WM_DANCE_WITH_WUG'),cast:xct('WM_DANCE_WITH_WUG'),dur:L=>30*L,eff:L=>({longP:L}),fd:L=>`與狼共舞：全隊固定詠唱 −${20+10*L}%（和其他固定詠唱 −% 取最高的）、遠距離物理傷害 +${L}%`},
  WM_SOUND_OF_DESTRUCTION:{k:'passive',fd:()=>'毀滅之聲：打斷別人的演奏（本遊戲沒有效果）'},
  WM_SATURDAY_NIGHT_FEVER:{k:'passive',fd:()=>'狂歡週末夜：讓周圍的人失控（本遊戲沒有效果）'},
  WM_LERADS_DEW:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('WM_LERADS_DEW'),cast:xct('WM_LERADS_DEW'),dur:()=>120,eff:L=>({hpP:2+3*L}),fd:L=>`雷拉多露水：全隊 Max HP +${2+3*L}%`},
@@ -1867,7 +1867,7 @@ const SKI={
  MI_RUSH_WINDMILL:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('MI_RUSH_WINDMILL'),cast:xct('MI_RUSH_WINDMILL'),dur:()=>180,eff:L=>({atk:6*L+Math.floor(S.jlv/4)}),fd:L=>`朝風車突擊：全隊 ATK +(${6*L} + Job Lv/4)`},
  MI_ECHOSONG:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('MI_ECHOSONG'),cast:xct('MI_ECHOSONG'),dur:()=>180,eff:L=>({def:Math.floor(6*L+S.jlv/4)}),fd:L=>`回音之歌：全隊 DEF +(${6*L} + Job Lv/4)`},
  MI_HARMONIZE:{k:'passive',fd:()=>'和聲演奏：讓目標的能力下降（本遊戲沒有效果）'},
- WA_SWING_DANCE:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('WA_SWING_DANCE'),cast:xct('WA_SWING_DANCE'),dur:()=>180,eff:L=>({aspdP:5*L,fctP:6*L}),fd:L=>`搖擺舞：全隊攻擊速度 +${5*L}%、固定詠唱 −${6*L}%`},
+ WA_SWING_DANCE:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('WA_SWING_DANCE'),cast:xct('WA_SWING_DANCE'),dur:()=>180,eff:L=>({aspdP:5*L}),fd:L=>`搖擺舞：全隊攻擊速度 +${5*L}%、固定詠唱 −${6*L}%（和其他固定詠唱 −% 取最高的）`},
  WA_SYMPHONY_OF_LOVER:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('WA_SYMPHONY_OF_LOVER'),cast:xct('WA_SYMPHONY_OF_LOVER'),dur:()=>180,eff:L=>({mdef:2*L+Math.floor(S.jlv/4)}),fd:L=>`戀人們的交響曲：全隊 MDEF +(${2*L} + Job Lv/4)`},
  WA_MOONLIT_SERENADE:{k:'buff',need:['instrument','whip'],pw:1,sp:xsp('WA_MOONLIT_SERENADE'),cast:xct('WA_MOONLIT_SERENADE'),dur:()=>180,eff:L=>({matk:10*L+Math.floor(S.jlv/4)}),fd:L=>`月光夜曲：全隊 MATK +(${10*L} + Job Lv/4)`},
  /* ===== 大主教 ===== */
@@ -1888,7 +1888,7 @@ const SKI={
  AB_EXPIATIO:{k:'buff',sup:1,sp:xsp('AB_EXPIATIO'),cast:xct('AB_EXPIATIO'),dur:xdu('AB_EXPIATIO'),eff:L=>{const v=5*L,o={};for(const r of ['無形','不死','動物','植物','昆蟲','魚貝','惡魔','人形','天使','龍族'])o[r]=v;return {ignDef:o}},fd:L=>`贖罪：無視目標 ${5*L}% 防禦`},
  AB_DUPLELIGHT:{k:'buff',sp:xsp('AB_DUPLELIGHT'),cast:xct('AB_DUPLELIGHT'),dur:xdu('AB_DUPLELIGHT'),fd:L=>`二道聖光：近身普通攻擊時各 ${10+2*L}% 機率追加一道物理光（ATK ${150+15*L}%）和一道魔法光（聖屬性 MATK ${400+40*L}%）；學會聖光打擊、拿鈍器或書時，近距離普攻有「聖光打擊等級×1%」機率自動施放（機率暫定）`},
  AB_SILENTIUM:{k:'debuff',st:'silence',aoeD:1,rng:L=>3+L,chance:()=>100,dur:L=>(10+10*L)*1000,sp:xsp('AB_SILENTIUM'),cast:xct('AB_SILENTIUM'),fd:L=>`靜寂：周圍怪物沉默`},
- AB_SECRAMENT:{k:'buff',sup:1,sp:xsp('AB_SECRAMENT'),cast:xct('AB_SECRAMENT'),dur:xdu('AB_SECRAMENT'),eff:L=>({castP:10*L}),fd:L=>`聖典：詠唱時間 −${10*L}%`},
+ AB_SECRAMENT:{k:'buff',sup:1,sp:xsp('AB_SECRAMENT'),cast:xct('AB_SECRAMENT'),dur:xdu('AB_SECRAMENT'),fd:L=>`聖典：固定詠唱 −${10*L}%（和其他固定詠唱 −% 取最高的）`},
  AB_OFFERTORIUM:{k:'buff',sp:xsp('AB_OFFERTORIUM'),cast:xct('AB_OFFERTORIUM'),dur:()=>90,eff:L=>({healP:30*L,spCostP:100+20*L}),fd:L=>`奉獻頌：治癒量 +${30*L}%，技能 SP 消耗 +${100+20*L}%`},
  AB_VITUPERATUM:{k:'debuff',st:'lex',aoeD:1,rng:()=>9,chance:()=>100,dur:()=>0,items:[['i717',1]],sp:xsp('AB_VITUPERATUM'),cast:xct('AB_VITUPERATUM'),fd:L=>`天罰：對範圍內的怪物施放拉克西．艾德摩斯（下一次受到的傷害加倍）；消耗藍色魔力礦石 1`},
  AB_CONVENIO:{k:'passive',fd:()=>'集結：把隊友叫到身邊（掛機中不需要）'},
@@ -1898,7 +1898,7 @@ const SKI={
  SR_EARTHSHAKER:{k:'atk',aoe:1,rng:()=>2,mul:L=>LVM(300*L)+2*D().st.str/100,after:(t,L)=>{t.eshk=S.clock+5000;if(R()*100<25+5*L)monSt(t,'stun')},sp:xsp('SR_EARTHSHAKER'),cast:xct('SR_EARTHSHAKER'),fd:L=>`地雷震：周圍 ATK ${300*L}% × Base Lv/100 + STR×2%，${25+5*L}% 暈眩`},
  SR_FALLENEMPIRE:{k:'atk',rng:()=>2,mul:L=>LVM(100+300*L,150),after:()=>{S.feT=S.clock+3000},sp:xsp('SR_FALLENEMPIRE'),cast:xct('SR_FALLENEMPIRE'),fd:L=>`大纏崩墜：ATK ${100+300*L}% × Base Lv/150（之後 3 秒內羅剎破凰擊變強）`},
  SR_TIGERCANNON:{k:'atk',aoe:1,rng:()=>2,mul:L=>{const d=D();return LVM((d.maxHp*(10+2*L)/100+d.maxSp*(5+L)/100)/(S.feT>S.clock?2:4))*(buffOnC('SR_GENTLETOUCH_REVITALIZE')?1.3:1)},sp:xsp('SR_TIGERCANNON'),cast:xct('SR_TIGERCANNON'),fd:L=>`虎砲：ATK [(Max HP×${10+2*L}% + Max SP×${5+L}%)/4]% × Base Lv/100（大纏崩墜之後 /2）`},
- SR_RAMPAGEBLASTER:{k:'atk',aoe:1,rng:()=>2,mul:L=>LVM(1000+350*L,150)*(buffOnC('SR_GENTLETOUCH_CHANGE')?1.3:1),mulT:(t,L)=>t.eshk>S.clock?((1500+550*L)/120)/((1000+350*L)/150):1,sp:xsp('SR_RAMPAGEBLASTER'),cast:xct('SR_RAMPAGEBLASTER'),fd:L=>`爆氣散彈：周圍 ATK ${1000+350*L}% × Base Lv/150；地雷震之後 ${1500+550*L}% × Base Lv/120`},
+ SR_RAMPAGEBLASTER:{k:'atk',aoe:1,rng:()=>2,mul:L=>LVM(200*SLC('MO_EXPLOSIONSPIRITS')+350*L,150)*(buffOnC('SR_GENTLETOUCH_CHANGE')?1.3:1),mulT:(t,L)=>t.eshk>S.clock?((300*SLC('MO_EXPLOSIONSPIRITS')+550*L)/120)/((200*SLC('MO_EXPLOSIONSPIRITS')+350*L)/150):1,sp:xsp('SR_RAMPAGEBLASTER'),cast:xct('SR_RAMPAGEBLASTER'),fd:L=>{const f=SLC('MO_EXPLOSIONSPIRITS');return `爆氣散彈：周圍 ATK (${350*L} + 爆氣等級 ${f}×200)% × Base Lv/150；地雷震之後 (${550*L} + 爆氣等級 ${f}×300)% × Base Lv/120`}},
  SR_CRESCENTELBOW:{k:'buff',sp:xsp('SR_CRESCENTELBOW'),cast:xct('SR_CRESCENTELBOW'),dur:xdu('SR_CRESCENTELBOW'),when:()=>!!target&&target.dist<=2,fd:L=>`破碎柱：被近身打到時 ${Math.floor(S.jlv/2)+50+5*L}% 機率反擊，把傷害打回去`},
  SR_CURSEDCIRCLE:{k:'debuff',st:'stun',aoeD:1,rng:()=>2,chance:()=>100,dur:L=>(2+L)*1000,sp:xsp('SR_CURSEDCIRCLE'),cast:xct('SR_CURSEDCIRCLE'),fd:L=>`咒縛陣：周圍怪物 ${2+L} 秒不能動`},
  SR_LIGHTNINGWALK:{k:'buff',sp:xsp('SR_LIGHTNINGWALK'),cast:xct('SR_LIGHTNINGWALK'),dur:xdu('SR_LIGHTNINGWALK'),fd:L=>`閃電步：${Math.floor(S.jlv/2)+40+5*L}% 機率閃開遠距離攻擊`},
@@ -1961,7 +1961,7 @@ const SKI={
  WL_MARSHOFABYSS:{k:'debuff',st:'slow',rng:()=>9,chance:()=>100,dur:()=>30000,sp:xsp('WL_MARSHOFABYSS'),cast:xct('WL_MARSHOFABYSS'),fd:L=>`深淵沼地：怪物變慢、DEF／FLEE 降低`},
  WL_RECOGNIZEDSPELL:{k:'buff',sp:xsp('WL_RECOGNIZEDSPELL'),cast:xct('WL_RECOGNIZEDSPELL'),dur:xdu('WL_RECOGNIZEDSPELL'),fd:L=>`魔法省悟：魔法傷害一律用最高 MATK`},
  WL_SIENNAEXECRATE:{k:'debuff',st:'stone',aoeD:1,rng:()=>7,chance:L=>30+10*L,dur:()=>20000,items:[['i716',2]],sp:xsp('WL_SIENNAEXECRATE'),cast:xct('WL_SIENNAEXECRATE'),fd:L=>`石化詛咒：範圍內怪物 ${30+10*L}% 機率石化；消耗紅色魔力礦石 2`},
- WL_RADIUS:{k:'passive',fd:L=>`半徑擴大：魔法射程 +${L}`},
+ WL_RADIUS:{k:'passive',fd:L=>`半徑擴大：咒術士魔法射程 +${L}、固定詠唱 −${5+5*L}%`},
  WL_STASIS:{k:'debuff',st:'silence',aoeD:1,rng:()=>9,chance:()=>100,dur:L=>(10+10*L)*1000,sp:xsp('WL_STASIS'),cast:xct('WL_STASIS'),fd:L=>`魔力凍結：周圍怪物不能放技能`},
  WL_DRAINLIFE:{k:'magic',ele:'無',hits:()=>1,mul:L=>LVM(200*L+D().st.int),onHit:(t,L)=>{const d=D();S.hp=Math.min(d.maxHp,S.hp+Math.floor(d.matkMax*L*.08))},sp:xsp('WL_DRAINLIFE'),cast:xct('WL_DRAINLIFE'),fd:L=>`吸星大法：MATK (${200*L} + INT)% × Base Lv/100，並吸收 HP`},
  WL_CRIMSONROCK:{k:'magic',aoe:1,ele:'火',hits:()=>1,mul:L=>LVM(700+600*L),onHit:t=>{if(R()<.4)monSt(t,'stun')},sp:xsp('WL_CRIMSONROCK'),cast:xct('WL_CRIMSONROCK'),fd:L=>`碧血隕石：範圍火屬性 MATK ${700+600*L}% × Base Lv/100，機率暈眩`},
@@ -1977,7 +1977,7 @@ const SKI={
  WL_RELEASE:{k:'magic',ele:'無',hits:()=>1,mul:()=>0,vs:()=>(S.wlb||[]).length>0||(S.wlSB||[]).length>0,sp:L=>[3,20][Math.min(2,L)-1],cast:()=>0,custom:(d,t,L)=>{if(L>=2&&(S.wlSB||[]).length){let tot=0;const ns=[];for(const code of S.wlSB){const id=(SKBY[code]||[]).find(i=>SL(i))||(SKBY[code]||[])[0];const sk=SK[id];if(!sk||sk.k!=='magic')continue;const lv=SL(id)||1;let v=0;if(sk.custom){continue}v=magHits(d,t,sk,lv,sk.mul(lv),sk.hits?sk.hits(lv,t):1);tot+=v;ns.push(sk.n)}hitT(t,tot);log('skill',`釋放魔法書：${ns.join('、')}，共 ${fmt(tot)} 點傷害。`);S.wlSB=[];return 800}const bs=S.wlb||[];let tot=0;for(const e of bs)tot+=magDmg(d,t,LVM(200),e);hitT(t,tot);log('skill',`釋放！${bs.length} 顆元素球共 ${fmt(tot)} 點傷害。`);S.wlb=[];return 600},fd:L=>L>=2?'釋放 Lv2：把閱讀魔法書存起來的魔法全部放出（不用詠唱）；沒有存魔法時改放元素球':'釋放：把召喚的元素球全部打出去，每顆 MATK 200% × Base Lv/100'},
  WL_READING_SB:{k:'passive',fd:()=>'閱讀魔法書：讀咒術魔法書把魔法存起來（在「輔助技能」勾選要讀的書），每本 SP 40'},
  WL_FREEZE_SP:{k:'passive',fd:L=>`魔法保存：可以存 ${Math.max(1,Math.min(7,Math.floor((L+1)/1.5)))} 個魔法`},
- WL_TELEKINESIS_INTENSE:{k:'buff',sp:xsp('WL_TELEKINESIS_INTENSE'),cast:xct('WL_TELEKINESIS_INTENSE'),dur:()=>60,fd:L=>`終極念力：60 秒內幽靈屬性魔法傷害 +${40*L}%`},
+ WL_TELEKINESIS_INTENSE:{k:'buff',sp:xsp('WL_TELEKINESIS_INTENSE'),cast:xct('WL_TELEKINESIS_INTENSE'),dur:()=>60,eff:L=>({castP:10*L}),fd:L=>`終極念力：60 秒內幽靈屬性魔法傷害 +${40*L}%、所有技能變動詠唱 −${10*L}%，聖靈召喚、心靈爆破、念力連擊、靈魂爆炸、白色監獄、靈魂連擊 SP 消耗 −${10*L}%`},
  /* ===== 妖術師 ===== */
  SO_FIREWALK:{k:'magic',ele:'火',hits:()=>1,mul:L=>LVM(60*L),sp:xsp('SO_FIREWALK'),cast:xct('SO_FIREWALK'),fd:L=>`火焰步：走過的地方留下火焰，火屬性 MATK ${60*L}% × Base Lv/100（本遊戲當作打一下）`},
  SO_ELECTRICWALK:{k:'magic',ele:'風',hits:()=>1,mul:L=>LVM(60*L),sp:xsp('SO_ELECTRICWALK'),cast:xct('SO_ELECTRICWALK'),fd:L=>`電流步：風屬性 MATK ${60*L}% × Base Lv/100（本遊戲當作打一下）`},
@@ -2029,7 +2029,7 @@ const SKI={
  KO_DOHU_KOUKAI:{k:'buff',charm:1,items:[['x4',1]],sp:xsp('KO_DOHU_KOUKAI'),cast:xct('KO_DOHU_KOUKAI'),dur:()=>300,fd:()=>'地符：消耗地符 1 張，召喚 1 個地之靈氣，最多 10 個，每個持續 5 分鐘；每個武器和裝備的物理攻擊力 +15%、裝備 DEF +10%；每個地屬性抗性 +2%；召喚 10 個時，對風屬性敵人的物理傷害 +30%；不同屬性的靈氣不能同時存在'},
  KO_KAIHOU:{k:'magic',hits:()=>1,ele:'無',vs:()=>!!charmOf(),mul:()=>{const c=charmOf();return c?LVM(200*c.n):0},onHit:()=>{},sp:()=>10,cast:()=>0,fd:()=>'法術－釋放：把身上所有的符打出去，MATK (200 × 符數)% × Base Lv/100，屬性和符一樣'},
  KO_ZENKAI:{k:'buff',vs:()=>!!charmOf(),sp:()=>30,dur:()=>30,eff:()=>({atk:200}),onCast:()=>{const c=charmOf();const id=(SKBY.KO_ZENKAI||[]).find(i=>S.buffs[i]);if(c&&id){S.buffs[id].ele=c.ele;log('skill',`法術－施展：用掉 ${c.n} 張${c.ele}符。`)}S.charm=null},fd:()=>'法術－施展：用掉所有符，30 秒內武器屬性和符相同時 ATK +200'},
- KO_IZAYOI:{k:'buff',sp:xsp('KO_IZAYOI'),cast:xct('KO_IZAYOI'),dur:xdu('KO_IZAYOI'),eff:L=>({matk:25*L,castP:50}),fd:L=>`十六夜：MATK +${25*L}，詠唱時間 −50%；持續 ${[30,45,60,75,90][L-1]} 秒`},
+ KO_IZAYOI:{k:'buff',sp:xsp('KO_IZAYOI'),cast:xct('KO_IZAYOI'),dur:xdu('KO_IZAYOI'),eff:L=>({matk:Math.floor((S.jlv||1)/2)*L,castP:50}),fd:L=>`十六夜：固定詠唱消失、變動詠唱 −50%，MATK +${Math.floor((S.jlv||1)/2)*L}（Job Lv ÷ 2 × 技能等級）；持續 ${[30,45,60,75,90][L-1]} 秒`},
  KG_KAGEHUMI:{k:'passive',fd:()=>'踏影：把躲起來的玩家抓出來（本遊戲沒有效果）'},
  KG_KYOMU:{k:'debuff',st:'kyomu',rng:()=>7,chance:()=>100,dur:L=>(5+5*L)*1000,items:[['i7524',1]],sp:xsp('KG_KYOMU'),cast:xct('KG_KYOMU'),fd:L=>`虛無飄妙之影：${5+5*L} 秒內怪物放技能有 25% 會失敗、不能反彈傷害；消耗丸球 1 個`},
  KG_KAGEMUSYA:{k:'buff',items:[['i7524',1]],sp:xsp('KG_KAGEMUSYA'),cast:xct('KG_KAGEMUSYA'),dur:xdu('KG_KAGEMUSYA'),onCast:L=>{const id=(SKBY.KG_KAGEMUSYA||[]).find(i=>S.buffs[i]);if(id)S.buffs[id].n=2*L},fd:L=>`影子武士：幽冥十字斬、炸彈飛刀、風魔飛鏢之飛舞、八方飛刀傷害 +20%；被打 ${2*L} 次後消失；消耗丸球 1 個`},
@@ -2053,7 +2053,7 @@ const SKI={
  RL_R_TRIP:{k:'atk',aoe:1,need:['gun'],ammoN:5,rng:()=>wRange(),mul:L=>LVM(500+200*L),sp:xsp('RL_R_TRIP'),cast:xct('RL_R_TRIP'),fd:L=>`圓桌舞蹈：周圍 ATK ${500+200*L}% × Base Lv/100；消耗子彈 5（官方：格林機槍）`},
  RL_D_TAIL:{k:'atk',aoe:1,need:['gun'],rng:()=>9,mul:L=>LVM(500+200*L),extra:(L,d,t)=>0,mulT:t=>t.deb&&t.deb.cmark?2:1,items:[['x10',1]],sp:xsp('RL_D_TAIL'),cast:xct('RL_D_TAIL'),fd:L=>`魔獸擺尾：ATK ${500+200*L}% × Base Lv/100，對血色烙印的目標 ×2；消耗龍尾導彈 1（官方：榴彈槍）`},
  RL_FIRE_RAIN:{k:'atk',aoe:1,need:['gun'],ammoN:10,rng:()=>wRange(),mul:L=>35+3*L,sp:xsp('RL_FIRE_RAIN'),cast:xct('RL_FIRE_RAIN'),fd:L=>`火焰暴雨：前方一直線 ATK ${3500+300*L}%；消耗子彈 10（官方：格林機槍）`},
- RL_HEAT_BARREL:{k:'buff',sp:xsp('RL_HEAT_BARREL'),cast:xct('RL_HEAT_BARREL'),dur:()=>60,vs:()=>(S.coins||0)>0,onCast:L=>{const n=S.coins||0;S.coins=0;const id=(SKBY.RL_HEAT_BARREL||[]).find(i=>S.buffs[i]);if(id)S.buffs[id].eff={atkP:(6+2*L)*n,aspdP:L,hit:-(25+5*L)};log('skill',`加速子彈：用掉 ${n} 枚硬幣。`)},fd:L=>`加速子彈：用掉所有硬幣，60 秒內 ATK +(${6+2*L}×硬幣數)%、攻擊速度提升、HIT −${25+5*L}`},
+ RL_HEAT_BARREL:{k:'buff',sp:xsp('RL_HEAT_BARREL'),cast:xct('RL_HEAT_BARREL'),dur:()=>60,vs:()=>(S.coins||0)>0,onCast:L=>{const n=S.coins||0;S.coins=0;const id=(SKBY.RL_HEAT_BARREL||[]).find(i=>S.buffs[i]);if(id){S.buffs[id].eff={atkP:(6+2*L)*n,aspdA:L,hit:-(25+5*L)};S.buffs[id].fct=5*n};log('skill',`加速子彈：用掉 ${n} 枚硬幣。`)},fd:L=>`加速子彈：用掉所有硬幣，60 秒內 ATK +(${6+2*L}×硬幣數)%、固定詠唱 −(5×硬幣數)%、ASPD +${L}、HIT −${25+5*L}`},
  RL_AM_BLAST:{k:'atk',need:['gun'],rng:()=>9,mul:L=>35+3*L,after:(t,L)=>{if(R()*100<20+10*L){t.amb=10*L}},sp:xsp('RL_AM_BLAST'),cast:xct('RL_AM_BLAST'),fd:L=>`毀滅重擊：ATK ${3500+300*L}%；${20+10*L}% 機率讓目標受到的傷害 +${10*L}%（官方：步槍）`},
  RL_SLUGSHOT:{k:'atk',need:['gun'],rng:()=>9,mul:L=>12*L,mulT:t=>2+(t.size==='小'?0:t.size==='中'?1:2),after:t=>monSt(t,'stun'),items:[['x11',1]],sp:xsp('RL_SLUGSHOT'),cast:xct('RL_SLUGSHOT'),fd:L=>`根源破壞：ATK ${1200*L}% × (2 + 體型：小0／中1／大2)，暈眩；消耗獨頭彈 1（官方：霰彈槍）`},
  RL_HAMMER_OF_GOD:{k:'atk',aoe:1,need:['gun'],rng:()=>9,vs:()=>(S.coins||0)>0,mul:L=>LVM(100*L+150*(S.coins||0)),hamm:1,sp:xsp('RL_HAMMER_OF_GOD'),cast:xct('RL_HAMMER_OF_GOD'),fd:L=>`天神憤怒：用掉所有硬幣，ATK (${100*L} + 硬幣×150)% × Base Lv/100（血色烙印的目標每枚硬幣改成 400%）`},
@@ -2082,7 +2082,7 @@ const SKI={
  SP_SOULGOLEM:{k:'buff',sup:1,soul:1,souls:1,sp:xsp('SP_SOULGOLEM'),cast:xct('SP_SOULGOLEM'),dur:xdu('SP_SOULGOLEM'),eff:L=>({def:60*L,mdef:15+5*L}),fd:L=>`巨人靈魂：DEF +${60*L}、MDEF +${15+5*L}；消耗靈魂 1；和悟靈士的靈魂同時只能一種`},
  SP_SOULSHADOW:{k:'buff',sup:1,soul:1,souls:1,sp:xsp('SP_SOULSHADOW'),cast:xct('SP_SOULSHADOW'),dur:xdu('SP_SOULSHADOW'),eff:L=>({aspdP:Math.floor((1+L)/2),crit:10+2*L}),fd:L=>`影子靈魂：攻擊速度 +${Math.floor((1+L)/2)}%、爆擊 +${10+2*L}；消耗靈魂 1`},
  SP_SOULFALCON:{k:'buff',sup:1,soul:1,souls:1,sp:xsp('SP_SOULFALCON'),cast:xct('SP_SOULFALCON'),dur:xdu('SP_SOULFALCON'),eff:L=>({atk:10*L,hit:L>=3?13:10}),fd:L=>`隼鷹靈魂：ATK +${10*L}、HIT +${L>=3?13:10}；消耗靈魂 1`},
- SP_SOULFAIRY:{k:'buff',sup:1,soul:1,souls:1,sp:xsp('SP_SOULFAIRY'),cast:xct('SP_SOULFAIRY'),dur:xdu('SP_SOULFAIRY'),eff:L=>({matk:10*L,castP:L>=3?7:5}),fd:L=>`精靈靈魂：MATK +${10*L}、詠唱時間 −${L>=3?7:5}%；消耗靈魂 1`},
+ SP_SOULFAIRY:{k:'buff',sup:1,soul:1,souls:1,sp:xsp('SP_SOULFAIRY'),cast:xct('SP_SOULFAIRY'),dur:xdu('SP_SOULFAIRY'),eff:L=>({matk:10*L,castP:[5,5,7,7,10][L-1]||10}),fd:L=>`精靈靈魂：MATK +${10*L}、變動詠唱 −${[5,5,7,7,10][L-1]||10}%；消耗靈魂 1`},
  SP_SOULCOLLECT:{k:'buff',sp:()=>100,dur:()=>3600,tick:(L,ms)=>{S.scT=(S.scT||0)+ms;const iv=[60,50,40,30,20][Math.min(5,L)-1]*1000;while(S.scT>=iv){S.scT-=iv;soulAdd(1)}},fd:L=>`靈魂蓄積：每 ${[60,50,40,30,20][L-1]} 秒自動收集 1 個靈魂（最多 5 + 靈魂能量研究×3）`},
  SP_SOULREAPER:{k:'buff',souls:2,sp:xsp('SP_SOULREAPER'),cast:xct('SP_SOULREAPER'),dur:xdu('SP_SOULREAPER'),fd:L=>`靈魂收割：持續期間攻擊時 ${10+5*L}% 機率收集 1 個靈魂；消耗靈魂 2`},
  SP_SOULENERGY:{k:'passive',fd:L=>`靈魂能量研究：靈魂上限 ${5+3*L} 個`},
@@ -2273,7 +2273,7 @@ const SKI={
  HT_FALCON:{k:'passive',fd:()=>'帶著獵鷹（自動向獵人公會租）。閃光爆擊、獵鷹相關技能要有獵鷹才能用'},
  HT_POWER:{k:'atk',need:['bow'],spReq:'SL_HUNTER',vs:t=>t.race==='動物'||t.race==='昆蟲',mulD:(L,d)=>1+.08*d.st.str,sp:()=>12,fd:()=>'只對動物、昆蟲型：弓 ATK (100 + STR×8)%；SP 12'},
  ALL_RESURRECTION:{k:'passive',fd:L=>`全隊倒下時（還沒回儲存點前）把他救起來，HP 回復 ${[10,30,50,80][L-1]||80}%；消耗藍色魔力礦石 1 個`},
- PR_SUFFRAGIUM:{k:'buff',sp:()=>8,dur:()=>10,eff:L=>({castP:5+5*L}),fd:L=>`全隊變動詠唱 -${5+5*L}%；持續 10 秒；SP 8`},
+ PR_SUFFRAGIUM:{k:'buff',sp:()=>8,dur:()=>60,eff:L=>({castP:5+5*L}),fd:L=>`全隊變動詠唱 -${5+5*L}%；持續 60 秒；SP 8`},
  PR_BENEDICTIO:{k:'buff',sp:()=>20,dur:L=>40*L,eff:()=>({armorEle:'聖'}),fd:L=>`把鎧甲變成聖屬性；持續 ${40*L} 秒；SP 20`},
  PR_SANCTUARY:{k:'buff',sp:L=>12+3*L,dur:L=>.9+3*L,fd:L=>`在腳下放光耀之堂：${(.9+3*L).toFixed(1)} 秒內每秒回復 ${[100,200,300,400,500,600,777][Math.min(6,L-1)]} HP（全隊）；消耗藍色魔力礦石 1 個；SP ${12+3*L}`},
  PR_SLOWPOISON:{k:'buff',sp:L=>4+2*L,dur:L=>10*L,fd:L=>`${10*L} 秒內中毒不扣血；SP ${4+2*L}`},
@@ -2571,7 +2571,7 @@ CD_FRAMEN:(L,t,d,ALT)=>{const T=traitTot(d.E);let r=100;r += -100 + 1300 * L; r 
 CD_PETITIO:(L,t,d,ALT)=>{const T=traitTot(d.E);let r=100;r += -100 + 1050 * L; r += SLC('CD_MACE_BOOK_M') * 50 * L; r += 5 * T.pow; r=Math.floor(r*S.lv/100); return Math.max(0,r)},
 CD_PNEUMATICUS_PROCELLA:(L,t,d,ALT)=>{const T=traitTot(d.E);let r=100;r += -100 + 150 + 2100 * L + 10 * T.spl; r += 3 * SLC('CD_FIDUS_ANIMUS'); if (t.race==='不死' || t.race==='惡魔') { r += 50 + 150 * L; r += 2 * SLC('CD_FIDUS_ANIMUS'); } r=Math.floor(r*S.lv/100); return Math.max(0,r)},
 DK_DRAGONIC_AURA:(L,t,d,ALT)=>{const T=traitTot(d.E);let r=100;r += 3650 * L + 10 * T.pow; if (t.race==='人形' || t.race==='天使') r += 150 * L; r=Math.floor(r*S.lv/100); return Math.max(0,r)},
-DK_DRAGONIC_BREATH:(L,t,d,ALT)=>{const T=traitTot(d.E);let r=100;r += -100 + 50 + 350 * L; r += 7 * T.pow; if (scV('SC_DRAGONIC_AURA')) { r += 3 * T.pow; r += (L * (d.maxHp * 25 / 100) * 7) / 100; r += (L * d.maxSp * 7) / 100; } else { r += (L * (d.maxHp * 25 / 100) * 5) / 100; r += (L * d.maxSp * 5) / 100; } r=Math.floor(r*S.lv/100); return Math.max(0,r)},
+DK_DRAGONIC_BREATH:(L,t,d,ALT)=>{const T=traitTot(d.E);let r=100;r += -100 + 50 + 350 * L; r += 7 * T.pow; if (scV('SC_DRAGONIC_AURA')) { r += 3 * T.pow; r += (L * (d.maxHp * 25 / 100) * 7) / 100; r += (L * (d.maxSp * 50 / 100) * 7) / 100; } else { r += (L * (d.maxHp * 25 / 100) * 5) / 100; r += (L * (d.maxSp * 50 / 100) * 5) / 100; } r=Math.floor(r*S.lv/100); return Math.max(0,r)},
 DK_DRAGONIC_PIERCE:(L,t,d,ALT)=>{const T=traitTot(d.E);let r=100;r += -100 + 850 + 600 * L; r += 7 * T.pow; if (scV('SC_DRAGONIC_AURA')) r += 100 + 50 * L; r=Math.floor(r*S.lv/100); return Math.max(0,r)},
 DK_HACKANDSLASHER:(L,t,d,ALT)=>{const T=traitTot(d.E);let r=100;r += -100 + 350 + 820 * L; r += 7 * T.pow; r=Math.floor(r*S.lv/100); return Math.max(0,r)},
 DK_HACKANDSLASHER_ATK:(L,t,d,ALT)=>{const T=traitTot(d.E);let r=100;r += -100 + 350 + 820 * L; r += 7 * T.pow; r=Math.floor(r*S.lv/100); return Math.max(0,r)},
@@ -3012,7 +3012,7 @@ Object.assign(H4,{
  TR_ROKI_CAPRICCIO:{k:'debuff',st:'roki4',aoeD:1,ms4:L=>[['confusion',4*L],['curse',5*L]],chance:()=>100,dur:()=>20000,fd:L=>`洛基奏鳴曲：周圍敵人 ${4*L}% 混亂、${5*L}% 陷入不幸（以詛咒計算）；消耗喉糖 1`},
  TR_NIPELHEIM_REQUIEM:{k:'debuff',st:'nip4',aoeD:1,ms4:L=>[['curse',4*L],['blind',5*L]],chance:()=>100,dur:()=>20000,fd:L=>`亡靈鎮魂歌：周圍敵人 ${4*L}% 詛咒、${5*L}% 陷入憂鬱（以黑暗計算）；消耗喉糖 1`},
  CD_REPARATIO:{k:'passive',heal4:1,fd:L=>'聖光治癒：有人 HP 低於設定（預設 50%）時，把他的 HP 一次補滿（在「回復技能」設定）'},
- CD_DILECTIO_HEAL:{k:'passive',heal4:1,fd:L=>'博愛治癒：隊伍裡有人 HP 低於「回復技能」設定時，全隊恢復 [(Base Lv + INT)/5] × 30 HP'},
+ CD_DILECTIO_HEAL:{k:'passive',heal4:1,fd:L=>'博愛治癒：隊伍裡有人 HP 低於「回復技能」設定時，全隊恢復「治癒術」恢復量的 '+(100+[10,25,30,35,40][L-1])+'%（H.PLUS 另外加）'},
  CD_MEDIALE_VOTUM:{k:'buff',pw:1,eff:L=>({healP:2*L}),tick:(L,ms)=>{S.med4=(S.med4||0)+ms;while(S.med4>=2000){S.med4-=2000;const d=D();S.hp=Math.min(d.maxHp,S.hp+heal4V('CD_MEDIALE_VOTUM',L,d))}},fd:L=>`治癒誓言：全隊每 2 秒恢復 [(Base Lv + INT)/5] × 30 HP，受到的治癒量 +${2*L}%`},
  SOA_TALISMAN_OF_PROTECTION:{k:'buff',sup:1,tick:(L,ms)=>{S.top4=(S.top4||0)+ms;while(S.top4>=3000){S.top4-=3000;const d=D();S.hp=Math.min(d.maxHp,S.hp+heal4V('SOA_TALISMAN_OF_PROTECTION',L,d))}},fd:L=>`護身符：每 3 秒恢復 (500 + 符咒研究×50) × ${L} × Base Lv/100 + [(Base Lv+INT)/5]×30 × CRT% HP；消耗符紙 1`},
  SH_KI_SUL_WATER_SPRAYING:{k:'passive',heal4:1,fd:L=>`神龜噴水砲：隊伍裡有人 HP 低於「回復技能」設定時，全隊恢復 (${500*L} + INT×5 + 靈物互動×100) × (100+CRT)% × Base Lv/100 HP`},
@@ -3155,7 +3155,12 @@ setTimeout(()=>{for(const id in SK)wrap4(SK[id])},0);
 for(const id in SK){const s=SK[id];if(s.c&&RNGC[s.c])s.rng=RNGC[s.c];if(s.fd&&!s.ni)s.d=L=>s.fd(L)+(s.sp?`；SP ${s.sp(L)}`:'')+(s.cast&&s.cast(L)?`；詠唱 ${(s.cast(L)/1000).toFixed(1)} 秒`:'')}
 const wRange=()=>{const w=wcls();if(S.job==='summoner'&&SLC('SU_SOULATTACK'))return 9;return w==='bow'?5+SL('vulture'):w==='gun'?9+SL('snake'):(w==='whip'||w==='instrument'||w==='spear')?2:1};
 const skRange=(s,L)=>s.k==='field'&&['snare','skid','sleep','ftrap','shock'].includes(s.f)?(target&&!target.chase?(SLC('HT_SPRINGTRAP')&&SLC('HT_FALCON')?9:0):99):s.rng?s.rng(L):(s.k==='magic'||s.k==='debuff'||s.k==='field')?9:(s.need&&s.need.some(w=>w==='bow'||w==='gun'))?wRange():Math.min(wRange(),2);
-const castT=(s,L,d)=>{const E=d.E,b=Math.max(0,(s.cast?s.cast(L):0)*(insCast(s)?.7:1)+((E.castSkA||{})[s.c]||0)),vr=Math.max(0,1-Math.sqrt(Math.min(1,(d.st.dex*2+d.st.int)/530))),cp=(1-Math.min(100,(E.castP||0)+((E.castSk||{})[s.c]||0))/100),fp=1-Math.min(100,(E.fctP||0)+((E.fctSk||{})[s.c]||0))/100,fa=(E.fctA||0)+((E.fctSkA||{})[s.c]||0);return s.fct?Math.round(Math.max(0,s.fct(L)*fp+fa)+b*vr*cp):Math.round(Math.max(0,b*.2*fp+fa)+b*.8*vr*cp)};
+/* v616：固定詠唱。十六夜＝全部歸零；技能給的「固定詠唱 -%」彼此不疊加，也不和裝備的疊加，取最高的 */
+const fctZero=()=>buffOnC('KO_IZAYOI');
+const fctBuf=s=>{let v=0,L;if(L=buffLvC('AB_SECRAMENT'))v=Math.max(v,10*L);if(L=buffLvC('WM_DANCE_WITH_WUG'))v=Math.max(v,20+10*L);if(L=buffLvC('WA_SWING_DANCE'))v=Math.max(v,6*L);
+  const h=(SKBY.RL_HEAT_BARREL||[]).find(buffOn);if(h)v=Math.max(v,S.buffs[h].fct||0);if(String(s.c).startsWith('WL_')&&(L=SLC('WL_RADIUS')))v=Math.max(v,5+5*L);return v};
+const fctR=(s,E)=>1-Math.min(100,Math.max((E.fctP||0)+((E.fctSk||{})[s.c]||0),fctBuf(s)))/100;
+const castT=(s,L,d)=>{const E=d.E,b=Math.max(0,(s.cast?s.cast(L):0)*(insCast(s)?.7:1)+((E.castSkA||{})[s.c]||0)),vr=Math.max(0,1-Math.sqrt(Math.min(1,(d.st.dex*2+d.st.int)/530))),cp=(1-Math.min(100,(E.castP||0)+((E.castSk||{})[s.c]||0))/100),fz=fctZero(),fp=fz?0:fctR(s,E),fa=fz?0:(E.fctA||0)+((E.fctSkA||{})[s.c]||0);return s.fct?Math.round(Math.max(0,s.fct(L)*fp+fa)+b*vr*cp):Math.round(Math.max(0,b*.2*fp+fa)+b*.8*vr*cp)};
 /* 技能後延遲（新版官方 rAthena AfterCastActDelay）：放完攻擊技能後要等「詠唱 + max(後延遲×(1−減少%), 攻擊動作)」才能做下一個動作；減少%＝裝備／卡片的技能後延遲 + 布萊奇之詩，最多減到 0（剩攻擊動作時間） */
 const ACD=__RD.ACD;
 for(const c in DB4){const a=DB4[c].acd;if(a&&ACD[c]==null)ACD[c]=a.length>1?a:a[0]}
@@ -3163,8 +3168,8 @@ const delayPct=d=>{let p=(d.E.delayP||0);const b=songBC('BA_POEMBRAGI');if(b)p+=
 const acdBase=(sk,L)=>{const a=ACD[sk.c];if(a==null)return 0;return Array.isArray(a)?a[Math.min(a.length,Math.max(1,L))-1]:a};
 const acdT=(sk,L,d)=>Math.round(acdBase(sk,L)*(100-delayPct(d))/100);
 /* v504：技能日誌加上詠唱秒數，分出固定詠唱，讓玩家知道 DEX／INT 或減詠唱裝備還有沒有用 */
-const castFix=(s,L,d)=>{const E=d.E,b=Math.max(0,(s.cast?s.cast(L):0)*(insCast(s)?.7:1)+((E.castSkA||{})[s.c]||0)),fp=1-Math.min(100,(E.fctP||0)+((E.fctSk||{})[s.c]||0))/100,fa=(E.fctA||0)+((E.fctSkA||{})[s.c]||0);return Math.round(s.fct?Math.max(0,s.fct(L)*fp+fa):Math.max(0,b*.2*fp+fa))};
-let CN=null;const castNote=(sk,L,d)=>{try{const base=sk.cast?sk.cast(L):0;if(!(base>0)&&!(sk.fct&&sk.fct(L)>0))return '';const ct=castT(sk,L,d),fx=Math.min(ct,castFix(sk,L,d)),vr=ct-fx;const f=x=>(x/1000).toFixed(1);return ct<=0?'（⏱ 順發）':`（⏱ 詠唱 ${f(ct)} 秒${vr>0?`：變動 ${f(vr)}＋固定 ${f(fx)}`:'，只剩固定詠唱'}）`}catch(e){return ''}};
+const castFix=(s,L,d)=>{const E=d.E,b=Math.max(0,(s.cast?s.cast(L):0)*(insCast(s)?.7:1)+((E.castSkA||{})[s.c]||0)),fz=fctZero(),fp=fz?0:fctR(s,E),fa=fz?0:(E.fctA||0)+((E.fctSkA||{})[s.c]||0);return Math.round(s.fct?Math.max(0,s.fct(L)*fp+fa):Math.max(0,b*.2*fp+fa))};
+let CN=null;const castNote=(sk,L,d)=>{try{const base=sk.cast?sk.cast(L):0;if(!(base>0)&&!(sk.fct&&sk.fct(L)>0))return '';const ct=castT(sk,L,d),fx=Math.min(ct,castFix(sk,L,d)),vr=ct-fx;const f=x=>(x/1000).toFixed(1);return ct<=0?'（⏱ 順發）':`（⏱ 詠唱 ${f(ct)} 秒${fx<=0?'：只有變動詠唱':vr>0?`：變動 ${f(vr)}＋固定 ${f(fx)}`:'，只剩固定詠唱'}）`}catch(e){return ''}};
 const acdW=b=>Math.max(b,Math.round((S.acdT||0)-S.clock));
 const ACDEL=(d,sk,L,ct)=>ct+Math.max(acdT(sk,L,d),d.interval);
 const buffOnC=c=>(SKBY[c]||[]).some(buffOn);
@@ -3863,7 +3868,8 @@ const SL=id=>{let m=_slS===S?_slM:(_slS=S,_slM=_slc.get(S));if(!m||m.ev!==EBV||m
 const BDPAIR={DC_HUMMING:'BA_WHISTLE',BA_WHISTLE:'DC_HUMMING',DC_DONTFORGETME:'BA_ASSASSINCROSS',BA_ASSASSINCROSS:'DC_DONTFORGETME',DC_FORTUNEKISS:'BA_POEMBRAGI',BA_POEMBRAGI:'DC_FORTUNEKISS',DC_SERVICEFORYOU:'BA_APPLEIDUN',BA_APPLEIDUN:'DC_SERVICEFORYOU'};
 const bdLinked=()=>(SKBY.SL_BARDDANCER||[]).some(buffOn);
 const SL0=id=>{let v=S.sk[id]||0;const c=SKC[id];if(c)for(const x of SKBY[c])if(S.sk[x]>v)v=S.sk[x];if(S.copy&&c&&S.copy.c===c&&S.copy.lv>v)v=S.copy.lv;if(S.copy2&&c&&S.copy2.c===c&&S.copy2.lv>v)v=S.copy2.lv;if(c&&BDPAIR[c]&&S.buffs&&bdLinked())for(const x of SKBY[BDPAIR[c]]||[])if(S.sk[x]>v)v=S.sk[x];return Math.max(v,((EB().skill)||{})[id]||0)};
-const spc=(sk,L)=>Math.max(1,Math.round(((typeof sk.sp==='function'?sk.sp(L):0)-((EB().spSkA||{})[sk.c]||0))*(1-((EB().spSkP||{})[sk.c]||0)/100)*(1+((EB().spCostP||0)+(PE().spCostP||0))/100)*(sk.c==='SJ_NOVAEXPLOSING'&&buffOnC('SJ_BOOKOFDIMENSION')?0:1)*(sk.c==='AL_HOLYLIGHT'&&buffOnC('SL_PRIEST')?5:1)*(sk.es&&SLC('SL_KAINA')&&S.lv>=70?1-(S.lv>=90?7:S.lv>=80?5:3)*SLC('SL_KAINA')/100:1)*((sk.song||sk.ens)&&SLC('TR_RETROSPECTION')?.7:1)));
+const TKI6=new Set(['MG_SOULSTRIKE','MG_NAPALMBEAT','HW_NAPALMVULCAN','WL_SOULEXPANSION','WL_WHITEIMPRISON','AG_SOUL_VC_STRIKE']);/* v616：終極念力 SP -10%/級 */
+const spc=(sk,L)=>Math.max(1,Math.round(((typeof sk.sp==='function'?sk.sp(L):0)-((EB().spSkA||{})[sk.c]||0))*(1-((EB().spSkP||{})[sk.c]||0)/100)*(1+((EB().spCostP||0)+(PE().spCostP||0))/100)*(sk.c==='SJ_NOVAEXPLOSING'&&buffOnC('SJ_BOOKOFDIMENSION')?0:1)*(sk.c==='AL_HOLYLIGHT'&&buffOnC('SL_PRIEST')?5:1)*(TKI6.has(sk.c)?1-.1*buffLvC('WL_TELEKINESIS_INTENSE'):1)*(sk.es&&SLC('SL_KAINA')&&S.lv>=70?1-(S.lv>=90?7:S.lv>=80?5:3)*SLC('SL_KAINA')/100:1)*((sk.song||sk.ens)&&SLC('TR_RETROSPECTION')?.7:1)));
 const statCost=x=>x>=100?16+4*Math.floor((x-100)/5):Math.floor((x-1)/10)+2;
 const nextBase=lv=>{const tb=J().four?B4:J().bexp?SUB:J().tier===4?RE3B:S.trans?TEXP.tbase:GD.exp.base;return tb[lv-1]||tb[tb.length-1]};
 const nextJob=(j,job)=>{const jj=JOBS[job||S.job],t=jj.tier,tb=jj.four?J4JE:jj.jexp?TKJE[jj.jexp]:t===4?RE3J:jj.ext?GD.exp.ext:S.trans?(t===0?TEXP.hnovice:t===1?TEXP.hfirst:TEXP.trans):t===0?GD.exp.novice:t===1?GD.exp.first:GD.exp.second;return tb[j-1]||tb[tb.length-1]};
@@ -5133,6 +5139,7 @@ const hsOn=c=>SLC(c)>0&&hsO(c).on,hsP=c=>hsO(c).pct/100;
 const hsCost=(c,L)=>{const a=HSP[c];return spc(a?{c,sp:()=>a[Math.min(L,a.length)-1]}:hsk(c),L)};
 const hsCd=(c,L)=>{const k=hsk(c);return k&&k.cd?cdT(k,L):0};
 /* cap：只補 HP 低於這個 % 的人；self：自己的 HP 低於設定時才放 */
+/* v616：博愛治癒＝治癒術恢復量再 +%（台版說明） */const DILP=[10,25,30,35,40];
 function hiHeal(d,cap,self){if(hasS('silence')||incap())return false;const ks=HEALS.filter(hsOn);if(!ks.length)return false;const c=C();
   const js=partyOn()&&inParty(CUR)&&c.partySupport?P().members.filter(j=>j===CUR||(ROOT.chars[j]&&ROOT.chars[j].hp>0&&ROOT.chars[j].cfg.map===c.map)):[CUR];
   const rows=js.map(j=>{const o=j===CUR?S:ROOT.chars[j],m=j===CUR?d.maxHp:withChar(j,()=>D().maxHp);return [j,o,m,o.hp/m]}).filter(r=>r[1].hp>0).sort((a,b)=>a[3]-b[3]);
@@ -5142,7 +5149,7 @@ function hiHeal(d,cap,self){if(hasS('silence')||incap())return false;const ks=HE
   const go=(k,fn)=>{if(!ks.includes(k)||(S.cdU&&S.cdU[k]>S.clock))return false;const sk=hsk(k),L=SLC(k),cost=hsCost(k,L);if(S.sp<cost)return false;
     if(sk.heal4){if(sk.ap&&(S.ap||0)<sk.ap(L))return false;const miss=skItemMiss(sk,L);if(miss){skItemWarn(sk,miss[0]);return false}skItemUse(sk,L)}
     if(fn(L,sk)===false)return false;S.sp-=cost;if(sk.heal4)apUse(sk,L);skAbon(k);const cd=hsCd(k,L);if(cd>0){S.cdU=S.cdU||{};S.cdU[k]=S.clock+cd}return true};
-  const all=k=>go(k,(L,sk)=>{const v=heal4V(k,L,d);rows.forEach(r=>add(r,v));log('skill',`施放 ${sk.n}，${rows.length>1?'全隊':''}恢復 ${fmt(v)} HP。`)});
+  const all=k=>go(k,(L,sk)=>{let t=0;rows.forEach(r=>{const v=k==='CD_DILECTIO_HEAL'?healAmt(d,Math.max(1,SL('heal')),{j:r[0],sk:k,mul:(1+DILP[L-1]/100)*(1+(d.hplus||0)/100)}):heal4V(k,L,d);t+=v;add(r,v)});log('skill',`施放 ${sk.n}，${rows.length>1?'全隊每人':''}恢復約 ${fmt(Math.round(t/rows.length))} HP。`)});
   let r;
   if((r=one('CD_REPARATIO'))&&go('CD_REPARATIO',(L,sk)=>{add(r,r[2]);log('skill',`對 ${nm(r[0])} 施放 ${sk.n}，HP 全部補滿。`)}))return true;
   /* 燦爛聖光：台版說明「根據治癒量和隊員數量而增加」；數字照 rAthena，每位隊員 +2.5% */
@@ -9383,7 +9390,8 @@ function arChar(g,me,face,now,moving,wele){{const L0=me.look||C().look,jc=jobCom
   g.restore()}
 /* ---- 觀戰畫面：坐騎、手推車、獵鷹、狀態光芒、技能特效、陷阱與場地效果 ---- */
 const AURA_GOLD=['KN_TWOHANDQUICKEN','KN_ONEHAND','CR_SPEARQUICKEN','BS_ADRENALINE','BS_ADRENALINE2','LK_CONCENTRATION','AC_CONCENTRATION','MO_STEELBODY','SN_SIGHT'],AURA_RED=['MO_EXPLOSIONSPIRITS','LK_BERSERK','SM_AUTOBERSERK','BS_MAXIMIZE','BS_OVERTHRUST','WS_OVERTHRUSTMAX','SM_PROVOKE'];
-const heroMount=()=>S.job==='rune_knight'&&SLC('RK_DRAGONTRAINING')?'dragon':S.job==='ranger'&&SLC('RA_WUGRIDER')?'warg':S.job==='mechanic'&&SLC('NC_MADOLICENCE')?'mado':(SLC('KN_RIDING')?'bird':null);
+/* v616：四轉看它的三轉本職 */const job3=j=>JOBS[j]&&JOBS[j].four?PARENT[j]:j;
+const heroMount=()=>job3(S.job)==='rune_knight'&&SLC('RK_DRAGONTRAINING')?'dragon':job3(S.job)==='ranger'&&SLC('RA_WUGRIDER')?'warg':job3(S.job)==='mechanic'&&madoOn()?'mado':(SLC('KN_RIDING')?'bird':null);
 const heroRide=()=>!!heroMount(),heroCart=()=>SLC('MC_PUSHCART')>0,heroFalcon=()=>SLC('HT_FALCON')>0;
 function arBird(g,x,y,face,ph,moving){// 原創的大型騎乘鳥：棕褐色、橘色喙
   g.save();g.translate(x,y);g.scale(face,1);const sw=moving?Math.sin(ph)*.7:0,col='#c89a5a',dk='#8a6a3a';
