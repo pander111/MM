@@ -181,3 +181,7 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 # v614 補充（b34i.py，只改 index.html，不能重跑兩次）
 1. 副本鑰匙（DUN[id].key）用 keyHave／keyTake：倉庫＋全隊每個人身上，先扣倉庫。以後新副本要門票就設 key，單次進入、批量攻略、畫面都會一起處理。
 2. 測試：`gt.py tools/e25/keyt.js`。
+
+# v615 補充（b35i.py，只改 index.html，不能重跑兩次）
+1. 能雙手拿武器的職業一律用 dualJob()，哪些武器能放左手用 dualItem(it)；不要再寫 S.job==='kagerou' 這種只認三轉的判斷，四轉會漏掉。
+2. 測試：`gt.py tools/e25/dualt.js`。
