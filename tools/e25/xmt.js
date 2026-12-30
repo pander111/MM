@@ -1,6 +1,7 @@
 /* gt.py tools/e25/xmt.js：聖誕襪截止時間（假時鐘）。跨過 2027/1/1 00:00 的離線掛機只能算活動內的時間。每行最後要是 OK */
 (async()=>{const out=[],wait=ms=>new Promise(r=>setTimeout(r,ms)),H=36e5,rn=Date.now.bind(Date);let off=0;Date.now=()=>rn()+off;
  while(FF)await wait(100);
+ /* v628：這支只測手機時間（抓不到網路時間）；網路時間看 ntt.js */ntSync=()=>null;NT.t=null;delete ROOT.ui.lastNet;
  const at=t=>{off=t-rn()},sk=()=>ROOT.stor.xsock||0,kl=()=>Object.values(S.stats.kills).reduce((a,b)=>a+b,0);
  ROOT.stor=ROOT.stor||{};
  /* 1. 正在玩的時候：差 1 秒內、剛好 0 點 */
