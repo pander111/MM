@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612301041";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612301137";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -4459,9 +4459,12 @@ function potGain(k,d){const it=ITEMS[k],pm=1+(d.E.potP||0)/100;let hp=0,sp=0;if(
   hp=Math.round(hp);sp=Math.round(sp);S.hp=Math.min(d.maxHp,S.hp+hp);S.sp=Math.min(d.maxSp,S.sp+sp);
   return [hp?`${hp} HP`:'',sp?`${sp} SP`:''].filter(Boolean).join('、')}
 const WTMAX=20;/* 負重增加卷每隻角色暫定最多 20 次（+2000），之後再看要不要開放 */
-function useBoost(k){if(ITEMS[k]&&ITEMS[k].perm&&S.inv[k]>0){if((S.wtPlus||0)>=WTMAX*100){toast(`這隻角色已用滿 ${WTMAX} 次，目前上限 +${WTMAX*100}`);return false}S.inv[k]--;if(!S.inv[k])delete S.inv[k];S.wtPlus=(S.wtPlus||0)+100;EBV++;dirty=true;log('skill',`使用 ${ITEMS[k].n}：負重上限永久 +100（累計 +${S.wtPlus}）。`);return true}const b=BOOSTI[k];if(!b||!(S.inv[k]>0))return false;S.inv[k]--;if(!S.inv[k])delete S.inv[k];S.boost=S.boost||{};S.boost[b.k]=S.clock+b.dur;EBV++;dirty=true;log('skill',`使用 ${ITEMS[k].n}：${ITEMS[k].d}`);return true}
+function useBoost(k,fromStor){if(ITEMS[k]&&ITEMS[k].perm&&S.inv[k]>0){if((S.wtPlus||0)>=WTMAX*100){toast(`這隻角色已用滿 ${WTMAX} 次，目前上限 +${WTMAX*100}`);return false}S.inv[k]--;if(!S.inv[k])delete S.inv[k];S.wtPlus=(S.wtPlus||0)+100;EBV++;dirty=true;log('skill',`使用 ${ITEMS[k].n}：負重上限永久 +100（累計 +${S.wtPlus}）。`);return true}const b=BOOSTI[k],st=!(S.inv[k]>0)&&fromStor&&ROOT.stor[k]>0;if(!b||!(S.inv[k]>0||st))return false;if(st){ROOT.stor[k]--;if(!(ROOT.stor[k]>0))delete ROOT.stor[k];if(FF&&FF.bst)FF.bst[k]=(FF.bst[k]||0)+1}else{S.inv[k]--;if(!S.inv[k])delete S.inv[k]}useC(k,1);S.boost=S.boost||{};S.boost[b.k]=S.clock+b.dur;EBV++;dirty=true;log('skill',`${st?'從倉庫拿 1 個，':''}使用 ${ITEMS[k].n}：${ITEMS[k].d}`);return true}
 /* v612：step 和 fight 都會叫（以前只有自己在打怪時才續用，純輔助、等隊友引怪的角色永遠不會用） */
-function autoBoost(){const c=C();if(c.boostAuto)for(const k in c.boostAuto)if(c.boostAuto[k]&&BOOSTI[k]&&(S.inv[k]||0)>0&&!boostOn(BOOSTI[k].k))useBoost(k);}
+/* v620：背包沒有就從共用倉庫拿（cfg.boostStor）。強化版先用；強化版還有效時不用普通版（效果不疊加，用了浪費） */
+const BOOSTP=[['iexp2'],['i12208','iexp2'],['idrop2'],['i12210','idrop2']];
+function autoBoost(){const c=C(),a=c.boostAuto;if(!a)return;for(const [k,hi] of BOOSTP)if(a[k]&&!boostOn(BOOSTI[k].k)&&!(hi&&boostOn(BOOSTI[hi].k))&&((S.inv[k]||0)>0||c.boostStor&&ROOT.stor[k]>0))useBoost(k,!!c.boostStor)}
+const boostSet=c=>`<b>加成道具（掛機中效果結束就自動用下一個）</b>${Object.keys(BOOSTI).map(k=>`<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:6px">${cC('boostAuto.'+k,`<b>${ITEMS[k].n}</b>`)}<span class="note">身上 ${fmt(S.inv[k]||0)}／倉庫 ${fmt(ROOT.stor[k]||0)}</span></div>`).join('')}<div class="row">${cC('boostStor','背包沒有時，自動從倉庫拿來用')}</div><div class="note">每個效果 30 分鐘，每隻角色各用各的（一隻一天最多 48 個），倉庫是全部角色共用，隊伍人多會用得很快。普通版和強化版都勾時先用強化版。</div>`;
 function usePotions(d){
   const c=C();autoBoost();
   if(c.hpPot.on&&S.hp<d.maxHp*c.hpPot.pct/100){
@@ -6618,7 +6621,8 @@ ${SLOT.S.slice().reverse().map(x=>`<tr><td><img src="${(SLIMG[x[0]]||{}).src||''
     <div id="e8Box" style="min-height:132px">${FUN.e8?e8Board(FUN.e8):''}</div>
     <div style="text-align:center;min-height:1.6em">${FUN.e8&&FUN.e8.show>=4?(FUN.e8.win?`<b class="good">你贏了！得到 ${fmt(FUN.e8.coins)} 遊樂幣${FUN.e8.sp?`（${e8name(...FUN.e8.p)}，${E8SP} 倍）`:''}</b>`:`<span class="bad">${FUN.e8.tie?'一樣大，莊家贏':'莊家贏'}</span>`):FUN.e8busy?'<span class="note">開牌中…</span>':''}</div>`))+
    card('遊樂幣兌換',`<div class="tw"><table><thead><tr><th>道具</th><th class="r">遊樂幣</th><th class="r">背包</th><th></th></tr></thead><tbody>${FUNX.map(([k,cost])=>{const it=ITEMS[k];return `<tr><td>${IN(k)}<div class="note">${itemInfo(k)}</div></td><td class="r">${fmt(cost)}</td><td class="r">${S.inv[k]||0}</td><td class="r"><button type="button" class="sm" data-fun="x" data-k="${k}" ${F.coin<cost?'disabled':''}>換</button></td></tr>`}).join('')}</tbody></table></div>`)+
-   enXCard()+card('加成道具（目前角色）',`${Object.entries(BOOSTI).map(([k,b])=>`<div class="row"><b style="min-width:7em">${ITEMS[k].n}</b>${bl(b.k)}<span class="note">背包 ${S.inv[k]||0}</span><button type="button" class="sm" data-a="use" data-k="${k}" ${(S.inv[k]||0)>0?'':'disabled'}>使用</button><label class="chk"><input type="checkbox" data-fun="ba" data-k="${k}" ${(c.boostAuto||{})[k]?'checked':''}> 效果結束自動續用</label></div>`).join('')}
+   enXCard()+card('加成道具（目前角色）',`${Object.entries(BOOSTI).map(([k,b])=>`<div class="row"><b style="min-width:7em">${ITEMS[k].n}</b>${bl(b.k)}<span class="note">背包 ${S.inv[k]||0}／倉庫 ${fmt(ROOT.stor[k]||0)}</span><button type="button" class="sm" data-a="use" data-k="${k}" ${(S.inv[k]||0)>0?'':'disabled'}>使用</button><label class="chk"><input type="checkbox" data-fun="ba" data-k="${k}" ${(c.boostAuto||{})[k]?'checked':''}> 效果結束自動續用</label></div>`).join('')}
+    <div class="row">${cC('boostStor','自動續用時，背包沒有就從倉庫拿')}</div>
     <div class="row"><b style="min-width:7em">負重增加卷</b><span class="note">已使用 ${(S.wtPlus||0)/100}／${WTMAX} 次（+${S.wtPlus||0}）　背包 ${S.inv.iwtup||0}</span><button type="button" class="sm" data-a="use" data-k="iwtup" ${(S.inv.iwtup||0)>0&&(S.wtPlus||0)<WTMAX*100?'':'disabled'}>使用</button></div>
     <div class="note">戰鬥教範、泡泡糖用遊戲時間計算，離線掛機也會照常倒數；再用一次會重新計時（不會疊加時間）。「自動續用」要在掛機中才會用，效果結束後才用下一個。負重增加卷是永久的，每隻角色分開算，<b>暫定每隻最多 20 次（+2000）</b>，之後會再看情況開放。</div>`)+
    card('統計',`<div class="kv"><div>總押注<b>${fmt(F.st.bet)}z</b></div><div>總共贏得<b>${fmt(F.st.coin)} 幣</b></div><div>轉轉樂次數<b>${fmt(F.st.spins)}</b></div><div>免費遊戲<b>${fmt(F.st.free)} 次</b></div><div>最大一次<b>${Math.round(F.st.best)} 倍</b></div></div>`,false)}
@@ -8315,7 +8319,7 @@ function realPop(){const by={};const put=(u,mc)=>{if(!by[u])by[u]=mc};
   for(const r of NET.rank||[]){if(!r.uid||r.uid===NET.uid||Date.now()-(r.at||0)>OFF_CAP)continue;if(r.mc)put(r.uid,r.mc);else if(r.maps)put(r.uid,Object.fromEntries(Object.keys(r.maps).map(k=>[k,1])))}
   const o={};for(const mc of Object.values(by))for(const [i,n] of Object.entries(mc||{}))o[i]=(o[i]||0)+(+n||0);return o}
 /* 掛機設定：把這一區的設定同步到同隊伍的其他角色 */
-const SYNCX={'掛機地圖':['map'],'選怪':['white'],'怪物控制（每隻怪物的打法）':['mc'],'自動製作':['craft'],'掛機技能':['atk.rules','buffs','healSk','autoSk'],'藥水與補給':['hpPot','spPot','potList','spList','restock','bpot','food','boostAuto','wingBuy'],'解除異常狀態（技能）':['cure','cureSk'],'撿取與負重':['ih','loot'],'回城處理（回城賣、存倉）':['ih'],'屬性武器切換':['wsw'],'箭矢與子彈':['arrows'],'自動配點':['alloc']};
+const SYNCX={'掛機地圖':['map'],'選怪':['white'],'怪物控制（每隻怪物的打法）':['mc'],'自動製作':['craft'],'掛機技能':['atk.rules','buffs','healSk','autoSk'],'藥水與補給':['hpPot','spPot','potList','spList','restock','bpot','food','boostAuto','boostStor','wingBuy'],'解除異常狀態（技能）':['cure','cureSk'],'撿取與負重':['ih','loot'],'回城處理（回城賣、存倉）':['ih'],'屬性武器切換':['wsw'],'箭矢與子彈':['arrows'],'自動配點':['alloc']};
 const SYNCJOB=new Set(['掛機技能','自動配點']);
 /* 同步對象：可以只選部分隊友（例如只同步給同職業的） */
 const syncMates=()=>partyOn()&&inParty(CUR)?P().members.filter(j=>j!==CUR&&ROOT.chars[j]):[];
@@ -8398,6 +8402,7 @@ function autoView(){
     <b>料理（效果不在身上時就吃，同一種屬性吃效果最好的）</b>${(()=>{c.food=c.food||{};const ks=[...new Set([...Object.keys(c.food),...Object.keys(S.inv).filter(k=>S.inv[k]>0&&ITEMS[k]&&ITEMS[k].t==='food')])].filter(k=>ITEMS[k]&&ITEMS[k].t==='food');ks.forEach(k=>c.food[k]=c.food[k]||{on:false});
       return ks.map(k=>`<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:6px">${cC(`food.${k}.on`,`<b>${ITEMS[k].n}</b>`)}<span class="note">${ITEMS[k].fst.toUpperCase()} +${ITEMS[k].fv}・${Math.round(ITEMS[k].dur/60)} 分鐘・身上 ${S.inv[k]||0}</span></div>`).join('')||'<div class="note">背包裡還沒有料理。料理要用料理工具和食譜在「背包 → 製作 → 料理」做。</div>'})()}
     <b>增益藥水（效果不在身上時就喝）</b>${bpRows}<div class="note">攻速藥水不能疊加，會先喝效果最強、能喝的那一種。覺醒藥水需要 Base Lv 40，菠色克藥水需要 Lv 85，且有職業限制。</div>
+    ${boostSet(c)}
     <b>異常狀態解除（中了狀態就自動使用）</b>${Object.keys(BASE).filter(k=>BASE[k].cure&&(SHOP.tool.includes(k)||S.inv[k]>0)).map(k=>`<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:6px">${cC(`cure.${k}.on`,`<b>${ITEMS[k].n}</b>`)}<span class="note">解除 ${ITEMS[k].cure.map(x=>STN_[x]).join('、')}・身上 ${S.inv[k]||0}</span>${rsCtl(k)}</div>`).join('')}
     <div class="note">暈眩、睡眠、冰凍、石化時無法使用道具，只能等時間過去或由隊友的祭司施放狀態恢復。學會治療術、解毒時會優先用技能。</div>
     <b>其他補給</b><div class="note">蒼蠅翅膀、蝴蝶翅膀免費無限使用，不用補。</div>
@@ -10284,11 +10289,12 @@ function offlineRun(gap){
   const BL=4*3600000,SM=3600000,SAMP=g>6*3600000&&!runners.some(i=>ROOT.chars[i].vend&&ROOT.chars[i].vend.on);let blk=0;
   /* v617：背包＋裝著的箭一起算。只看背包的話，換屬性箭時放回背包的預設箭會被當成賺到的，每段放大成 4 倍 */
   const amInv=c=>{const o={...c.inv};if(c.ammo&&c.ammo.id&&c.ammo.n>0)o[c.ammo.id]=(o[c.ammo.id]||0)+c.ammo.n;return o};
-  const snapB=()=>{FF.sk0=FF.sk;FF.acc={};FF.st={};FF.coin0=ROOT.coin||0;FF.bs=runners.map(i=>{const c=ROOT.chars[i];return{i,zeny:c.zeny,sz:c.stats.zeny||0,inv:amInv(c),kills:{...c.stats.kills},items:{...c.stats.items},used:{...(c.stats.used||{})},zout:{...(c.stats.zout||{})},deaths:c.stats.deaths}})};
+  const snapB=()=>{FF.sk0=FF.sk;FF.acc={};FF.st={};FF.bst={};FF.coin0=ROOT.coin||0;FF.bs=runners.map(i=>{const c=ROOT.chars[i];return{i,zeny:c.zeny,sz:c.stats.zeny||0,inv:amInv(c),kills:{...c.stats.kills},items:{...c.stats.items},used:{...(c.stats.used||{})},zout:{...(c.stats.zout||{})},deaths:c.stats.deaths}})};
   const extra=skip=>{const k=skip/SM,sr=x=>{const f=Math.floor(x);return f+(R()<x-f?1:0)};
     const AC=FF.acc||{};FF.acc=null;const ST=FF.st||{};FF.st=null;const NOW={};for(const b of FF.bs)NOW[b.i]=amInv(ROOT.chars[b.i]);
     /* v594：自動存倉過的道具用「所有角色背包＋倉庫」的淨增加推算，推算出來的直接進倉庫（以前只看背包，存倉的東西少算約 3/4）；背包搬到倉庫、倉庫補給到背包都不算收益 */
     for(const it in ST){if(!ITEMS[it]||ITEMS[it].t==='card'||rndDrop(it))continue;let d=ST[it];for(const b of FF.bs)d+=(NOW[b.i][it]||0)-(b.inv[it]||0);const n=d>0?sr(d*k):0;if(n>0){ROOT.stor=ROOT.stor||{};ROOT.stor[it]=(ROOT.stor[it]||0)+n}}
+for(const it in FF.bst||{}){const n=Math.min(ROOT.stor[it]||0,sr(FF.bst[it]*k));if(n>0){ROOT.stor[it]-=n;if(!(ROOT.stor[it]>0))delete ROOT.stor[it]}}
 {const dc=(ROOT.coin||0)-(FF.coin0||0);if(dc>0)ROOT.coin+=sr(dc*k)}/* v561：離線推算的時段也要算商城幣（以前漏掉，離線超過 6 小時只拿到約 1/4） */
     for(const b of FF.bs)withChar(b.i,()=>{const acc=AC[b.i];
       const kd=Object.entries(S.stats.kills).map(([n,v])=>[n,v-(b.kills[n]||0)]).filter(([,v])=>v>0);
