@@ -215,3 +215,6 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 1. cfg.boostStor＝加成道具自動續用時，背包沒有就從 ROOT.stor 直接用掉（不放進背包）。設定在掛機設定「藥水與補給」（boostSet）和娛樂頁「加成道具」。
 2. autoBoost 照 BOOSTP 順序：強化版先用，強化版有效時不用普通版。
 3. 離線推算：從倉庫用掉的記在 FF.bst，extra 照比例從倉庫扣。測試：`gt.py tools/e25/boosts.js`、`boostt.js`。
+
+# v621 補充（b41i.py，只改 index.html，不能重跑兩次）
+1. 星際專注徽章 i490134 是 db8 加製作時才補的道具，兌換清單 T4L 漏列；補進去（150 張，和其他五種一樣），系列改成「星際徽章」。能力、套裝（星雲專注外套）本來就有。測試：`gt.py tools/e25/star6.js`。
