@@ -236,3 +236,10 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 3. 大老二：引擎 B2（不碰畫面）、介面 B2S／b2Draw，存在 F.b2。規則照台灣打法（23456 最大、A2345 最小、JQKA2 不算、沒有三條和同花）；過牌後同一輪還能再出、剩 10 張 ×2、13 張 ×3 是自己定的。輸了不夠付記到 F.debt，和麻將共用（文字改成「牌桌欠款」）。沒有抽水，和麻將一樣。
 4. B2.cost＝手牌還要幾輪打完，電腦選「出完剩最少輪」的牌；電腦只看自己的牌和別人剩幾張。託管和提示用同一套。
 5. 測試：`gt.py tools/e25/cardt.js`（牌型、1500 局、結算、拿回率）、`python3 tools/e25/cardshot.py`（真的按按鈕，截圖 /tmp/cd_*.png）。
+
+# v625 補充（b45i.py 把 b45.js 放進 index.html，不能重跑兩次）
+1. 使用者決定：大隊伍離線**不要**抽樣（玩家就是要打稀有掉落）；練功估算要算進死亡。
+2. 練功／打寶排行改成「試打」：公式（advCalc／advDropCalc）挑每個危險難度前 8 名（組隊 4 名），advBox 複製存檔、advRun 用離線掛機同一套 FF 事件快轉，單人最多 60 分鐘、組隊 30 分鐘。m.sim＝結果；m.eh 已扣死亡經驗；會自動停掉的（advHalts）排後面。試過純公式估死亡，和實際差太多（聚怪、異常、坐下休息），不要再走回去。
+3. 安全：advSwap 每次只借用全域變數約 45 毫秒就換回來，換的有 ROOT、CUR、RT、FF、lastLive、dirty、CN（S、mode、target 由 loadRT 帶）。**掛機流程以後如果會改到其他全域變數、localStorage 或畫面，要在 advSwap 一起換，或用 if(FF) 擋掉。**
+4. advMCtx：組隊分析時每個隊友的計算資料只準備一次（以前每張地圖重算，12 人有弓手時手機會卡一分多鐘）。
+5. 測試：`gt.py tools/e25/advt.js`（試打＝真的離線掛機、存檔沒變）、`python3 tools/e25/advshot.py`（邊掛機邊試打，截圖 /tmp/ad_*.png）。

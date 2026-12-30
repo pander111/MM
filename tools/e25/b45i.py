@@ -1,0 +1,41 @@
+# v625：練功／打寶估算改成實際試打，死亡算進排行（b45.js 放進 index.html，不能重跑兩次）
+import os
+d=os.path.dirname(os.path.abspath(__file__));p=d+'/../../index.html';s=open(p,encoding='utf8').read()
+def rep(a,b,n=1):
+  global s
+  assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
+rep('function advCalc(){',open(d+'/b45.js',encoding='utf8').read()+'function advCalc(){')
+rep("ui.advDrop=advDropCalc(ui.advDrop.key)","ui.advDrop=advSimGo(advDropCalc(ui.advDrop.key))",3)
+rep("ui.advDrop=advDropCalc(ui.advDList[0])","ui.advDrop=advSimGo(advDropCalc(ui.advDList[0]))")
+rep("ui.advDrop=advDropCalc(el.value)","ui.advDrop=advSimGo(advDropCalc(el.value))")
+rep("ui.adv=advCalc()","ui.adv=advSimGo(advCalc())",4)
+rep("case'advrk':ui.advRk=+k;break;","case'advrk':ui.advRk=+k;break;case'advsimstop':for(const A of [ui.adv,ui.advDrop])if(A&&!A.simD)A.simStop=1;break;")
+# 打寶
+rep("""if(A){h+=`<div style="margin-top:8px"><b>${IN(A.key,20)}""","""if(A){h+=`<div id="advDropRes"><div style="margin-top:8px"><b>${IN(A.key,20)}""")
+rep("const T=advRkPick(A.top,10);if(A.top.length)h+=advRkBar(A.top);","const V=advVis(A),T=advRkPick(V,10);h+=advSimBar(A);if(V.length)h+=advRkBar(V);")
+rep("""<th>哪隻掉</th><th class="r">危險</th>""","""<th>哪隻掉</th><th class="r" style="white-space:nowrap">死亡/時</th>""")
+rep("""${fmt(Math.round(m.eh))} Base/時</div></td><td class="r"><b>${per(m.ph)}</b></td>""","""${fmt(Math.round(m.eh))} Base/時</div></td><td class="r"><b>${per(m.ph)}</b>${A.simN&&!m.sim?'<div class="note">還沒試打</div>':''}</td>""")
+rep("""<td class="r">${m.risk<.25?'<span class="good">低</span>':m.risk<.6?'中':'<span class="bad"><b>高</b><br>容易死</span>'}</td>""","""<td class="r">${advDie(m)}</td>""",2)
+rep("算的。</div>${advSwNote({...A,top:T})}`}\n  return h+'</div>'}","算的。</div>${advSwNote({...A,top:T})}</div>`}\n  return h+'</div>'}")
+# 練功
+rep("if(A){const T=advRkPick(A.top,15),","if(A){const V=advVis(A),T=advRkPick(V,15),")
+rep("mapH=`${advRkBar(A.top)}${!T.length&&A.top.length?","mapH=`${advSimBar(A)}${advRkBar(V)}${!T.length&&V.length?")
+rep("""<th class="r">命中</th><th class="r">危險</th>""","""<th class="r" style="white-space:nowrap">死亡/時</th>""")
+rep("(m.eh/A.need*100).toFixed(1)}%/時</div>${m.swU","(m.eh/A.need*100).toFixed(1)}%/時</div>${m.eh<0?'<div class=\"note bad\">死亡倒扣</div>':''}${A.simN&&!m.sim?'<div class=\"note\">還沒試打</div>':''}${!m.sim&&m.swU")
+rep("約 ${f(A.cur.eh)} Base/時${T[0]&&T[0].eh>A.cur.eh*1.2?","約 ${f(A.cur.eh)} Base/時${A.cur.sim&&A.cur.sim.dh>=.05?`、每小時死 ${A.cur.sim.dh.toFixed(1)} 次`:''}${A.simN&&!(T[0]&&T[0].sim&&A.cur.sim)?'':T[0]&&A.cur.eh<=0&&T[0].eh>0?`，經驗都被死亡扣光了，建議換到「${esc(T[0].n)}」`:T[0]&&T[0].eh>A.cur.eh*1.2?")
+rep("已套用新版等級差經驗規則和你身上的經驗加成。照經驗高低排序，每個危險難度各列前 15 名。危險難度看打倒一隻怪的時間裡會被打掉多少 HP：低＝不到 25%，中＝25%～60%，高＝60% 以上（容易被打死，要自己評估補給和逃生設定）。","已套用新版等級差經驗規則和你身上的經驗加成。<br><b>試打</b>：先用公式挑出每個危險難度的前幾名，再用你現在的裝備、技能、藥水和掛機設定實際快轉掛機（單人最多 60 分鐘、組隊最多 30 分鐘）。Base/時已經扣掉死亡損失的經驗（每次 1%）、復活和坐下休息的時間。會因為死太多次而自動停止掛機的地圖排在後面。危險難度：低＝每小時死不到 1 次，中＝1～5 次，高＝5 次以上。試打不會動到你的道具和經驗；有運氣成分，每次結果會差一點。<br><b>還沒試打的</b>是公式估算：")
+rep("普通攻擊用${A.mag?'魔法':'物理'}傷害估算，沒算範圍技能的波及、走路和撿東西，實際數字會不同，主要看排名。","普通攻擊用${A.mag?'魔法':'物理'}傷害估算，沒算範圍技能的波及、走路、休息和死亡，數字會比試打高很多。")
+rep("const t0=T[0];if(t0){if(t0.hitL<95","mapH=`<div id=\"advRes\">${mapH}</div>`;const t0=T[0];if(t0){if(t0.hitL<95")
+rep("""約 ${f(R.eh)} Base/時、${f(R.jh)} Job/時・危險 ${R.risk<.25?'低':R.risk<.6?'中':'高'}""","""${(()=>{const q=ui.adv&&ui.adv.ch===CUR&&[...ui.adv.top,ui.adv.cur].find(m=>m&&m.i===R.i&&m.sim);return q?`試打約 ${f(q.sim.eh)} Base/時、${f(q.sim.jh)} Job/時・每小時死 ${q.sim.dh.toFixed(1)} 次`:`公式估算約 ${f(R.eh)} Base/時、${f(R.jh)} Job/時（沒算死亡）・危險 ${R.risk<.25?'低':R.risk<.6?'中':'高'}`})()}""")
+open(p,'w',encoding='utf8').write(s)
+s=open(p,encoding='utf8').read()
+rep("""<td class="r">${Math.round(m.hitL)}%</td><td class="r">${advDie(m)}</td>""","""<td class="r">${advDie(m)}</td>""")
+rep("（打不動）':'（有算）'):''}</span>`:''}</div></td>","（打不動）':'（有算）'):''}</span>`:''}</div>${advWarn(m)}</td>")
+rep("・${fmt(Math.round(m.eh))} Base/時</div></td>","・${fmt(Math.round(m.eh))} Base/時</div>${advWarn(m)}</td>")
+open(p,'w',encoding='utf8').write(s)
+# 組隊分析：每個隊友的計算資料只準備一次（以前每張地圖都重算，12 人有弓手時手機會卡一分多鐘）
+s=open(p,encoding='utf8').read()
+rep("withChar(j,()=>advMap(i,{...advCtx(),pm}))","withChar(j,()=>advMap(i,advMCtx(PI,j,pm)))")
+rep("withChar(j,()=>advDropOne(i,{...advCtx(),pm:X.pm},key))","withChar(j,()=>advDropOne(i,advMCtx(PI,j,X.pm),key))")
+rep("function advPartyExp(","const advMCtx=(PI,j,pm)=>{const m=PI.cx||(PI.cx={});return m[j]||(m[j]={...advCtx(),pm})};\nfunction advPartyExp(")
+open(p,'w',encoding='utf8').write(s)
