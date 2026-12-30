@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612302353";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612310047";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -5627,10 +5627,19 @@ const HAMMER={1:'i613',2:'i614',3:'i615'};
 const PHB={red:[20,10],yellow:[20,10],white:[20,10],i970:[10,10],i7135:[0,10],i7136:[0,10],i7137:[0,10],i7138:[0,10],i546:[0,-5],i547:[0,-10],i7139:[0,-10]};
 const phBonus=(o,roll)=>{const b=PHB[o];if(!b)return 0;const m=Math.abs(b[1]),v=roll?(1+Math.floor(R()*m*10))/10:(m+.1)/2;return b[0]+(b[1]<0?-v:v)};
 const KITS=[['i12129',15],['i12128',14],['i12127',13],['i12126',12],['i12125',11]];
-const bestKit=()=>KITS.find(([k])=>(S.inv[k]||0)>0)||KITS[4];
+/* v631：製作時背包不夠就用倉庫的。手動製作看 ROOT.ui.craftStor（預設開），自動製作看 cfg.craftStor（預設關）；CRST＝自動製作時暫時指定 */
+let CRST=null;const crSt=()=>CRST==null?ROOT.ui.craftStor!==false:CRST;
+const crH=k=>(S.inv[k]||0)+(crSt()?(ROOT.stor||{})[k]||0:0);
+const crB=()=>FF&&FF.bs?FF.bs.find(b=>b.i===CUR):null;
+/* 先用背包的，不夠的從倉庫扣；回傳從倉庫拿了幾個 */
+function crTake(k,q){const a=Math.min(S.inv[k]||0,q),f=q-a;if(a){S.inv[k]-=a;if(!S.inv[k])delete S.inv[k]}if(f>0){ROOT.stor[k]-=f;if(!(ROOT.stor[k]>0))delete ROOT.stor[k]}useC(k,q);return f}
+/* 成品：用了倉庫材料、身上又放不下就直接進倉庫（回傳 true） */
+function crGive(k,q,f){if(f>0&&(ITEMS[k].w||0)>0&&weight()+ITEMS[k].w*q>D().maxW){ROOT.stor=ROOT.stor||{};ROOT.stor[k]=(ROOT.stor[k]||0)+q;S.stats.items[k]=(S.stats.items[k]||0)+q;dirty=true;return true}addItem(k,q);return false}
+const crHT=k=>`身上 ${fmt(S.inv[k]||0)}${crSt()?`＋倉庫 ${fmt((ROOT.stor||{})[k]||0)}`:''}`;
+const bestKit=()=>KITS.find(([k])=>crH(k)>0)||KITS[4];
 function craftMats(r){const m=r.sk==='RK_RUNEMASTERY'?r.mats.map(([k,q])=>[k==='i12734'?(C().runeOre||'i12734'):k,q]):r.mats.slice();if(r.g==='cook')m.push([bestKit()[0],1]);if(r.g==='forge')m.push([HAMMER[r.wl],1]);if(r.g==='ore')m.push(['i612',1]);if(r.sk==='AM_PHARMACY')m.push(['i7134',1]);if(r.sk==='GN_MIX_COOKING'&&SLC(r.sk)>=2)return m.map(([k,q])=>[k,q*10]);return m}
 function craftRate(r,d,roll){const st=d.st,L=SLC(r.sk);let p;
-  if(r.g==='forge'){const anv=S.inv.i988?5:S.inv.i987?3:0;p=50+5*L+(r.wl===3?SLC('BS_ORIDEOCON'):0)+SLC('BS_WEAPONRESEARCH')+.2*S.jlv+.1*(st.dex+st.luk)+anv-20*(r.wl-1)}
+  if(r.g==='forge'){const anv=crH('i988')?5:crH('i987')?3:0;p=50+5*L+(r.wl===3?SLC('BS_ORIDEOCON'):0)+SLC('BS_WEAPONRESEARCH')+.2*S.jlv+.1*(st.dex+st.luk)+anv-20*(r.wl-1)}
   else if(r.g==='ore')p=(r.sk==='BS_ENCHANTEDSTONE'?10:20)+5*L+.2*S.jlv+.1*(st.dex+st.luk);
   else if(r.g==='cook'){const kit=bestKit()[1];p=(1200*(kit-10)+20*(S.lv+1)+20*(st.dex+1)+100*18-400*r.wl-10*(100-st.luk+1)-250)/100}
   else if(r.sk==='ASC_CDP')p=20+.4*st.dex+.2*st.luk;
@@ -5643,20 +5652,25 @@ function craftRate(r,d,roll){const st=d.st,L=SLC(r.sk);let p;
   else p=100;
   return Math.max(1,Math.min(100,Math.round(p)))}
 const craftOk=r=>r.sk==='COOK'||SLC(r.sk)>=r.lv&&(!r.req||SLC(r.req[0])>=r.req[1])&&(r.sk!=='SO_EL_ANALYSIS'||SLC(r.sk)===r.lv)&&(!/^AM_TWILIGHT/.test(r.sk)||buffOnC('SL_ALCHEMIST'))&&(r.out!=='i7142'||SLC('AM_BIOETHICS')>0);
-function craftMax(r){if(!craftOk(r))return 0;let n=Infinity;for(const [k,q] of craftMats(r)){const h=S.inv[k]||0;if(q===0){if(h<1)return 0}else n=Math.min(n,Math.floor(h/q))}
+function craftMax(r){if(!craftOk(r))return 0;let n=Infinity;for(const [k,q] of craftMats(r)){const h=crH(k);if(q===0){if(h<1)return 0}else n=Math.min(n,Math.floor(h/q))}
   const sp=CRSP[r.sk]||0;if(sp)n=Math.min(n,Math.floor(S.sp/sp));if(r.out==='i12333')n=Math.min(n,Math.max(0,3-(S.inv.i12333||0)));if(r.sk==='TF_PICKSTONE')n=Math.min(n,50);return n===Infinity?0:n}
-function doCraft(r,times,quiet){const d=D();let ok=0,fail=0,got=0;
+function doCraft(r,times,quiet){const d=D();let ok=0,fail=0,got=0,fs=0,ts=0;
   if((r.sk==='AC_MAKINGARROW'||r.sk==='TF_PICKSTONE')&&wPct(d)>=50){if(!quiet)toast('負重 50% 以上不能做');return 0}
   for(let i=0;i<times;i++){if(craftMax(r)<1)break;
-    for(const [k,q] of craftMats(r))if(q>0){useI(k,q);if(!S.inv[k])delete S.inv[k]}
+    if(quiet&&crSt()&&weight()+(ITEMS[r.out].w||0)*r.n>d.maxW)break;
+    const b=quiet&&crSt()?crB():null;let f=0;
+    /* 離線推算：從倉庫拿材料做的（材料、成品）不放大，不然倉庫材料不夠時會憑空多出成品 */
+    for(const [k,q] of craftMats(r))if(q>0){const x=crTake(k,q);f+=x;if(b)b.inv[k]=(b.inv[k]||0)-(q-x)}fs+=f;
     S.sp-=CRSP[r.sk]||0;
-    if(R()*100<craftRate(r,d,true)){const q=craftQty(r,d);if(q>0){addItem(r.out,q);ok++;got+=q}else fail++}else{fail++;if(r.sk==='ASC_CDP')S.hp=Math.max(1,S.hp-Math.floor(d.maxHp*.25))}}
-  if(ok||fail)log('drop',`製作 ${ITEMS[r.out].n}${r.n>1?` ×${r.n}`:''}：成功 ${ok} 次${got>ok?`（共得到 ${got} 個）`:''}${fail?`、失敗 ${fail} 次`:''}。`);dirty=true;return ok}
+    if(R()*100<craftRate(r,d,true)){const q=craftQty(r,d);if(q>0){const h0=S.inv[r.out]||0;if(crGive(r.out,q,fs))ts+=q;else if(b)b.inv[r.out]=(b.inv[r.out]||0)+(S.inv[r.out]||0)-h0;ok++;got+=q}else fail++}else{fail++;if(r.sk==='ASC_CDP')S.hp=Math.max(1,S.hp-Math.floor(d.maxHp*.25))}}
+  if(ok||fail)log('drop',`製作 ${ITEMS[r.out].n}${r.n>1?` ×${r.n}`:''}：成功 ${ok} 次${got>ok?`（共得到 ${got} 個）`:''}${fail?`、失敗 ${fail} 次`:''}${fs?`；有 ${fmt(fs)} 個材料從倉庫拿`:''}${ts?`；身上太重，${fmt(ts)} 個成品直接存進倉庫`:''}。`);dirty=true;return ok}
 function autoCraft(){const c=C();if(!c.craft||!c.craft.length)return;
   for(const e of c.craft){const r=CRAFTBY[e.id];if(!r||!craftOk(r))continue;
-    const have=craftHave(r.out);if(e.min>0&&have>=e.min)continue;
+    /* 0／0（有材料就一直做）和成品會被賣掉的不用倉庫材料，免得把倉庫搬空；成品會存倉的，倉庫的也算進「有幾個」 */
+    const act=ih(r.out).act;CRST=!!c.craftStor&&e.to>0&&act!=='sell';
+    try{const have=craftHave(r.out)+(CRST&&act==='store'?(ROOT.stor||{})[r.out]||0:0);if(e.min>0&&have>=e.min)continue;
     let want=craftMax(r);if(e.to>0)want=Math.min(want,Math.ceil(Math.max(0,e.to-have)/r.n));
-    if(want>0)doCraft(r,want,true)}}
+    if(want>0)doCraft(r,want,true)}finally{CRST=null}}}
 const craftHave=k=>(S.inv[k]||0)+(S.ammo&&S.ammo.id===k?S.ammo.n:0);
 const craftMat=k=>(C().craft||[]).some(e=>{const r=CRAFTBY[e.id];return r&&craftMats(r).some(([m])=>m===k)});
 /* ===== 城鎮工匠 NPC ===== */
@@ -5953,12 +5967,12 @@ const TWI={AM_TWILIGHT1:[['white',200]],AM_TWILIGHT2:[['i547',200]],AM_TWILIGHT3
 const TWIN={AM_TWILIGHT1:'黃昏製藥 I',AM_TWILIGHT2:'黃昏製藥 II',AM_TWILIGHT3:'黃昏製藥 III'};
 function twiNeed(code){const need={},guide=new Set();for(const [o,n] of TWI[code]){const r=CRAFT.find(x=>x.sk==='AM_PHARMACY'&&x.out===o);if(!r)return null;for(const [k,q] of r.mats){if(q===0)guide.add(k);else need[k]=(need[k]||0)+q*n}}need.i7134=(need.i7134||0)+200;return{need,guide:[...guide]}}
 function twilight(code){if(!SLC(code)){toast('還沒學這個技能');return}const tw=twiNeed(code);if(!tw)return;const {need,guide}=tw;
-  const miss=[...guide.filter(k=>!(S.inv[k]>0)).map(k=>`${ITEMS[k]?ITEMS[k].n:k}（製作書）`),...Object.keys(need).filter(k=>(S.inv[k]||0)<need[k]).map(k=>`${ITEMS[k]?ITEMS[k].n:k} ${S.inv[k]||0}/${need[k]}`)];
+  const miss=[...guide.filter(k=>!(crH(k)>0)).map(k=>`${ITEMS[k]?ITEMS[k].n:k}（製作書）`),...Object.keys(need).filter(k=>crH(k)<need[k]).map(k=>`${ITEMS[k]?ITEMS[k].n:k} ${crH(k)}/${need[k]}`)];
   if(miss.length){toast('材料不夠：'+miss.join('、'));return}
   if(S.sp<200){toast('SP 不足（需要 200）');return}S.sp-=200;
-  for(const k in need){useI(k,need[k]);if(!S.inv[k])delete S.inv[k]}
-  const d=D(),out=[];for(const [o,n] of TWI[code]){const r=CRAFT.find(x=>x.sk==='AM_PHARMACY'&&x.out===o);let ok=0;for(let i=0;i<n;i++)if(R()*100<craftRate(r,d,true))ok++;if(ok)addItem(o,ok);out.push(`${ITEMS[o].n} ${ok}/${n}`)}
-  log('drop',`施放 ${TWIN[code]}：${out.join('、')}。`);dirty=true}
+  let fs=0,ts=0;for(const k in need)fs+=crTake(k,need[k]);
+  const d=D(),out=[];for(const [o,n] of TWI[code]){const r=CRAFT.find(x=>x.sk==='AM_PHARMACY'&&x.out===o);let ok=0;for(let i=0;i<n;i++)if(R()*100<craftRate(r,d,true))ok++;if(ok&&crGive(o,ok,fs))ts+=ok;out.push(`${ITEMS[o].n} ${ok}/${n}`)}
+  log('drop',`施放 ${TWIN[code]}：${out.join('、')}${fs?`；有 ${fmt(fs)} 個材料從倉庫拿`:''}${ts?`；身上太重，${fmt(ts)} 個成品直接存進倉庫`:''}。`);dirty=true}
 /* 塗鴉（流氓） */
 const grafCode=()=>MAPS[C().map].c;
 const grafOf=code=>NET.graf&&code in NET.graf?NET.graf[code]:(ROOT.graf||{})[code];
@@ -7177,6 +7191,7 @@ panel.addEventListener('change',e=>{const el=e.target;
   if(el.dataset.a2==='npcstor'){ROOT.ui.npcStor=el.checked;save();renderTab();return}
   if(el.dataset.a2==='npctos'){ROOT.ui.npcToStor=el.checked;save();renderTab();return}
   if(el.dataset.a2==='npcall'){ui.npcAll=el.checked;renderTab();return}
+  if(el.dataset.a2==='crstor'){ROOT.ui.craftStor=el.checked;save();renderTab();return}
   if(el.dataset.a2==='crall'){ui.craftAll=el.checked;renderTab();return}
   if(el.dataset.a2==='rfm'){ui[el.id]=el.value;armed=null;renderTab();return}
   if(el.dataset.a2==='rfck'){ui.rfSel=ui.rfSel||{};const id=el.dataset.id;if(el.checked){const r=rfRows(true).find(x=>x.id===id);ui.rfSel[id]=r?r.n:1}else delete ui.rfSel[id];armed=null;renderTab();return}
@@ -8078,16 +8093,17 @@ bag(){const d=D();
   const craftBox=()=>{const sks=[...new Set(CRAFT.filter(craftOk).map(r=>r.sk))];if(!sks.length)return'';
     if(!sks.includes(ui.craftSk))ui.craftSk=sks[0];
     let list=CRAFT.filter(r=>r.sk===ui.craftSk&&craftOk(r));const big=list.length>30;
-    if(big&&!ui.craftAll)list=list.filter(r=>r.mats.every(([k])=>(S.inv[k]||0)>0));
+    if(big&&!ui.craftAll)list=list.filter(r=>r.mats.every(([k])=>crH(k)>0));
     const nm=c=>c==='COOK'?'料理':(SKBY[c]||[]).map(i=>SK[i]).find(Boolean)?.n||c;
     const rows=list.map(r=>{const mx=craftMax(r);
-      return `<tr><td><b>${MN(r.out)}</b>${r.n>1?` ×${r.n}`:''}${craftQtyTxt(r)?` <span class="note">（一次 ${craftQtyTxt(r)} 個）</span>`:''}${r.sk==='RK_RUNEMASTERY'?` <span class="note">要盧恩精熟 Lv ${r.lv}</span>`:r.req?` <span class="note">要新毒研究 Lv ${r.req[1]}</span>`:''}${(()=>{const fx=craftFx(r.out);return fx?`<div style="font-size:13px;color:var(--good,#2a7)">▶ ${esc(fx)}</div>`:''})()}<div class="note">${craftMats(r).map(([k,q])=>`<span class="${(S.inv[k]||0)<Math.max(1,q)?'bad':''}">${MN(k)}${q?` ${q}`:'（不消耗）'}（有 ${S.inv[k]||0}）</span>`).join('、')||'不需要材料'}${CRSP[r.sk]?`、SP ${CRSP[r.sk]}`:''}</div></td>
+      return `<tr><td><b>${MN(r.out)}</b>${r.n>1?` ×${r.n}`:''}${craftQtyTxt(r)?` <span class="note">（一次 ${craftQtyTxt(r)} 個）</span>`:''}${r.sk==='RK_RUNEMASTERY'?` <span class="note">要盧恩精熟 Lv ${r.lv}</span>`:r.req?` <span class="note">要新毒研究 Lv ${r.req[1]}</span>`:''}${(()=>{const fx=craftFx(r.out);return fx?`<div style="font-size:13px;color:var(--good,#2a7)">▶ ${esc(fx)}</div>`:''})()}<div class="note">${craftMats(r).map(([k,q])=>`<span class="${crH(k)<Math.max(1,q)?'bad':''}">${MN(k)}${q?` ${q}`:'・不消耗'}（${crHT(k)}）</span>`).join('、')||'不需要材料'}${CRSP[r.sk]?`、SP ${CRSP[r.sk]}`:''}</div></td>
         <td class="r">${craftRate(r,d)}%</td><td class="r"><span class="btns" style="justify-content:flex-end"><button type="button" class="sm" data-a="craft" data-k="${esc(r.id)}" data-n="1" ${mx<1?'disabled':''}>做 1</button><button type="button" class="sm" data-a="craft" data-k="${esc(r.id)}" data-n="9999" ${mx<2?'disabled':''}>全做${mx>1?` ${mx}`:''}</button></span></td></tr>`}).join('');
     return `<div style="height:10px"></div>`+box('製作',`<div class="btns">${sks.map(k=>`<button type="button" class="sm ${ui.craftSk===k?'on':''}" data-a="crsk" data-k="${k}">${nm(k)}</button>`).join('')}</div>
-      ${big?`<label class="chk"><input type="checkbox" data-a2="crall" ${ui.craftAll?'checked':''}> 顯示全部（不勾只顯示身上有材料的）</label>`:''}
-      ${rows?`<div class="tw"><table><thead><tr><th>成品・材料</th><th class="r">成功率</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="note">身上沒有可以做的材料。</div>'}
+      <label class="chk"><input type="checkbox" data-a2="crstor" ${crSt()?'checked':''}> 材料不夠時從倉庫拿（先用身上的）</label>
+      ${big?`<label class="chk"><input type="checkbox" data-a2="crall" ${ui.craftAll?'checked':''}> 顯示全部（不勾只顯示有材料的）</label>`:''}
+      ${rows?`<div class="tw"><table><thead><tr><th>成品・材料</th><th class="r">成功率</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="note">${crSt()?'身上和倉庫都':'身上'}沒有可以做的材料。</div>`}
       ${ui.craftSk==='AM_PHARMACY'&&Object.keys(TWI).some(x=>SLC(x))?`<div class="row">${Object.keys(TWI).filter(x=>SLC(x)).map(x=>`<button type="button" class="sm" data-a="twi" data-k="${x}">${TWIN[x]}（${TWI[x].map(([o,n])=>`${ITEMS[o].n}×${n}`).join('、')}）</button>`).join('')}</div>`:''}
-      <div class="note">失敗時材料一樣會消耗。想掛機時自動做，到「掛機設定 → 自動製作」。製作工具：鐵鎚等在吉芬的克里斯多福工坊，藥碗和製作書在艾爾帕蘭的鍊金術士公會，料理工具和食譜在普隆德拉的道具商人。三轉的製作材料（盧恩原石、光粒、古老樹枝、製毒工具、栽培書、料理材料等）在各城鎮的道具商人有賣。</div>`)};
+      <div class="note">失敗時材料一樣會消耗。用了倉庫材料、身上又放不下時，成品直接存進倉庫。想掛機時自動做，到「掛機設定 → 自動製作」。製作工具：鐵鎚等在吉芬的克里斯多福工坊，藥碗和製作書在艾爾帕蘭的鍊金術士公會，料理工具和食譜在普隆德拉的道具商人。三轉的製作材料（盧恩原石、光粒、古老樹枝、製毒工具、栽培書、料理材料等）在各城鎮的道具商人有賣。</div>`)};
   const rows=Object.entries(S.inv).filter(([k,n])=>n>0&&ITEMS[k]).sort((a,b)=>(ITEMS[a[0]].t>ITEMS[b[0]].t?1:-1));
   const eq=rows.filter(([k])=>ITEMS[k].t==='eq'),cards=rows.filter(([k])=>ITEMS[k].t==='card'),other=rows.filter(([k])=>ITEMS[k].t!=='eq'&&ITEMS[k].t!=='card');
   const sellable=other.filter(([k])=>ih(k).act==='sell'&&!protectedItem(k)).reduce((s,[k,n])=>s+priceSell(k)*n,0);
@@ -8269,6 +8285,7 @@ help(){return box('說明',`<div class="note" style="font-size:14px">
   <b>批量精煉</b>：從裝備中、身上、倉庫勾選要衝的裝備（同一種可以填數量），選「到安全值」或「到 +N」一次衝完，機率和單件一樣。<br>
   有些裝備的效果會隨精煉值或等級變化，點裝備名稱看說明，會同時列出官方說明和「目前效果」。</p>
   <p><b>任務兌換・頭飾製作</b>（「工匠」分頁最下面）：官方任務、頭飾製作的裝備，照官方需要的材料直接兌換，不用跑劇情；材料可以放背包或倉庫。</p>
+  <p><b>製作</b>（「背包」分頁 → 製作）：學會製作技能就能用。材料先用身上的，不夠的從倉庫拿（可以關掉）；掛機時自動做要另外在「掛機設定 → 自動製作」勾選。</p>
   <p><b>工匠</b>（「工匠」分頁）：不用技能、100% 成功、免費。原石 5 顆換 1 顆精煉礦石；神之金屬、鋁各 10 個換 1 個濃縮；鈽鐳礦石、鈣礦石各 10 個換 1 個高密度礦；空瓶換聖水；箭矢照弓箭手「製作箭矢」的配方。</p>
   <p><b>附魔</b>（「附魔」分頁）：Lv ${EN_MINLV} 以上的怪物都可能掉附魔石（機率和卡片一樣），撿到時隨機變成一顆，等級${EN_TIER.join('、')}，越高越稀有（${EN_TW.join('／')}%）。各附魔師可以附的裝備、洞位、附魔石種類和成功率照官方；附魔前可以選用<b>附魔保護卷</b>，失敗時裝備不會壞、原本的附魔也不會洗掉（不能保護精煉值）。<br>
   <b>Booster 附魔師</b>：Booster 武器用 Booster 硬幣直接指定附魔，一定成功（第 4 洞 80 枚、第 3 洞 180 枚）。Booster 硬幣由 MVP 掉落，副本寶箱和轉蛋也有機會開到。<br>
@@ -8541,7 +8558,7 @@ function realPop(){const by={};const put=(u,mc)=>{if(!by[u])by[u]=mc};
   for(const r of NET.rank||[]){if(!r.uid||r.uid===NET.uid||Date.now()-(r.at||0)>OFF_CAP)continue;if(r.mc)put(r.uid,r.mc);else if(r.maps)put(r.uid,Object.fromEntries(Object.keys(r.maps).map(k=>[k,1])))}
   const o={};for(const mc of Object.values(by))for(const [i,n] of Object.entries(mc||{}))o[i]=(o[i]||0)+(+n||0);return o}
 /* 掛機設定：把這一區的設定同步到同隊伍的其他角色 */
-const SYNCX={'掛機地圖':['map'],'選怪':['white'],'怪物控制（每隻怪物的打法）':['mc'],'自動製作':['craft'],'掛機技能':['atk.rules','buffs','healSk','autoSk'],'藥水與補給':['hpPot','spPot','potList','spList','restock','bpot','food','boostAuto','boostStor','wingBuy'],'解除異常狀態（技能）':['cure','cureSk'],'撿取與負重':['ih','loot'],'回城處理（回城賣、存倉）':['ih'],'屬性武器切換':['wsw'],'箭矢與子彈':['arrows'],'自動配點':['alloc']};
+const SYNCX={'掛機地圖':['map'],'選怪':['white'],'怪物控制（每隻怪物的打法）':['mc'],'自動製作':['craft','craftStor'],'掛機技能':['atk.rules','buffs','healSk','autoSk'],'藥水與補給':['hpPot','spPot','potList','spList','restock','bpot','food','boostAuto','boostStor','wingBuy'],'解除異常狀態（技能）':['cure','cureSk'],'撿取與負重':['ih','loot'],'回城處理（回城賣、存倉）':['ih'],'屬性武器切換':['wsw'],'箭矢與子彈':['arrows'],'自動配點':['alloc']};
 const SYNCJOB=new Set(['掛機技能','自動配點']);
 /* 同步對象：可以只選部分隊友（例如只同步給同職業的） */
 const syncMates=()=>partyOn()&&inParty(CUR)?P().members.filter(j=>j!==CUR&&ROOT.chars[j]):[];
@@ -8608,6 +8625,7 @@ function autoView(){
   card('怪物控制（每隻怪物的打法）',syncBtn('怪物控制（每隻怪物的打法）')+`<div class="tw"><table><thead><tr><th>怪物</th><th>動作</th></tr></thead><tbody>${mapMonsX(map).map(m=>`<tr><td>${m.n} Lv${m.lv}</td><td>${cS('mc.'+m.n,[['normal','一般（照選怪規則）'],['skip','略過'],['flee','看到就逃']])}</td></tr>`).join('')}</tbody></table></div><div class="note">「看到就逃」會照逃生設定的危險怪動作處理（危險怪動作選「不處理」時用蒼蠅翅膀）。休息時被主動怪找上也會逃。這個設定每個角色各自一份，組隊時記得每個隊員都要設，或按下面的按鈕一次套用（套用對象在本頁上方「同步設定的對象」勾選）。</div>${syncMates().length?`<div class="row"><button type="button" class="sm pri" data-a="mcparty">把這個角色的怪物控制套用到勾選的 ${syncTargets().length} 位隊友</button></div>`:''}`)+
   card('攻擊方式',syncBtn('攻擊方式')+`${cC('atk.onlySkill','只用技能（不使用普通攻擊）')}${cC('atk.kiteOff','遠距離武器時「不要」自動拉開距離')}<div class="note">勾選後沒有可施放的攻擊技能時，會瞬移脫離戰鬥並休息。</div>`)+
   (CRAFT.some(craftOk)?card('自動製作',syncBtn('自動製作')+`${SLC('RK_RUNEMASTERY')?`<div class="row"><label class="chk">製作盧恩石用的原石 ${cS('runeOre',Object.entries(RUNEORE).map(([k,b])=>[k,`${ITEMS[k].n}（成功率 +${b}%・${fmt(ITEMS[k].buy)}z・身上 ${S.inv[k]||0}）`]))}</label></div>`:''}${(c.craft||[]).map((e,i)=>{const r=CRAFTBY[e.id];if(!r)return'';return `<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:6px"><b>${ITEMS[r.out].n}</b><span class="note">身上 ${craftHave(r.out)}</span><label class="chk">少於 ${cN(`craft.${i}.min`,60)} 個才做，做到 ${cN(`craft.${i}.to`,60)} 個</label><span class="note">成功率 ${craftRate(r,D())}%</span>${craftOk(r)?'':'<span class="bad">技能不夠</span>'}<button type="button" class="sm" data-a="crdel" data-k="${i}" aria-label="移除">✕</button></div>`}).join('')||'<div class="note">還沒有設定。</div>'}
+    <div class="row">${cC('craftStor','材料不夠時從倉庫拿')}<span class="note">只用在有填「做到幾個」的項目（填 0 的只用身上的材料，免得把倉庫搬空）；成品設定成「存倉」的，倉庫裡的也算進數量。</span></div>
     <div class="row"><select id="crSel"><option value="">— 選擇要自動做的東西 —</option>${CRAFT.filter(craftOk).filter(r=>!(c.craft||[]).some(e=>e.id===r.id)).map(r=>`<option value="${esc(r.id)}">${ITEMS[r.out].n}${r.n>1?`×${r.n}`:''}（${r.mats.map(([k,q])=>ITEMS[k].n+(q>1?q:'')).join('+')||'撿'}）</option>`).join('')}</select><label class="chk">少於 <input type="number" id="crMin" value="0" min="0" style="width:4.5em"> 個才做，做到 <input type="number" id="crTo" value="0" min="0" style="width:4.5em"> 個</label><button type="button" class="sm pri" data-a="cradd">加入</button></div>
     <div class="note">兩個數字填 0 = 有材料就一直做。例如製作箭設「少於 200 個才做，做到 1000 個」，箭用到剩不到 200 支才會補做到 1000 支；裝在身上的箭也算。每分鐘和每次回城檢查一次。設定在這裡的材料不會被自動賣掉；缺的材料（例如空藥瓶、藥碗、鐵鎚）可以在「藥水與補給 → 其他補給」設定回城自動買。</div>`):'')+
   card('掛機技能',syncBtn('掛機技能')+`<div class="row">${cC('skNoAutoRs','不要自動把技能消耗品加進回城補給')}<span class="note">預設會自動加：勾選的技能要用的道具（例：傷心淚水、魔力礦石、聖水）商店有賣，就自動設定回城補，少於每次用量 ×10 就買到 ×50；戰鬥中不夠放一次時會當場補，不用等打完。</span></div><b>攻擊技能（依順序）</b>${rules||'<div class="note">沒有選擇：只用普通攻擊。</div>'}${SLC('KO_HAPPOKUNAI')?`<div class="row"><label class="chk">八方飛刀用 ${cS('kunai',[['','自動（背包裡有的）'],...Object.keys(ITEMS).filter(k=>ITEMS[k].t==='kunai').map(k=>[k,`${ITEMS[k].n}（${ITEMS[k].ele}・身上 ${S.inv[k]||0}）`])])}</label><span class="note">每次消耗 2 支；可以在「藥水與補給 → 其他補給」設定回城自動買。</span></div>`:''}${SLC('NC_ARMSCANNON')||SLC('GN_CARTCANNON')?`<div class="row"><label class="chk">加農砲彈 ${cS('cannon',[['','自動（背包裡攻擊力最高的）'],...Object.keys(ITEMS).filter(k=>ITEMS[k].t==='cannon').map(k=>[k,`${ITEMS[k].n}（${ITEMS[k].ele}・ATK ${ITEMS[k].atk}・身上 ${S.inv[k]||0}）`])])}</label><span class="note">加農砲、手推車加農砲每次消耗 1 顆；指定的用完會改用背包裡其他砲彈。可以在「藥水與補給 → 其他補給」設定回城自動買。</span></div>`:''}

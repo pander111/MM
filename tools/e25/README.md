@@ -280,3 +280,10 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 2. asSkGo：bAutoSpellOnSkill 目標已死時改打 pileOf 裡活著的第一隻（範圍照樣波及同一群），打死用 winExtra。全部死光就不放（沒有目標）。
 3. comboTag(i)：套裝標籤，cbCond 把 if(條件) 包成 _c() 來數沒達到的條件，grf／ggr／gsl 的目前數字會列出來。
 4. 測試：`gt.py tools/e25/assk.js`。改 EB 快取後要跑 offspd.js。
+
+# v631 補充（b49i.py，只改 index.html，不能重跑兩次）
+1. 製作材料可以從倉庫拿：crH(k)＝可用數量、crTake(k,q)＝先扣背包再扣倉庫（回傳從倉庫拿了幾個）、crGive＝給成品（用了倉庫材料又太重就進倉庫）。craftMax、craftRate（鐵砧）、bestKit、黃昏製藥都走 crH，以後新增製作類功能也要用這幾個，不要直接看 S.inv。
+2. 開關：手動 ROOT.ui.craftStor（全帳號，預設開）；自動製作 cfg.craftStor（每個角色，預設關）。autoCraft 用 CRST 暫時指定，做完還原成 null。
+3. 自動製作用倉庫的限制：to 要大於 0、成品設定不是「賣」；成品設定「存倉」（藥水、雜物預設就是）時，倉庫裡的成品也算進數量，不然每次回城存掉又重做，會把材料做光。
+4. 離線推算：自動製作從倉庫拿材料的那幾次不放大（直接改 FF.bs 的起始數量），不然倉庫材料不夠時會憑空多出成品。
+5. 測試：`gt.py tools/e25/crst.js`（每行最後要是 OK）。
