@@ -13,6 +13,6 @@
  await run('箭在倉庫',c=>{S.ammo={id:null,n:0};ROOT.stor.arrow=30000;ROOT.stor.i1755=20000;ROOT.stor.ice_arrow=20000});
  await run('開箭矢筒',c=>{c.arrows.openQ=true;S.ammo={id:null,n:0};ROOT.stor.i12004=60;S.inv.i12010=20});
  await run('自動存倉',c=>{S.ammo={id:'arrow',n:30000};c.storeOn=true;c.storeAt=1;c.ih=c.ih||{};for(const k of ['arrow','i1755','ice_arrow','fire_arrow','i1756'])c.ih[k]=Object.assign({pick:true,keep:0},c.ih[k],{act:'store'})});
- if(typeof amFix==='function'){const x={arrow:77818343192034080,i1755:37802,i1774:'壞',i501:9e9};amFix(x,1e5,1e4);out.push('修正存檔｜'+JSON.stringify(x)+'｜'+(x.arrow===1e4&&x.i1755===37802&&x.i1774===1e4&&x.i501===9e9?'OK':'✗✗✗'))}
+ if(typeof amFix==='function'){const x={arrow:77818343192034080,i1755:37802,i1774:'壞',i501:9e9};amFix(x,1e7,1e5);out.push('修正存檔｜'+JSON.stringify(x)+'｜'+(x.arrow===1e5&&x.i1755===37802&&x.i1774===1e5&&x.i501===9e9?'OK':'✗✗✗'))}
  out.push('商店有賣：'+['arrow','i1755','fire_arrow','ice_arrow','i1756','i1774','silver_arrow','i1767'].map(k=>ITEMS[k].n+(SHOP.tool.includes(k)?'○':'✗')).join('、'));
  return out.join('\n')})()
