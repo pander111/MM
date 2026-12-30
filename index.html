@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612302334";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612302353";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -503,10 +503,10 @@ const nl=s=>esc(s).replace(/\n/g,'<br>');
 function itemInfo(k,full){const it=ITEMS[k];if(!it)return'';
   if(it.t==='eq'){const head=(it.slot==='weapon'?`Lv${it.wl||1} ${WCLS[it.wc]||'其他'}・ATK ${it.atk}${it.matk?`・MATK ${it.matk}`:''}`:`${it.slot==='head'?hlName(k):CT[it.slot]}・DEF ${it.def}`)+(it.nr?'・不能精煉':'');
     const bk=baseOf(k),rf=refineOf(k),ee=CARDJS[bk]!=null?addEff({},cardEff(bk,cardCtx(S,rf,gradeOf(k),roOf(k))).e):addEff({},(BASE[bk]||{}).eff||{});cardsOf(k).forEach(c=>{if(BASE[c])addEff(ee,cardEff(c,cardCtx(S,rf)).e)});enchOf(k).forEach(c=>{if(BASE[c])addEff(ee,cardEff(c,cardCtx(S,rf,gradeOf(k))).e)});roOf(k).forEach(o=>addEff(ee,roEff(o)));const et=effText(ee);
-    const cb=(COMBO_OF[baseOf(k)]||[]).map(i=>COMBOS[i]).map(c=>`<br><span class="note">套裝：和 ${c.i.filter(x=>x!==baseOf(k)).map(x=>ITEMS[x]?ITEMS[x].n:x).join('、')} 一起裝備時：<br>${c.d&&c.d.length?c.d.map(zhT).join('；'):effText(c.e)}${c.i.every(x=>eqSet().has(x))?'<b class="good">（已生效）</b>':''}</span>`).join('');
+    const cb=(COMBO_OF[baseOf(k)]||[]).map(i=>[COMBOS[i],i]).map(([c,ci])=>`<br><span class="note">套裝：和 ${c.i.filter(x=>x!==baseOf(k)).map(x=>ITEMS[x]?ITEMS[x].n:x).join('、')} 一起裝備時：<br>${c.d&&c.d.length?c.d.map(zhT).join('；'):effText(c.e)}${comboTag(ci)}</span>`).join('');
     const roT=roOf(k).length?`<br><span class="good">隨機能力：${roOf(k).map(o=>roTxt(o)).join('；')}</span>`:'';
     return `${roT?roT.slice(4)+'<br>':''}${head}・洞數 ${cardsOf(k).length}/${it.slots||0}・職業：${eqJobTxt(it)}${enchOf(k).length?`・附魔 ${enchOf(k).map(c=>BASE[c]?BASE[c].sn||BASE[c].n:c).join('、')}`:''}${it.lv?`・需要 Lv ${it.lv}`:''}${it.sex?`・限${it.sex==='m'?'男':'女'}性`:''}${et?`<br>${rf||/\b(if|r|bl|jl|st|gsl|grf)\b|\?/.test(CARDJS[bk]||'')?`目前效果（+${rf}${/\bbl\b/.test(CARDJS[bk]||'')?`、Lv ${S.lv}`:''}）：`:''}${et}`:''}${(()=>{const dd=(it.d||'').split('\n').filter(l=>l.trim()&&!/^(裝備|系列|位置|重量|要求等級)\s*[:：]/.test(l)).join('\n');return dd&&(full||!et||/\b(if|r|bl|jl|st|gsl|grf)\b|\?/.test(CARDJS[bk]||''))?`<br><span class="note">說明：${nl(dd)}</span>`:''})()}${cb}`}
-  if(it.t==='card'){const ce=cardEff(k,cardCtx(S,0)),et=effText(ce.e);const una=[...ce.u];const uh=una.length?`<br><span class="note">（本遊戲不適用：${una.join('、')}）</span>`:'';const cb=(COMBO_OF[k]||[]).map(i=>COMBOS[i]).map(c=>`<br><span class="note">套裝：和 ${c.i.filter(x=>x!==k).map(x=>ITEMS[x]?ITEMS[x].n:x).join('、')} 一起時：<br>${c.d&&c.d.length?c.d.map(zhT).join('；'):effText(c.e)}${c.i.every(x=>eqSet().has(x))?'<b class="good">（已生效）</b>':''}</span>`).join('');return `插在${CT[it.ctype]}：${it.d?nl(it.d):et}${it.d&&et?`<br><span class="note">目前效果：${et}</span>`:''}${et||una.length?'':/B\(/.test(CARDJS[k]||'')?'<br><span class="note">（目前的職業、精煉值或素質沒有達到條件，效果還沒啟動）</span>':'<br><span class="bad">（這張卡的觸發型效果本遊戲還沒有實作）</span>'}${uh}${cb}`}
+  if(it.t==='card'){const ce=cardEff(k,cardCtx(S,0)),et=effText(ce.e);const una=[...ce.u];const uh=una.length?`<br><span class="note">（本遊戲不適用：${una.join('、')}）</span>`:'';const cb=(COMBO_OF[k]||[]).map(i=>[COMBOS[i],i]).map(([c,ci])=>`<br><span class="note">套裝：和 ${c.i.filter(x=>x!==k).map(x=>ITEMS[x]?ITEMS[x].n:x).join('、')} 一起時：<br>${c.d&&c.d.length?c.d.map(zhT).join('；'):effText(c.e)}${comboTag(ci)}</span>`).join('');return `插在${CT[it.ctype]}：${it.d?nl(it.d):et}${it.d&&et?`<br><span class="note">目前效果：${et}</span>`:''}${et||una.length?'':/B\(/.test(CARDJS[k]||'')?'<br><span class="note">（目前的職業、精煉值或素質沒有達到條件，效果還沒啟動）</span>':'<br><span class="bad">（這張卡的觸發型效果本遊戲還沒有實作）</span>'}${uh}${cb}`}
   if(k==='i12103')return '折斷後在目前所在的地圖召喚一隻隨機 MVP，停留 24 小時（可一次折很多根）。剛折完下一次搜尋必定遇到，之後每次搜尋 25% 機率遇到；打倒的才會從地圖上消失';
   if(k==='i604')return '折斷後會隨機召喚一隻怪物（不會是 MVP，但可能很強）。在背包按「折斷」，掛機時下一次搜尋就會遇到';
   if(it.t==='food')return `料理：${it.fst.toUpperCase()} +${it.fv}，持續 ${Math.round(it.dur/60)} 分鐘`;
@@ -3457,6 +3457,12 @@ const J=()=>jobOf(S);
 const _eb=new WeakMap();
 const COMBOS=GD.combos||[];const COMBO_OF={};COMBOS.forEach((c,i)=>c.i.forEach(k=>(COMBO_OF[k]=COMBO_OF[k]||[]).push(i)));
 const amK=()=>S.ammo&&S.ammo.id&&S.ammo.n>0&&typeof ammoOk==='function'&&ammoOk()?S.ammo.id:'';
+/* v630：套裝標籤。裝備湊齊後，再看程式裡的 if（精煉合計、階級、技能等級…）有沒有達到，沒達到的列出目前的數字 */
+function cbCond(js){let o='',i=0;for(;;){const m=/\bif\s*\(/g;m.lastIndex=i;const x=m.exec(js);if(!x)return o+js.slice(i);let j=m.lastIndex,n=1;while(j<js.length&&n){if(js[j]==='(')n++;else if(js[j]===')')n--;j++}o+=js.slice(i,m.lastIndex)+'_c('+js.slice(m.lastIndex,j-1)+'))';i=j}}
+function comboTag(i){const c=COMBOS[i],set=eqSet();if(!c.i.every(x=>set.has(x)))return '';const ok='<b class="good">（已生效）</b>',js=CARDJS['combo_'+i]||'';if(!/\bif\s*\(/.test(js))return ok;
+  let miss=0,eff=0;try{const w=S.eq.weapon,x=cardCtx(S,w?refineOf(w):0,w?gradeOf(w):0);new Function('_c','B','r','st','bc','bj','isEq','wv','gsl','jl','bl','up','wlv','grf','grd','ggr','cj','eid',rsJS(cbCond(js)))(v=>{if(!v)miss++;return v},()=>{eff++},x.r,x.st,x.bc,x.bj,x.isEq,x.wv,x.gsl,x.jl,x.bl,x.up,x.wlv,x.grf,x.grd,x.ggr,x.cj,x.eid);
+    if(!miss)return ok;const u=re=>[...new Set([...js.matchAll(re)].map(m=>m[1]))],gs=u(/\bggr\("(\w+)"\)/g),q=[...new Set([...u(/\bgrf\("(\w+)"\)/g),...gs])].map(k=>`${SLOTS[k]||k} +${x.grf(k)}${gs.includes(k)?`（${['沒有階級','D 級','C 級','B 級','A 級'][x.ggr(k)]||''}）`:''}`).concat(u(/\bgsl\("(\w+)"\)/g).map(k=>`${GD.skn[k]||k} Lv ${x.gsl(k)}`));
+    const now=q.length?`，目前：${q.join('、')}`:'';return eff?`<b class="good">（已生效</b><b class="bad">，但還有條件沒達到${now}）</b>`:`<b class="bad">（裝備齊了，但條件沒達到，沒有生效${now}）</b>`}catch(e){return ok}}
 function eqSet(){const set=new Set();for(const s in S.eq){const k=S.eq[s];if(!k)continue;set.add(baseOf(k));cardsOf(k).forEach(c=>set.add(c));enchOf(k).forEach(c=>set.add(c))}const a=amK();if(a)set.add(a);return set}
 /* ===== 卡片腳本（照官方腳本執行，包含精煉、職業、素質條件） ===== */
 const CARDJS=__RD.CARDJS;
@@ -3878,9 +3884,10 @@ const _ecv=new WeakMap();let _evS=null,_evC=0;const evB=o=>{if(!o)return;const n
 let EBV=0;document.addEventListener('click',()=>EBV++,true);document.addEventListener('change',()=>EBV++,true);
 const _EQS=Object.keys(SLOTS);
 const trK=()=>{const t=S.tr||{};return[t.pow,t.sta,t.wis,t.spl,t.con,t.crt].join()+(S.rune&&S.rune.on?'/'+S.rune.on+(S.rune.lv[S.rune.on]||0)+'-'+rnLit(S.rune.on):'')};
-function ebSame(c){const q=c.q;let i=0;for(const s of _EQS)if(S.eq[s]!==q[i++])return false;for(const k of STN)if(S.st[k]!==q[i++])return false;return S.job===q[i++]&&S.jlv===q[i++]&&amK()===q[i++]&&trK()===q[i]}
-function ebSnap(){const q=[];for(const s of _EQS)q.push(S.eq[s]);for(const k of STN)q.push(S.st[k]);q.push(S.job,S.jlv,amK(),trK());return q}
-function EB(){const c=_eb.get(S);const ev=EVN();if(c&&c.clk===S.clock&&c.ev===ev)return c.v;if(c&&ebSame(c)){c.clk=S.clock;c.ev=ev;return c.v}const sig=Object.values(S.eq).join(';')+'#'+S.job+'#'+STN.map(x=>S.st[x]).join(',')+'#'+S.jlv+'#'+amK()+'#'+trK();if(c&&c.sig===sig){c.q=ebSnap();c.clk=S.clock;c.ev=ev;return c.v}const v={};for(const s in S.eq){const k=S.eq[s];if(!k||!ITEMS[k])continue;const bk=baseOf(k),b=BASE[bk];const r=refineOf(k);if(b)addEff(v,CARDJS[bk]!=null?cardEff(bk,cardCtx(S,r,gradeOf(k),roOf(k))).e:b.eff);for(const cd of cardsOf(k))if(BASE[cd])addEff(v,cardEff(cd,cardCtx(S,r)).e);for(const cd of enchOf(k))if(BASE[cd])addEff(v,cardEff(cd,cardCtx(S,r,gradeOf(k))).e);for(const o of roOf(k))addEff(v,roEff(o))}
+const _skh=new WeakMap();const skH=()=>{const m=_skh.get(S),ev=EVN();if(m&&m.ev===ev&&m.sv===SKV&&m.sk===S.sk&&m.lv===S.lv)return m.h;let h=0,n=0;for(const k in S.sk){h=(h*31+(S.sk[k]||0))|0;n++}h=n+':'+h+':'+S.lv+':'+(S.trans?1:0);_skh.set(S,{ev,sv:SKV,sk:S.sk,lv:S.lv,h});return h};/* v630：裝備條件會看技能等級、Base 等級 */
+function ebSame(c){const q=c.q;let i=0;for(const s of _EQS)if(S.eq[s]!==q[i++])return false;for(const k of STN)if(S.st[k]!==q[i++])return false;return S.job===q[i++]&&S.jlv===q[i++]&&amK()===q[i++]&&trK()===q[i++]&&skH()===q[i]}
+function ebSnap(){const q=[];for(const s of _EQS)q.push(S.eq[s]);for(const k of STN)q.push(S.st[k]);q.push(S.job,S.jlv,amK(),trK(),skH());return q}
+function EB(){const c=_eb.get(S);const ev=EVN();if(c&&c.clk===S.clock&&c.ev===ev)return c.v;if(c&&ebSame(c)){c.clk=S.clock;c.ev=ev;return c.v}const sig=Object.values(S.eq).join(';')+'#'+S.job+'#'+STN.map(x=>S.st[x]).join(',')+'#'+S.jlv+'#'+amK()+'#'+trK()+'#'+skH();if(c&&c.sig===sig){c.q=ebSnap();c.clk=S.clock;c.ev=ev;return c.v}const v={};for(const s in S.eq){const k=S.eq[s];if(!k||!ITEMS[k])continue;const bk=baseOf(k),b=BASE[bk];const r=refineOf(k);if(b)addEff(v,CARDJS[bk]!=null?cardEff(bk,cardCtx(S,r,gradeOf(k),roOf(k))).e:b.eff);for(const cd of cardsOf(k))if(BASE[cd])addEff(v,cardEff(cd,cardCtx(S,r)).e);for(const cd of enchOf(k))if(BASE[cd])addEff(v,cardEff(cd,cardCtx(S,r,gradeOf(k))).e);for(const o of roOf(k))addEff(v,roEff(o))}
   {const a=amK();if(a&&CARDJS[a])addEff(v,cardEff(a,cardCtx(S,0)).e)}
   if(S.rune&&S.rune.on&&CARDJS['rn_'+S.rune.on]!=null)addEff(v,cardEff('rn_'+S.rune.on,cardCtx(S,S.rune.lv[S.rune.on]||0,rnLit(S.rune.on))).e);
   const set=eqSet();v.combos=[];COMBOS.forEach((cb,i)=>{if(cb.i.every(k=>set.has(k))){addEff(v,cb.e);v.combos.push(i)}});_eb.set(S,{sig,v,q:ebSnap(),clk:S.clock,ev});return v}
@@ -4513,6 +4520,10 @@ function autoCast(d,t,code,lv,why){const id=(SKBY[code]||[]).find(i=>SK[i]);cons
   else if(s.k==='buff'&&s.dur){S.buffs[id]={lv:L,until:S.clock+s.dur(L)*1000,by:CUR};log('skill',`${why}自動施放 ${s.n} Lv ${L}。`);return}
   else return;
   hitT(t,v);log('skill',`${why}自動施放 ${s.n} Lv ${L}，對 ${t.n} 造成 ${v} 點傷害。`);aoeSplash(d,t,s,L,s.k,m0)}
+/* v630：「施放 A 時自動施放 B」：主要目標已經被 A 打死時，改打旁邊還活著的怪（以前直接不放）；補血、輔助類不用目標 */
+function asSkGo(d,t,b,l){if(t.cur>0)return autoCast(d,t,b,l,'裝備效果：');
+  const o=pileOf(t)[0];if(!o){const s=SK[(SKBY[b]||[]).find(i=>SK[i])];if(s&&(s.k==='buff'||s.k==='heal'))autoCast(d,t,b,l,'裝備效果：');return}
+  const pk=o.pack;o.pack=t.pack;autoCast(d,o,b,l,'裝備效果：');o.pack=pk;if(o.cur<=0)winExtra(d,o)}
 function onHitEff(d,t){const E=d.E;if(buffOnC('WS_MELTDOWN')){const L=buffLvC('WS_MELTDOWN');if(!t.deb.atkdown&&R()*100<L){t.atk=Math.floor(t.atk*.75);t.deb.atkdown=1;log('skill',`熔化：${t.n} 的武器壞了。`)}if(!t.deb.defdown&&R()*100<L){t.def=Math.floor(t.def*.85);t.deb.defdown=1;log('skill',`熔化：${t.n} 的鎧甲壞了。`)}}if(E.ae)for(const k in E.ae){if(t.cur>0&&R()*100<E.ae[k])monSt(t,k)}
   if(E.as&&!hasS('silence'))for(const [c,l,r,f] of E.as){if(f==='short'&&RANGED.has(wcls()))continue;if(t.cur>0&&R()*100<r)autoCast(d,t,c,l,'')}}
 function skAbon(c){try{const d=D();if(d&&d.E&&d.E.abon&&d.E.abon.some(x=>x[0]==='sk:'+c))cardAbon(d,'sk:'+c)}catch(e){}}
@@ -4971,7 +4982,7 @@ function fight(d){if(target)S.lastStep=['戰鬥中：'+target.n,S.clock];
       const ct=castT(sk,L,d);const sp=S.sp+cost;S.sp=0;S.asuraLock=S.clock+ct+300000;for(const id in S.buffs)if(SK[id]&&SK[id].c==='MO_EXPLOSIONSPIRITS')delete S.buffs[id];
       const base=d.atk-(d.refA||0)-(d.mastA||0);const dmg=Math.max(1,Math.round((base*(8+sp/10)*sizeMul(d,t)+250+150*L)*eMul(d.wele,t.ele)*modMul(d,t)));
       hitT(t,dmg);log('skill',`阿修羅霸凰拳！！（消耗 SP ${fmt(sp)}）對 ${t.n} 造成 ${fmt(dmg)} 點傷害。爆氣結束，5 分鐘內 SP 不會自然恢復。`);el=ct+3500-500*L}
-    if(d.E.asSk&&t&&t.cur>0&&!sil)for(const [a,b,l,r] of d.E.asSk)if(sk.c===a&&R()*1000<r)autoCast(d,t,b,l,'裝備效果：');
+    if(d.E.asSk&&t&&!sil)for(const [a,b,l,r] of d.E.asSk)if(sk.c===a&&R()*1000<r)asSkGo(d,t,b,l);
     if(is4th())after4(sk,L,t,d);break}}
   if(!acted&&t.bsLock&&S.bsUntil>S.clock){acted=true;el=500}
   // 普通攻擊
@@ -8264,7 +8275,7 @@ help(){return box('說明',`<div class="note" style="font-size:14px">
   <b>附魔石交換</b>：不要的附魔石可以用遊樂幣換成同等級的指定附魔石。附魔保護卷、清除附魔用的木天蓼果實在「娛樂」用遊樂幣兌換。附魔石不會從轉蛋出，要靠掛機打。</p>
   <p><b>打洞</b>（「附魔」分頁）：照官方 Seiyablem／Leablem，幫沒有洞的裝備加一個卡片洞，要 Zeny 加材料，成功率 10～25%，失敗裝備消失，可用附魔保護卷保住裝備。</p>
   <p><b>影子裝備</b>：人物頁有 6 個影子欄位（影子武器、盾牌、鎧甲、鞋子、耳環、墜飾），跟一般裝備分開穿，不能插卡。影子裝備最高 +10，在「工匠」的精煉師精煉：影子武器用影子神秘金屬、其他用鍺金石，每次 1 萬 Z，+5 起失敗會碎；精煉值會讓裝備效果變強（看裝備說明）。部分影子裝備湊齊有套裝效果。<b>取得</b>：副本 BOSS 掉落（之後開放）、交易會 AI 偶爾擺攤；精煉石從無限塔、道館寶箱開。</p>
-  <p><b>套裝</b>：同時穿上一整套裝備（或裝備＋卡片）會觸發套裝效果，套裝內容照官方。裝備說明會列出套裝效果，湊齊時顯示「（已生效）」。</p></div>`)},
+  <p><b>套裝</b>：同時穿上一整套裝備（或裝備＋卡片）會觸發套裝效果，套裝內容照官方。裝備說明會列出套裝效果，湊齊時顯示「（已生效）」；還要精煉、階級或技能等級的，沒達到會寫出目前的數字。</p></div>`)},
 chars(){return box(`換角色（${ROOT.chars.length}/${MAXC}）`,`<div class="note">每個存檔最多可以建立 <b>${MAXC}</b> 個角色，目前已有 ${ROOT.chars.length} 個${ROOT.chars.length<MAXC?`，還可以再建 ${MAXC-ROOT.chars.length} 個`:'，已經滿了'}。一個隊伍最多 ${MAXP} 人。</div><div class="note">用 ▲▼ 調整角色的排列順序（只影響這個清單和隊伍頁「其他角色」的順序）。</div><div class="tw"><table><tbody>${cordGet().map((i,p,o)=>[ROOT.chars[i],i,p,o.length]).map(([c,i,p,n])=>`<tr ${i===ROOT.cur?'style="font-weight:700"':''}><td style="white-space:nowrap;width:4.2em"><button type="button" class="sm" data-a="cord" data-k="${i}" data-n="-1" ${p?'':'disabled'}>▲</button><button type="button" class="sm" data-a="cord" data-k="${i}" data-n="1" ${p<n-1?'':'disabled'}>▼</button></td><td>${esc(c.name)}${i===ROOT.cur?'（目前）':''}</td><td>${jobName(c)}</td><td>Lv ${c.lv} / Job ${c.jlv}${inParty(i)?'<div class="note">隊伍中</div>':''}</td><td class="r"><span class="btns" style="justify-content:flex-end">${inParty(i)?'':`<button type="button" class="sm" data-a="padd" data-k="${i}">加入隊伍</button>`}${i!==ROOT.cur?`<button type="button" class="sm" data-a="pickchar" data-k="${i}">選擇</button><button type="button" class="sm" data-a="delchar" data-k="${i}">${armed==='del'+i?'確定刪除？':'刪除'}</button>`:''}</span></td></tr>`).join('')}</tbody></table></div>
   ${ROOT.chars.length<MAXC?`<div class="row"><input type="text" id="newName" placeholder="新角色名稱" maxlength="12"><button type="button" class="pri" data-a="newchar">建立角色</button></div>`:`<div class="note">最多 ${MAXC} 個角色。</div>`}`)+
   `<div style="height:10px"></div>`+box('雲端存檔',CLOUD.ok?`<div><b class="good">● 已連到你的 Claude 帳號</b></div><div class="note">每分鐘、以及切到背景時自動上傳，另外每小時留一份備份。換手機或瀏覽器資料被清掉，只要用同一個 Claude 帳號打開這個網頁，就會自動載回來，不用另外設密碼。存檔只有你自己看得到。</div>

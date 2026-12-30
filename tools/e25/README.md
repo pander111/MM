@@ -274,3 +274,9 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 4. kunaiPick(要幾支)。硬幣、氣彈、靈魂是技能產生的，不在補給範圍。
 5. 測試：`gt.py tools/e25/lowam.js`（每行最後要是 OK，舊版有 ✗）。
 6. Claude 版外殼：`python3 tools/e25/wrap.py < index.html` 會印出各種結尾的 sha256；`wrap.py 輸出檔` 直接做出線上格式（<title> 後面有 claude:search 的 meta，結尾 \n</body></html>）。發布前先用 git show 上一版:index.html 比對線上 list_files 的 sha256。
+
+# v630 補充（b48i.py，只改 index.html，不能重跑兩次）
+1. EB()（裝備效果）的快取以前不看 S.sk、S.lv、S.trans，先穿裝備後學技能／升級，gsl()、bl 條件不會更新。現在 ebSame／ebSnap／sig 都加了 skH()（技能等級雜湊，EVN、SKV、S.lv 沒變就用上次的）。裝備條件以後如果會看新的角色欄位，也要加進 skH。
+2. asSkGo：bAutoSpellOnSkill 目標已死時改打 pileOf 裡活著的第一隻（範圍照樣波及同一群），打死用 winExtra。全部死光就不放（沒有目標）。
+3. comboTag(i)：套裝標籤，cbCond 把 if(條件) 包成 _c() 來數沒達到的條件，grf／ggr／gsl 的目前數字會列出來。
+4. 測試：`gt.py tools/e25/assk.js`。改 EB 快取後要跑 offspd.js。
