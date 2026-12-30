@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612300916";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612301041";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -8337,7 +8337,7 @@ function cfgSync(nm,btn){const box=btn.closest('details');const paths=new Set(SY
 function autoView(){
   const c=C(),map=MAPS[c.map];
   const regions=[...new Set(MAPS.map(m=>m.r))];const rbm=ui.reb??mapTier(c.map);
-  const mapList=regions.map(r=>{const ms=MAPS.map((m,i)=>[m,i]).filter(([m,i])=>m.r===r&&i!==INSTMAP&&mapTier(i)===rbm);const RP=realPop(),on=ms.reduce((s,[,i])=>s+(RP[i]||0),0);
+  const mapList=regions.map(r=>{const ms=MAPS.map((m,i)=>[m,i]).filter(([m,i])=>m.r===r&&i!==INSTMAP&&mapTier(i)===rbm);if(!ms.length)return'';const RP=realPop(),on=ms.reduce((s,[,i])=>s+(RP[i]||0),0);
     const open=ui.mapOpen[r]??ms.some(([,i])=>i===c.map);
     return `<details ${open?'open':''} data-reg="${r}"><summary><span style="flex:1">${r}（${ms.length}）</span><span class="note">${on?`${on} 人在這區`:''}</span></summary>${ms.map(([m,i])=>{const lo=Math.min(...m.mons.map(x=>x.lv)),hi=Math.max(...m.mons.map(x=>x.lv));
       return `<button type="button" class="mi ${i===c.map?'on':''}" data-a="map" data-k="${i}"><span>${m.n} <small>Lv ${lo}–${hi}</small></span><span>${RP[i]?`<b class="good">${RP[i]} 人</b>`:''}</span></button>`}).join('')}</details>`}).join('');

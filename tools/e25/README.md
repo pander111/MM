@@ -207,3 +207,6 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 2. 以後判斷「有沒有東西可存」用 stoQty(k)>0，不要直接看 ih(k).act==='store'。
 3. 一次購買最多 10 萬（amBuyN）。amFix 門檻放寬成 1000 萬（身上改 10 萬、倉庫改 100 萬），v617 的 10 萬會誤傷一次買 5 萬的人。箭矢、子彈重量是 0，和負重無關。
 4. 測試：`gt.py tools/e25/ammos.js`、`ammot.js`。
+
+# v619 補充（b39i.py）
+1. 「副本」是程式內部的佔位地圖（INSTMAP），掛機地圖清單會略過沒有地圖的分類，不再出現「副本（0）」。
