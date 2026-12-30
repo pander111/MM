@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612302032";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612302041";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -4059,7 +4059,7 @@ const ihR=k=>{if(!C().ih[k]&&rndDrop(k)){if(gearUse(k))return{pick:true,act:'non
 /* v618：掛機設定有在用的箭（預設、依屬性、指定怪物），回城整理時身上固定留 amKeep() 支不賣、不存；裝著的不算在內 */
 const amBuyN=()=>Math.min(1e5,Math.max(1,Math.floor(Number((C().arrows||{}).n))||500)),amKeep=()=>Math.max(2000,2*amBuyN());
 const amUse=k=>{const a=C().arrows||{},it=ITEMS[k];return !!it&&it.t===needAmmo(wcls())&&(a.type===k||Object.values(a.ele||{}).includes(k)||Object.values(a.mob||{}).includes(k))};
-const stoQty=k=>ih(k).act==='store'?Math.max(0,(S.inv[k]||0)-(amUse(k)?amKeep():0)):0;
+const stoQty=k=>{if(ih(k).act!=='store')return 0;const r=C().restock[k];return Math.max(0,(S.inv[k]||0)-Math.max(r&&r.on?r.to:0,amUse(k)?amKeep():0))};/* v627：有設定自動補給的，身上留到補給數量，不會剛拿出來又存回去 */
 const sellQty=k=>{const h=ih(k);if(h.act!=='sell'||!(S.inv[k]>0))return 0;const r=C().restock[k];return Math.max(0,S.inv[k]-Math.max(h.keep,r&&r.on?r.to:0,amUse(k)?amKeep():0))};
 
 /* ================= 戰鬥訊息與聊天 ================= */
@@ -4174,7 +4174,7 @@ function step(){
     if(!c.autoRevive)return stop('死亡後不自動恢復掛機');
     mode='search';setState('尋找怪物');return schedule(step,1500)}
   if(mode==='town')return townStep();
-  autoBoost();
+  autoBoost();storRs();
   if(mode==='rest'){if(reviveMates(D())||healMates(D()))return schedule(step,1000);
     if(instBossOn()){S.restSup=0;sitting=false;mode='search';setState('尋找怪物');if(!(S.ibLog>S.clock)){S.ibLog=S.clock+15000;log('warn',`副本王 ${INST.boss.n} 還在場上，不坐下休息，站起來繼續打（喝水照設定）。`)}return schedule(step,300)}
     const hpOk=!c.rest.on||S.hp>=d.maxHp*c.rest.hpTo/100, spOk=(!c.rest.spOn||S.sp>=d.maxSp*c.rest.spTo/100)&&(!S.restSup||S.sp>=Math.min(d.maxSp*.95,S.restSup));
@@ -4192,7 +4192,7 @@ function step(){
   if(c.stop90&&wp>=90){const hv=Object.keys(S.inv).filter(k=>S.inv[k]>0&&ITEMS[k]).map(k=>[k,ITEMS[k].w*S.inv[k]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>`${ITEMS[k].n} ×${S.inv[k]}`).join('、');if(hv)log('warn',`負重 ${wp}%，身上沒有設成賣或存倉的東西可以整理。最重的是：${hv}。可以到「回城處理」把它們設為賣／存，或調低「保留」數量。`);return stop('負重達 90%')}
   if(!c.storeOn&&wp>=90&&!(S.noStoreWarn>S.clock)&&invHas('store',k=>S.inv[k]>0&&ih(k).act==='store')){S.noStoreWarn=S.clock+1800000;log('warn',`負重 ${wp}%，但「負重到 ${c.storeAt}% 回城存倉」沒有打勾，所以不會回去存倉。到「掛機設定 → 回城處理」打勾就會自動存。`)}
   if(c.storeOn&&wp>=wGate(c.storeAt)&&invHas('store',k=>stoQty(k)>0||sellQty(k)>0))return goTown(`負重 ${wp}%，回城賣東西、存倉`);/* 存倉門檻也會順便賣掉設為「賣」的東西 */
-  const low=Object.entries(c.restock).find(([k,r])=>r.on&&craftHave(k)<r.min);
+  const low=Object.entries(c.restock).find(([k,r])=>r.on&&craftHave(k)<r.min&&rsShop(k));
   if(low&&!(S.restockCD>S.clock))return goTown(`${ITEMS[low[0]].n} 少於 ${low[1].min}`);
   if(incap()){S.lastStep=['無法行動（暈眩／冰凍等）',S.clock];return schedule(step,1000);}
   if(cureStatus(d)){S.lastStep=['解除異常狀態',S.clock];return schedule(step,1000);}
@@ -4478,7 +4478,7 @@ const BOOSTP=[['iexp2'],['i12208','iexp2'],['idrop2'],['i12210','idrop2']];
 function autoBoost(){const c=C(),a=c.boostAuto;if(!a)return;for(const [k,hi] of BOOSTP)if(a[k]&&!boostOn(BOOSTI[k].k)&&!(hi&&boostOn(BOOSTI[hi].k))&&((S.inv[k]||0)>0||c.boostStor&&ROOT.stor[k]>0))useBoost(k,!!c.boostStor)}
 const boostSet=c=>`<b>加成道具（掛機中效果結束就自動用下一個）</b>${Object.keys(BOOSTI).map(k=>`<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:6px">${cC('boostAuto.'+k,`<b>${ITEMS[k].n}</b>`)}<span class="note">身上 ${fmt(S.inv[k]||0)}／倉庫 ${fmt(ROOT.stor[k]||0)}</span></div>`).join('')}<div class="row">${cC('boostStor','背包沒有時，自動從倉庫拿來用')}</div><div class="note">每個效果 30 分鐘，每隻角色各用各的（一隻一天最多 48 個），倉庫是全部角色共用，隊伍人多會用得很快。普通版和強化版都勾時先用強化版。</div>`;
 function usePotions(d){
-  const c=C();autoBoost();
+  const c=C();autoBoost();storRs();
   if(c.hpPot.on&&S.hp<d.maxHp*c.hpPot.pct/100){
     for(const k of c.potList){if((S.inv[k]||0)>0&&!(ITEMS[k].pcd&&S.pcd&&S.pcd[k]>S.clock)){useI(k,1);if(ITEMS[k].pcd)(S.pcd=S.pcd||{})[k]=S.clock+ITEMS[k].pcd;dirty=true;const g=potGain(k,d);log('skill',`使用 ${ITEMS[k].n}，恢復 ${g}。`);return}}
   }
@@ -6115,6 +6115,11 @@ function autoAmmo(quiet,t){const need=needAmmo(wcls());if(!need)return;const a=C
   if(cur&&(Object.values(m).includes(cur)||Object.values(a.ele||{}).includes(cur))&&!pref.includes(cur)){const k=pref.find(ammoAvail);if(k){ammoTake(k,quiet?false:'換回預設箭矢：');return}}
   if(!ammoOk()){const k=ammoPref(t).find(ammoAvail)||ammoPref(t).find(ammoBuy);if(k){ammoTake(k,quiet?false:'');return}
     if(a.anyInv){let k2=Object.keys(S.inv).filter(x=>S.inv[x]>0&&ITEMS[x]&&ITEMS[x].t===need).sort((x,y)=>(ITEMS[y].atk||0)-(ITEMS[x].atk||0)||S.inv[y]-S.inv[x])[0];if(!k2&&qOpenOn()){const qs=Object.keys(S.inv).filter(x=>S.inv[x]>0&&PACKF[x]&&PACKF[x].length===1&&ITEMS[PACKF[x][0][0]]&&ITEMS[PACKF[x][0][0]].t===need).map(x=>PACKF[x][0][0]).sort((x,y)=>(ITEMS[y].atk||0)-(ITEMS[x].atk||0));k2=qs[0]}if(k2)ammoTake(k2,quiet?false:'')}}}
+/* v627：商店不賣的道具（草莓、藍色藥草、蜂膠…）也能自動補，只從倉庫拿、不花錢，不用回城；戰鬥中也會補 */
+const rsShop=skItemBuyable;
+function storRs(){const R0=C().restock;for(const k in R0){const r=R0[k];if(!r.on||!ITEMS[k]||rsShop(k))continue;const h=craftHave(k);if(h>=r.min&&h>0)continue;const n=Math.min(Math.floor(r.to-h),(ROOT.stor||{})[k]||0);
+  if(n>0){ROOT.stor[k]-=n;S.inv[k]=(S.inv[k]||0)+n;if(FF&&FF.st)FF.st[k]=(FF.st[k]||0)-n;dirty=true;log('sys',`從倉庫補給 ${ITEMS[k].n} ×${fmt(n)}（倉庫剩 ${fmt(ROOT.stor[k])}）。`)}
+  else if(!h&&r.to>0&&!((S.srWarn||{})[k]>S.clock)){(S.srWarn=S.srWarn||{})[k]=S.clock+3600000;log('warn',`${ITEMS[k].n} 身上和倉庫都沒有了，商店也不賣，沒辦法自動補。`)}}}
 function townStep(){
   const c=C();let sold=0,sn=0;autoCraft();
   let soldB=0;for(const k of Object.keys(S.inv)){const q=sellQty(k);if(q>0){const p=priceSell(k)*q;sold+=p;soldB+=ITEMS[k].sell*q;sn+=q;S.inv[k]-=q}}
@@ -6125,7 +6130,7 @@ function townStep(){
   skItemsAutoAll();let fail=false;
   for(const [k,r] of Object.entries(c.restock)){if(!r.on)continue;let need=r.to-craftHave(k);if(need<=0)continue;
     if(ROOT.stor[k]>0){const n=Math.min(need,ROOT.stor[k]);ROOT.stor[k]-=n;S.inv[k]=(S.inv[k]||0)+n;need-=n;if(FF&&FF.st)FF.st[k]=(FF.st[k]||0)-n;log('sys',`從倉庫補給 ${ITEMS[k].n} ×${n}。`)}
-    if(need>0&&(ITEMS[k].buy||edenPr(k))){const ep=edenPr(k),p=ep||priceBuy(k);const can=Math.max(0,Math.min(need,Math.floor((S.zeny-c.keepZeny)/p)));
+    if(need>0&&rsShop(k)&&(ITEMS[k].buy||edenPr(k))){const ep=edenPr(k),p=ep||priceBuy(k);const can=Math.max(0,Math.min(need,Math.floor((S.zeny-c.keepZeny)/p)));
       if(can>0){S.zeny-=can*p;zOut(ITEMS[k].t==='arrow'||ITEMS[k].t==='bullet'||ITEMS[k].t==='shuri'?'箭矢／子彈／飛鏢':'回城補給：'+ITEMS[k].n,can*p);S.inv[k]=(S.inv[k]||0)+can;log('sys',ep?`在伊甸園市集購買 ${ITEMS[k].n} ×${can}（-${fmt(can*p)}z）。`:`購買 ${ITEMS[k].n} ×${can}（-${dcZ(ITEMS[k].buy*can,can*p)}）。`)}
       if(craftHave(k)<r.min)fail=true}}
   rdClean();autoCraft();autoAmmo();
@@ -8527,8 +8532,8 @@ function autoView(){
   const mons=[...new Set(MAPS.flatMap(m=>mapMonsX(m).map(x=>x.n)))];
   const buffs=buffSk.map(k=>{const b=c.buffs[k]||(c.buffs[k]={on:false,lv:SL(k),early:0,spMin:0});if((SK[k].sup||SK[k].pw)&&b.party===undefined)b.party=true;const ensNo=SK[k].ens&&ensWhy(SK[k]);return `<div class="row">${ensNo?cC(`buffs.${k}.on`,SK[k].n).replace('<input','<input disabled')+`<span class="bad">合奏：${ensNo}才能放</span>`:cC(`buffs.${k}.on`,SK[k].n)}${SK[k].sup?cC(`buffs.${k}.party`,'也幫隊友放')+(partyOn()&&inParty(CUR)?btoUI(k,b):''):SK[k].pw?cC(`buffs.${k}.party`,'全隊一起（官方效果）'):''}${SK[k].c==='SA_AUTOSPELL'?(()=>{const o=ASLIST.filter(([c2])=>asMax(c2,Math.min(b.lv||SL(k),SL(k)))&&SLC(c2));return o.length?`<label class="chk">自動施放 ${cS(`buffs.${k}.as`,o)}</label>`:'<span class="note">（Lv2 以上、學會箭術系才有單體魔法可選）</span>'})():''}<label class="chk">Lv ${cN(`buffs.${k}.lv`,50)}</label>${SK[k].react||SK[k].cult||SK[k].mario||SK[k].kitrans?'':`<label class="chk">提前 ${cN(`buffs.${k}.early`,50)} 秒補放</label>`}<label class="chk">SP ≥ ${cN(`buffs.${k}.spMin`,50)}%</label>${itTag(k,b.lv)}${b.on?whyTag((S.whyB||{})[k]):''}${b.on&&(SK[k].song||SK[k].ens||SK[k].pw)?gaveTag((S.gaveB||{})[k]):''}</div>`}).join('');
   // 藥水
-  const canRs=k=>SHOP.tool.includes(k)||!!edenPr(k);
-  const rsCtl=k=>{const r=c.restock[k];return canRs(k)?`<label class="chk"><input type="checkbox" data-a2="rs" data-k="${k}" ${r&&r.on?'checked':''}> 回城補</label>${r&&r.on?`<label class="chk">少於 ${cN(`restock.${k}.min`,56)} 個就買到 ${cN(`restock.${k}.to`,56)} 個</label>`:''}`:'<span class="note">（商店不賣）</span>'};
+  const canRs=rsShop;
+  const rsCtl=k=>{const r=c.restock[k];return canRs(k)?`<label class="chk"><input type="checkbox" data-a2="rs" data-k="${k}" ${r&&r.on?'checked':''}> 回城補</label>${r&&r.on?`<label class="chk">少於 ${cN(`restock.${k}.min`,56)} 個就買到 ${cN(`restock.${k}.to`,56)} 個</label>`:''}`:`<label class="chk"><input type="checkbox" data-a2="rs" data-k="${k}" ${r&&r.on?'checked':''}> 從倉庫補</label>${r&&r.on?`<label class="chk">少於 ${cN(`restock.${k}.min`,56)} 個就拿到 ${cN(`restock.${k}.to`,64)} 個</label>`:''}<span class="note">倉庫 ${fmt((ROOT.stor||{})[k]||0)}（商店不賣）</span>`};
   const potRow=(list,k,i)=>`<div class="row" style="border-bottom:1px dotted var(--btn-edge);padding-bottom:6px"><b style="min-width:6em">${ITEMS[k].n}</b><span class="note">恢復 ${healTxt(ITEMS[k])}・身上 ${S.inv[k]||0}</span>${rsCtl(k)}
     <span class="btns"><button type="button" class="sm" data-a="pmv" data-p="${list}" data-k="${i}" data-n="-1" aria-label="上移">▲</button><button type="button" class="sm" data-a="pmv" data-p="${list}" data-k="${i}" data-n="1" aria-label="下移">▼</button><button type="button" class="sm" data-a="pdel" data-p="${list}" data-k="${i}" aria-label="移除">✕</button></span></div>`;
   const potAmt=(k,t)=>{const b=BASE[k];if(t==='sp'?b.psp:b.php)return `最大 ${t==='sp'?'SP':'HP'} ${t==='sp'?b.psp:b.php}%`;const v=t==='sp'?(b.t==='sp'?b.heal:b.sp):b.heal;return v?`約 ${v}`:'—'};
@@ -8577,7 +8582,7 @@ function autoView(){
     ${Object.keys(c.restock).filter(k=>BASE[k]&&!['wing','bwing'].includes(k)&&!c.potList.includes(k)&&!c.spList.includes(k)&&!BASE[k].cure&&BASE[k].t!=='bpot').map(k=>`<div class="row"><b style="min-width:6em">${ITEMS[k].n}</b><span class="note">身上 ${S.inv[k]||0}</span>${rsCtl(k)}<button type="button" class="sm" data-a="rsdel" data-k="${k}" aria-label="移除">✕</button></div>`).join('')}
     <div class="row"><input type="search" id="rsQ" placeholder="🔍 搜尋要加入的補給（例：箭矢、子彈、礦石）" value="${esc(ui.rsQ||'')}" style="flex:1;min-width:12em"></div><select data-a2="rsadd" id="rsSel">${rsAddOpts(c,ui.rsQ)}</select>
     <div class="row"><label class="chk">保留 Zeny ${cN('keepZeny',90)}</label></div>
-    <div class="note">同一種用途依清單順序使用（▲▼ 調整），身上沒有就換下一種。勾「回城補」後，數量少於下限會回城買到設定的數量（先從倉庫拿）。</div>`)+
+    <div class="note">同一種用途依清單順序使用（▲▼ 調整），身上沒有就換下一種。勾「回城補」後，數量少於下限會回城買到設定的數量（先從倉庫拿）。商店不賣的道具可以勾「從倉庫補」：身上少於下限就直接從倉庫拿，不用回城，也不花 Zeny。</div>`)+
   card('坐下休息（加快回復）',syncBtn('坐下休息（加快回復）')+`<div class="row">${cC('rest.on','HP 低於')} ${cN('rest.hp',56)}% 坐下，回到 ${cN('rest.hpTo',56)}% 站起</div>
     <div class="row">${cC('rest.spOn','SP 低於')} ${cN('rest.sp',56)}% 坐下，回到 ${cN('rest.spTo',56)}% 站起</div>
     <div class="note">坐下時 HP、SP 的自然回復速度變成 2 倍（RO 原版規則；學了 HP／SP 回復力增加會再更快）。兩個條件可以分開開關，只在沒有交戰時坐下；地圖上有主動怪時可能被打斷而起身應戰。負重 50% 以上不會自然回復，所以不會坐下。</div>`)+
@@ -8642,7 +8647,7 @@ const twBox=id=>{const s=SK[id];return s&&s.tw?`<details data-tw="${id}" ${(ui.t
 const fxBox=id=>{const s=SK[id];if(!s||s.ni||!(s.k==='atk'||s.k==='magic'))return '';const o=(ui.fxO||{})[id];return `<details data-fx="${id}" ${o?'open':''}><summary class="note">🔢 傷害公式</summary><div class="note fxB">${o?fxBody(id):''}</div></details>`};
 panel.addEventListener('toggle',e=>{const r=e.target.dataset?.reg;if(r)ui.mapOpen[r]=e.target.open},true);
 panel.addEventListener('change',e=>{const el=e.target;
-  if(el.dataset.a2==='rs'){const k=el.dataset.k;const it0=ITEMS[k]||{};const df=it0.t==='bpot'||it0.t==='food'?{min:2,to:5}:it0.t==='arrow'||it0.t==='bullet'||it0.t==='shuri'||it0.t==='kunai'||it0.t==='cannon'?{min:200,to:1000}:{min:10,to:50};C().restock[k]=Object.assign(df,C().restock[k]||{},{on:el.checked});save();renderTab()}
+  if(el.dataset.a2==='rs'){const k=el.dataset.k;const it0=ITEMS[k]||{};const df=it0.t==='bpot'||it0.t==='food'?{min:2,to:5}:it0.t==='arrow'||it0.t==='bullet'||it0.t==='shuri'||it0.t==='kunai'||it0.t==='cannon'?{min:200,to:1000}:!rsShop(k)&&!(it0.w>0)?{min:50,to:1000}:{min:10,to:50};C().restock[k]=Object.assign(df,C().restock[k]||{},{on:el.checked});save();renderTab()}
   if(el.dataset.a2==='padd'&&el.value){const l=C()[el.dataset.p];if(!l.includes(el.value))l.push(el.value);save();renderTab();return}
   if(el.dataset.a2==='wadd'&&el.value){if(!C().white.includes(el.value))C().white.push(el.value);save();renderTab()}
   if(el.dataset.look){const v=el.dataset.look==='g'?el.value:Number(el.value)-(el.dataset.look==='hair'?0:0);ui.look[el.dataset.look]=el.dataset.look==='hc'||el.dataset.look==='ear'?Number(el.value):v;drawSprite()}
@@ -10515,7 +10520,7 @@ function offlineRun(gap){
   const extra=skip=>{const k=skip/SM,sr=x=>{const f=Math.floor(x);return f+(R()<x-f?1:0)};
     const AC=FF.acc||{};FF.acc=null;const ST=FF.st||{};FF.st=null;const NOW={};for(const b of FF.bs)NOW[b.i]=amInv(ROOT.chars[b.i]);
     /* v594：自動存倉過的道具用「所有角色背包＋倉庫」的淨增加推算，推算出來的直接進倉庫（以前只看背包，存倉的東西少算約 3/4）；背包搬到倉庫、倉庫補給到背包都不算收益 */
-    for(const it in ST){if(!ITEMS[it]||ITEMS[it].t==='card'||rndDrop(it))continue;let d=ST[it];for(const b of FF.bs)d+=(NOW[b.i][it]||0)-(b.inv[it]||0);const n=d>0?sr(d*k):0;if(n>0){ROOT.stor=ROOT.stor||{};ROOT.stor[it]=(ROOT.stor[it]||0)+n}}
+    for(const it in ST){if(!ITEMS[it]||ITEMS[it].t==='card'||rndDrop(it))continue;let d=ST[it];for(const b of FF.bs)d+=(NOW[b.i][it]||0)-(b.inv[it]||0);const n=d>0?sr(d*k):0;if(n>0){ROOT.stor=ROOT.stor||{};ROOT.stor[it]=(ROOT.stor[it]||0)+n}else if(d<0&&!rsShop(it)&&FF.bs.some(b=>{const r=(ROOT.chars[b.i].cfg.restock||{})[it];return r&&r.on})){/* v627：從倉庫補的（商店不賣），推算時段吃掉的也要從倉庫扣 */const q=Math.min(ROOT.stor[it]||0,sr(-d*k));if(q>0)ROOT.stor[it]-=q}}
 for(const it in FF.bst||{}){const n=Math.min(ROOT.stor[it]||0,sr(FF.bst[it]*k));if(n>0){ROOT.stor[it]-=n;if(!(ROOT.stor[it]>0))delete ROOT.stor[it]}}
 {const dc=(ROOT.coin||0)-(FF.coin0||0);if(dc>0)ROOT.coin+=sr(dc*k)}/* v561：離線推算的時段也要算商城幣（以前漏掉，離線超過 6 小時只拿到約 1/4） */
     for(const b of FF.bs)withChar(b.i,()=>{const acc=AC[b.i];

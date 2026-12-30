@@ -247,3 +247,8 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 # v626 補充（只改 index.html 一行）
 1. 緊急治療（NV_FIRSTAID）固定補 5 HP，卻佔掉整個 1 秒回合：HP 低於設定 % 時每回合都放，永遠輪不到攻擊。現在 fight() 裡 d.maxHp<=500 才放。以後新增「HP／SP 低就自動放」的技能，要確認回復量追得上，否則會卡住攻擊。
 2. 查「站著不打」：量戰鬥中最長多久沒打到怪，不要只看擊殺數（擊殺數會被 SP 自然回復蓋掉）。
+
+# v627 補充（只改 index.html）
+1. storRs()：商店不賣（!rsShop）又勾了補給的道具，身上少於下限就直接從 ROOT.stor 拿，step 和 usePotions 都會呼叫，不進 goTown；設定共用 cfg.restock。商店不賣的道具即使有 buy 價格也不能買（townStep 用 rsShop 擋）。
+2. stoQty 會扣掉 restock.to，避免存回去又拿出來。離線推算（extra）：從倉庫補的淨消耗照比例從倉庫扣。
+3. 測試：`gt.py tools/e25/storrs.js`。
