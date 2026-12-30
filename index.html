@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612301343";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612301351";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -7328,6 +7328,8 @@ const J3DROP=(()=>{const dr=new Set();for(const id in GD.mobs)for(const d of GD.
 /* v621：六種星際徽章只有「專注」是後來加製作時才補的道具，漏放進兌換清單 */
 {const i=GD.items.i490134,n='四轉裝備兌換員（兌換券）、工匠 → 星座之塔兌換';if(i){i.ser='星際徽章';i.d=String(i.d||'').replace(/來源：.*$/m,'來源：'+n);i.src=n}}
 const T4L=[...PICK.tk,...E21.tk,...E22.tk,...CZR.tk,...GWC.tk,...S4G.s4,...S4G.acc,...Object.keys(EQ4),...Object.keys(NEWMAP13),...SH_EX,...J3DROP].filter(k=>GD.items[k]&&GD.items[k].t==='eq'&&(!GD.items[k].ga4||GD.items[k].s4)&&!GD.items[k].vill&&!GD.items[k].issg&&!GD.items[k].varm&&!GD.items[k].relic&&!ISG_GLW.includes(k)).filter((k,i,a)=>a.indexOf(k)===i);
+/* v622：和同系列、同改造材料的深淵湖水咆嘯鎧甲-LT 一致，也能用兌換券換；改造照舊 */
+if(GD.items.i450357&&!T4L.includes('i450357')){const i=GD.items.i450357,n='四轉裝備兌換員（兌換券 200 張）、「附魔」分頁 → 裝備改造（+9 以上的粗暴者龍影鎧甲）';i.ser=GD.items.i450358.ser;i.d=String(i.d||'').replace(/來源：.*$/m,'來源：'+n);i.src=n;T4L.splice(T4L.indexOf('i450358')+1,0,'i450357')}
 if(GD.items.i490134&&!T4L.includes('i490134'))T4L.splice(T4L.indexOf('i490133')+1,0,'i490134');
 const T4S=[...new Set(T4L.map(k=>GD.items[k].ser))];
 const BAR4=[["i1000331",10000,[["i1000322",1],["i985",1]]],["i1000332",10000,[["i1000322",1],["i984",1]]],["i1000368",50000,[["i1000322",3],["i6224",1]]],["i1000370",50000,[["i1000322",3],["i6223",1]]],["i1000333",20000,[["i1000322",2],["i7619",1]]],["i1000334",20000,[["i1000322",2],["i7620",1]]],["i1000335",50000,[["i1000322",3],["i6241",1]]],["i1000336",50000,[["i1000322",3],["i6240",1]]],["i1000369",50000,[["i1000322",3],["i6226",1]]],["i1000371",50000,[["i1000322",3],["i6225",1]]],["i1000323",100000,[["i1000322",5]]],["i1000337",100000,[["i1000322",5],["i6635",1]]],["i1000325",100000,[["i1000323",3],["i720",1]]],["i1000326",200000,[["i1000323",6],["i728",1]]],["i1000327",300000,[["i1000323",10],["i719",1]]],["i1000328",500000,[["i1000323",15],["i1000321",1]]]];
