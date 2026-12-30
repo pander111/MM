@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612291757";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612300906";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -3380,8 +3380,12 @@ let LOCAL_FRESH=false;
 if(!ROOT||!Array.isArray(ROOT.chars)||!ROOT.chars.length){ROOT={cur:0,chars:[freshChar('冒險者1')],ui:{}};LOCAL_FRESH=true}
 ROOT.ui=ROOT.ui||{};
 let S=ROOT.chars[ROOT.cur]||ROOT.chars[0];
-function migStor(){{const o=ROOT.mapNB;if(o&&o!==MAPNB)for(const c of ROOT.chars)if(c.cfg&&c.cfg.map>=o){const x=c.cfg.map;c.cfg.map=x<2*o?x-o+MAPNB:x===2*o?INSTMAP:x-2*o-1+INSTMAP+1}ROOT.mapNB=MAPNB}ROOT.stor=ROOT.stor||{};for(const c of ROOT.chars){for(const k in c.stor||{}){if(c.stor[k]>0)ROOT.stor[k]=(ROOT.stor[k]||0)+c.stor[k]}c.stor={}}for(const k in ROOT.stor)if(!ITEMS[k]||!(ROOT.stor[k]>0))delete ROOT.stor[k]}
+/* v617：修正以前離線推算暴增的箭矢、子彈：身上一種超過 10 萬改成 1 萬，倉庫一種超過 100 萬改成 10 萬 */
+const AMT=new Set(['arrow','bullet','shuri','kunai','cannon']);
+const amFix=(o,mx,to)=>{for(const k in o||{})if(ITEMS[k]&&AMT.has(ITEMS[k].t)&&!(o[k]<=mx))o[k]=to};
+function migStor(){{const o=ROOT.mapNB;if(o&&o!==MAPNB)for(const c of ROOT.chars)if(c.cfg&&c.cfg.map>=o){const x=c.cfg.map;c.cfg.map=x<2*o?x-o+MAPNB:x===2*o?INSTMAP:x-2*o-1+INSTMAP+1}ROOT.mapNB=MAPNB}ROOT.stor=ROOT.stor||{};for(const c of ROOT.chars){for(const k in c.stor||{}){if(c.stor[k]>0)ROOT.stor[k]=(ROOT.stor[k]||0)+c.stor[k]}c.stor={}}for(const k in ROOT.stor)if(!ITEMS[k]||!(ROOT.stor[k]>0))delete ROOT.stor[k];amFix(ROOT.stor,1e6,1e5)}
 function normalize(c){for(const k of ['cg_longingfreedom','cg_longingfreedom_t_dancer'])if(c.sk&&c.sk[k]){c.skp=(c.skp||0)+c.sk[k];delete c.sk[k]}if(!c.mapv){if(c.cfg&&MAPMIG[c.cfg.map]>=0)c.cfg.map=MAPMIG[c.cfg.map];c.mapv=2}const d=freshChar(c.name);for(const k in d)if(c[k]==null)c[k]=d[k];
+  amFix(c.inv,1e5,1e4);amFix(c.cart,1e5,1e4);if(c.ammo&&c.ammo.n>1e5)c.ammo.n=1e4;
   for(const id of SK_GONE)if(c.sk&&c.sk[id]){c.skp=(c.skp||0)+c.sk[id];delete c.sk[id]}
   if(c.cfg&&c.cfg.atk&&c.cfg.atk.rules)c.cfg.atk.rules=c.cfg.atk.rules.filter(r=>SK[r.sk]);if(c.cfg&&c.cfg.buffs)for(const k in c.cfg.buffs)if(!SK[k])delete c.cfg.buffs[k];
   const dc=defCfg();for(const k in dc)if(c.cfg[k]==null)c.cfg[k]=dc[k];
@@ -6032,12 +6036,12 @@ let QUIV0=null;const quivOf=a=>{if(!QUIV0){QUIV0={};for(const q in PACKF){const 
 const qOpenOn=()=>((C().arrows||{}).openQ!==false);
 const quivHave=k=>{const q=qOpenOn()&&quivOf(k);return !!q&&((S.inv[q]||0)+(ROOT.stor[q]||0)>0)};
 function quivOpen(k){const q=quivOf(k);if(!q)return false;let from='';if(S.inv[q]>0){S.inv[q]--;if(!S.inv[q])delete S.inv[q]}else if(ROOT.stor[q]>0){ROOT.stor[q]--;if(!ROOT.stor[q])delete ROOT.stor[q];from='從倉庫拿 1 筒並'}else return false;
-  const n=PACKF[q][0][1];S.inv[k]=(S.inv[k]||0)+n;log('sys',`${from}打開 ${ITEMS[q].n}，得到 ${ITEMS[k].n} ×${fmt(n)}。`);dirty=true;return true}
+  const n=PACKF[q][0][1];S.inv[k]=(S.inv[k]||0)+n;if(FF&&FF.st){FF.st[k]=(FF.st[k]||0)-n;FF.st[q]=(FF.st[q]||0)-(from?1:0)}log('sys',`${from}打開 ${ITEMS[q].n}，得到 ${ITEMS[k].n} ×${fmt(n)}。`);dirty=true;return true}
 const ammoAvail=k=>(S.inv[k]||0)+(ROOT.stor[k]||0)>0||quivHave(k);
 function ammoBuy(k){const a=C().arrows||{};if(!a.on||!SHOP.tool.includes(k)||!ITEMS[k])return false;const n=Math.max(1,a.n||500),cost=priceBuy(k)*n;if(S.zeny<cost)return false;
   S.zeny-=cost;zOut('箭矢／子彈',cost);S.inv[k]=(S.inv[k]||0)+n;log('sys',`購買 ${ITEMS[k].n} ×${fmt(n)}（${dcZ(ITEMS[k].buy*n,cost)}）。`);dirty=true;return true}
 function ammoTake(k,why){if(!(S.inv[k]>0)&&!(ROOT.stor[k]>0)&&qOpenOn())quivOpen(k);const fromS=!(S.inv[k]>0);if(S.ammo&&S.ammo.id&&S.ammo.id!==k&&S.ammo.n>0)S.inv[S.ammo.id]=(S.inv[S.ammo.id]||0)+S.ammo.n;
-  const base=S.ammo&&S.ammo.id===k?S.ammo.n:0;let n;if(fromS){n=ROOT.stor[k];delete ROOT.stor[k]}else{n=S.inv[k];delete S.inv[k]}
+  const base=S.ammo&&S.ammo.id===k?S.ammo.n:0;let n;if(fromS){n=ROOT.stor[k];delete ROOT.stor[k];if(FF&&FF.st)FF.st[k]=(FF.st[k]||0)-n}else{n=S.inv[k];delete S.inv[k]}
   S.ammo={id:k,n:base+n};if(why!==false)log('sys',`${why||''}${fromS?'從倉庫取出並':''}裝上 ${ITEMS[k].n} ×${fmt(S.ammo.n)}。`);dirty=true}
 /* 屬性武器切換：依怪物屬性（或指定怪物）自動換上設定的武器，打其他怪時換回 */
 const WSW_ELES=['水','地','火','風','毒','聖','暗','幽靈','不死'];
@@ -10274,19 +10278,21 @@ function offlineRun(gap){
   FF={now:0,q:[],hl:[],t0:Date.now()-gap,sk:0,sk0:0};
   /* 長時間離線抽樣：超過 6 小時時，每 4 小時實際模擬 1 小時，其餘 3 小時依這 1 小時的收益推算（擺攤中不抽樣） */
   const BL=4*3600000,SM=3600000,SAMP=g>6*3600000&&!runners.some(i=>ROOT.chars[i].vend&&ROOT.chars[i].vend.on);let blk=0;
-  const snapB=()=>{FF.sk0=FF.sk;FF.acc={};FF.st={};FF.coin0=ROOT.coin||0;FF.bs=runners.map(i=>{const c=ROOT.chars[i];return{i,zeny:c.zeny,sz:c.stats.zeny||0,inv:{...c.inv},kills:{...c.stats.kills},items:{...c.stats.items},used:{...(c.stats.used||{})},zout:{...(c.stats.zout||{})},deaths:c.stats.deaths}})};
+  /* v617：背包＋裝著的箭一起算。只看背包的話，換屬性箭時放回背包的預設箭會被當成賺到的，每段放大成 4 倍 */
+  const amInv=c=>{const o={...c.inv};if(c.ammo&&c.ammo.id&&c.ammo.n>0)o[c.ammo.id]=(o[c.ammo.id]||0)+c.ammo.n;return o};
+  const snapB=()=>{FF.sk0=FF.sk;FF.acc={};FF.st={};FF.coin0=ROOT.coin||0;FF.bs=runners.map(i=>{const c=ROOT.chars[i];return{i,zeny:c.zeny,sz:c.stats.zeny||0,inv:amInv(c),kills:{...c.stats.kills},items:{...c.stats.items},used:{...(c.stats.used||{})},zout:{...(c.stats.zout||{})},deaths:c.stats.deaths}})};
   const extra=skip=>{const k=skip/SM,sr=x=>{const f=Math.floor(x);return f+(R()<x-f?1:0)};
-    const AC=FF.acc||{};FF.acc=null;const ST=FF.st||{};FF.st=null;
+    const AC=FF.acc||{};FF.acc=null;const ST=FF.st||{};FF.st=null;const NOW={};for(const b of FF.bs)NOW[b.i]=amInv(ROOT.chars[b.i]);
     /* v594：自動存倉過的道具用「所有角色背包＋倉庫」的淨增加推算，推算出來的直接進倉庫（以前只看背包，存倉的東西少算約 3/4）；背包搬到倉庫、倉庫補給到背包都不算收益 */
-    for(const it in ST){if(!ITEMS[it]||ITEMS[it].t==='card'||rndDrop(it))continue;let d=ST[it];for(const b of FF.bs)d+=(ROOT.chars[b.i].inv[it]||0)-(b.inv[it]||0);const n=d>0?sr(d*k):0;if(n>0){ROOT.stor=ROOT.stor||{};ROOT.stor[it]=(ROOT.stor[it]||0)+n}}
+    for(const it in ST){if(!ITEMS[it]||ITEMS[it].t==='card'||rndDrop(it))continue;let d=ST[it];for(const b of FF.bs)d+=(NOW[b.i][it]||0)-(b.inv[it]||0);const n=d>0?sr(d*k):0;if(n>0){ROOT.stor=ROOT.stor||{};ROOT.stor[it]=(ROOT.stor[it]||0)+n}}
 {const dc=(ROOT.coin||0)-(FF.coin0||0);if(dc>0)ROOT.coin+=sr(dc*k)}/* v561：離線推算的時段也要算商城幣（以前漏掉，離線超過 6 小時只拿到約 1/4） */
     for(const b of FF.bs)withChar(b.i,()=>{const acc=AC[b.i];
       const kd=Object.entries(S.stats.kills).map(([n,v])=>[n,v-(b.kills[n]||0)]).filter(([,v])=>v>0);
       for(const [n,v] of kd)S.stats.kills[n]+=sr(v*k);
       const dd=S.stats.deaths-b.deaths;if(dd>0)S.stats.deaths+=sr(dd*k);
       /* 一般道具：依抽樣期間的淨增減放大（含消耗、自動賣出） */
-      const keys=new Set([...Object.keys(S.inv),...Object.keys(b.inv)]);
-      for(const it of keys){if(!ITEMS[it]||ITEMS[it].t==='card'||rndDrop(it)||it in ST)continue;const d=(S.inv[it]||0)-(b.inv[it]||0);if(!d)continue;
+      const nw=NOW[b.i],keys=new Set([...Object.keys(nw),...Object.keys(b.inv)]);
+      for(const it of keys){if(!ITEMS[it]||ITEMS[it].t==='card'||rndDrop(it)||it in ST)continue;const d=(nw[it]||0)-(b.inv[it]||0);if(!d||d<0&&AMT.has(ITEMS[it].t))continue;
         if(d>0){const n=sr(d*k);if(n>0)S.inv[it]=(S.inv[it]||0)+n}else if(!(S.cfg.restock&&S.cfg.restock[it]&&S.cfg.restock[it].on)){/* v469：有開回城補給的東西不放大消耗（推算期間當作有照常補貨，花的 Zeny 已經一起推算） */const n=Math.min(S.inv[it]||0,sr(-d*k));if(n>0){S.inv[it]-=n;if(!S.inv[it])delete S.inv[it]}}}
       for(const it in S.stats.items){if(!ITEMS[it]||ITEMS[it].t==='card'||E24.ero[it])continue;const d=S.stats.items[it]-(b.items[it]||0);if(d>0)S.stats.items[it]+=sr(d*k)}
       S.stats.used=S.stats.used||{};for(const it in S.stats.used){const d=S.stats.used[it]-(b.used[it]||0);if(d>0)S.stats.used[it]+=sr(d*k)}
