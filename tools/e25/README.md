@@ -266,3 +266,11 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 5. 擋不住的：從 1/1 前就一直斷網、手機時間又往回調的人（照規則看手機時間）。
 6. 以後的限時活動直接用 ntNow()，並把 ntOn 的期限改掉。
 7. 測試：`gt.py tools/e25/ntt.js`（手機、網路時鐘分開假造）、`python3 tools/e25/nttart.py`（兩個版本的真瀏覽器、sw、斷網）、`xmt.js`（只測手機時間那條路）。
+
+# v629 補充（b47i.py，只改 index.html，不能重跑兩次）
+1. 使用者要求：子彈低於 50 自動補。cfg.arrows.min（預設 50，amMin 最低 10＝技能一次最多用 10 發；以後有技能一次超過 10 發要一起改）。ammoLow(目標) 在 step 和 usePotions 裡跑：背包 → 倉庫 → 箭矢筒／彈藥桶 → 回城補設定 → ammoBuy。
+2. 補不到又不夠放技能（amNeed＝勾選技能裡最大的 ammoN）：換預設／商店普通的。autoAmmo 換屬性箭看 amEn（夠放一次）而不是 ammoAvail（>0），不然會和 ammoLow 來回換。
+3. 技能消耗品：skItemWarn 會先 rsNeed（沒設定就加；設定的 min 或 to 比一次用量低就調高成 ×10／×50），再 rsFill 當場補。rsFill 是從 townStep 抽出來的，回城和戰鬥共用。skNoAutoRs 打勾時不會加也不會調高；restock 沒開的不補。
+4. kunaiPick(要幾支)。硬幣、氣彈、靈魂是技能產生的，不在補給範圍。
+5. 測試：`gt.py tools/e25/lowam.js`（每行最後要是 OK，舊版有 ✗）。
+6. Claude 版外殼：`python3 tools/e25/wrap.py < index.html` 會印出各種結尾的 sha256；`wrap.py 輸出檔` 直接做出線上格式（<title> 後面有 claude:search 的 meta，結尾 \n</body></html>）。發布前先用 git show 上一版:index.html 比對線上 list_files 的 sha256。
