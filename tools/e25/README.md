@@ -243,3 +243,7 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 3. 安全：advSwap 每次只借用全域變數約 45 毫秒就換回來，換的有 ROOT、CUR、RT、FF、lastLive、dirty、CN（S、mode、target 由 loadRT 帶）。**掛機流程以後如果會改到其他全域變數、localStorage 或畫面，要在 advSwap 一起換，或用 if(FF) 擋掉。**
 4. advMCtx：組隊分析時每個隊友的計算資料只準備一次（以前每張地圖重算，12 人有弓手時手機會卡一分多鐘）。
 5. 測試：`gt.py tools/e25/advt.js`（試打＝真的離線掛機、存檔沒變）、`python3 tools/e25/advshot.py`（邊掛機邊試打，截圖 /tmp/ad_*.png）。
+
+# v626 補充（只改 index.html 一行）
+1. 緊急治療（NV_FIRSTAID）固定補 5 HP，卻佔掉整個 1 秒回合：HP 低於設定 % 時每回合都放，永遠輪不到攻擊。現在 fight() 裡 d.maxHp<=500 才放。以後新增「HP／SP 低就自動放」的技能，要確認回復量追得上，否則會卡住攻擊。
+2. 查「站著不打」：量戰鬥中最長多久沒打到怪，不要只看擊殺數（擊殺數會被 SP 自然回復蓋掉）。

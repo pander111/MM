@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612301918";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612302032";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -4883,7 +4883,7 @@ function fight(d){if(target)S.lastStep=['戰鬥中：'+target.n,S.clock];
   if(!acted&&!sil&&hiHeal(d,0,1)){acted=true;el=1000}
   if(!acted&&!sil&&c.healSk.on&&SL('heal')&&S.hp<d.maxHp*c.healSk.pct/100){const L=SL('heal'),cost=spc(SK.heal,L);
     if(S.sp>=cost){S.sp-=cost;const v=healAmt(d,L,{j:CUR});S.hp=Math.min(d.maxHp,S.hp+v);log('skill',`施放 治癒術 Lv ${L}，恢復 ${v} HP。`);acted=true;el=1000}}
-  if(!acted&&!sil&&!SL('heal')&&hsOn('NV_FIRSTAID')&&S.sp>=3&&S.hp<d.maxHp*hsP('NV_FIRSTAID')){S.sp-=3;S.hp=Math.min(d.maxHp,S.hp+5);log('skill','緊急治療，恢復 5 HP。');acted=true;el=1000}
+  /* v626：緊急治療固定只補 5 HP，Max HP 超過 500 就不在戰鬥中放，否則 HP 一低就每秒放、永遠輪不到攻擊 */if(!acted&&!sil&&!SL('heal')&&d.maxHp<=500&&hsOn('NV_FIRSTAID')&&S.sp>=3&&S.hp<d.maxHp*hsP('NV_FIRSTAID')){S.sp-=3;S.hp=Math.min(d.maxHp,S.hp+5);log('skill','緊急治療，恢復 5 HP。');acted=true;el=1000}
   if(!acted&&!inc&&(reviveMates(d)||healMates(d,35))){acted=true;el=1000}
   if(!acted){const w=swallStep(d);if(w){acted=true;el=w}}
   if(!acted&&!inc&&healMates(d)){acted=true;el=1000}/* 暗之障壁優先於一般增益 */
