@@ -1,6 +1,6 @@
 (()=>{const o=[],ck=(n,v,w)=>o.push(`${n}：${JSON.stringify(v)} ${JSON.stringify(v)===JSON.stringify(w)?'OK':'✗ 應該是 '+JSON.stringify(w)}`),qi=k=>QREC.findIndex(r=>r.k===k&&r.g===METG);
 ROOT.stor=ROOT.stor||{};const z=()=>{for(const k of ['i1000372','i1000373','i1001599',...METD,...METS]){delete S.inv[k];delete ROOT.stor[k]}};z();
-ck('兌換筆數',QREC.filter(r=>r.g===METG).length,8);ck('通用只有一筆',QREC.filter(r=>r.k==='i1000373').length,1);
+ck('兌換筆數',QREC.filter(r=>r.g===METG).length,14);ck('通用只有一筆',QREC.filter(r=>r.k==='i1000373').length,1);
 S.inv.i1000372=30;ROOT.stor.i1000372=70;qMake(qi('i1000373'),99);ck('100 浮塵（身上 30＋倉庫 70）換碎片',[qHave('i1000372'),qHave('i1000373')],[0,2]);
 METD.forEach((k,i)=>{ROOT.stor[k]=49;qMake(qi(METS[i]),1);ck('49 個不能換 '+ITEMS[METS[i]].n,qHave(METS[i]),0);ROOT.stor[k]=100;qMake(qi(METS[i]),2);ck('100 個換 '+ITEMS[METS[i]].n,[qHave(k),qHave(METS[i])],[0,2])});
 z();S.inv.i1000373=100000;qMake(qi('i1000372'),100000);const b=METD.reduce((a,k)=>a+qHave(k),0);ck('分解 10 萬個得到浮塵',qHave('i1000372'),4000000);ck('加碼約 500 個（實際 '+b+'）',b>400&&b<600,true);
