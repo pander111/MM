@@ -319,3 +319,12 @@ E25 的欄位：items eq cj combo tk qr dr mobs raw maps dun xen 同 E24；box �
 3. pinRO：卡片不是因為重畫、自己變高變矮時，量畫面上的東西有沒有被推走，有才補（WebKit 說支援 overflow-anchor，實際不一定會補，不要看 CSS.supports）。
 4. 慣性捲動停 0.7 秒內不自動重畫。
 5. 測試：`jump.py`、`jump.py none`、`jump.py webkit`（先 `python3 -m playwright install webkit`）。rank 會有 1 次是測試塞的假內容造成的。
+
+# v635 補充（ore.py，只能跑一次；改 data/db10.js 和 index.html）
+1. 做滿一把黯淡冰晶武器（第 2 洞 5Lv）要：花葉 18,745、紫水晶 93,725（剛好 1：5）、被侵蝕的魔力晶石 1,110（全部換算）、毒氣魔力 6。
+2. petalAm(k)：打怪撿到 1 個花葉就附帶 5 個紫水晶（使用者決定，遊戲自訂），接在撿取的兩條路後面；副本通關給的花葉不算。
+3. 焚化爐用背包＋倉庫（dbN、dbSum、dBurn），材料放倉庫；ROOT.ui.dburnAll＝不留，預設每種留 1 把。
+4. BOXST：保管石，掉落照 Divine Pride 韓版 21853、21854、22004、22005，通關每人一顆、每樣分開擲。每場幾顆、難度對應是暫定。拉斯甘德高級那顆官方還有純粹魔力萃取液 15%、蛇神的鱗片 1%，遊戲還沒有用途，沒放。
+5. RELIC.advs＝別墅的遺物（官網 217859，機率 rAthena DEMI_FREYJA_ANTIQUITY），一般和高級別墅開同一份。原鑽是新道具，賣 10 萬。
+6. 黯淡武器掉落率 0.05% 還是自訂，沒動。
+7. 測試：`gt.py tools/e25/oret.js`、`gt.py tools/e25/petoff.js`（離線比例，約 1 分鐘）。
