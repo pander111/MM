@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612312014";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612312215";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -217,7 +217,7 @@ canvas{image-rendering:pixelated}
 <script src="data/db7.js?v=5f0e728dcc" onerror="window.__RDERR=1"></script>
 <script src="data/db8.js?v=08b8b95e73" onerror="window.__RDERR=1"></script>
 <script src="data/db9.js?v=f79f4b1bf1" onerror="window.__RDERR=1"></script>
-<script src="data/db10.js?v=3aaf694cba" onerror="window.__RDERR=1"></script>
+<script src="data/db10.js?v=aafe2b184c" onerror="window.__RDERR=1"></script>
 <script>/* 資料庫載入檢查 */(function(){var K=["E25","E24","E23","C577","E22","E21","XEN","GWC","CZR","PICK","S4G","TIM","NIA","GRACE","DGLW","GD", "MIG", "NEWMAP", "NEWMAP2", "NEWMAP6", "NEWMAP5", "NEWMAP4", "NEWMAP7", "NEWMAP8", "NEWMAP9", "NEWMAP10", "NEWMAP11", "EQ4", "NEWMAP12", "NEWMAP13", "NEWMAP15", "RELIC", "Object_assign", "NEWMAP21", "MOC_R", "NEWMAP22", "EIN_UP", "NEWMAP3", "GACHAD", "QITEMS", "SHITEMS", "GODNEW", "Object_assign_2", "CPRE", "ELT", "REMOB", "Object_assign_3", "Object_assign_4", "Object_assign_5", "Object_assign_6", "Object_assign_7", "Object_assign_8", "Object_assign_9", "Object_assign_10", "Object_assign_11", "Object_assign_12", "Object_assign_13", "Object_assign_14", "Object_assign_15", "Object_assign_16", "Object_assign_17", "Object_assign_18", "EN_ST", "EN_TY", "EN_IT", "SOCK", "EN_NPC", "BOXRAW", "USEFIX", "SA", "ET_FL", "JOBS", "J3DEF", "SKT_TK", "TKHS", "TKEQ", "EQ3", "EQ3JS", "OSADI", "J3IT", "REEQ", "REEXP", "SKT_EX", "XD", "EXHS", "SKT_J3", "Object_assign_19", "J4DEF", "B4", "SKCOST", "CRAFT", "SKT", "SKT_J4", "DB4", "SC4", "U4", "SPCT", "ACD", "CARDJS", "Object_assign_20", "Object_assign_21", "Object_assign_22", "Object_assign_23", "Object_assign_24", "Object_assign_25", "Object_assign_26", "Object_assign_27", "Object_assign_28", "Object_assign_29", "Object_assign_30", "Object_assign_31", "Object_assign_32", "Object_assign_33", "Object_assign_34", "Object_assign_35", "Object_assign_36", "Object_assign_37", "ICO_CU", "ICO_SH", "Object_assign_38", "ICO_MOT", "MSKD", "RECAST", "RJOB", "RECARD", "RECOMBO", "RELT", "Object_assign_39", "Object_assign_40", "RECOMBO_push", "RECOMBO_push_2", "RECOMBO_push_3", "AREA", "J3RC", "HOMUN", "HOMS", "HEXPS", "MERC", "HOMD", "GA_ALL", "TOPICON", "Object_assign_41", "QREC", "EV", "PETIMG", "JBODY", "JHAIR", "HGIMG", "Object_assign_42", "MONIMG", "ICEST", "GLWEN"],R=window.__RD||{},m=K.filter(function(k){return !(k in R)});if(m.length){window.__RDERR=1;var d=document.createElement("div");d.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#c23a2b;color:#fff;padding:12px;border-radius:8px;font-size:15px";d.textContent="遊戲資料沒有載入完整（缺 "+m.length+" 項），請重新整理頁面；還是不行請檢查網路。";(document.body||document.documentElement).appendChild(d)}})();</script>
 <script>
 (()=>{
@@ -1107,9 +1107,10 @@ const DUN={
 const WOLFB=[1646,1650,2239,1647,2241,2238,2240,2236,2235,2237,1651,1649,1648];
 const dunSt=I=>DUN[I.id].st[I.fl-1];
 function dunBoss(I,st){return typeof st.boss==='string'?[I.wb[+st.boss.slice(1)]]:st.boss}
+/* v636：星座之塔塔內的一般魔物都會掉隕石浮塵（官方：副本內所有魔物；機率沒公布，10% 是比照參宿四的亡魂，暫定） */const TDUST={stw:10,stb:10};
 function dunFloor(I){const st=dunSt(I),M=MAPS[INSTMAP];
   if(st.boss){const bs=dunBoss(I,st).filter(id=>MON[id]);INST.bq=bs.slice();M.mons=[...new Set(bs)].map(id=>instMon({...MON[id],...(st.ov||{}),count:1},I.dv));I.need=bs.length}
-  else{INST.bq=[];M.mons=(st.kill==='p'?(I.tp||[]).map(id=>[id,5]):st.kill).filter(([id])=>MON[id]).map(([id,c])=>instMon({...MON[id],count:c},I.dv));I.need=st.need}
+  else{INST.bq=[];const dust=TDUST[I.id];M.mons=(st.kill==='p'?(I.tp||[]).map(id=>[id,5]):st.kill).filter(([id])=>MON[id]).map(([id,c])=>instMon({...MON[id],...(dust&&!(MON[id].drops||[]).some(d=>d[0]==='i1000372')?{drops:[...(MON[id].drops||[]),['i1000372',dust]]}:{}),count:c},I.dv));I.need=st.need}
   M.n=`${DUN[I.id].n} ${I.fl}/${DUN[I.id].st.length}・${st.n}（${IDIFF[I.dv].n}）`}
 function dunShadow(t){const I=ROOT.inst;if(!I||I.k!=='dun')return;const inQ=INST.bq.includes(t.id);if(!inQ)return;const last=I.fl>=DUN[I.id].st.length;const p=(t.mvp||(last&&inQ)?[25,40,60]:[5,10,15])[I.dv];if(Math.random()*100>=p)return;
   const L=Object.keys(BASE).filter(k=>BASE[k].sh&&!k.includes('|'));const k=L[Math.floor(Math.random()*L.length)];addItem(k,1);log('drop',`🌑 ${t.n} 掉落了影子裝備「${BASE[k].n}」！`);toast(`影子裝備：${BASE[k].n}`)}
@@ -1211,6 +1212,7 @@ DUN.sgar.st.unshift({n:'第一保全區',tx:'保全系統啟動了，園丁和�
 DUN.sgar2.st.unshift({n:'第一保全區',tx:'夢魘侵蝕了整個保全區。',kill:[[20623,5],[20625,5],[20627,5],[20632,5]],need:25});
 DUN.fw.st.splice(1,0,{n:'幼蟲孵化室',tx:'來不及了，一部分的卵已經孵化，驚駭森靈幼蟲爬滿了整個房間。',kill:[[2541,10]],need:25});
 DUN.ogch.st[4].boss=[990151,20576,20576];DUN.ogch.st[4].tx+='牠撐不住的時候，還會叫出變異卡利斯格。';
+/* v636：變異白色騎士在騎士團宿舍（全部 25 隻裡大約 3～4 隻） */DUN.ogch.st[1].kill.push([20574,2]);DUN.ogch.st[1].tx+='其中還混著被汙染扭曲的變異白色騎士。';
 {const g=a=>[a,a*2,a*3];for(const k of ['oss','cor']){DUN[k].gift={i25723:g(1),i25669:g(5)};DUN[k].relic=1}DUN.pit.gift={i1000103:g(4)};DUN.wgar.gift={i1000103:g(8)};DUN.wgar2.gift={i1000103:g(8)};DUN.swt.gift={i1000103:g(6)};DUN.sgar.gift={i1000103:g(6)};DUN.sgar2.gift={i1000103:g(6)};for(const k of ['pit','swt','sgar','sgar2'])DUN[k].relic=1}
 /* 冷卻：cd 天數（預設 1＝每天），'w'＝每週一重置；回傳還要等幾天 */
 const dunWait=(id,j)=>{const a=((ROOT.chars[j]||{}).dunDay||{})[id];if(!a)return 0;const c=(DUN[id]||{}).cd||1,D0=Date.parse(a)/864e5,T=Date.parse(todayTW())/864e5;if(c==='w')return Math.max(0,(Math.floor((D0+3)/7)+1)*7-3-T);return Math.max(0,c-(T-D0))};
@@ -1252,9 +1254,12 @@ function dunStart(id,dv){if(ROOT.inst){toast('已經在副本裡了');return}con
   if(id==='wolf'){const p=WOLFB.filter(x=>MON[x]);I.wb=[];while(I.wb.length<3&&p.length)I.wb.push(p.splice(Math.floor(Math.random()*p.length),1)[0])}
   for(const j of mem){const o=ROOT.chars[j];I.back[j]=o.cfg.map!==INSTMAP?o.cfg.map:mapIdx('prt_fild08');o.cfg.map=INSTMAP;o.dunDay=o.dunDay||{};o.dunDay[id]=day}
   ROOT.inst=I;instSetFloor();log('lvl',`🏰 進入副本「${D0.n}」（${IDIFF[dv].n}），成員：${mem.map(j=>ROOT.chars[j].name).join('、')}。`);save();dunPop()}
+{const I=GD.items;if(I.card_27385)I.card_27385.d=I.card_27385.d.replace('\n掉落：','\n搭配變異白色騎士卡片時，對中型、大型對象的魔法傷害 +5%，受到中型、大型對象的物理和魔法傷害再 -5%\n掉落：');
+ if(I.i25866)I.i25866.d=I.i25866.d.replace('\n來源：','\n換卡片（工匠 → 古代吉拉斯海姆（挑戰））：變異白色騎士卡片 50 個、變異卡利斯格卡片 70 個。\n來源：古代吉拉斯海姆（挑戰）通關獎勵、');
+ if(I.i25867)I.i25867.d=I.i25867.d.replace('\n來源：','\n來源：古代吉拉斯海姆（挑戰）通關獎勵、變異白色騎士和變異卡利斯格、')}
 function dunBox(){const mem=instMembers(),day=todayTW(),dv=ui.dvx||0;
   const rows=Object.entries(DUN).sort((a,b)=>a[1].lv-b[1].lv).map(([id,D0])=>{const cd=mem.filter(j=>dunWait(id,j)),lo=mem.filter(j=>ROOT.chars[j].lv<D0.lv),hi=D0.max?mem.filter(j=>ROOT.chars[j].lv>D0.max):[];
-    return `<tr><td><b>${D0.n}</b>${failTag('dun:'+id)}<div class="note">${D0.max?`Lv ${D0.lv}～${D0.max}`:`Lv ${D0.lv} 以上`}${D0.cd?`・<b>${dunCdTx(id)}</b>`:''}${D0.days?`・<b>${dunDays(D0)}開放</b>`:''}${D0.key?`・<span class="${keyHave(D0.key,mem)<mem.length?'bad':''}">${keyTx(D0,mem)}</span>`:''}・${D0.st.length} 段・最後：${esc(D0.st[D0.st.length-1].n)}${cd.length?`・<span class="bad">${D0.cd?'冷卻中：':'今天已進：'}${cd.map(j=>esc(ROOT.chars[j].name)+(D0.cd?`（還要 ${dunWait(id,j)} 天）`:'')).join('、')}</span>`:''}${lo.length?`・<span class="bad">等級不足：${lo.map(j=>esc(ROOT.chars[j].name)).join('、')}</span>`:''}${hi.length?`・<span class="bad">等級超過 ${D0.max}：${hi.map(j=>esc(ROOT.chars[j].name)).join('、')}</span>`:''}</div>${D0.vr?`<div class="note">🎁 書籤、閱讀紀念小卡、成長藥水、紀念品隨機一種（${D0.vr.map(k=>MN(k)).join('、')}）（每人）</div>`:''}${D0.gift||D0.relic||D0.xp?`<div class="note">🎁 ${[...Object.entries(D0.gift||{}).map(([k,v])=>`${MN(k)} ${v[dv]||v[0]}`),...(D0.xp?['Bonus 經驗（看等級）']:[])].join('、')}${D0.gift&&Object.keys(D0.gift).length?'（每人）':''}${D0.relic?(D0.gift||D0.xp?'・':'')+'遺物':''}${BOXST[id]?'・保管石（魔力晶石、魔力結晶）':''}</div>`:''}</td>${D0.key?`<td class="note">需要${MN(D0.key)}（有 ${qHave(D0.key)}）</td>`:'<td></td>'}<td class="r" style="white-space:nowrap"><button type="button" class="sm pri" data-a="dungo" data-k="${id}" ${ROOT.inst||cd.length||lo.length||hi.length?'disabled':''}>進入</button></td></tr>`}).join('');
+    return `<tr><td><b>${D0.n}</b>${failTag('dun:'+id)}<div class="note">${D0.max?`Lv ${D0.lv}～${D0.max}`:`Lv ${D0.lv} 以上`}${D0.cd?`・<b>${dunCdTx(id)}</b>`:''}${D0.days?`・<b>${dunDays(D0)}開放</b>`:''}${D0.key?`・<span class="${keyHave(D0.key,mem)<mem.length?'bad':''}">${keyTx(D0,mem)}</span>`:''}・${D0.st.length} 段・最後：${esc(D0.st[D0.st.length-1].n)}${cd.length?`・<span class="bad">${D0.cd?'冷卻中：':'今天已進：'}${cd.map(j=>esc(ROOT.chars[j].name)+(D0.cd?`（還要 ${dunWait(id,j)} 天）`:'')).join('、')}</span>`:''}${lo.length?`・<span class="bad">等級不足：${lo.map(j=>esc(ROOT.chars[j].name)).join('、')}</span>`:''}${hi.length?`・<span class="bad">等級超過 ${D0.max}：${hi.map(j=>esc(ROOT.chars[j].name)).join('、')}</span>`:''}</div>${D0.vr?`<div class="note">🎁 書籤、閱讀紀念小卡、成長藥水、紀念品隨機一種（${D0.vr.map(k=>MN(k)).join('、')}）（每人）</div>`:''}${D0.gift||D0.relic||D0.xp?`<div class="note">🎁 ${[...Object.entries(D0.gift||{}).filter(([,v])=>v[dv]!==0).map(([k,v])=>`${MN(k)} ${v[dv]||v[0]}`),...(D0.xp?['Bonus 經驗（看等級）']:[])].join('、')}${D0.gift&&Object.keys(D0.gift).length?'（每人）':''}${D0.relic?(D0.gift||D0.xp?'・':'')+'遺物':''}${BOXST[id]?'・保管石（魔力晶石、魔力結晶）':''}</div>`:''}${TDUST[id]?`<div class="note">塔內一般魔物有 ${TDUST[id]}% 機率掉隕石浮塵${id==='stb'?'；未知的隕石碎片只有高級才有':''}。</div><button type="button" class="sm" data-a="metjump">☄ 去隕石兌換</button>`:''}</td>${D0.key?`<td class="note">需要${MN(D0.key)}（有 ${qHave(D0.key)}）</td>`:'<td></td>'}<td class="r" style="white-space:nowrap"><button type="button" class="sm pri" data-a="dungo" data-k="${id}" ${ROOT.inst||cd.length||lo.length||hi.length?'disabled':''}>進入</button></td></tr>`}).join('');
   return box('副本',`<div class="note">分段推進：每段打完指定數量的怪或打倒 BOSS，會跳出劇情視窗，按「下一段」繼續。每個副本每個角色每天（台灣時間 0 點重置）一次，有寫「每 3 天」「每週」的照寫的；有進去的成員都算。獎勵是怪物掉落（含副本裝備），有寫「每人」的還有通關獎勵，寫「遺物」的通關時有機會再開到一件遺物；BOSS 和 MVP 有機會掉影子裝備（中級、高級機率更高）。其他規則和無限塔一樣：只在線上進行、離線暫停、死亡要等隊友救、全隊陣亡就失敗。</div>
    <div class="btns">${IDIFF.map((x,i)=>`<button type="button" class="sm ${dv===i?'on':''}" data-a="instdv" data-k="x" data-n="${i}">${x.n}</button>`).join('')}</div>
    <div class="tw"><table><tbody>${rows}</tbody></table></div><div class="note">成員：${mem.map(j=>esc(ROOT.chars[j].name)).join('、')}</div>`)}
@@ -7452,7 +7457,7 @@ const TOPIMG={};for(const k in TOPICON){try{const im=new Image();im.src='data:im
 try{document.head.insertAdjacentHTML('beforeend','<style>.topic{display:inline-block;vertical-align:middle;margin-right:4px;flex:none}.topic svg{width:100%;height:100%;display:block}.gaGrid{display:flex;flex-wrap:wrap;gap:6px}.gaCell{border:1px solid var(--btn-edge);border-radius:8px;padding:4px 6px;font-size:13px;display:flex;align-items:center;gap:4px}.gaCell.off{opacity:.45}.gaCell.top{border-color:#d8b45a}.gaNew{color:#d8b45a;font-weight:700}</style>')}catch(e){}
 const topIcon=(k,px)=>TOPICON[k]?`<span class="topic" style="width:${px}px;height:${px}px">${TOPICON[k]}</span>`:'';
 const GA_EPOCH=Date.UTC(2026,10,15,16,0,0),GA_DAYS=14,GA_N_TOP=3,GA_N_NOR=30,GA_P_TOP=0.2,GA_P_NOR=1;
-const GA_CONS=[['i12208',1,9],['i12210',1,9],['i6635',1,1],['i608',1,10],/* v561：這三樣各 -2%，總和回到 100%（原本 106%，排最後的高密度礦石抽不到、Booster 硬幣只剩 2.4%） */['i607',1,6],['iexp2',1,5],['i7619',1,5],['i7620',1,5],['idrop2',1,4],['en_bcoin',1,4.4],['i6226',1,2],['i6225',1,2]];
+const GA_CONS=[['i12208',1,9],['i12210',1,9],['i6635',1,1],['i608',1,5],['i106202',1,5],/* v636：發光隕石碎片 5%（使用者決定，台版機率沒公布），從天地樹芽扣 *//* v561：這三樣各 -2%，總和回到 100%（原本 106%，排最後的高密度礦石抽不到、Booster 硬幣只剩 2.4%） */['i607',1,6],['iexp2',1,5],['i7619',1,5],['i7620',1,5],['idrop2',1,4],['en_bcoin',1,4.4],['i6226',1,2],['i6225',1,2]];
 const gaPer=(t=Date.now())=>Math.max(0,Math.floor((t-GA_EPOCH)/(GA_DAYS*864e5)));
 const gaShuf=(arr,seed)=>{let s=seed;const r=()=>(s=(s*1103515245+12345)%2147483648)/2147483648;const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const GA_TOPL=gaShuf(GA_ALL.filter(x=>x[1]).map(x=>x[0]),7),GA_NORL=gaShuf(GA_ALL.filter(x=>!x[1]).map(x=>x[0]),11);
@@ -7631,15 +7636,18 @@ function qTake(k,n){const a=Math.min(S.inv[k]||0,n);if(a){S.inv[k]-=a;if(!S.inv[
 const METT=['威力','耐力','專注','創造','咒術','智慧'],METD=METT.map((_,i)=>'i'+(1000398+i)),METS=METT.map((_,i)=>'i'+(1000442+i)),METG='隕石兌換',METP=.5;
 {for(const r of QREC)if((r.k==='i1000373'||r.k==='i1000372')&&r.g==='星座之塔')r.g=METG;
  METS.forEach((k,i)=>QREC.push({k,g:METG,z:0,req:[[METD[i],50]]}));
- DUN.stb.gift={...DUN.stb.gift,i1001599:[1,3,5]};/* 官方冷卻 3 天，這裡改成和一般副本一樣每天一次 */delete DUN.stw.cd;delete DUN.stb.cd;
+ DUN.stb.gift={...DUN.stb.gift,i1001599:[0,0,5]};/* v636：官方 600 分以上的寶箱才有（官網 217569），用高級當作 600 分以上；數量官方沒公布 *//* 官方冷卻 3 天，這裡改成和一般副本一樣每天一次 */delete DUN.stw.cd;delete DUN.stb.cd;
  const D=(k,t)=>{if(BASE[k])BASE[k].d=t},W='「副本」分頁的隕石兌換，或工匠 → 隕石兌換';
- D('i1000372',`星座之塔的隕石粉塵。\n用途：50 個換 1 個隕石碎片（${W}）。\n來源：星座之塔通關獎勵、沉沒之塔（Lv 200 以上）、分解隕石碎片（1 個換 40 個）`);
+ D('i1000372',`星座之塔的隕石粉塵。\n用途：50 個換 1 個隕石碎片（${W}）。\n來源：星座之塔的魔物（一般魔物 ${TDUST.stw}%）和通關獎勵、沉沒之塔（Lv 200 以上）、分解隕石碎片（1 個換 40 個）`);
  D('i1000373',`星座之塔的隕石碎片，微茫星辰、星雲、星際系列的材料。\n用途：可以分解成 40 個隕石浮塵，每分解 1 個有 ${METP}% 機率多得到 1 個屬性隕石浮塵（${W}）。\n來源：星座之塔通關獎勵、50 個隕石浮塵換 1 個`);
- METT.forEach((n,i)=>{D(METD[i],`星雲系列、附魔的材料。\n用途：50 個可以換 1 個${n}隕石碎片（${W}）。\n來源：星座之塔的寶箱、分解隕石碎片（${METP}%，六種隨機）`);D(METS[i],`附魔、升階的材料。\n來源：星座之塔的寶箱、50 個${n}隕石浮塵換 1 個（${W}）`)});
- D('i1001599','巨大隕石落下時的碎片，蘊含未知的強大魔力。\n用途：星團升到宇宙星團。\n來源：星座之塔（參宿四）通關獎勵，每人初級 1、中級 3、高級 5 個')}
+ METT.forEach((n,i)=>{D(METD[i],`星雲系列、附魔的材料。\n用途：50 個可以換 1 個${n}隕石碎片（${W}）。\n來源：星座之塔的寶箱、分解隕石碎片（${METP}%，六種隨機）`);D(METS[i],`附魔、升階的材料。\n來源：星座之塔的寶箱、50 個${n}隕石浮塵換 1 個（${W}）、打開發光隕石碎片（轉蛋）`)});
+ D('i1001599','巨大隕石落下時的碎片，蘊含未知的強大魔力。\n用途：LT 鎧甲的星團 Lv3 升到宇宙星團（1,000 個，另外要六種屬性隕石碎片各 1,000 個）。\n來源：星座之塔（參宿四）高級通關獎勵，每人 5 個（官方 600 分以上才有）')}
 /* 分解 c 個隕石碎片後，額外擲屬性浮塵 */
 function metBonus(c){const got={};let t=0;for(let i=0;i<c;i++)if(Math.random()*100<METP){const k=pick(METD);got[k]=(got[k]||0)+1;t++}if(!t)return;for(const k in got)addItem(k,got[k]);const x=Object.entries(got).map(([k,n])=>`${ITEMS[k].n} ×${n}`).join('、');log('lvl',`☄ 分解時額外得到：${x}！`);toast(`額外得到 ${x}`)}
-function metBox(){const L=QREC.map((r,i)=>[r,i]).filter(([r])=>r.g===METG);return box('☄ 隕石兌換',`<div class="note">材料用背包和倉庫的，換到的放進「${esc(S.name)}」的背包。分解隕石碎片時，每個有 ${METP}% 機率多得到 1 個屬性隕石浮塵。</div><div class="tw"><table><tbody>${L.map(([r,i])=>`<tr><td>${IN(r.k)}${r.c>1?` ×${r.c}`:''}<div class="note">${r.req.map(([k,n])=>`<span class="${qHave(k)>=n?'good':'bad'}">${MN(k)} ${fmt(qHave(k))}/${fmt(n)}</span>`).join('、')}</div>${exCtl('qmake',i,r.req,r.z,'met')}</td></tr>`).join('')}</tbody></table></div>`)}
+function metBox(){const L=QREC.map((r,i)=>[r,i]).filter(([r])=>r.g===METG),
+  row=([r,i])=>`<tr><td><b>${r.req.map(([k,n])=>`${ITEMS[k].n} ${n} 個`).join('＋')} → ${ITEMS[r.k].n} ${r.c||1} 個</b><div class="note">有 ${r.req.map(([k,n])=>`<span class="${qHave(k)>=n?'good':'bad'}">${MN(k)} ${fmt(qHave(k))}</span>`).join('、')}・成品 ${fmt(qHave(r.k))}</div>${exCtl('qmake',i,r.req,r.z,'met')}</td></tr>`,
+  sec=(t,f)=>`<tr><th style="text-align:left">${t}</th></tr>${L.filter(([r])=>f(r)).map(row).join('')}`;
+  return box('☄ 隕石兌換',`<div id="metTop" class="note">可以一次換很多：填數量按「換」，或按「全換」。材料用背包和倉庫的，換到的放進「${esc(S.name)}」的背包。</div><div class="tw"><table><tbody>${sec(`分解（每個有 ${METP}% 機率多得到 1 個屬性隕石浮塵）`,r=>r.k==='i1000372')}${sec('合成隕石碎片',r=>r.k==='i1000373')}${sec('合成屬性隕石碎片',r=>METS.includes(r.k))}</tbody></table></div>`)}
 function qMake(i,n){const r=QREC[i];if(!r)return;for(const [k,q] of r.req)if(qHave(k)<q){toast(`材料不夠：${ITEMS[k]?ITEMS[k].n:k}`);return}if(S.zeny<r.z){toast('Zeny 不夠');return}
   const c=exDo(r.k,r.req,r.z,n||1,r.g,r.c||1),t=(r.c||1)*c;if(!c)return;log('drop',`🎩 ${r.g}：做出 ${ITEMS[r.k].n}${t>1?' ×'+fmt(t):''}！`);toast(`得到 ${ITEMS[r.k].n}${t>1?' ×'+fmt(t):''}`);if(r.k==='i1000372'&&r.g===METG)metBonus(c)}
 /* ===== 神器工匠（照 rAthena 封印任務的材料） ===== */
@@ -7869,7 +7877,7 @@ function acqBuild(){const A={},U={};const add=(out,w,req,z,base)=>{if(!out)retur
   T(()=>{for(const u of E24.tune)add(u.t,`附魔分頁 → 裝備改造（${u.g}，+${u.min} 以上）`,u.m,0,u.f);for(const r in ROI)for(const [t,p] of ROI[r].x||[])add(t,`附魔分頁 → 附加能力（${p*100}% 機率，暫定）`,[[r,1]],0,ROI[r].k[0]);add('i1001282','符文石碑分頁 → 分解卡片');add('i1001283','符文石碑分頁 → 分解卡片')});
   T(()=>{for(const id in E24.rune.f)for(const [x] of E24.rune.f[id].m)(U[x]=U[x]||[]).push(['i1001283','點亮符文石碑碎片「'+E24.rune.f[id].n+'」'])});
   T(()=>{for(const id in DUN)for(const k of DUN[id].vr||[])add(k,`副本「${DUN[id].n}」通關隨機一種`)});T(()=>{for(const k of ['i1000924','i1000925','i101404'])add(k,'副本「幻想叢書」各本通關')});
-  T(()=>{for(const id in DUN)for(const k in DUN[id].gift||{})add(k,`副本「${DUN[id].n}」通關獎勵（每人 ${DUN[id].gift[k][0]} 個起）`)});
+  T(()=>{for(const id in DUN)for(const k in DUN[id].gift||{}){const v=DUN[id].gift[k],i=v.findIndex(x=>x>0);add(k,`副本「${DUN[id].n}」${i>0?IDIFF[i].n+'':''}通關獎勵（每人 ${v[i]||v[0]} 個${i===2?'':'起'}）`)}});
   T(()=>{for(const id in RELIC){const R=RELIC[id];const seen=new Set();for(const [k,c] of R.L){if(seen.has(k))continue;seen.add(k);add(k,R.n+'（副本通關）')}}});
   T(()=>{for(const id in BOXST)BOXST[id].forEach((X,i)=>{const o={};for(const [k,p] of X.L)(o[k]=o[k]||[]).push(p+'%');for(const k in o)add(k,`副本「${DUN[id].n}」${i?'高級':'初級／中級'}的${X.n}（每人 ${o[k].join('＋')}）`)});add('i1000405','伊斯加爾特的魔物掉雪花的花葉時，附帶 5 個');DGLW.burn.forEach(k=>add(k,'貝俊德研究所焚化爐（分解 3 把黯淡冰晶武器，10%）'))});
   T(()=>GA_ALL.forEach(([k])=>{if(!A[k]||!A[k].some(e=>e.w==='轉蛋'))add(k,'轉蛋')}));
@@ -7883,7 +7891,8 @@ function acqBuild(){const A={},U={};const add=(out,w,req,z,base)=>{if(!out)retur
   T(()=>{for(const m in PETS){const P=PETS[m];if(P&&P.egg&&MON[m])add(P.egg,'捕捉寵物：對 '+MON[m].n+' 使用 '+(ITEMS[P.tame]?ITEMS[P.tame].n:P.tame))}});
   T(()=>PEVO.forEach(e=>{const P=PETS[e.to];const egg=P&&P.egg;if(egg)add(egg,'寵物進化：'+(MON[e.from]?MON[e.from].n:e.from)+' → '+e.n,e.mats)}));
   T(()=>GA4.forEach(k=>{if(BASE[k])add(k,`轉蛋（四轉裝備，合計 ${GA_P4T}%）`)}));
-  T(()=>GA_CONS.forEach(([k])=>{if(!A[k]||!A[k].some(e=>e.w.startsWith('轉蛋')))add(k,'轉蛋（安慰獎）')}));
+  T(()=>{add('i1000372',`星座之塔的一般魔物（${TDUST.stw}%）`);METS.forEach(k=>add(k,'打開 發光隕石碎片（六種各 1 個）'))});
+  T(()=>GA_CONS.forEach(([k])=>{if(!A[k]||!A[k].some(e=>e.w.startsWith('轉蛋')))add(k,k==='i106202'?'轉蛋（一般池 5%）':'轉蛋（安慰獎）')}));
   T(()=>{for(const [k,n,p] of XM.L)if(k!=='coin')add(k,`打開 聖誕禮盒（${p}%，每次 ${n} 個；聖誕節活動，兌換到 2027/1/10）`);add('xsock','聖誕節活動：所有怪物（到 2026/12/31 24:00）');add('xmasbox','🎄 聖誕活動分頁（兌換到 2027/1/10 24:00）',[['xsock',XM.need]])});
   T(()=>FUNX.forEach(([k,c])=>add(k,'娛樂 → 遊樂幣兌換（'+fmt(c)+' 枚）')));
   T(()=>{for(const k in PEVOTK){const v=PEVOTK[k];const n=Array.isArray(v)?v[0]:v;add(k,'寵物進化材料兌換（四轉裝備兌換券 '+n+' 張）')}});
@@ -7999,7 +8008,7 @@ function gboxOpen(all){const k='gbox';ROOT.stor=ROOT.stor||{};const have=(S.inv[
   for(const x in tot)ROOT.stor[x]=(ROOT.stor[x]||0)+tot[x];const gm=Object.keys(tot).filter(x=>GODMATS.includes(x));
   ui.boxRes=`打開 公會寶箱 ×${n}：${Object.keys(tot).length?Object.entries(tot).map(([x,c])=>`${BASE[x].n}${c>1?' ×'+c:''}`).join('、'):'什麼都沒開到'}（已放進倉庫）`;log('drop','🎁 '+ui.boxRes);
   if(gm.length){log('lvl',`✨ 開到神器材料：${gm.map(x=>BASE[x].n).join('、')}！`);toast('開到神器材料！')}dirty=true}
-function qBox(){const g=ui.qG||'頭飾製作',q=(ui.qQ||'').trim();const gs=[...new Set(['頭飾製作','戰死頭','灰狼','任務','打洞','幻想叢書','研究錄製作','封印卡片','王卡卡冊',...QREC.map(r=>r.g)])];
+function qBox(){const g=ui.qG||'頭飾製作',q=(ui.qQ||'').trim();const gs=[...new Set(['頭飾製作',METG,'戰死頭','灰狼','任務','打洞','幻想叢書','研究錄製作','封印卡片','王卡卡冊',...QREC.map(r=>r.g)])];
   const rows=QREC.map((r,i)=>[r,i]).filter(([r])=>ITEMS[r.k]&&(q?lfHit(ITEMS[r.k].n,q):r.g===g)).map(([r,i])=>{const can=r.req.every(([k,n])=>qHave(k)>=n)&&S.zeny>=r.z;
     return `<tr><td>${IN(r.k)}${r.c>1?` ×${r.c}`:''}<div class="note">${r.req.map(([k,n])=>`<span class="${qHave(k)>=n?'good':'bad'}">${MN(k)} ${fmt(qHave(k))}/${fmt(n)}</span>`).join('、')}${r.z?`、${fmt(r.z)}z`:''}</div>${ITEMS[r.k].t!=='eq'?exCtl('qmake',i,r.req,r.z):''}</td>${ITEMS[r.k].t!=='eq'?'<td></td>':`<td class="r" style="white-space:nowrap"><button type="button" class="sm pri" data-a="qmake" data-k="${i}" ${can?'':'disabled'}>製作</button></td>`}</tr>`}).join('');
   return box('任務兌換・頭飾製作',`<div class="note">照官方任務需要的材料直接換，不用跑劇情。材料可以在背包或倉庫（帳號共用）。做好的裝備放進目前角色「${esc(S.name)}」的背包。</div>
@@ -8947,7 +8956,7 @@ async function cloudPush(force){
 let pushSoonT=0;const pushSoon=()=>{clearTimeout(pushSoonT);pushSoonT=setTimeout(()=>{try{cloudPush(false)}catch(e){}},30000)};
 panel.addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;pushSoon();const a=b.dataset.a,k=b.dataset.k,n=Number(b.dataset.n)||1;const c=C();
-  try{ui.anchor={sel:'button[data-a="'+CSS.escape(a)+'"]'+(k!=null?'[data-k="'+CSS.escape(k)+'"]':''),top:b.getBoundingClientRect().top,tab,t:Date.now(),s:scrollY};if(/^(secjump|goreset)$/.test(a))ui.anchor=null;/* v597：賣光的那一列會不見，改用下一列頂上來的位置對齊 */const tr=b.closest('tr[data-rk]');if(tr&&ui.anchor){const n=[];for(let x=tr.nextElementSibling;x&&n.length<5;x=x.nextElementSibling)if(!x.hidden&&x.dataset.rk)n.push(x.dataset.rk);ui.anchor.row=tr.dataset.rk;ui.anchor.next=n;ui.anchor.rtop=tr.getBoundingClientRect().top}}catch(_){ui.anchor=null}
+  try{ui.anchor={sel:'button[data-a="'+CSS.escape(a)+'"]'+(k!=null?'[data-k="'+CSS.escape(k)+'"]':''),top:b.getBoundingClientRect().top,tab,t:Date.now(),s:scrollY};if(/^(secjump|metjump|goreset)$/.test(a))ui.anchor=null;/* v597：賣光的那一列會不見，改用下一列頂上來的位置對齊 */const tr=b.closest('tr[data-rk]');if(tr&&ui.anchor){const n=[];for(let x=tr.nextElementSibling;x&&n.length<5;x=x.nextElementSibling)if(!x.hidden&&x.dataset.rk)n.push(x.dataset.rk);ui.anchor.row=tr.dataset.rk;ui.anchor.next=n;ui.anchor.rtop=tr.getBoundingClientRect().top}}catch(_){ui.anchor=null}
   if(/add$|^newchar$/.test(b.dataset.a||''))ui.formClear=true;
   let keepArm=false,rr=true;
   switch(a){
@@ -9251,6 +9260,7 @@ panel.addEventListener('click',e=>{
   case'aadd':c.alloc.rules.push({st:'str',to:50});break;
   case'arun':{const o=c.alloc.on;c.alloc.on=true;autoAlloc();c.alloc.on=o}break;
   case'goreset':{if(tab!=='shop'){tab='shop';armed=null;renderTab()}const d=panel.querySelector('[data-ck="重置技能・屬性"]');if(d){const tg=d.classList.contains('cc')&&d.querySelector('[data-ctog]');if(tg)tg.click();const nav=panel.querySelector('.cfgNav');const go=()=>{d.style.scrollMarginTop=((nav?nav.getBoundingClientRect().height:0)+8)+'px';d.scrollIntoView({block:'start',behavior:'auto'})};go();setTimeout(go,60);setTimeout(fixStuck,300)}rr=false}break;
+  case'metjump':{const d=panel.querySelector('#metTop');if(d){const c=d.closest('.card')||d,nav=panel.querySelector('.cfgNav');if(c.tagName==='DETAILS')c.open=true;safeJump(c,(nav?nav.getBoundingClientRect().height:0)+8)}rr=false}break;
   case'secjump':{if(k==='top')goTop();else{const d=panel.querySelector(`[data-sec="${k}"]`);if(d){if(d.tagName==='DETAILS')d.open=true;if(d.classList.contains('cc')){const tg=d.querySelector('[data-ctog]');if(tg)tg.click()}const nav=panel.querySelector('.cfgNav'),h=nav?nav.getBoundingClientRect().height:0;safeJump(d,h+8)}}rr=false}break;
   case'cfgjump':{const d=[...panel.querySelectorAll('details.card')].find(x=>{const sm=x.querySelector('summary');return sm&&sm.textContent.trim().startsWith(k)});if(d){d.open=true;const nav=panel.querySelector('.cfgNav'),h=nav?nav.getBoundingClientRect().height:0;safeJump(d,h+8)}rr=false}break;
   case'openall':panel.querySelectorAll('details.card').forEach(x=>x.open=true);rr=false;break;
