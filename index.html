@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612311706";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202612311942";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -7207,7 +7207,7 @@ panel.addEventListener('change',e=>{const el=e.target;
   if(el.dataset.a2==='amobadd'&&el.value){const c=C();c.arrows.mob=c.arrows.mob||{};c.arrows.mob[el.value]=c.arrows.type;save();renderTab();return}
   if(el.dataset.a2==='icep'||el.dataset.a2==='icek'){ui[el.dataset.a2==='icep'?'iceP':'iceK']=+el.value;ui.iceR=['','',''];renderTab();return}
   if(el.dataset.a2==='icer'){ui.iceR=ui.iceR||['','',''];ui.iceR[+el.dataset.k]=el.value;renderTab();return}
-  if(el.dataset.a2==='crmsrc'){ui.crmSrc=el.value;ui.crmCi=0;renderTab();return}if(el.dataset.a2==='crmci'){ui.crmCi=+el.value;renderTab();return}if(el.dataset.a2==='crmm'){ui.crmM=el.value;renderTab();return}
+  if(el.dataset.a2==='eggk'){ui.eggK=ui.eggK||{};ui.eggK[el.dataset.k]=el.value;renderTab();return}if(el.dataset.a2==='crmsrc'){ui.crmSrc=el.value;ui.crmCi=0;renderTab();return}if(el.dataset.a2==='crmci'){ui.crmCi=+el.value;renderTab();return}if(el.dataset.a2==='crmm'){ui.crmM=el.value;renderTab();return}
   if(el.dataset.a2==='rsadd'&&el.value){C().restock[el.value]={on:true,min:5,to:20};save();renderTab();return}
   if(el.dataset.c){const v=el.type==='checkbox'?el.checked:(el.type==='number'||el.dataset.num)?Number(el.value)||0:el.value;sp_(C(),el.dataset.c,v);save();if(el.dataset.rr)renderTab();return}
   if(el.dataset.p){PV()[el.dataset.p]=el.value;save();return}
@@ -7328,7 +7328,7 @@ function secNav(){if(tab==='main'||!VIEWS[tab])return;const ex=panel.querySelect
 const docScrollable=()=>{const se=document.scrollingElement||document.documentElement;return se.scrollHeight>innerHeight+2};
 function safeJump(el,off){try{el.style.scrollMarginTop=(off||0)+'px';el.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){const y=el.getBoundingClientRect().top+scrollY-(off||0);scrollTo(0,Math.max(0,y))}setTimeout(fixStuck,700)}
 /* v543：回到最上面改成直接跳（不用平滑捲動）：兩個平滑捲動同時跑時，手機上會互相打斷、停在半路 */
-function goTop(){const el=document.getElementById('top')||document.body.firstElementChild||document.body;const go=()=>{try{el.scrollIntoView({block:'start',behavior:'auto'})}catch(e){}if(scrollY>0)window.scrollTo(0,0)};go();setTimeout(go,120);setTimeout(go,450);setTimeout(fixStuck,700)}
+function goTop(){const el=document.getElementById('top')||document.body.firstElementChild||document.body;const go=()=>{try{el.scrollIntoView({block:'start',behavior:'auto'})}catch(e){}if(scrollY>0)window.scrollTo(0,0)};const t0=Date.now(),ag=()=>{if(lastTouch<=t0+60)go()};go();setTimeout(ag,120);setTimeout(ag,450);setTimeout(fixStuck,700)}
 function fixStuck(){const se=document.scrollingElement||document.documentElement,mx=Math.max(0,se.scrollHeight-innerHeight);if(scrollY>mx+2||(!docScrollable()&&scrollY>0))scrollTo(0,mx)}
 addEventListener('scroll',()=>{clearTimeout(fixStuck.t);fixStuck.t=setTimeout(fixStuck,250)},{passive:true});addEventListener('resize',()=>setTimeout(fixStuck,250));
 /* 右下角的「回到最上面」按鈕：往下捲超過一個畫面才出現 */
@@ -7336,6 +7336,34 @@ addEventListener('scroll',()=>{clearTimeout(fixStuck.t);fixStuck.t=setTimeout(fi
   addEventListener('scroll',()=>{b.style.display=window.scrollY>innerHeight*.8?'block':'none'},{passive:true})})();
 /* v488：召喚師 Job 經驗表修正（原本誤用三轉的表）；已經練的 Job 經驗照新表重算，補上多的技能點 */
 function suFix(){if(ROOT.su488)return;for(const c of ROOT.chars){if(!c||c.job!=='summoner')continue;let tot=c.jexp||0;for(let i=0;i<(c.jlv||1)-1;i++)tot+=RE3J[i]||0;let j=1;while(j<60&&tot>=SUJ[j-1]){tot-=SUJ[j-1];j++}if(j===60)tot=0;const old=c.jlv||1;if(j>old){c.skp=(c.skp||0)+(j-old);c.jlv=j;c.jexp=tot}}ROOT.su488=1}
+/* v634：重畫時釘住畫面上看到的東西。重畫前記住「分頁按鈕列下面第一個看得到的東西」，重畫後找回同一個、把捲動補回原位；
+   上面的內容變長變短都不會把畫面推走。找不到同一個就退回用它所在的卡片。 */
+let lastScroll=0;addEventListener('scroll',()=>{lastScroll=Date.now()},{passive:true,capture:true});
+const pinTx=e=>e.textContent.slice(0,300).replace(/[\d,.%]+/g,'#');
+const pinCards=()=>[...panel.querySelectorAll('section.card,details.card')].filter(c=>!c.parentElement.closest('.card'));
+const pinCk=c=>c.dataset.ck||(c.dataset.advbox?'adv':secTitle(c));
+const pinSc=el=>{let o=el.parentElement;while(o&&!(o.scrollHeight>o.clientHeight+2&&/auto|scroll/.test(getComputedStyle(o).overflowY)))o=o.parentElement;return o&&o!==document.body&&o!==document.documentElement?o:document.scrollingElement};
+const pinTop=()=>{const n=panel.querySelector('.cfgNav');return n?Math.max(0,n.getBoundingClientRect().bottom):0};
+function viewPin(){try{const pr=panel.getBoundingClientRect(),y0=Math.max(pinTop(),pr.top),so=pinSc(panel);if(!so||so.scrollTop<=0||pr.bottom<=y0||y0>innerHeight-40)return null;
+  const x=pr.left+pr.width/2;let el=null;for(let y=y0+6;y<Math.min(innerHeight,pr.bottom);y+=14){const e=document.elementFromPoint(x,y);if(e&&e!==panel&&panel.contains(e)&&!e.closest('.cfgNav')&&!e.matches('section.card,details.card')&&e.getBoundingClientRect().height<innerHeight){el=e;break}}
+  const cs=pinCards();if(!el){const c=cs.find(c=>c.getBoundingClientRect().bottom>y0);if(!c)return null;const k=pinCk(c);return{ck:k,ci:cs.filter(z=>pinCk(z)===k).indexOf(c),ct:c.getBoundingClientRect().top}}
+  /* 在框內小捲軸裡面的，改用那個框 */for(let e=el.parentElement;e&&e!==panel;e=e.parentElement)if(e.scrollHeight>e.clientHeight+2&&/auto|scroll/.test(getComputedStyle(e).overflowY))el=e;
+  const near=el.closest('tr,li,p,h3,summary');if(near&&panel.contains(near)&&near.getBoundingClientRect().height<innerHeight)el=near;
+  const c=cs.find(z=>z.contains(el))||null,root=c||panel,k=c?pinCk(c):null,L=root.getElementsByTagName(el.tagName);
+  return{ck:k,ci:c?cs.filter(z=>pinCk(z)===k).indexOf(c):0,ct:c?c.getBoundingClientRect().top:0,tag:el.tagName,ix:Array.prototype.indexOf.call(L,el),n:L.length,tx:pinTx(el),cl:el.className,rk:el.dataset.rk,top:el.getBoundingClientRect().top}}catch(e){return null}}
+function viewUnpin(P){if(!P)return;try{let c=null;if(P.ck!=null){const m=pinCards().filter(z=>pinCk(z)===P.ck);c=m[P.ci]||m[0]||null}
+  let el=null;const root=P.ck!=null?c:panel;if(P.tag&&root){const L=root.getElementsByTagName(P.tag),ok=e=>e&&e.getClientRects().length>0&&(P.rk?e.dataset.rk===P.rk:e.className===P.cl&&pinTx(e)===P.tx);
+    for(let d=0;d<=Math.max(P.ix,L.length);d++){if(ok(L[P.ix+d])){el=L[P.ix+d];break}if(d&&ok(L[P.ix-d])){el=L[P.ix-d];break}}
+    if(!el&&L.length===P.n)el=L[P.ix]}
+  const d=el&&el.getClientRects().length?el.getBoundingClientRect().top-P.top:c?c.getBoundingClientRect().top-P.ct:0;if(Math.abs(d)>1)pinSc(panel).scrollTop+=d}catch(e){}}
+/* 上方的卡片自己變高變矮（圖片載入、試打進度、晚一步補上的按鈕）：iPhone 的瀏覽器不一定會自己補捲動。
+   一直記著畫面最上面那個東西的位置，卡片高度變了就看它有沒有真的被推走，有才補，不會跟瀏覽器重複補。 */
+const pinRO=(()=>{if(typeof ResizeObserver==='undefined')return null;const H=new WeakMap();let R=null,dh=0,q=0,W=0,wt=0;
+  const ref=()=>{R=null;try{const so=pinSc(panel);if(!so||so.scrollTop<=0)return;const pr=panel.getBoundingClientRect(),y0=Math.max(pinTop(),pr.top),x=pr.left+pr.width/2;for(let y=y0+6;y<Math.min(innerHeight,pr.bottom);y+=14){const e=document.elementFromPoint(x,y);if(e&&e!==panel&&panel.contains(e)&&!e.closest('.cfgNav')&&!e.matches('section.card,details.card')&&e.getBoundingClientRect().height<innerHeight){R={e,t:e.getBoundingClientRect().top};return}}}catch(e){}};
+  /* 剛重畫完的 0.15 秒內保留重畫當下的位置，晚一步補上的內容才量得到 */addEventListener('scroll',()=>{if(performance.now()-W>150)ref()},{passive:true,capture:true});
+  const ro=new ResizeObserver(L=>{for(const x of L){const el=x.target,h=el.offsetHeight,o=H.get(el);H.set(el,h);if(o!=null&&o!==h&&el.isConnected)dh+=h-o}
+    if(dh&&!q)q=requestAnimationFrame(()=>{q=0;const D=dh;dh=0;if(R&&R.e.isConnected){const d=R.e.getBoundingClientRect().top-R.t;if(Math.abs(d)>1&&Math.abs(d-D)<=2)pinSc(panel).scrollTop+=d}ref()})});
+  return{watch(){ro.disconnect();dh=0;ref();W=performance.now();clearTimeout(wt);wt=setTimeout(ref,170);for(const e of pinCards()){H.set(e,e.offsetHeight);ro.observe(e)}for(const e of $('panelWin').parentElement.children)if(e!==$('panelWin')&&e.compareDocumentPosition($('panelWin'))&4){H.set(e,e.offsetHeight);ro.observe(e)}}}})();
 function renderTab(){try{suFix()}catch(_){}try{dorFix()}catch(_){}EBV++;
   dirty=false;
   [...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
@@ -7348,6 +7376,8 @@ function renderTab(){try{suFix()}catch(_){}try{dorFix()}catch(_){}EBV++;
   /* 記住框內小捲軸（交易會、倉庫等清單）的捲動位置，重畫後放回去，不會一按按鈕就跳回清單最上面 */
   const scl=[];if(tab===ui.lastTab){const all=panel.getElementsByTagName('*');for(let i=0;i<all.length;i++){const e=all[i];if(e.scrollTop>0&&e.scrollHeight>e.clientHeight+2){const tg=e.tagName,same=panel.getElementsByTagName(tg);scl.push([tg,Array.prototype.indexOf.call(same,e),e.scrollTop,e.className])}}}
   const anc=[];if(tab===ui.lastTab){for(let e=panel.parentElement;e;e=e.parentElement)if(e.scrollTop>0)anc.push([e,e.scrollTop]);const se=document.scrollingElement;if(se&&se.scrollTop>0&&!anc.some(x=>x[0]===se))anc.push([se,se.scrollTop])}
+  if(ui.anchor&&(ui.anchor.tab!==tab||Date.now()-ui.anchor.t>600||ui.anchor.s!==scrollY))ui.anchor=null;
+  const same=tab===ui.lastTab,pin=same?viewPin():null;let pinned=!!ui.anchor;
   panel.innerHTML=fn();
   for(const [e,st] of anc)e.scrollTop=st;
   for(const [tg,ix,st,cl] of scl){const e=panel.getElementsByTagName(tg)[ix];if(e&&e.className===cl)e.scrollTop=st}
@@ -7359,10 +7389,11 @@ function renderTab(){try{suFix()}catch(_){}try{dorFix()}catch(_){}EBV++;
   for(const [tg,ix,st,cl] of scl){const e=panel.getElementsByTagName(tg)[ix];if(e&&e.className===cl&&e.scrollTop!==st)e.scrollTop=st}
   for(const [e,st] of anc)if(e.scrollTop!==st)e.scrollTop=st;
   /* 按下的按鈕重畫後還留在畫面同一個位置（清單排版變了也不會跳走） */
-  if(ui.anchor){const A=ui.anchor;ui.anchor=null;try{let el=A.tab===tab&&panel.querySelector(A.sel);if(A.row&&A.tab===tab){const f=r=>panel.querySelector(`tr[data-rk="${CSS.escape(r)}"]`);let r=f(A.row);if(!r)for(const x of A.next)if(r=f(x))break;if(r){el=r;A.top=A.rtop}}if(el){const d=el.getBoundingClientRect().top-A.top;if(Math.abs(d)>2){let sc=el.parentElement;while(sc&&sc!==panel&&!(sc.scrollHeight>sc.clientHeight+2&&/auto|scroll/.test(getComputedStyle(sc).overflowY)))sc=sc.parentElement;if(sc&&sc!==panel)sc.scrollTop+=d;const d2=el.getBoundingClientRect().top-A.top;if(Math.abs(d2)>2){let o=panel.parentElement;while(o&&!(o.scrollHeight>o.clientHeight+2&&/auto|scroll/.test(getComputedStyle(o).overflowY)))o=o.parentElement;(o||document.scrollingElement).scrollTop+=d2}}}}catch(_){}}
+  if(!pinned)viewUnpin(pin);
+  if(ui.anchor){const A=ui.anchor;ui.anchor=null;try{let el=A.tab===tab&&panel.querySelector(A.sel);if(el&&!el.getClientRects().length)el=null;if(A.row&&A.tab===tab){const f=r=>panel.querySelector(`tr[data-rk="${CSS.escape(r)}"]`);let r=f(A.row);if(!r)for(const x of A.next)if(r=f(x))break;if(r){el=r;A.top=A.rtop}}if(!el)viewUnpin(pin);if(el){const d=el.getBoundingClientRect().top-A.top;if(Math.abs(d)>2){let sc=el.parentElement;while(sc&&sc!==panel&&!(sc.scrollHeight>sc.clientHeight+2&&/auto|scroll/.test(getComputedStyle(sc).overflowY)))sc=sc.parentElement;if(sc&&sc!==panel)sc.scrollTop+=d;const d2=el.getBoundingClientRect().top-A.top;if(Math.abs(d2)>2){let o=panel.parentElement;while(o&&!(o.scrollHeight>o.clientHeight+2&&/auto|scroll/.test(getComputedStyle(o).overflowY)))o=o.parentElement;(o||document.scrollingElement).scrollTop+=d2}}}}catch(_){}}
   if(tab==='char')drawSprite();if(tab==='pet')petLive();
   if(tab==='main'){drawSprite('sprMain');arenaStart()}
-  refresh();
+  const p2=same&&!pinned?viewPin():null;refresh();viewUnpin(p2);if(pinRO)pinRO.watch();
 }
 
 /* 精煉師（在工匠分頁） */
@@ -7421,20 +7452,77 @@ function gaRoll(pool){let r=Math.random()*100;if((r-=GA_P4T)<0){const f=ga4Fit()
 let collSyncAt=0;function collSync(){ROOT.coll=ROOT.coll||{};let n=0;const reg=k=>{const b=baseOf(k);if(GA_SET.has(b)&&!ROOT.coll[b]){ROOT.coll[b]=1;n++}};for(const k in ROOT.stor||{})reg(k);for(const j in ROOT.chars){const ch=ROOT.chars[j];for(const k in ch.inv||{})reg(k);for(const k in ch.cart||{})reg(k);for(const s in ch.eq||{})if(ch.eq[s])reg(ch.eq[s])}if(n)log('lvl',`📖 圖鑑新增 ${n} 款（箱子或其他方式拿到的轉蛋裝備）。`);return n}
 const collN=()=>{const o=ROOT.coll||{};let n=0;for(const k in o)if(GA_SET.has(k))n++;return n};
 const collBonus=()=>Math.min(100,Math.floor(collN()/10)*0.5);
-function gaPull(times){const cost=times===11?200:20*times;ROOT.coin=ROOT.coin||0;if(ROOT.coin<cost){toast(`商城幣不夠（需要 ${cost} 枚，有 ${ROOT.coin} 枚）`);return}
+function gaPull(times){const cost=eggCost(times,20);ROOT.coin=ROOT.coin||0;if(ROOT.coin<cost){toast(`商城幣不夠（需要 ${cost} 枚，有 ${ROOT.coin} 枚）`);return}
+  if(!gaArm('o'+times,cost,times))return;
   ROOT.coin-=cost;ROOT.coll=ROOT.coll||{};ROOT.stor=ROOT.stor||{};const pool=gaPool(),res=[];let nw=0;
   for(let i=0;i<times;i++){const o=gaRoll(pool);if(o.top||o.eq){o.isNew=!ROOT.coll[o.k];if(o.isNew)nw++;ROOT.coll[o.k]=1}ROOT.stor[o.k]=(ROOT.stor[o.k]||0)+o.n;res.push(o)}
-  ROOT.gaLast=res;ROOT.gaCnt=(ROOT.gaCnt||0)+times;EBV++;
-  const tops=res.filter(o=>o.top).map(o=>ITEMS[o.k].n);
-  log(tops.length?'lvl':'sys',`🎰 轉蛋 ${times} 抽（花 ${cost} 枚商城幣）：${res.map(o=>(ITEMS[o.k]?ITEMS[o.k].n:o.k)+(o.n>1?'×'+o.n:'')).join('、')}。獎勵已放進倉庫。${nw?`圖鑑新增 ${nw} 款！`:''}`);
-  toast(tops.length?`★ 抽中頂級裝備：${tops.join('、')}！`:`轉蛋完成，獎勵已放進倉庫${nw?`，圖鑑 +${nw}`:''}`)}
+  const MG=times>11?gaMerge(res):res;ROOT.gaLast=MG.slice(0,60);ROOT.gaCnt=(ROOT.gaCnt||0)+times;EBV++;
+  const tops=MG.filter(o=>o.top).map(o=>ITEMS[o.k].n+(o.n>1?'×'+o.n:''));
+  log(tops.length?'lvl':'sys',`🎰 轉蛋 ${times} 抽（花 ${cost} 枚商城幣）：${MG.slice(0,12).map(o=>(ITEMS[o.k]?ITEMS[o.k].n:o.k)+(o.n>1?'×'+o.n:'')).join('、')}${MG.length>12?' 等':''}。獎勵已放進倉庫。${nw?`圖鑑新增 ${nw} 款！`:''}`);
+  toast(tops.length?`★ 抽中頂級裝備：${tops.slice(0,3).join('、')}${tops.length>3?` 等 ${tops.length} 種`:''}！`:`轉蛋完成，獎勵已放進倉庫${nw?`，圖鑑 +${nw}`:''}`)}
 function gaCell(k,on,extra){const it=ITEMS[k];if(!it)return'';const top=GA_TIER[k];return `<span class="gaCell ${on?'':'off'} ${top?'top':''}">${icoImg(k,top?26:22)}<span class="iname" data-ii="${k}">${esc(it.n)}</span>${extra||''}</span>`}
-function gachaView(){collSync();const coin=ROOT.coin||0,p=gaPer(),pool=gaPool(p),end=GA_EPOCH+(p+1)*GA_DAYS*864e5,left=Math.max(0,Math.ceil((end-Date.now())/864e5));
+/* ===== v634 新轉蛋：單價照台版 39P；A 階狂怒 0.075%／0.05%、卡片 0.005% 照台版公告，其他機率和票根張數是遊戲自訂 ===== */
+const EGG_Z=39,EGG_N=[1,11,110,1100],eggCost=(n,z=EGG_Z)=>z*(n-Math.floor(n/11));
+const EGG={eq:{n:'強化裝備蛋',tk:2000,tn:'A 階級狂怒裝備'},card:{n:'卡片蛋',tk:300,tn:'一般卡片'},sh:{n:'影子蛋',tk:1000,tn:'+9 影子裝備'},mt:{n:'附魔材料蛋',tk:300,tn:'附魔票'}};
+/* 道具：[代碼, 數量, %]，最後一項吃剩下的機率 */
+const EGG_C={
+ eq:[['rfp3',1,.005],['rfp2',1,.03],['rfp1',1,.3],['i1000336',1,3],['t4tk',3,5],['i6635',1,5],['i1000334',1,8],['i1000322',5,15],['i7619',2,15],['i7620',2,15],['i6226',1,8],['i6225',1,8],['i608',3,0]],
+ card:[['i6443',1,.5],['i25239',1,5],['i25238',1,10],['idrop2',1,14],['i12210',2,25],['iwtup',1,10],['i12208',2,0]],
+ sh:[['i25729',5,20],['i25731',5,20],['i6226',1,10],['i6225',1,10],['i607',2,14],['i608',3,0]],
+ mt:[['entk',1,.05],['i1001033',1,1],['i1001249',3,10],['i1001031',3,12],['i1001032',3,12],['i1001248',3,8],['i1001037',1,4],['i1001034',1,4],['i1001035',1,4],['i1001036',1,4],['i1000405',25,12],['i1000608',5,0]]};
+let EGL=null;
+function eggL(){if(EGL)return EGL;const F=Object.keys(BASE).filter(k=>!k.includes('|')&&BASE[k].t==='eq'&&/^狂怒/.test(BASE[k].n)),w=F.filter(k=>BASE[k].slot==='weapon'),h=F.filter(k=>BASE[k].slot==='head');
+  const mv=new Set(),bo=new Set(),no=new Set();for(const id in MON){const m=MON[id];for(const d of m.drops||[])if(BASE[d[0]]&&BASE[d[0]].t==='card')(m.mvp?mv:m.boss?bo:no).add(d[0])}
+  const mvp=[...mv].filter(k=>!no.has(k)&&!bo.has(k)).sort(),boss=[...bo].filter(k=>!mv.has(k)&&!no.has(k)).sort(),nor=[...no].filter(k=>!mv.has(k)&&!bo.has(k)).sort();
+  return EGL={w,h,mvp,boss,nor,ws:gaShuf(w,31),hs:gaShuf(h,37),ms:gaShuf(mvp,41)}}
+const eggRot=(a,n,p)=>Array.from({length:Math.min(n,a.length)},(_,i)=>a[(p*n+i)%a.length]);
+const eggKey=(k,rf,gr)=>mkKey(k,[],rf,[],gr);
+/* 影子裝備只出隊伍職業穿得到的 */
+function eggFit(all){const set=new Set();for(const c of ROOT.chars||[]){let j=c.job,g=0;while(j&&g++<12){set.add(j);j=PARENT[j]}}const f=all.filter(k=>{const js=BASE[k].jobs;return !js||!js.length||js.length>=20||js.some(x=>set.has(x))});return f.length?f:all}
+/* 大獎：[名稱, 清單, 每件或合計 %, 是否每件] → 抽獎表 */
+function eggTable(e,p=gaPer()){const L=eggL(),T=[];
+  if(e==='eq'){for(const k of eggRot(L.ws,4,p))T.push({p:.075,l:[eggKey(k,0,4)],top:1});for(const k of eggRot(L.hs,2,p))T.push({p:.05,l:[eggKey(k,0,4)],top:1})}
+  if(e==='card'){for(const k of eggRot(L.ms,3,p))T.push({p:.005,l:[k],top:1});T.push({p:.5,l:L.boss,top:1,t:'BOSS 卡片'});T.push({p:10,l:L.nor,eq:1,t:'一般卡片'})}
+  if(e==='sh'){const f=eggFit(SH_EX);T.push({p:.2,l:f.map(k=>eggKey(k,9,0)),top:1,t:'+9 影子裝備'});T.push({p:2,l:f.map(k=>eggKey(k,7,0)),eq:1,t:'+7 影子裝備'});T.push({p:8,l:f,eq:1,t:'影子裝備'})}
+  let s=T.reduce((a,x)=>a+x.p,0);for(const [k,n,q] of EGG_C[e]){const v=q||100-s;s+=v;T.push({p:v,l:[k],n,top:k==='entk'||k==='rfp3'||k==='rfp2'?1:0})}
+  return T}
+function eggRoll(T){let x=Math.random()*100;for(const t of T)if((x-=t.p)<0)return{t,k:t.l[Math.floor(Math.random()*t.l.length)]};const t=T[T.length-1];return{t,k:t.l[0]}}
+function gaArm(id,cost,times){if(times<110)return true;const a=ui.gaArm;if(a&&a.id===id&&Date.now()-a.t<5000){ui.gaArm=null;return true}ui.gaArm={id,t:Date.now()};toast(`要花 ${fmt(cost)} 枚商城幣，再按一次確認`);return false}
+/* 同樣的獎品合併，大獎排前面 */
+function gaMerge(L){const M=new Map();for(const o of L){const x=M.get(o.k);if(x){x.n+=o.n;if(o.isNew)x.isNew=1}else M.set(o.k,{...o})}return[...M.values()].sort((a,b)=>(b.top||0)-(a.top||0)||(b.eq||0)-(a.eq||0))}
+function eggPull(e,times){const X=EGG[e];if(!X||!EGG_N.includes(times))return;const cost=eggCost(times);ROOT.coin=ROOT.coin||0;if(ROOT.coin<cost){toast(`商城幣不夠（需要 ${fmt(cost)} 枚，有 ${fmt(ROOT.coin)} 枚）`);return}
+  if(!gaArm(e+times,cost,times))return;
+  ROOT.coin-=cost;ROOT.stor=ROOT.stor||{};const T=eggTable(e),res=[];for(let i=0;i<times;i++){const {t,k}=eggRoll(T);res.push({k,n:t.n||1,top:t.top||0,eq:t.eq||0})}
+  const M=gaMerge(res);for(const o of M)ROOT.stor[o.k]=(ROOT.stor[o.k]||0)+o.n;
+  ROOT.gaTk=ROOT.gaTk||{};ROOT.gaTk[e]=(ROOT.gaTk[e]||0)+times;ROOT.eggLast=ROOT.eggLast||{};ROOT.eggLast[e]=M.slice(0,60);ROOT.gaCnt=(ROOT.gaCnt||0)+times;EBV++;
+  const tops=M.filter(o=>o.top).map(o=>ITEMS[o.k].n+(o.n>1?'×'+o.n:'')),nm=(tops.length?M.filter(o=>o.top):M).slice(0,12).map(o=>ITEMS[o.k].n+(o.n>1?'×'+fmt(o.n):'')).join('、');
+  log(tops.length?'lvl':'sys',`🎰 ${X.n} ${fmt(times)} 抽（花 ${fmt(cost)} 枚商城幣）：${tops.length?'★ ':''}${nm}${M.length>12||tops.length?' 等':''}。獎勵已放進倉庫，票根 +${fmt(times)}。`);
+  toast(tops.length?`★ 抽中大獎：${tops.slice(0,3).join('、')}${tops.length>3?` 等 ${tops.length} 種`:''}！`:'轉蛋完成，獎勵已放進倉庫');dirty=true;save()}
+/* 票根兌換 */
+function eggTkL(e){const L=eggL();return e==='eq'?[...L.h,...L.w].map(k=>eggKey(k,0,4)):e==='card'?L.nor:e==='sh'?SH_EX.map(k=>eggKey(k,9,0)):['entk']}
+function eggTk(e){const X=EGG[e];if(!X)return;const L=eggTkL(e),k=L.length===1?L[0]:(ui.eggK||{})[e];if(!L.includes(k)){toast('先選要換的東西');return}ROOT.gaTk=ROOT.gaTk||{};if((ROOT.gaTk[e]||0)<X.tk){toast(`票根不夠（要 ${fmt(X.tk)} 張，有 ${fmt(ROOT.gaTk[e]||0)} 張）`);return}
+  ROOT.gaTk[e]-=X.tk;ROOT.stor=ROOT.stor||{};ROOT.stor[k]=(ROOT.stor[k]||0)+1;EBV++;log('lvl',`🎟 用 ${fmt(X.tk)} 張${X.n}票根換了 ${ITEMS[k].n}（已放進倉庫）。`);toast(`換到 ${ITEMS[k].n}`);dirty=true;save()}
+const gaBtns=(a,pre,z,coin)=>EGG_N.map(n=>`<button type="button" class="pri" data-a="${a}" data-k="${pre}${n}" ${coin<eggCost(n,z)?'disabled':''}>抽 ${fmt(n)} 次（${fmt(eggCost(n,z))} 枚）</button>`).join('');
+const eggP=p=>+p.toFixed(3)+'%';
+function eggTabs(){const on=ui.gaE||'o',b=(v,n)=>`<button type="button" class="sm ${on===v?'on':''}" data-a="gae" data-k="${v}">${n}</button>`;return`<div class="btns" style="margin-bottom:8px;flex-wrap:wrap">${b('o','裝備轉蛋')}${Object.keys(EGG).map(e=>b(e,EGG[e].n)).join('')}</div>`}
+function eggView(e){const X=EGG[e],coin=ROOT.coin||0,p=gaPer(),left=Math.max(0,Math.ceil((GA_EPOCH+(p+1)*GA_DAYS*864e5-Date.now())/864e5)),T=eggTable(e,p),tk=(ROOT.gaTk||{})[e]||0,last=(ROOT.eggLast||{})[e]||[],L=eggTkL(e),sel=(ui.eggK||{})[e]||'',rot=e==='eq'||e==='card';
+  const G=T.filter(t=>!t.n),big=G.filter(t=>t.l.length===1),grp=G.filter(t=>t.l.length>1),C=T.filter(t=>t.n);
+  return box(X.n,`<div class="row" style="align-items:center"><span style="font-size:16px">🪙 商城幣：<b>${fmt(coin)}</b> 枚</span><span>🎟 ${X.n}票根：<b>${fmt(tk)}</b> 張</span></div>
+    ${rot?`<div class="note">第 ${p+1} 期・還剩 ${left} 天換大獎（每 ${GA_DAYS} 天換一次）</div>`:''}
+    <div class="row" style="margin-top:6px;flex-wrap:wrap;gap:6px">${gaBtns('eggpull',e+':',EGG_Z,coin)}</div>
+    ${last.length?`<div style="margin-top:8px"><b>上次結果</b><div class="gaGrid" style="margin-top:4px">${last.filter(o=>ITEMS[o.k]).map(o=>`<span class="gaCell ${o.top?'top':''}">${IN(o.k)}${o.n>1?' ×'+fmt(o.n):''}</span>`).join('')}</div>${last.length>=60?'<div class="note">種類太多，只列前 60 種，其他都在倉庫。</div>':''}</div>`:''}
+    <div class="note" style="margin-top:6px">獎勵直接放進倉庫。每抽 1 次送 1 張票根，四種蛋分開算。</div>`)
+   +'<div style="height:10px"></div>'+box('票根兌換',`<div>${fmt(X.tk)} 張票根換 1 個${X.tn}${L.length>1?'（自己選）':''}，現在有 <b>${fmt(tk)}</b> 張。</div><div class="row" style="margin-top:6px;flex-wrap:wrap;gap:6px">${L.length>1?`<select data-a2="eggk" data-k="${e}" style="max-width:100%"><option value="">選要換的${X.tn}</option>${L.slice().sort((a,b)=>ITEMS[a].n.localeCompare(ITEMS[b].n,'zh-Hant')).map(k=>`<option value="${esc(k)}" ${k===sel?'selected':''}>${esc(ITEMS[k].n)}</option>`).join('')}</select>`:''}<button type="button" class="pri" data-a="eggtk" data-k="${e}" ${tk<X.tk?'disabled':''}>兌換</button></div>${sel&&ITEMS[sel]?`<div style="margin-top:4px">${IN(sel)}</div>`:''}${e==='card'?'<div class="note">BOSS、MVP 卡片不能用票根換。</div>':''}`)
+   +'<div style="height:10px"></div>'+box('內容與機率',`${big.length?`<div><b>本期大獎</b></div><div class="gaGrid" style="margin:4px 0 8px">${big.map(t=>`<span class="gaCell top">${icoImg(t.l[0],22)}<span class="iname" data-ii="${esc(t.l[0])}">${esc(ITEMS[t.l[0]].n)}</span><span class="note">${eggP(t.p)}</span></span>`).join('')}</div>`:''}
+    ${grp.map(t=>`<details style="margin-bottom:6px"><summary><b>${t.t}</b> 合計 ${eggP(t.p)}（${fmt(t.l.length)} 種平均）</summary><div class="note" style="margin-top:4px">${e==='sh'&&t.t!=='影子裝備'?'和下面「影子裝備」同一份清單。':t.l.map(k=>`<span class="iname" data-ii="${esc(k)}">${esc(ITEMS[k].n)}</span>`).join('、')}</div></details>`).join('')}
+    <div class="tw"><table><tbody>${C.map(t=>`<tr><td>${IN(t.l[0])}${t.n>1?' ×'+t.n:''}</td><td class="r">${eggP(t.p)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="note" style="margin-top:6px">${e==='eq'?'單價和狂怒裝備的機率照台版轉蛋，':e==='card'?'單價和 MVP 卡片的機率照台版轉蛋，':'單價照台版轉蛋，'}其他機率和票根張數是遊戲自訂。${e==='sh'?'影子裝備只會出你隊伍裡的職業穿得到的；票根可以換全部種類。':''}</div>`)}
+function gachaView(){collSync();if(EGG[ui.gaE])return eggTabs()+eggView(ui.gaE);const coin=ROOT.coin||0,p=gaPer(),pool=gaPool(p),end=GA_EPOCH+(p+1)*GA_DAYS*864e5,left=Math.max(0,Math.ceil((end-Date.now())/864e5));
   const coll=ROOT.coll||{},cn=collN(),cb=collBonus(),f=ui.gaF||'pool';
   const last=ROOT.gaLast||[];
-  const pullBox=box('轉蛋',`<div class="row" style="align-items:center"><span style="font-size:16px">🪙 商城幣：<b>${fmt(coin)}</b> 枚</span><span class="note">（帳號共用，所有角色一起用）</span></div>
+  const pullBox=box('裝備轉蛋',`<div class="row" style="align-items:center"><span style="font-size:16px">🪙 商城幣：<b>${fmt(coin)}</b> 枚</span><span class="note">（帳號共用，所有角色一起用）</span></div>
     <div class="note">第 ${p+1} 期・還剩 ${left} 天換池（每 ${GA_DAYS} 天換一次）</div>
-    <div class="row" style="margin-top:6px"><button type="button" class="pri" data-a="gapull" data-k="1" ${coin<20?'disabled':''}>抽 1 次（20 枚）</button><button type="button" class="pri" data-a="gapull" data-k="11" ${coin<200?'disabled':''}>抽 11 次（200 枚）</button></div>
+    <div class="row" style="margin-top:6px;flex-wrap:wrap;gap:6px">${gaBtns('gapull','',20,coin)}</div>
     ${last.length?`<div style="margin-top:8px"><b>上次結果</b><div class="gaGrid" style="margin-top:4px">${last.map(o=>o.top||o.eq?gaCell(o.k,1,o.isNew?'<span class="gaNew">NEW</span>':''):`<span class="gaCell">${IN(o.k)}${o.n>1?' ×'+o.n:''}</span>`).join('')}</div></div>`:''}
     <div class="note" style="margin-top:6px">獎勵直接放進倉庫。沒有保底、不能直購，和官方一樣。</div>`);
   const poolBox=box('本期內容與機率',`<div><b>頂級裝備</b>（每件 ${GA_P_TOP}%）</div><div class="gaGrid" style="margin:4px 0 8px">${pool.tops.map(k=>gaCell(k,1,coll[k]?'<span class="note">已收集</span>':'')).join('')}</div>
@@ -7448,7 +7536,7 @@ function gachaView(){collSync();const coin=ROOT.coin||0,p=gaPer(),pool=gaPool(p)
     <div class="note">每收集 10 款 +0.5%（上限 100%）。同一款抽到第二件不會重複計算。</div>
     <div class="btns" style="margin:6px 0">${fb('pool','本期')}${fb('all','全部')}${fb('have','已收集')}${fb('miss','未收集')}</div>
     <div class="gaGrid">${list.map(([k])=>gaCell(k,!!coll[k])).join('')||'<span class="note">（沒有）</span>'}</div>`);
-  return pullBox+'<div style="height:10px"></div>'+poolBox+'<div style="height:10px"></div>'+collBox}
+  return eggTabs()+pullBox+'<div style="height:10px"></div>'+poolBox+'<div style="height:10px"></div>'+collBox}
 function arTop(g,x,y){const ks=[];for(const s in (S.eq||{})){const k=S.eq[s];if(!k)continue;const b=baseOf(k);if(TOPIMG[b]&&!ks.includes(b))ks.push(b)}if(!ks.length)return;const sz=20,w=ks.length*(sz+2)-2;let x0=x-w/2;for(const k of ks){const im=TOPIMG[k];try{if(im.complete)g.drawImage(im,x0,y,sz,sz)}catch(e){}x0+=sz+2}}
 /* ===== 交易會：AI 玩家每天擺攤賣東西、掛收購單（不含 MVP 卡、神器與神器材料、轉蛋裝備、附魔石、寶箱） ===== */
 const FAIR_N=24;
@@ -7771,7 +7859,7 @@ function acqBuild(){const A={},U={};const add=(out,w,req,z,base)=>{if(!out)retur
   T(()=>{for(const id in RELIC){const R=RELIC[id];const seen=new Set();for(const [k,c] of R.L){if(seen.has(k))continue;seen.add(k);add(k,R.n+'（副本通關）')}}});
   T(()=>GA_ALL.forEach(([k])=>{if(!A[k]||!A[k].some(e=>e.w==='轉蛋'))add(k,'轉蛋')}));
   T(()=>GBOX.forEach(([k,r])=>add(k,'公會寶箱（'+r+'%）')));
-  T(()=>SH_EX.forEach(k=>add(k,'轉蛋（影子裝備，每期輪替 8 件、每件 0.25%）')));
+  T(()=>SH_EX.forEach(k=>add(k,'轉蛋（影子裝備，每期輪替 8 件、每件 0.25%）')));T(()=>{const L=eggL();SH_EX.forEach(k=>add(k,'影子蛋（隨機；票根 1,000 張換指定 +9）'));L.w.forEach(k=>add(k,'強化裝備蛋（A 階級，每期輪替 4 把、每把 0.075%；票根 2,000 張換指定）'));L.h.forEach(k=>add(k,'強化裝備蛋（A 階級，每期輪替 2 頂、每頂 0.05%；票根 2,000 張換指定）'));L.mvp.forEach(k=>add(k,'卡片蛋（每期輪替 3 張、每張 0.005%）'));L.boss.forEach(k=>add(k,'卡片蛋（BOSS 卡片合計 0.5%）'));L.nor.forEach(k=>add(k,'卡片蛋（一般卡片合計 10%；票根 300 張換指定）'));for(const e in EGG_C)for(const [k,n,p] of EGG_C[e])add(k,EGG[e].n+(p?`（${p}%${n>1?`，一次 ${n} 個`:''}）`:''))});
   T(()=>{for(const [bk,nm] of [['i617','打開 神秘紫箱'],['obb','打開 神秘箱子']]){const L=BOXP[bk];let t=0;for(const [,w] of L)t+=w;for(const [x,w] of L){const pc=w*100/t;add(x,nm+'（'+(pc>=0.1?pc.toFixed(2):pc.toFixed(3))+'%）')}}});
   T(()=>T4L.forEach(k=>add(k,'四轉裝備兌換員（兌換券 '+T4P(k)+' 張）')));
   T(()=>BAR4.forEach(([o,z,req])=>add(o,'工匠 → 四轉裝備兌換員 → 乙太材料',req,z)));
@@ -8287,7 +8375,8 @@ help(){return box('說明',`<div class="note" style="font-size:14px">
   <p><b>轉生地圖</b>：在「掛機設定 → 掛機地圖」上方切換「正常／轉生」。轉生地圖的怪物和正常地圖一樣，但 HP、攻擊、防禦都是 2 倍；經驗值和掉寶率也是 2 倍。隊友要選同一個版本的地圖才算同地圖。</p>
   <p><b>進階轉生地圖</b>：同樣在掛機地圖上方切換。和正常地圖比，HP 10 倍、攻擊 4 倍、防禦 3 倍、經驗 4 倍；掉寶率 Lv175 以上的怪物 10 倍、以下 4 倍（最高 100%）。四轉裝備兌換券（Lv175 以上）小怪 10%、BOSS 50%、MVP 固定 5 張。Lv200 以上的 MVP 還有機會掉中級防爆卷（1%）、高級防爆卷（0.2%）。</p>
   <p><b>防爆卷</b>：在「工匠」分頁的精煉師用商城幣買，初級 1,500 枚（+10 以內）、中級 15,000 枚（+11～+15）、高級 50,000 枚（+16～+20）。勾選後每次精煉扣 1 張，失敗不碎也不退級。</p>
-  <p><b>轉蛋</b>：抽 1 次 20 枚、抽 11 次 200 枚。獎勵直接放進倉庫。沒有保底、不能直購。<br>
+  <p><b>新轉蛋</b>（「轉蛋」分頁上面切換，1 抽 39 枚，每 11 抽只收 10 抽的錢，最多一次 1,100 抽）：強化裝備蛋（A 階級狂怒裝備）、卡片蛋（MVP 卡片）、影子蛋（+9、+7 影子裝備）、附魔材料蛋（魔力結晶、毒氣魔力、附魔票）。每抽送 1 張該種蛋的票根，存夠可以換指定的獎品：A 階級狂怒裝備 2,000 張、+9 影子裝備 1,000 張、一般卡片 300 張、附魔票 300 張。</p>
+  <p><b>裝備轉蛋</b>：抽 1 次 20 枚、抽 11 次 200 枚，也可以一次抽 110、1,100 次。獎勵直接放進倉庫。沒有保底、不能直購。<br>
   <b>內容</b>：每 ${GA_DAYS} 天換一期，每期有 ${GA_N_TOP} 件頂級裝備（每件 ${GA_P_TOP}%）、${GA_N_NOR} 件一般裝備（每件 ${GA_P_NOR}%），其餘是道具：戰鬥教範、泡泡糖、天地樹芽、天地樹果實、強化戰鬥教範、濃縮鋁、濃縮神之金屬、美味的泡泡糖、Booster 硬幣、高密度礦石。附魔石不會從轉蛋出，要靠掛機打。<br>
   <b>頂級裝備</b>：有專屬圖示，穿上後在戰鬥畫面角色頭上、人物頁裝備欄都看得到。</p>
   <p><b>無限塔、道館的寶箱</b>也會開出商城幣（必定 1／3／5 枚，還有機會更多；其他道具都是隨機）。</p>
@@ -8843,7 +8932,7 @@ async function cloudPush(force){
 let pushSoonT=0;const pushSoon=()=>{clearTimeout(pushSoonT);pushSoonT=setTimeout(()=>{try{cloudPush(false)}catch(e){}},30000)};
 panel.addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;pushSoon();const a=b.dataset.a,k=b.dataset.k,n=Number(b.dataset.n)||1;const c=C();
-  try{ui.anchor={sel:'button[data-a="'+CSS.escape(a)+'"]'+(k!=null?'[data-k="'+CSS.escape(k)+'"]':''),top:b.getBoundingClientRect().top,tab};/* v597：賣光的那一列會不見，改用下一列頂上來的位置對齊 */const tr=b.closest('tr[data-rk]');if(tr){const n=[];for(let x=tr.nextElementSibling;x&&n.length<5;x=x.nextElementSibling)if(!x.hidden&&x.dataset.rk)n.push(x.dataset.rk);ui.anchor.row=tr.dataset.rk;ui.anchor.next=n;ui.anchor.rtop=tr.getBoundingClientRect().top}}catch(_){ui.anchor=null}
+  try{ui.anchor={sel:'button[data-a="'+CSS.escape(a)+'"]'+(k!=null?'[data-k="'+CSS.escape(k)+'"]':''),top:b.getBoundingClientRect().top,tab,t:Date.now(),s:scrollY};if(/^(secjump|goreset)$/.test(a))ui.anchor=null;/* v597：賣光的那一列會不見，改用下一列頂上來的位置對齊 */const tr=b.closest('tr[data-rk]');if(tr&&ui.anchor){const n=[];for(let x=tr.nextElementSibling;x&&n.length<5;x=x.nextElementSibling)if(!x.hidden&&x.dataset.rk)n.push(x.dataset.rk);ui.anchor.row=tr.dataset.rk;ui.anchor.next=n;ui.anchor.rtop=tr.getBoundingClientRect().top}}catch(_){ui.anchor=null}
   if(/add$|^newchar$/.test(b.dataset.a||''))ui.formClear=true;
   let keepArm=false,rr=true;
   switch(a){
@@ -9097,7 +9186,8 @@ panel.addEventListener('click',e=>{
   case'rnep':ui.rnE=k;ui.rnS='';break;case'rnset':ui.rnS=ui.rnS===k?'':k;break;case'rnlit':rnLight(k);break;case'rnact':rnAct(k);break;case'rnon':rnOn(k);break;case'rnup':rnUp(k,+b.dataset.n||1);break;case'rngot':rnGot(k);break;case'rnbrk':rnBreak(k,+b.dataset.n);break;
   case'gboxopen':gboxOpen(b.dataset.n==='2');break;
   case'qg':ui.qG=k;break;
-  case'gapull':gaPull(+k===11?11:1);break;
+  case'gapull':gaPull(EGG_N.includes(+k)?+k:1);break;
+  case'gae':ui.gaE=k;break;case'eggtk':eggTk(k);break;case'eggpull':{const [e,n]=k.split(':');eggPull(e,+n);break}
   case'gaf':ui.gaF=k;break;
   case'rebmode':ui.reb=+k;break;
   case'map':if(ROOT.inst&&ROOT.inst.mem.includes(CUR)){toast('副本進行中，要換地圖請先放棄副本');break}{const w=passWhy(+k);if(w){toast(w);break}}if(partyOn()&&inParty(CUR))setPartyMap(+k);else{c.map=+k;target=null;sitting=false;log('sys',`掛機地圖改為 ${MAPS[c.map].n}。`);if(S.auto&&!S.vend.on){mode='search';schedule(step,800)}}break;
@@ -10543,7 +10633,7 @@ function refresh(){if(FF)return;
   const st=!S.auto?(sitting?'坐下':'停止'):stateTxt;
   $('sbMap').textContent=MAPS[C().map].n;$('sbSt').textContent=st;$('sbUi').textContent='介面：'+(ROOT.ui.newui?'新版':'舊版');
   const on=$('sbOn');on.textContent=S.auto?'掛機中':'已停止';on.className='pill '+(S.auto?'dot-ok':'dot-off');
-  /* v597：倉庫往下捲或多選時不自動重畫，掛機存進來的東西才不會把清單擠走 */if(dirty&&!(tab==='stor'&&(ui.sm||(($('storQ')||panel).getBoundingClientRect().top<60)))&&Date.now()-lastTouch>1800&&Date.now()-(ui.rAt||0)>Math.min(10000,(ui.rMs||0)*50)&&!panel.contains(document.activeElement)&&['main','bag','stats','job','char','stor','rank','cart','party'].includes(tab)){const a=performance.now();renderTab();ui.rMs=performance.now()-a;ui.rAt=Date.now()}
+  /* v597：倉庫往下捲或多選時不自動重畫，掛機存進來的東西才不會把清單擠走 */if(dirty&&!(tab==='stor'&&(ui.sm||(($('storQ')||panel).getBoundingClientRect().top<60)))&&Date.now()-lastTouch>1800&&Date.now()-lastScroll>700&&Date.now()-(ui.rAt||0)>Math.min(10000,(ui.rMs||0)*50)&&!panel.contains(document.activeElement)&&['main','bag','stats','job','char','stor','rank','cart','party'].includes(tab)){const a=performance.now();renderTab();ui.rMs=performance.now()-a;ui.rAt=Date.now()}
 }
 $('statusBar').innerHTML=`<span class="pill" id="sbMap"></span><span class="pill" id="sbSt"></span><button type="button" class="pill" id="sbChat">南門聊天室</button><button type="button" class="pill" id="sbUi"></button><span class="pill" id="sbOn"></span><button type="button" class="pill" id="sbChar">換角色</button>`;
 {const sb=$('statusBar'),upd=()=>document.documentElement.style.setProperty('--sbH',sb.offsetHeight+'px');upd();try{new ResizeObserver(upd).observe(sb)}catch(e){addEventListener('resize',upd)}}
