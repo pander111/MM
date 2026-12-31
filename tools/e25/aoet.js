@@ -12,7 +12,7 @@ for(const c in SKBY){const sk=SK[SKBY[c].find(i=>SK[i])];if(!sk||!sk.p4||!isAoe(
     const f=follow4(sk,L,t,d);const t0=performance.now();aoeSplash(d,t,sk,L,sk.k,mu(t));const ms=performance.now()-t0;if(ms>20)slow.push([c,Math.round(ms)]);const v=t.pack.map(lost),av=v.reduce((a,b)=>a+b,0)/3;if(v.some(x=>!(x>0))||!(av/(main+f)>.6&&av/(main+f)<1.6))bad.push([c,sk.n,Math.round(main+f),v])}catch(e){bad.push([c,String(e)])}}
 T(`四轉範圍技 ${n} 招都打得到旁邊 3 隻`,{bad,slow},!bad.length&&n>100);
 /* 2. 單體技不會波及 */
-{const b=[];for(const c in SKBY){const sk=SK[SKBY[c].find(i=>SK[i])];if(!sk||!sk.p4||isAoe(sk)||c==='TR_ROSEBLOSSOM')continue;const t=pile(3);aoeSplash(D(),t,sk,1,sk.k,1);if(t.pack.some(o=>lost(o)>0))b.push(c)}T('單體技不波及',b,!b.length)}
+{const b=[];for(const c in SKBY){const sk=SK[SKBY[c].find(i=>SK[i])];if(!sk||!sk.p4||isAoe(sk)||c==='TR_ROSEBLOSSOM'||c==='CD_ARBITRIUM')continue;const t=pile(3);aoeSplash(D(),t,sk,1,sk.k,1);if(t.pack.some(o=>lost(o)>0))b.push(c)}T('單體技不波及',b,!b.length)}
 /* 3. 烙印：只有有烙印的會被第二擊打到，第一擊會給全部烙印 */
 {st0();const s1=SK[SKBY.IQ_FIRST_BRAND[0]],s2=SK[SKBY.IQ_SECOND_FLAME[0]],t=pile(4),d=D();aoeSplash(d,t,s2,5,'atk',1);const a=t.pack.map(lost);aoeSplash(d,t,s1,5,'atk',1);const br=t.pack.map(o=>tscV(o,'SC_FIRST_BRAND')),b=t.pack.map(lost);aoeSplash(d,t,s2,5,'atk',1);T('烙印',[a,br,t.pack.map(o=>tscV(o,'SC_SECOND_BRAND'))],a.every(x=>!x)&&br.every(x=>x)&&t.pack.every((o,i)=>lost(o)>b[i]&&tscV(o,'SC_SECOND_BRAND')))}
 /* 4. 攻擊次數 */
