@@ -3,7 +3,7 @@
 <meta name="description" content="放置小黑窗：掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
 <meta property="og:title" content="放置小黑窗">
 <meta property="og:description" content="掛機文字冒險遊戲，開著就會自動打怪、升級、撿寶。">
-<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202701011342";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
+<meta property="og:type" content="website"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>body{margin:0}</style><script>window.RO_GH=1;window.RO_BUILD="202701011409";if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></head><body>
 <title>放置小黑窗</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -4221,7 +4221,7 @@ function step(){
     if(wPct(d)>=50){sitting=false;log('warn','負重 50% 以上無法自然回復，站起來繼續。');mode='search';return schedule(step,500)}
     if(hpOk&&spOk){S.restSup=0;sitting=false;log('sys',`回復完成（HP ${Math.floor(S.hp)}／SP ${Math.floor(S.sp)}），站起來繼續掛機。`);mode='search';setState('尋找怪物');return schedule(step,500)}
     const ag=MAPS[c.map].mons.filter(m=>m.beh==='主動');
-    if(ag.length&&R()<.06&&!SLC('RG_GANGSTER')){const m=pick(ag);sitting=false;if(c.mc[m.n]==='flee'){mode='search';log('warn',`休息時 ${m.n} Lv.${m.lv} 衝過來了，照設定逃走！`);return escape(c.esc.dangerAct==='none'?'fly':c.esc.dangerAct)}return engage(m,true)}
+    if(ag.length&&R()<.06&&!SLC('RG_GANGSTER')){const m=pick(ag);sitting=false;if(!inInst()&&c.mc[m.n]==='flee'){mode='search';log('warn',`休息時 ${m.n} Lv.${m.lv} 衝過來了，照設定逃走！`);return escape(c.esc.dangerAct==='none'?'fly':c.esc.dangerAct)}return engage(m,true)}
     return schedule(step,1000)}
   // search
   setState('尋找怪物');
@@ -4250,13 +4250,13 @@ function step(){
   if(supportMates(d)){S.lastStep=['輔助隊友',S.clock];return schedule(step,1000);}
   {const need=supNeed(d);if(need&&c.supRest!==false&&wp<50&&!instBossOn()){sitting=true;mode='rest';setState('坐下休息');S.restSup=Math.min(d.maxSp,need*3);
     S.lastStep=['隊友缺輔助、坐下回 SP',S.clock];log('sys',`隊友缺輔助技能，SP 不夠（${Math.floor(S.sp)} / 需要 ${need}），先坐下回 SP。`);return schedule(step,1000)}}
-  if(c.supOnly&&partyOn()&&inParty(CUR)&&P().members.some(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].cfg.map===c.map)){S.lastStep=['純輔助模式（不找怪）',S.clock];return supStep(d,c)}
+  if(c.supOnly&&partyOn()&&inParty(CUR)&&P().members.some(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].cfg.map===c.map&&!(inInst()&&ROOT.chars[j].cfg.supOnly))){S.lastStep=['純輔助模式（不找怪）',S.clock];return supStep(d,c)}
   if((c.assist||c.assistOnly||c.assistMvp!==false)&&partyOn()&&inParty(CUR)){const all=P().members.filter(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].cfg.map===c.map).map(j=>(RT[j]||{}).target).filter(t=>t&&!t.dead&&t.cur>0);
-    const big=c.assistMvp!==false?all.filter(t=>isBig(t)&&!['flee','skip'].includes(c.mc[t.n])):[];
+    const big=c.assistMvp!==false?all.filter(t=>isBig(t)&&(inInst()||!['flee','skip'].includes(c.mc[t.n]))):[];
     if(big.length){const t=pick(big);autoGear(t);autoWeapon(t);autoAmmo(false,t);target=t;mode='fight';setState('戰鬥中');log('lvl',`協助隊友圍攻 ${t.mvp?'MVP':'BOSS'}「${t.n}」（HP ${fmt(Math.floor(t.cur))} / ${fmt(t.hp)}）！`);return schedule(step2,500)}
-    const ts=c.assist||c.assistOnly?all.filter(t=>!['flee','skip'].includes(c.mc[t.n])):[];
+    const ts=c.assist||c.assistOnly?all.filter(t=>inInst()||!['flee','skip'].includes(c.mc[t.n])):[];
     if(ts.length&&(c.assistOnly||R()<.7)){const t=pick(ts);autoGear(t);autoWeapon(t);autoAmmo(false,t);target=t;mode='fight';setState('戰鬥中');S.lastStep=['協助隊友攻擊',S.clock];log('battle',`協助隊友攻擊 ${t.n}（HP ${Math.floor(t.cur)} / ${t.hp}）。`);return schedule(step2,500)}}
-  if(c.assistOnly&&partyOn()&&inParty(CUR)&&P().members.some(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].cfg.map===c.map&&!ROOT.chars[j].cfg.assistOnly)){S.lastStep=['只協助：等隊友引怪',S.clock];setState('等隊友引怪');if(!(S.waitLogAt>S.clock)){S.waitLogAt=S.clock+15000;log('battle','只協助模式：等隊友把怪引過來。')}return schedule(step,1000)}
+  if(c.assistOnly&&partyOn()&&inParty(CUR)&&P().members.some(j=>j!==CUR&&ROOT.chars[j]&&ROOT.chars[j].cfg.map===c.map&&!ROOT.chars[j].cfg.assistOnly&&!(inInst()&&ROOT.chars[j].cfg.supOnly))){S.lastStep=['只協助：等隊友引怪',S.clock];setState('等隊友引怪');if(!(S.waitLogAt>S.clock)){S.waitLogAt=S.clock+15000;log('battle','只協助模式：等隊友把怪引過來。')}return schedule(step,1000)}
   {const bt=bbPick(c.map);if(bt)return engage(bt,true)}
   {const tm=tombPick();if(tm){if(!tm.mvp)log('warn',`💀 ${tm.n} 從墓地裡站了起來！`);return engage(tm,true)}}
   if(S.cultQ){const m=MON[S.cultQ];S.cultQ=0;if(m){log('warn',`種出來的 ${m.n} 出現了！`);return engage({...m,count:1},true)}}
@@ -4264,6 +4264,7 @@ function step(){
   if(c.map===INSTMAP){const r=instSearch();if(r)return}
   log('battle','正在搜尋附近的怪物...');
   const map=MAPS[c.map];
+  if(inInst()&&map.mons.length){if(R()>=.72)return schedule(step,1000);const m=instPick(c,map);noTarget=0;S.lastStep=['找到怪物：'+m.n,S.clock];return engage(m,false)}
   if(R()<.72){
     const m=woundPick(map)||weighted(map.mons);
     const act=c.mc[m.n]||'normal';
@@ -4282,6 +4283,10 @@ function step(){
     log('skill',`連續 ${noTarget} 秒找不到目標，使用 ${c.esc.noTargetAct==='fly'?(SL('tele')&&S.sp>=10&&!hasS('silence')?'瞬間移動':'蒼蠅翅膀'):'蝴蝶翅膀'}。`);noTarget=0;return escape(c.esc.noTargetAct,true)}
   schedule(step,1000)
 }
+/* v642：副本裡逃不掉（escape 只會重新找怪），所以「危險怪逃走、看到就逃、避開 MVP」在副本不套用；
+   略過、等級範圍、只打清單、避開主動怪：這一段還有別的怪符合才照設定，全部不符合就照打，不然永遠打不到怪 */
+const inInst=()=>C().map===INSTMAP;
+function instPick(c,map){const L=map.mons.filter(m=>!['skip','flee'].includes(c.mc[m.n])&&(!c.lvMin||m.lv>=c.lvMin)&&(!c.lvMax||m.lv<=c.lvMax)&&(!c.white.length||c.white.includes(m.n))&&!(c.skipAggro&&m.beh==='主動'));return weighted(L.length?L:map.mons)}
 /* 純輔助：不找怪，平常坐著回 SP，隊友要補血／輔助時才站起來 */
 function supStep(d,c){
   const busy=()=>{sitting=false;return reviveMates(d)||healMates(d,35)||!!swallStep(d)||healMates(d)||!!soulStep(d)||maintainBuffs(d)||careRes(d)||supportMates(d)};
@@ -4290,7 +4295,7 @@ function supStep(d,c){
   setState(S.sp<d.maxSp||S.hp<d.maxHp?'坐下等 SP':'待命（坐著）');
   const ag=MAPS[c.map].mons.filter(m=>m.beh==='主動'&&!m.mvp);
   if(ag.length&&R()<.03&&!SLC('RG_GANGSTER')){const m=pick(ag);sitting=false;S.supSit=0;const act=c.mc[m.n]||'normal';
-    if(act==='flee'||(c.esc.dangerLv>0&&m.lv>=S.lv+c.esc.dangerLv&&c.esc.dangerAct!=='none')){log('warn',`${m.n} Lv.${m.lv} 衝過來了，照設定逃走保護自己（還在同一張地圖，隊友那邊需要時會繼續幫忙）。`);return escape(act==='flee'?(c.esc.dangerAct==='none'?'fly':c.esc.dangerAct):c.esc.dangerAct)}
+    if(!inInst()&&(act==='flee'||(c.esc.dangerLv>0&&m.lv>=S.lv+c.esc.dangerLv&&c.esc.dangerAct!=='none'))){log('warn',`${m.n} Lv.${m.lv} 衝過來了，照設定逃走保護自己（還在同一張地圖，隊友那邊需要時會繼續幫忙）。`);return escape(act==='flee'?(c.esc.dangerAct==='none'?'fly':c.esc.dangerAct):c.esc.dangerAct)}
     log('warn',`${m.n} Lv.${m.lv} 衝過來打擾，先應戰（隊友會來協助）。`);return engage(m,true)}
   return schedule(step,1000)}
 function weighted(list){let t=list.reduce((s,m)=>s+m.count,0),r=R()*t;for(const m of list){r-=m.count;if(r<=0)return m}return list[0]}
@@ -4417,7 +4422,7 @@ function fightTown(t){const c=C(),wp=wPct();if(t&&!t.dead&&(t.boss||t.mvp))retur
   if(c.storeOn&&wp>=wGate(c.storeAt)&&invHas('store',k=>stoQty(k)>0||sellQty(k)>0)){goTown(`戰鬥中負重 ${wp}%，先回城賣東西、存倉`);return true}
   return false}
 function step2(){if(!S.auto)return;const c=C(),t=target;if(t&&t.bb)bbSync(t);if(fightTown(t))return;pullTop(t);
-  if(t&&!t.dead&&t.cur>0&&t.owner===CUR&&c.mc[t.n]==='flee'){log('warn',`正在交戰的 ${t.n} Lv.${t.lv} 設定為「看到就逃」，立刻脫離！`);return escape(c.esc.dangerAct==='none'?'fly':c.esc.dangerAct)}
+  if(t&&!t.dead&&t.cur>0&&t.owner===CUR&&!inInst()&&c.mc[t.n]==='flee'){log('warn',`正在交戰的 ${t.n} Lv.${t.lv} 設定為「看到就逃」，立刻脫離！`);return escape(c.esc.dangerAct==='none'?'fly':c.esc.dangerAct)}
   fight(D())}
 function escape(act,quiet){
   const c=C();if(c.map===INSTMAP){target=null;sitting=false;mode='search';return schedule(step,1200)}if(target)bossStash(target,act==='bwing'?'回城脫離':'瞬移脫離');target=null;sitting=false;
@@ -8437,6 +8442,7 @@ help(){return box('說明',`<div class="note" style="font-size:14px">
   <p><b>禮品碼</b>（「🎁 禮品碼」分頁）：節慶活動會發禮品碼，輸入後道具放進倉庫。每個帳號（存檔）每個碼只能領一次，全部角色共用，有領取期限，要連網才能領。</p>
   <p><b>交易會</b>（「交易會」分頁）：AI 玩家每天（台灣時間 0 點）換一批攤位，數量隨機。「購買」可以搜尋道具直接跟 AI 買，裝備可能帶精煉（+0～+20）和卡片；「販售」可以搜尋有沒有 AI 在收購你背包裡的東西，直接賣出（只收沒精煉、沒插卡的）。不賣 MVP 卡、神器和神器材料、轉蛋裝備、附魔石。AI 擺攤、收購時會在聊天頻道喊。</p>
   <p><b>分段副本</b>（「副本」分頁）：從 Lv30 的獸人的記憶到 Lv160 的魔神殿、摩斯洞窟、拜歐斯島、莎拉與芬里爾，依等級排在「副本」分頁。每段打完會跳出劇情視窗，按「下一段」繼續；每個副本每個角色每天一次。獎勵是怪物掉落（含副本裝備），BOSS、MVP 有機會掉影子裝備。</p>
+  <p><b>副本和選怪設定</b>：副本裡不會因為「危險怪」「看到就逃」「避開 MVP」逃走，怪比你高很多級也會打。略過、等級範圍、只打清單、避開主動怪：這一段還有別的怪符合才照設定，都不符合就照打。全隊都設成純輔助或只協助時，也會有人開怪。無限塔、批量攻略一樣。</p>
   <p><b>副本</b>（「副本」分頁）：<b>無限塔</b>共 102 層，每個角色每天一次，打完 50F／75F 可以離開領 1／2 個寶箱或繼續，打完 102F 得 3 個；打過的話可以花錢跳層（50F 50 萬、75F 100 萬、全破後 100F 150 萬），跳過的樓層照樣給掉落（放進倉庫），不給經驗，跳層也算當天那一次；<b>道館</b>連打 10 隻隨機 MVP，全破每人 1 個寶箱，入場費初級 250 萬、中級 600 萬、高級 1000 萬。難度：中級怪物 HP、攻擊 ×5、防禦 ×2、攻速 ×2；高級 ×10、防禦 ×3、攻速 ×4。副本只在線上進行，離線或關掉網頁會暫停（無限塔從最近的 5 層存檔點接著打）。全隊陣亡就失敗。</p>
   <p>隊伍、公會、交易需要伺服器，這個版本沒有。</p></div>`)+'<div style="height:10px"></div>'+box('商城幣、轉蛋與圖鑑',`<div class="note" style="font-size:14px">
   <p><b>商城幣</b>：帳號共用，所有角色一起存、一起用（在「轉蛋」分頁看得到目前有幾枚）。<br>
